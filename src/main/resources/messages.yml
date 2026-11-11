@@ -1,0 +1,100 @@
+# GenCore - messages.yml. Chuỗi rỗng '' = không gửi. Placeholder ghi cạnh từng dòng.
+prefix: '&8(&#FFB86BGenPvP&8) '
+# Các khoá không có prefix
+no-prefix: [cube-info-claimed, cube-info-free, cube-info-spawn, cube-info-border]
+
+player-only: '&#FF6B6BLệnh này chỉ dùng trong game'
+no-permission: '&#FF6B6B✘ Bạn không có quyền làm việc này'
+inventory-full: '&#FF6B6B✘ Túi đồ đã đầy'
+# %price% %balance%
+not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
+
+# ---------------------------------------------------------------- shop
+# %item% %amount% %price%
+shop-bought: '&#7CFC9A✔ Đã mua &fx%amount% %item% &7(&a%price%&7)'
+# %week%
+shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
+
+# ---------------------------------------------------------------- cube, lõi
+spawn-protected: '&#FF6B6B✘ Không xây / phá được ở spawn'
+only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map base'
+need-clan: '&#FF6B6B✘ Cần có clan mới đặt được lõi &7(/clan create)'
+# %x% %y% %z% (góc thấp nhất của cube)
+cube-claimed: '&#7CFC9A✔ Clan đã chiếm cube tại &f%x% %y% %z%'
+cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
+cube-near-spawn: '&#FF6B6B✘ Không chiếm cube sát spawn được'
+cube-outside-map: '&#FF6B6B✘ Không chiếm cube sát viền map được'
+# %fee% %balance%
+core-fee: '&#FF6B6B✘ Lõi thứ này tốn thêm &a%fee% &#FF6B6Bkhi đặt, bạn có &a%balance%'
+core-own: '&#FFD166(!) Muốn bỏ cube thì chuột phải vào lõi &7(Bỏ chiếm cube)'
+# %clan%
+core-of: '&#BFC7D5Lõi cube của clan %clan%'
+# %clan%
+core-broken: '&#7CFC9A✔ Đã phá lõi cube của %clan%&#7CFC9A, máy trong cube giờ cướp được'
+# %x% %y% %z% %player%
+core-lost: '&#FF6B6B(!) Lõi cube tại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bphá'
+core-lost-title:
+  title: '&#FF6B6BMất lõi cube'
+  subtitle: '&7Bị phá bởi &f%player%'
+unclaim-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để bỏ chiếm cube'
+# %x% %y% %z%
+cube-unclaimed: '&#7CFC9A✔ Đã bỏ chiếm cube tại &f%x% %y% %z%&#7CFC9A, lõi đã về túi đồ'
+# %clan%
+ally-cube: '&#FF6B6B✘ Cube của đồng minh %clan%&#FF6B6B, không xây / phá được'
+cube-not-yours: '&#FF6B6B✘ Cube của clan %clan%&#FF6B6B, không đặt block được'
+
+# /cube. %x% %y% %z% %gens% %clan% %max% %core%
+cube-info-world: '&#FF6B6B✘ Bạn không ở map base'
+cube-info-free: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5chưa có chủ &7(đặt lõi để chiếm)'
+cube-info-spawn: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát spawn, không chiếm được'
+cube-info-border: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát viền map, không chiếm được'
+cube-info-claimed:
+  - '&#FFD166Cube &f%x% %y% %z%'
+  - '&7• Chủ: %clan%'
+  - '&7• Máy: &f%gens%&7/&f%max%'
+  - '&7• Lõi: &f%core%'
+
+# ---------------------------------------------------------------- máy
+gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt máy trong cube của clan mình'
+# %max%
+gen-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bmáy'
+gen-next-to-core: '&#FF6B6B✘ Không đặt máy sát lõi cube'
+# %limit%
+gen-limit: '&#FF6B6B✘ Bạn đã đặt đủ &f%limit% &#FF6B6Bmáy'
+# %name% %count% %limit%
+gen-placed: '&#7CFC9A✔ Đã đặt %name% &7(%count%/%limit%)'
+# %name% %durability% %max_durability%
+gen-picked-up: '&#7CFC9A✔ Đã nhấc %name% &7(độ bền %durability%/%max_durability%)'
+# %name% %seconds%
+gen-final-break: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn. Đập lại trong %seconds% giây để xác nhận'
+gen-destroyed: '&#FF6B6B(!) %name% &#FF6B6Bđã hết độ bền và biến mất'
+gen-break-core-first: '&#FF6B6B✘ Phải phá lõi cube trước mới cướp được máy'
+gen-pickaxe-too-weak: '&#FF6B6B✘ Cúp này không phá được %name%'
+# %name% %durability%
+gen-stolen: '&#7CFC9A✔ Đã cướp %name% &7(độ bền %durability%)'
+gen-shattered: '&#FFD166(!) %name% &#FFD166hết độ bền, vỡ mất'
+# %name% %player% %x% %y% %z%
+gen-stolen-notify: '&#FF6B6B(!) %name% &#FF6B6Btại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bcướp'
+# %name%
+gen-upgraded: '&#7CFC9A✔ Đã nâng lên %name%'
+gen-max-tier: '&#FF6B6B✘ Máy đã ở bậc cao nhất'
+# %count% %cost%
+repaired: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9Amáy &7(&a%cost%&7)'
+# %cost%
+repair-all-confirm: '&#FFD166(!) Sửa tất cả tốn &a%cost%&#FFD166. Bấm lần nữa trong 10 giây để xác nhận'
+
+# ---------------------------------------------------------------- bán đồ máy
+sell-in-combat: '&#FF6B6B✘ Không bán được khi đang combat'
+# %amount% %money%
+sold-actionbar: '&#7CFC9A+%money% &7(bán %amount% món)'
+sold:
+  title: ''
+  subtitle: ''
+
+# ---------------------------------------------------------------- block thủ, beacon
+protection-need-own-cube: '&#FF6B6B✘ Block thủ chỉ đặt được trong cube của clan mình'
+beacon-need-own-cube: '&#FF6B6B✘ Beacon chỉ đặt được trong cube của clan mình'
+beacon-personal-set: '&#7CFC9A✔ Bạn sẽ hồi sinh tại beacon này'
+beacon-clan-set: '&#7CFC9A✔ Cả clan sẽ hồi sinh tại beacon này'
+beacon-moved: '&#FFD166(!) Beacon cũ đã được gỡ và trả về túi đồ'
+beacon-not-yours: '&#FF6B6B✘ Beacon của người khác trong clan, không phá được'

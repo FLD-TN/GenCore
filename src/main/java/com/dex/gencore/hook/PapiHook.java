@@ -1,0 +1,72 @@
+package com.dex.gencore.hook;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.season.WeekClock;
+import com.dex.gencore.util.Numbers;
+import me.clip.placeholderapi.PlaceholderAPI;
+import me.clip.placeholderapi.expansion.PlaceholderExpansion;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
+
+/**
+ * PlaceholderAPI: {@code %genpvp_week%}, {@code %genpvp_next_week_in%}, {@code %genpvp_gens%},
+ * {@code %genpvp_gens_limit%}, {@code %genpvp_cubes%}. Only loaded when PlaceholderAPI is installed.
+ */
+public final class PapiHook extends PlaceholderExpansion {
+
+    private final GenCorePlugin plugin;
+
+    public PapiHook(GenCorePlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @Override
+    public String getIdentifier() {
+        return "genpvp";
+    }
+
+    @Override
+    public String getAuthor() {
+        return "Dex";
+    }
+
+    @Override
+    public String getVersion() {
+        return plugin.getPluginMeta().getVersion();
+    }
+
+    @Override
+    public boolean persist() {
+        return true;
+    }
+
+    @Override
+    public String onRequest(OfflinePlayer player, String params) {
+        switch (params.toLowerCase()) {
+            case "week" -> {
+                return String.valueOf(plugin.week().week());
+            }
+            case "next_week_in" -> {
+                return WeekClock.duration(plugin.week().untilNextWeek());
+            }
+            default -> {
+            }
+        }
+        if (player == null) return "";
+        return switch (params.toLowerCase()) {
+            case "gens" -> String.valueOf(plugin.gens().countOwnedBy(player.getUniqueId()));
+            case "gens_limit" -> player instanceof Player p ? String.valueOf(plugin.genLimit(p)) : "";
+            case "cubes" -> {
+                var clan = plugin.clans().clanOf(player.getUniqueId());
+                yield clan == null ? "0" : String.valueOf(plugin.cubes().count(clan));
+            }
+            case "balance" -> Numbers.money(plugin.money().balance(player));
+            default -> null;
+        };
+    }
+
+    /** Resolves a placeholder text for a player (combat check). */
+    public static String apply(Player p, String text) {
+        return PlaceholderAPI.setPlaceholders(p, text);
+    }
+}

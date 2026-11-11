@@ -1,0 +1,142 @@
+package com.dex.gencore.menu;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.config.Cfg;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Function;
+
+/**
+ * The groups of the main menu ({@code menu.yml}) and the tabs they hold. Built-in tab ids: {@code my-gens},
+ * {@code repair}, {@code clan}, {@code shop:<category>}, {@code cmd:<id>} (a command of another plugin).
+ * Other plugins add tabs at run time ({@link #register}).
+ */
+public final class MenuRegistry {
+
+    public record Group(String id, String name, List<MenuTab> tabs) {
+    }
+
+    private final GenCorePlugin plugin;
+    /** tab id -> factory (tabs are rebuilt on reload). */
+    private final Map<String, Function<GenCorePlugin, MenuTab>> builtins = new LinkedHashMap<>();
+    /** group id -> tabs added by other plugins, in registration order. */
+    private final Map<String, List<MenuTab>> external = new LinkedHashMap<>();
+    private final Map<UUID, String> lastGroup = new HashMap<>();
+    private List<Group> groups = List.of();
+
+    public MenuRegistry(GenCorePlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    public void builtin(String id, Function<GenCorePlugin, MenuTab> factory) {
+        builtins.put(id, factory);
+    }
+
+    /** Adds a tab to a group (created when missing, after the groups of menu.yml). */
+    public void register(String groupId, MenuTab tab) {
+        external.computeIfAbsent(groupId, k -> new ArrayList<>()).removeIf(t -> t.id().equals(tab.id()));
+        external.get(groupId).add(tab);
+        rebuild();
+    }
+
+    public void unregister(String tabId) {
+        for (List<MenuTab> l : external.values()) l.removeIf(t -> t.id().equals(tabId));
+        rebuild();
+    }
+
+    /** Reads menu.yml again. */
+    public void rebuild() {
+        Cfg cfg = plugin.menuCfg();
+        List<Group> out = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (String gid : cfg.keys("groups")) {
+            Cfg g = cfg.section("groups." + gid);
+            if (g == null) continue;
+            List<MenuTab> tabs = new ArrayList<>();
+            for (String tid : g.list("tabs")) {
+                MenuTab t = make(tid);
+                if (t != null) tabs.add(t);
+                else plugin.getLogger().warning("[menu.yml] group " + gid + ": unknown tab '" + tid + "'");
+            }
+            tabs.addAll(external.getOrDefault(gid, List.of()));
+            if (tabs.size() > MenuFrame.TAB_SLOTS.length) {
+                plugin.getLogger().warning("[menu.yml] group " + gid + " has more than 6 tabs, the rest are hidden");
+                tabs = new ArrayList<>(tabs.subList(0, MenuFrame.TAB_SLOTS.length));
+            }
+            if (!tabs.isEmpty()) out.add(new Group(gid, g.str("name", gid), List.copyOf(tabs)));
+            seen.add(gid);
+        }
+        for (Map.Entry<String, List<MenuTab>> e : external.entrySet()) {
+            if (seen.contains(e.getKey()) || e.getValue().isEmpty()) continue;
+            out.add(new Group(e.getKey(), e.getKey(), List.copyOf(e.getValue())));
+        }
+        groups = List.copyOf(out);
+    }
+
+    private MenuTab make(String id) {
+        if (id.startsWith("shop:")) {
+            var cat = plugin.shop().category(id.substring(5));
+            return cat == null ? null : new ShopTab(plugin, cat);
+        }
+        if (id.startsWith("cmd:")) {
+            Cfg c = plugin.menuCfg().section("command-tabs." + id.substring(4));
+            return c == null ? null : new CommandTab(id, c);
+        }
+        Function<GenCorePlugin, MenuTab> f = builtins.get(id);
+        return f == null ? null : f.apply(plugin);
+    }
+
+    public List<Group> groups() {
+        return groups;
+    }
+
+    public void remember(Player p, String group) {
+        lastGroup.put(p.getUniqueId(), group);
+    }
+
+    public void forget(Player p) {
+        lastGroup.remove(p.getUniqueId());
+    }
+
+    /** Opens the menu on the group used last time. */
+    public void open(Player p) {
+        if (groups.isEmpty()) return;
+        String last = lastGroup.get(p.getUniqueId());
+        int g = 0;
+        for (int i = 0; i < groups.size(); i++) if (groups.get(i).id().equals(last)) g = i;
+        new MenuFrame(plugin, p, groups, g, 0).open();
+    }
+
+    /** Opens the menu on a tab ({@code /gens}, {@code /genshop}); false when no group has it. */
+    public boolean openTab(Player p, String tabId) {
+        for (int g = 0; g < groups.size(); g++) {
+            List<MenuTab> tabs = groups.get(g).tabs();
+            for (int t = 0; t < tabs.size(); t++) {
+                if (tabs.get(t).id().equals(tabId)) {
+                    remember(p, groups.get(g).id());
+                    new MenuFrame(plugin, p, groups, g, t).open();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Opens the first tab of a group. */
+    public boolean openGroup(Player p, String groupId) {
+        for (int g = 0; g < groups.size(); g++) {
+            if (groups.get(g).id().equals(groupId)) {
+                remember(p, groupId);
+                new MenuFrame(plugin, p, groups, g, 0).open();
+                return true;
+            }
+        }
+        return false;
+    }
+}

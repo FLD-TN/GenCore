@@ -1,0 +1,35 @@
+name: GenCore
+version: '${version}'
+main: com.dex.gencore.GenCorePlugin
+api-version: '1.21'
+author: Dex
+description: GenPvP core - cubes, cube cores, generators, pickaxes, protection blocks, shop, main menu
+depend: [Vault]
+softdepend: [GenClans, PlaceholderAPI]
+
+commands:
+  menu:
+    description: Mở menu tổng
+    usage: /menu
+  gens:
+    description: Máy của bạn
+    usage: /gens
+  genshop:
+    description: Cửa hàng GenPvP
+    usage: /genshop
+    aliases: [shop]
+  cube:
+    description: Thông tin cube bạn đang đứng
+    usage: /cube
+  genadmin:
+    description: Quản trị GenCore
+    usage: /genadmin help
+    aliases: [ga]
+
+permissions:
+  gencore.admin:
+    description: /genadmin
+    default: op
+  gencore.bypass:
+    description: Xây / phá mọi nơi (spawn, cube của clan khác)
+    default: op

@@ -1,0 +1,312 @@
+# GenCore - gui.yml: chữ của các menu. Item: material, name, lore. Placeholder ghi cạnh từng mục.
+
+menu:
+  page-suffix: ' (%page%/%pages%)'
+  separator: GRAY_STAINED_GLASS_PANE
+  separator-selected: LIME_STAINED_GLASS_PANE
+  prev:
+    material: ARROW
+    name: '&#FFD166Trang trước'
+    lore: []
+  next:
+    material: ARROW
+    name: '&#FFD166Trang sau'
+    lore: []
+  switch:
+    material: CLOCK
+    name: '&#FFD166Đổi nhóm menu'
+    lore-top:
+      - '&#BFC7D5Các nhóm:'
+    line: '&7- %name%'
+    line-selected: '&#7CFC9A✔ %name%'
+    lore-bottom:
+      - ''
+      - '&8[&#7CFC9AChuột trái để sang nhóm sau&8]'
+      - '&8[&#7FDBFFChuột phải để về nhóm trước&8]'
+
+tabs:
+  my-gens:
+    title: 'Máy của tôi'
+    material: FURNACE
+    name: '&#FFB86BMáy của tôi'
+    # %count% %limit%
+    lore:
+      - '&#BFC7D5Máy bạn đã đặt và nơi đặt'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Đã đặt: &f%count%&7/&f%limit%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  repair:
+    title: 'Sửa máy'
+    material: ANVIL
+    name: '&#7FDBFFSửa máy'
+    # %percent%
+    lore:
+      - '&#BFC7D5Sửa máy trong túi đồ'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• +1 độ bền: &f%percent%% &7giá gốc'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  clan:
+    title: 'Clan'
+    material: WHITE_BANNER
+    name: '&#7FDBFFClan'
+    lore:
+      - '&#BFC7D5Clan, liên minh, slot thành viên'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+
+shop:
+  tab-discount: '&#7CFC9AGiảm %percent%% tuần này'
+  tab-open: '&8[&#7CFC9AChuột trái để mở&8]'
+  label-line: '&#BFC7D5%label%'
+  label-generator: 'Generator'
+  label-tool: 'Công cụ'
+  label-protection: 'Block thủ'
+  label-utility: 'Tiện ích'
+  label-item: 'Vật phẩm'
+  info-header: '&#FFD166Thông tin:'
+  amount-line: '&7• Số lượng: &fx%amount%'
+  price: '&7• Giá: &a%price%'
+  price-discount: '&7• Giá: &m&#FF8A8A%base%&r &a%price%'
+  week-line: '&7• Yêu cầu: &dTuần %week%'
+  locked: '&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)'
+  click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
+  click-buy-stack: '&8[&#7FDBFFShift + chuột trái để mua %stack%&8]'
+  # %income% %durability% %drop_value%
+  generator-info:
+    - '&7• Thu nhập: &a%income%/giây'
+    - '&7• Độ bền: &e%durability%&7/&e%durability%'
+  # %durability% %max%
+  pickaxe-info:
+    - '&7• Độ bền: &f%durability%'
+    - '&7• Phá máy tới: %max%'
+  pickaxe-info-all:
+    - '&7• Độ bền: &f%durability%'
+    - '&7• Phá được mọi máy'
+  # %hits%
+  protection-info:
+    - '&7• Độ bền: &e%hits% &7lần đào'
+  # %multiplier%
+  core-info:
+    - '&7• Chiếm 1 cube 16x16x16'
+    - '&7• Lõi thứ 2 trở đi tốn thêm khi đặt'
+  beacon-personal-info:
+    - '&7• Hồi sinh của bạn tại beacon'
+  beacon-clan-info:
+    - '&7• Cả clan hồi sinh tại beacon'
+  # %balance% %week% %discount%
+  balance:
+    material: GOLD_NUGGET
+    name: '&#FFD166Số dư: &a%balance%'
+    lore:
+      - '&7• Tuần: &d%week%'
+      - '&7• Giảm giá nhóm này: &a%discount%%'
+
+my-gens:
+  empty:
+    material: BARRIER
+    name: '&#FF8A8AChưa đặt máy nào'
+    lore:
+      - '&#BFC7D5Mua máy trong Cửa hàng rồi'
+      - '&#BFC7D5đặt vào cube của clan'
+  # %income% %durability% %max_durability% %x% %y% %z%
+  lore:
+    - '&#FFD166Thông tin:'
+    - '&7• Thu nhập: &a%income%/giây'
+    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7• Vị trí: &f%x% %y% %z%'
+    - ''
+  working: '&#7CFC9A✔ Đang chạy'
+  stopped: '&#FF6B6B✘ Không chạy &7(cube mất lõi)'
+  # %count% %limit% %income%
+  summary:
+    material: PAPER
+    name: '&#FFD166Tổng cộng'
+    lore:
+      - '&7• Máy: &f%count%&7/&f%limit%'
+      - '&7• Thu nhập: &a%income%/giây'
+
+repair:
+  empty:
+    material: LIME_DYE
+    name: '&#7CFC9AKhông có máy cần sửa'
+    lore:
+      - '&#BFC7D5Máy trong túi đồ đều còn'
+      - '&#BFC7D5đủ độ bền'
+  # %durability% %missing% %cost%
+  item-lore:
+    - '&#FFD166Thông tin:'
+    - '&7• Độ bền: &e%durability% &7(thiếu %missing%)'
+    - '&7• Giá sửa: &a%cost%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để sửa&8]'
+  # %cost% %count%
+  all:
+    material: ANVIL
+    name: '&#7FDBFFSửa tất cả'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Máy cần sửa: &f%count%'
+      - '&7• Tổng giá: &a%cost%'
+      - ''
+      - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
+
+clan:
+  none:
+    material: GRAY_BANNER
+    name: '&#FF8A8AChưa có clan'
+    lore:
+      - '&#BFC7D5Tạo hoặc vào 1 clan để'
+      - '&#BFC7D5chiếm cube và đặt máy'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+  # %clan% %leader% %members% %slots% %allies% %cubes% %points%
+  info:
+    material: WHITE_BANNER
+    name: '%clan%'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Minh Chủ: &f%leader%'
+      - '&7• Thành viên: &f%members%&7/&f%slots%'
+      - '&7• Đồng minh: &f%allies%'
+      - '&7• Cube: &f%cubes%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+  allies:
+    material: TOTEM_OF_UNDYING
+    name: '&#7FDBFFLiên minh'
+    lore:
+      - '&#BFC7D5Đồng minh không đánh nhau'
+      - '&#BFC7D5và không phá đồ của nhau'
+      - ''
+      - '&7• Đồng minh: &f%allies%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  slots:
+    material: EXPERIENCE_BOTTLE
+    name: '&#FFB86BNâng slot thành viên'
+    lore:
+      - '&7• Slot hiện tại: &f%slots%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nâng&8]'
+  chat:
+    material: WRITABLE_BOOK
+    name: '&#C3A6FFChat'
+    lore:
+      - '&7• Chat clan: &f/cc <tin nhắn>'
+      - '&7• Chat liên minh: &f/ac <tin nhắn>'
+
+gen-menu:
+  title: '%name%'
+  # %income% %durability% %max_durability% %owner%
+  info-lore:
+    - '&#FFD166Thông tin:'
+    - '&7• Thu nhập: &a%income%/giây'
+    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7• Người đặt: &f%owner%'
+  max-tier:
+    material: NETHER_STAR
+    name: '&#7CFC9AMáy bậc cao nhất'
+    lore: []
+  # %next% %income% %cost% %week%
+  upgrade:
+    material: EXPERIENCE_BOTTLE
+    name: '&#7CFC9ANâng cấp'
+    lore:
+      - '&#BFC7D5Lên %next%'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Thu nhập mới: &a%income%/giây'
+      - '&7• Giá: &a%cost%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nâng&8]'
+  upgrade-locked:
+    material: GRAY_DYE
+    name: '&#FF8A8ANâng cấp'
+    lore:
+      - '&#BFC7D5Lên %next%'
+      - ''
+      - '&#FF6B6B✘ Mở từ tuần %week%'
+  # %next% %cost%
+  upgrade-max:
+    material: ENCHANTED_BOOK
+    name: '&#FFD166Nâng tối đa'
+    lore:
+      - '&#BFC7D5Nâng tới bậc cao nhất mà'
+      - '&#BFC7D5tiền và tuần hiện tại cho phép'
+      - ''
+      - '&7• Lên: %next%'
+      - '&7• Giá: &a%cost%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nâng&8]'
+  # %cost% %durability% %max_durability%
+  repair:
+    material: ANVIL
+    name: '&#7FDBFFSửa +1 độ bền'
+    lore:
+      - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
+      - '&7• Giá: &a%cost%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để sửa&8]'
+  repair-full:
+    material: LIME_DYE
+    name: '&#7CFC9AĐủ độ bền'
+    lore:
+      - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
+
+cube-menu:
+  title: 'Tổng quan cube'
+  gens-title: 'Máy trong cube'
+  shield:
+    material: SHIELD
+    name: '&#7FDBFFShield'
+    lore:
+      - '&#BFC7D5Chặn raid trong 1 khoảng thời gian'
+      - ''
+      - '&#FFD166(!) Mở ở bản sau'
+  # %count% %max%
+  generators:
+    material: FURNACE
+    name: '&#FFB86BMáy trong cube'
+    lore:
+      - '&7• Máy: &f%count%&7/&f%max%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để xem&8]'
+  # %count% %hits% %max_hits%
+  protection:
+    material: CRYING_OBSIDIAN
+    name: '&#C3A6FFBlock thủ'
+    lore:
+      - '&7• Số block: &f%count%'
+      - '&7• Độ bền còn: &e%hits%&7/&e%max_hits%'
+  turrets:
+    material: DISPENSER
+    name: '&#FF8A8ATurret'
+    lore:
+      - '&#BFC7D5Tự bắn kẻ xâm nhập'
+      - ''
+      - '&#FFD166(!) Mở ở bản sau'
+  unclaim:
+    material: BARRIER
+    name: '&#FF8A8ABỏ chiếm cube'
+    lore:
+      - '&#BFC7D5Lõi trở về túi đồ'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• Máy trong cube sẽ ngừng chạy'
+      - ''
+      - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
+  # %income% %durability% %max_durability% %owner% %x% %y% %z%
+  gen-lore:
+    - '&#FFD166Thông tin:'
+    - '&7• Thu nhập: &a%income%/giây'
+    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7• Người đặt: &f%owner%'
+    - '&7• Vị trí: &f%x% %y% %z%'
+  back:
+    material: ARROW
+    name: '&#FFD166Quay lại'
+    lore: []

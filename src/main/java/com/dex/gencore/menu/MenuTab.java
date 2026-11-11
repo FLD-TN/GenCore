@@ -1,0 +1,56 @@
+package com.dex.gencore.menu;
+
+import com.dex.gencore.gui.Gui;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemStack;
+
+/**
+ * A tab of the main menu. It draws into the content area (35 slots: 5 rows x 7 columns) and up to 4 footer slots,
+ * in the same open inventory: switching tabs or pages never closes the menu. Other plugins add tabs with
+ * {@link com.dex.gencore.api.GenMenuApi}.
+ */
+public interface MenuTab {
+
+    /** Where a tab draws. {@code index} 0-34 = content (left to right, top to bottom), footer 0-3. */
+    interface Pane {
+        void content(int index, ItemStack item, Gui.Handler handler);
+
+        void footer(int index, ItemStack item, Gui.Handler handler);
+
+        /** Draws the tab again (after a purchase...). */
+        void redraw();
+
+        /** Switches to another tab of the menu by id (e.g. "shop:generators"). */
+        void openTab(String tabId);
+    }
+
+    int CONTENT = 35;
+
+    String id();
+
+    /** Icon in the left column. */
+    ItemStack icon(Player viewer);
+
+    /** Title shown while the tab is open ({@code &} codes; the page is added when there are several). */
+    String title(Player viewer);
+
+    /** Pages of content (at least 1). */
+    default int pages(Player viewer) {
+        return 1;
+    }
+
+    void render(Player viewer, int page, Pane pane);
+
+    /**
+     * Instead of opening, run something when the tab icon is clicked (commands of other plugins).
+     * {@code null} = a normal tab.
+     */
+    default Runnable direct(Player viewer) {
+        return null;
+    }
+
+    /** A click on an item of the player's own inventory while this tab is open (enchanting, phase 2). */
+    default void clickInventory(Player viewer, int slot, ItemStack item, ClickType click, Pane pane) {
+    }
+}

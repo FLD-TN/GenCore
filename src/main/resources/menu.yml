@@ -1,0 +1,57 @@
+# GenCore - menu.yml: menu tổng (item ở slot 9, /menu).
+# Mỗi nhóm có tối đa 6 tab (cột trái). Nút góc phải dưới đổi nhóm (chuột trái = sau, chuột phải = trước).
+# Tab có sẵn: my-gens, repair, clan, shop:<nhóm trong shop.yml>, cmd:<id trong command-tabs>
+# Plugin khác (GenEvents, GenLevel) tự thêm tab vào nhóm qua API.
+
+groups:
+  base:
+    name: '&#FFB86BCăn cứ'
+    tabs: [my-gens, repair]
+  shop:
+    name: '&#7CFC9ACửa hàng'
+    tabs: [shop:generators, shop:utility, shop:protection, shop:tools, shop:combat]
+  clan:
+    name: '&#7FDBFFClan'
+    tabs: [clan]
+  other:
+    name: '&#C3A6FFKhác'
+    tabs: [cmd:auction, cmd:vault, cmd:crates, cmd:spawn]
+
+# Tab mở thẳng khi gõ /genshop
+shop-command-tab: shop:generators
+
+# Tab gọi lệnh của plugin khác: bấm vào là đóng menu và chạy lệnh (as-console: true = chạy bằng console,
+# %player% = tên người chơi). Lệnh không có trên server thì báo lỗi của server.
+command-tabs:
+  auction:
+    name: '&#FFD166Đấu giá'
+    material: GOLD_INGOT
+    command: 'ah'
+    lore:
+      - '&#BFC7D5Mua bán đồ với người chơi khác'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  vault:
+    name: '&#C3A6FFKho cá nhân'
+    material: ENDER_CHEST
+    command: 'pv 1'
+    lore:
+      - '&#BFC7D5Kho đồ riêng theo rank'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  crates:
+    name: '&#FF8A8ACrate'
+    material: TRIPWIRE_HOOK
+    command: 'warp crates'
+    lore:
+      - '&#BFC7D5Tới khu mở crate'
+      - ''
+      - '&8[&#7CFC9AChuột trái để đi&8]'
+  spawn:
+    name: '&#7FDBFFVề spawn'
+    material: COMPASS
+    command: 'spawn'
+    lore:
+      - '&#BFC7D5Dịch chuyển về spawn'
+      - ''
+      - '&8[&#7CFC9AChuột trái để đi&8]'

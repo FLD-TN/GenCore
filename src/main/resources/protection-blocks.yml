@@ -1,0 +1,76 @@
+# GenCore - protection-blocks.yml: block thủ. hits = số lần người ngoài phải đào để phá.
+# Chủ và thành viên clan đập là vỡ ngay. Chỉ có tác dụng trong cube còn lõi.
+# Số hit theo guide Pika. Giá: Pika chỉ công bố Lime Concrete 2.500$, các giá khác là ước lượng (QUYET_DINH_RIENG B13).
+# Reinforced Deepslate thật không đào được trong survival, nên dùng DEEPSLATE_TILES.
+
+blocks:
+  stone:
+    name: '&7Stone'
+    material: STONE
+    hits: 1
+    price: 1
+  cobblestone:
+    name: '&7Cobblestone'
+    material: COBBLESTONE
+    hits: 10
+    price: 5
+  stone_bricks:
+    name: '&7Stone Bricks'
+    material: STONE_BRICKS
+    hits: 25
+    price: 25
+  reinforced_deepslate:
+    name: '&8Reinforced Deepslate'
+    material: DEEPSLATE_TILES
+    hits: 50
+    price: 100
+  red_concrete:
+    name: '&#FF6B6BRed Concrete'
+    material: RED_CONCRETE
+    hits: 75
+    price: 500
+  yellow_concrete:
+    name: '&#FFD166Yellow Concrete'
+    material: YELLOW_CONCRETE
+    hits: 100
+    price: 1000
+  light_blue_concrete:
+    name: '&#7FDBFFLight Blue Concrete'
+    material: LIGHT_BLUE_CONCRETE
+    hits: 200
+    price: 1500
+  lime_concrete:
+    name: '&#7CFC9ALime Concrete'
+    material: LIME_CONCRETE
+    hits: 300
+    price: 2500
+  purple_concrete:
+    name: '&#C3A6FFPurple Concrete'
+    material: PURPLE_CONCRETE
+    hits: 500
+    price: 10000
+  deepslate:
+    name: '&8Deepslate'
+    material: DEEPSLATE
+    hits: 750
+    price: 50000
+  tuff:
+    name: '&7Tuff'
+    material: TUFF
+    hits: 1000
+    price: 250000
+  blackstone:
+    name: '&8Blackstone'
+    material: BLACKSTONE
+    hits: 1500
+    price: 1000000
+  end_stone:
+    name: '&#F2EDC4End Stone'
+    material: END_STONE
+    hits: 3000
+    price: 5000000
+  obsidian:
+    name: '&#8E7CC3Obsidian'
+    material: OBSIDIAN
+    hits: 5000
+    price: 25000000

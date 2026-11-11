@@ -1,0 +1,84 @@
+# GenCore - shop.yml: các nhóm hàng (mỗi nhóm là 1 tab trong nhóm Cửa hàng của menu).
+# type: GENERATORS / PICKAXES / PROTECTION = tự liệt kê từ generators.yml / pickaxes.yml / protection-blocks.yml
+#       ITEMS = các món trong entries
+# discount: giảm giá theo tuần, {tuần: % giảm}. Tuần không có trong bảng dùng mức của tuần gần nhất phía trước.
+#   Ví dụ {1: 0, 2: 10, 4: 30} = tuần 1 giá gốc, tuần 2-3 giảm 10%, từ tuần 4 giảm 30%.
+# entries (ITEMS): kind = CORE / BEACON_PERSONAL / BEACON_CLAN / ITEM (vanilla) / GENERATOR / PICKAXE / PROTECTION
+#   ITEM: material, amount (mỗi lần mua), price, name (tuỳ chọn), lore, enchants {sharpness: 2}, unlock-week
+#   Vật phẩm không có ở bản Minecraft đang chạy sẽ bị bỏ qua (xem console).
+
+categories:
+  generators:
+    type: GENERATORS
+    name: '&#FFB86BMáy'
+    icon: FURNACE
+    description:
+      - '&#BFC7D5Máy tạo tiền, đặt trong cube'
+      - '&#BFC7D5của clan mình'
+    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+  utility:
+    type: ITEMS
+    name: '&#7FDBFFTiện ích'
+    icon: SEA_LANTERN
+    description:
+      - '&#BFC7D5Lõi cube, beacon hồi sinh,'
+      - '&#BFC7D5hopper và đồ xây dựng'
+    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    entries:
+      core: { kind: CORE }
+      beacon-personal: { kind: BEACON_PERSONAL }
+      beacon-clan: { kind: BEACON_CLAN }
+      hopper: { kind: ITEM, material: HOPPER, amount: 1, price: 500 }
+      chest: { kind: ITEM, material: CHEST, amount: 1, price: 100 }
+      ladder: { kind: ITEM, material: LADDER, amount: 16, price: 50 }
+      scaffolding: { kind: ITEM, material: SCAFFOLDING, amount: 16, price: 100 }
+      sign: { kind: ITEM, material: OAK_SIGN, amount: 4, price: 40 }
+      torch: { kind: ITEM, material: TORCH, amount: 16, price: 20 }
+      trapdoor: { kind: ITEM, material: IRON_TRAPDOOR, amount: 4, price: 400 }
+  protection:
+    type: PROTECTION
+    name: '&#C3A6FFBlock thủ'
+    icon: CRYING_OBSIDIAN
+    description:
+      - '&#BFC7D5Người ngoài phải đào nhiều lần'
+      - '&#BFC7D5mới phá được'
+    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+  tools:
+    type: PICKAXES
+    name: '&#FFD166Cúp'
+    icon: IRON_PICKAXE
+    description:
+      - '&#BFC7D5Cúp càng tốt phá được'
+      - '&#BFC7D5máy càng cao'
+    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+  combat:
+    type: ITEMS
+    name: '&#FF8A8AChiến đấu'
+    icon: IRON_SWORD
+    description:
+      - '&#BFC7D5Giáp, vũ khí và đồ ăn'
+    discount: { 1: 0 }
+    entries:
+      iron-helmet: { kind: ITEM, material: IRON_HELMET, amount: 1, price: 2000 }
+      iron-chestplate: { kind: ITEM, material: IRON_CHESTPLATE, amount: 1, price: 3200 }
+      iron-leggings: { kind: ITEM, material: IRON_LEGGINGS, amount: 1, price: 2800 }
+      iron-boots: { kind: ITEM, material: IRON_BOOTS, amount: 1, price: 1600 }
+      iron-sword: { kind: ITEM, material: IRON_SWORD, amount: 1, price: 1500 }
+      iron-axe: { kind: ITEM, material: IRON_AXE, amount: 1, price: 1500 }
+      iron-spear: { kind: ITEM, material: IRON_SPEAR, amount: 1, price: 1500 }
+      diamond-helmet: { kind: ITEM, material: DIAMOND_HELMET, amount: 1, price: 50000 }
+      diamond-chestplate: { kind: ITEM, material: DIAMOND_CHESTPLATE, amount: 1, price: 80000 }
+      diamond-leggings: { kind: ITEM, material: DIAMOND_LEGGINGS, amount: 1, price: 70000 }
+      diamond-boots: { kind: ITEM, material: DIAMOND_BOOTS, amount: 1, price: 40000 }
+      diamond-sword: { kind: ITEM, material: DIAMOND_SWORD, amount: 1, price: 40000 }
+      diamond-axe: { kind: ITEM, material: DIAMOND_AXE, amount: 1, price: 40000 }
+      diamond-spear: { kind: ITEM, material: DIAMOND_SPEAR, amount: 1, price: 40000 }
+      netherite-sword: { kind: ITEM, material: NETHERITE_SWORD, amount: 1, price: 2000000 }
+      netherite-axe: { kind: ITEM, material: NETHERITE_AXE, amount: 1, price: 2000000 }
+      shield: { kind: ITEM, material: SHIELD, amount: 1, price: 7500 }
+      bow: { kind: ITEM, material: BOW, amount: 1, price: 3000 }
+      crossbow: { kind: ITEM, material: CROSSBOW, amount: 1, price: 5000 }
+      arrow: { kind: ITEM, material: ARROW, amount: 32, price: 500 }
+      steak: { kind: ITEM, material: COOKED_BEEF, amount: 16, price: 160 }
+      golden-apple: { kind: ITEM, material: GOLDEN_APPLE, amount: 1, price: 500000 }
+      ender-pearl: { kind: ITEM, material: ENDER_PEARL, amount: 4, price: 20000 }

@@ -1,0 +1,194 @@
+package com.dex.gencore.shop;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.config.Types;
+import com.dex.gencore.util.Numbers;
+import com.dex.gencore.util.Text;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.IntFunction;
+
+/** Prices of the week and buying. Main thread. */
+public final class ShopService {
+
+    /**
+     * Something for sale in a category tab. {@code make} builds {@code n} of it; {@code info} are extra lore lines
+     * (income, durability...). {@code maxStack} 1 = bought one at a time.
+     */
+    public record Offer(String id, String name, String label, Material icon, int amount, double basePrice,
+                        int unlockWeek, int maxStack, IntFunction<ItemStack> make, List<String> info) {
+    }
+
+    public enum Result { OK, LOCKED, NO_MONEY, NO_ROOM }
+
+    private final GenCorePlugin plugin;
+
+    public ShopService(GenCorePlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    private ShopConfig.Category first(ShopConfig.CategoryType type) {
+        for (ShopConfig.Category c : plugin.shop().categories()) if (c.type() == type) return c;
+        return null;
+    }
+
+    private double price(ShopConfig.CategoryType type, double base) {
+        ShopConfig.Category c = first(type);
+        return c == null ? base : c.price(base, plugin.week().week());
+    }
+
+    public double generatorPrice(Types.Generator g) {
+        return price(ShopConfig.CategoryType.GENERATORS, g.price());
+    }
+
+    public double price(ShopConfig.Category c, Offer o) {
+        return c.price(o.basePrice(), plugin.week().week());
+    }
+
+    private String gui(String path, String fallback) {
+        return plugin.gui().str(path, fallback);
+    }
+
+    /** What a category tab shows, in order. */
+    public List<Offer> offers(ShopConfig.Category c) {
+        List<Offer> out = new ArrayList<>();
+        switch (c.type()) {
+            case GENERATORS -> {
+                for (Types.Generator g : plugin.types().generators()) {
+                    List<String> info = Text.fill(plugin.gui().list("shop.generator-info"),
+                            "income", Numbers.money(g.income()), "durability", g.durability(),
+                            "drop_value", Numbers.money(plugin.items().dropValue(g)));
+                    out.add(new Offer(g.id(), g.name(), gui("shop.label-generator", "Generator"), g.block(), 1,
+                            g.price(), g.unlockWeek(), 1, n -> plugin.items().generator(g, g.durability()), info));
+                }
+            }
+            case PICKAXES -> {
+                for (Types.Pickaxe p : plugin.types().pickaxes()) {
+                    List<String> info = Text.fill(plugin.gui().list(p.maxTier() == Integer.MAX_VALUE
+                                    ? "shop.pickaxe-info-all" : "shop.pickaxe-info"),
+                            "durability", Numbers.grouped(p.durability()), "max", p.maxLabel());
+                    out.add(new Offer(p.id(), p.name(), gui("shop.label-tool", "Công cụ"), p.material(), 1,
+                            p.price(), 1, 1, n -> plugin.items().pickaxe(p), info));
+                }
+            }
+            case PROTECTION -> {
+                for (Types.Protection p : plugin.types().protections()) {
+                    List<String> info = Text.fill(plugin.gui().list("shop.protection-info"),
+                            "hits", Numbers.grouped(p.hits()));
+                    out.add(new Offer(p.id(), p.name(), gui("shop.label-protection", "Block thủ"), p.material(), 1,
+                            p.price(), 1, 64, n -> plugin.items().protection(p, n), info));
+                }
+            }
+            case ITEMS -> {
+                for (ShopConfig.Entry e : c.entries()) out.add(offer(e));
+            }
+        }
+        return out;
+    }
+
+    private Offer offer(ShopConfig.Entry e) {
+        return switch (e.kind()) {
+            case CORE -> new Offer(e.id(), plugin.items().coreName(), gui("shop.label-utility", "Tiện ích"),
+                    plugin.settings().coreMaterial(), 1, plugin.settings().corePrice(0), e.unlockWeek(), 1,
+                    n -> plugin.items().core(), Text.fill(plugin.gui().list("shop.core-info"),
+                    "multiplier", Numbers.format(plugin.settings().coreMultiplier())));
+            case BEACON_PERSONAL -> new Offer(e.id(), plugin.items().personalBeaconName(),
+                    gui("shop.label-utility", "Tiện ích"), plugin.settings().personalBeaconMaterial(), 1,
+                    plugin.settings().personalBeaconPrice(), e.unlockWeek(), 1, n -> plugin.items().personalBeacon(),
+                    plugin.gui().list("shop.beacon-personal-info"));
+            case BEACON_CLAN -> new Offer(e.id(), plugin.items().clanBeaconName(),
+                    gui("shop.label-utility", "Tiện ích"), plugin.settings().clanBeaconMaterial(), 1,
+                    plugin.settings().clanBeaconPrice(), e.unlockWeek(), 1, n -> plugin.items().clanBeacon(),
+                    plugin.gui().list("shop.beacon-clan-info"));
+            case GENERATOR -> {
+                Types.Generator g = plugin.types().generator(e.id());
+                yield g == null ? null : new Offer(g.id(), g.name(), gui("shop.label-generator", "Generator"), g.block(),
+                        1, e.price() > 0 ? e.price() : g.price(), g.unlockWeek(), 1,
+                        n -> plugin.items().generator(g, g.durability()), List.of());
+            }
+            case PICKAXE -> {
+                Types.Pickaxe p = plugin.types().pickaxe(e.id());
+                yield p == null ? null : new Offer(p.id(), p.name(), gui("shop.label-tool", "Công cụ"), p.material(), 1,
+                        e.price() > 0 ? e.price() : p.price(), e.unlockWeek(), 1, n -> plugin.items().pickaxe(p),
+                        List.of());
+            }
+            case PROTECTION -> {
+                Types.Protection p = plugin.types().protection(e.id());
+                yield p == null ? null : new Offer(p.id(), p.name(), gui("shop.label-protection", "Block thủ"),
+                        p.material(), 1, e.price() > 0 ? e.price() : p.price(), e.unlockWeek(), 64,
+                        n -> plugin.items().protection(p, n), List.of());
+            }
+            case ITEM -> new Offer(e.id(), e.name().isEmpty() ? null : e.name(),
+                    gui("shop.label-item", "Vật phẩm"), e.material(), e.amount(), e.price(), e.unlockWeek(),
+                    Math.max(1, e.material().getMaxStackSize() / Math.max(1, e.amount())),
+                    n -> vanilla(e, n), e.lore());
+        };
+    }
+
+    /** A plain vanilla item of the shop ({@code n} times the entry amount). */
+    private ItemStack vanilla(ShopConfig.Entry e, int n) {
+        ItemStack item = new ItemStack(e.material(), Math.max(1, e.amount() * n));
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            if (!e.name().isEmpty()) meta.displayName(Text.color(e.name()));
+            for (Map.Entry<String, Integer> en : e.enchants().entrySet()) {
+                Enchantment ench = ShopConfig.enchantment(en.getKey());
+                if (ench != null) meta.addEnchant(ench, en.getValue(), true);
+            }
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    /** Buys {@code times} of an offer (1, or a stack worth). */
+    public Result buy(Player p, ShopConfig.Category c, Offer o, int times) {
+        if (o.unlockWeek() > plugin.week().week()) return Result.LOCKED;
+        int n = Math.max(1, Math.min(times, o.maxStack()));
+        double cost = price(c, o) * n;
+        List<ItemStack> items = new ArrayList<>();
+        if (o.maxStack() > 1) {
+            items.add(o.make().apply(n));
+        } else {
+            for (int i = 0; i < n; i++) items.add(o.make().apply(1));
+        }
+        if (!fits(p, items)) return Result.NO_ROOM;
+        if (!plugin.money().take(p, cost)) return Result.NO_MONEY;
+        for (ItemStack it : items) p.getInventory().addItem(it);
+        return Result.OK;
+    }
+
+    /** Whether every item fits in the storage slots. */
+    static boolean fits(Player p, List<ItemStack> items) {
+        ItemStack[] copy = p.getInventory().getStorageContents().clone();
+        for (int i = 0; i < copy.length; i++) if (copy[i] != null) copy[i] = copy[i].clone();
+        for (ItemStack it : items) {
+            int left = it.getAmount();
+            int max = it.getMaxStackSize();
+            for (int i = 0; i < copy.length && left > 0; i++) {
+                if (copy[i] != null && copy[i].isSimilar(it) && copy[i].getAmount() < max) {
+                    int add = Math.min(left, max - copy[i].getAmount());
+                    copy[i].setAmount(copy[i].getAmount() + add);
+                    left -= add;
+                }
+            }
+            for (int i = 0; i < copy.length && left > 0; i++) {
+                if (copy[i] == null || copy[i].getType().isAir()) {
+                    int add = Math.min(left, max);
+                    ItemStack placed = it.clone();
+                    placed.setAmount(add);
+                    copy[i] = placed;
+                    left -= add;
+                }
+            }
+            if (left > 0) return false;
+        }
+        return true;
+    }
+}

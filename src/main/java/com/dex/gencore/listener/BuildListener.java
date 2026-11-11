@@ -1,0 +1,554 @@
+package com.dex.gencore.listener;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.config.Settings;
+import com.dex.gencore.config.Types;
+import com.dex.gencore.gui.CubeMenu;
+import com.dex.gencore.gui.GenMenu;
+import com.dex.gencore.item.GenItems;
+import com.dex.gencore.util.BlockPos;
+import com.dex.gencore.util.CubePos;
+import com.dex.gencore.util.Numbers;
+import com.dex.gencore.world.Beacons;
+import com.dex.gencore.world.CubeService;
+import com.dex.gencore.world.Cubes;
+import com.dex.gencore.world.Generators;
+import com.dex.gencore.world.Protections;
+import com.dex.gencore.world.Rules;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockBurnEvent;
+import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockFadeEvent;
+import org.bukkit.event.block.BlockFormEvent;
+import org.bukkit.event.block.BlockFromToEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Placing and breaking in the base world: cores, generators, protection blocks, respawn beacons, and the cube
+ * rules for normal blocks (owner builds, allies cannot touch, outsiders may break but not place).
+ */
+public final class BuildListener implements Listener {
+
+    private record Pending(BlockPos pos, long until) {
+    }
+
+    private final GenCorePlugin plugin;
+    /** Last-break confirmation of a generator with 1 durability left. */
+    private final Map<UUID, Pending> finalBreak = new HashMap<>();
+
+    public BuildListener(GenCorePlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    private Settings s() {
+        return plugin.settings();
+    }
+
+    private boolean bypass(Player p) {
+        return p.hasPermission("gencore.bypass") && p.getGameMode() == GameMode.CREATIVE;
+    }
+
+    /** Whether something of the plugin sits on this block. */
+    private boolean registered(BlockPos pos) {
+        return plugin.cubes().coreAt(pos) != null || plugin.gens().at(pos) != null
+                || plugin.protections().at(pos) != null || plugin.beacons().at(pos) != null;
+    }
+
+    private UUID clanOf(Player p) {
+        return plugin.clans().clanOf(p.getUniqueId());
+    }
+
+    private void deny(Player p, String key, Object... ph) {
+        plugin.messages().send(p, key, ph);
+        plugin.sounds().error(p);
+    }
+
+    private static void give(Player p, ItemStack item, Location fallback) {
+        for (ItemStack left : p.getInventory().addItem(item).values()) {
+            fallback.getWorld().dropItemNaturally(fallback, left);
+        }
+    }
+
+    // ================================================================== placing
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPlace(BlockPlaceEvent event) {
+        Player p = event.getPlayer();
+        Block block = event.getBlockPlaced();
+        BlockPos pos = BlockPos.of(block);
+        ItemStack hand = event.getItemInHand();
+        GenItems.Kind kind = plugin.items().kind(hand);
+        if (kind == GenItems.Kind.DROP || kind == GenItems.Kind.MENU) {
+            event.setCancelled(true);
+            return;
+        }
+        if (bypass(p) && kind == null) return;
+        if (plugin.rules().inSpawn(pos) && !bypass(p)) {
+            event.setCancelled(true);
+            deny(p, "spawn-protected");
+            return;
+        }
+        boolean base = plugin.rules().isBaseWorld(pos.world());
+        if (kind != null && kind != GenItems.Kind.PICKAXE && !base) {
+            event.setCancelled(true);
+            deny(p, "only-base-world");
+            return;
+        }
+        if (kind == GenItems.Kind.CORE) {
+            placeCore(event, p, block);
+            return;
+        }
+        Rules.Relation rel = plugin.rules().relation(p.getUniqueId(), pos);
+        if (rel == Rules.Relation.ALLY || (rel == Rules.Relation.OUTSIDER && !s().outsiderPlace())) {
+            if (!bypass(p)) {
+                event.setCancelled(true);
+                deny(p, rel == Rules.Relation.ALLY ? "ally-cube" : "cube-not-yours",
+                        "clan", plugin.clans().name(plugin.cubes().owner(pos)));
+                return;
+            }
+        }
+        if (kind == null) return;
+        switch (kind) {
+            case GENERATOR -> placeGenerator(event, p, pos, hand, rel);
+            case PROTECTION -> placeProtection(event, p, pos, hand, rel);
+            case BEACON_PERSONAL, BEACON_CLAN -> placeBeacon(event, p, pos, kind, rel);
+            default -> {
+            }
+        }
+    }
+
+    private void placeCore(BlockPlaceEvent event, Player p, Block block) {
+        if (s().requireClan() && clanOf(p) == null) {
+            event.setCancelled(true);
+            deny(p, "need-clan");
+            return;
+        }
+        UUID clan = clanOf(p);
+        CubeService.ClaimResult r = plugin.cubeService().claim(p, block);
+        switch (r) {
+            case OK -> {
+                CubePos c = BlockPos.of(block).cube();
+                plugin.messages().send(p, "cube-claimed", "x", c.minX(), "y", c.minY(), "z", c.minZ());
+                plugin.sounds().success(p);
+            }
+            case WRONG_WORLD -> deny(p, "only-base-world");
+            case NO_CLAN -> deny(p, "need-clan");
+            case TAKEN -> deny(p, "cube-taken");
+            case NEAR_SPAWN -> deny(p, "cube-near-spawn");
+            case OUTSIDE_MAP -> deny(p, "cube-outside-map");
+            case NO_MONEY -> deny(p, "core-fee", "fee", plugin.cubeService().feeText(clan),
+                    "balance", Numbers.money(plugin.money().balance(p)));
+        }
+        if (r != CubeService.ClaimResult.OK) event.setCancelled(true);
+    }
+
+    private void placeGenerator(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
+        Types.Generator type = plugin.types().generator(plugin.items().id(hand));
+        if (type == null) {
+            event.setCancelled(true);
+            return;
+        }
+        if (rel != Rules.Relation.OWNER) {
+            event.setCancelled(true);
+            deny(p, "gen-need-own-cube");
+            return;
+        }
+        CubePos cube = pos.cube();
+        if (plugin.gens().countIn(cube) >= s().gensPerCube()) {
+            event.setCancelled(true);
+            deny(p, "gen-cube-full", "max", s().gensPerCube());
+            return;
+        }
+        Cubes.Claim claim = plugin.cubes().claim(cube);
+        if (s().blockGensNextToCore() && claim != null && claim.core().touches(pos)) {
+            event.setCancelled(true);
+            deny(p, "gen-next-to-core");
+            return;
+        }
+        int limit = plugin.genLimit(p);
+        if (plugin.gens().countOwnedBy(p.getUniqueId()) >= limit) {
+            event.setCancelled(true);
+            deny(p, "gen-limit", "limit", limit);
+            return;
+        }
+        int durability = plugin.items().durability(hand);
+        plugin.gens().add(pos, type.id(), durability, p.getUniqueId(), clanOf(p), System.currentTimeMillis());
+        plugin.messages().send(p, "gen-placed", "name", type.name(),
+                "count", plugin.gens().countOwnedBy(p.getUniqueId()), "limit", limit);
+    }
+
+    private void placeProtection(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
+        Types.Protection type = plugin.types().protection(plugin.items().id(hand));
+        if (type == null) {
+            event.setCancelled(true);
+            return;
+        }
+        if (rel != Rules.Relation.OWNER) {
+            event.setCancelled(true);
+            deny(p, "protection-need-own-cube");
+            return;
+        }
+        plugin.protections().add(pos, type.id(), type.hits(), clanOf(p));
+    }
+
+    private void placeBeacon(BlockPlaceEvent event, Player p, BlockPos pos, GenItems.Kind kind, Rules.Relation rel) {
+        if (rel != Rules.Relation.OWNER) {
+            event.setCancelled(true);
+            deny(p, "beacon-need-own-cube");
+            return;
+        }
+        boolean personal = kind == GenItems.Kind.BEACON_PERSONAL;
+        UUID owner = personal ? p.getUniqueId() : clanOf(p);
+        Beacons.Beacon old = plugin.beacons().set(personal ? Beacons.Kind.PERSONAL : Beacons.Kind.CLAN, owner, pos);
+        if (old != null && !old.pos().equals(pos)) {
+            Block ob = old.pos().block();
+            if (ob != null) ob.setType(Material.AIR, false);
+            give(p, personal ? plugin.items().personalBeacon() : plugin.items().clanBeacon(), p.getLocation());
+            plugin.messages().send(p, "beacon-moved");
+        }
+        plugin.messages().send(p, personal ? "beacon-personal-set" : "beacon-clan-set");
+        plugin.sounds().success(p);
+    }
+
+    // ================================================================== breaking
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onDamage(BlockDamageEvent event) {
+        Player p = event.getPlayer();
+        BlockPos pos = BlockPos.of(event.getBlock());
+        UUID mine = clanOf(p);
+        if (mine == null) return;
+        Protections.Block pb = plugin.protections().at(pos);
+        if (pb != null && mine.equals(pb.clan()) && plugin.rules().active(pos, pb.clan())) {
+            event.setInstaBreak(true);
+            return;
+        }
+        Generators.Placed g = plugin.gens().at(pos);
+        if (g != null && mine.equals(g.clan())) {
+            UUID owner = plugin.cubes().owner(pos);
+            if (owner == null || owner.equals(g.clan())) event.setInstaBreak(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBreak(BlockBreakEvent event) {
+        Player p = event.getPlayer();
+        Block block = event.getBlock();
+        BlockPos pos = BlockPos.of(block);
+        if (plugin.rules().inSpawn(pos) && !bypass(p)) {
+            event.setCancelled(true);
+            deny(p, "spawn-protected");
+            return;
+        }
+        Cubes.Claim core = plugin.cubes().coreAt(pos);
+        if (core != null) {
+            breakCore(event, p, core);
+            return;
+        }
+        Generators.Placed gen = plugin.gens().at(pos);
+        if (gen != null) {
+            breakGenerator(event, p, gen);
+            return;
+        }
+        Protections.Block pb = plugin.protections().at(pos);
+        if (pb != null) {
+            breakProtection(event, p, pb);
+            return;
+        }
+        Beacons.Beacon beacon = plugin.beacons().at(pos);
+        if (beacon != null) {
+            breakBeacon(event, p, beacon);
+            return;
+        }
+        if (bypass(p)) return;
+        Rules.Relation rel = plugin.rules().relation(p.getUniqueId(), pos);
+        if (rel == Rules.Relation.ALLY) {
+            event.setCancelled(true);
+            deny(p, "ally-cube", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
+        } else if (rel == Rules.Relation.OUTSIDER && !s().outsiderBreakNormal()) {
+            event.setCancelled(true);
+            deny(p, "cube-not-yours", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
+        }
+    }
+
+    private void breakCore(BlockBreakEvent event, Player p, Cubes.Claim claim) {
+        if (bypass(p)) {
+            event.setDropItems(false);
+            plugin.cubeService().remove(claim, false);
+            return;
+        }
+        Rules.Relation rel = plugin.rules().relationTo(p.getUniqueId(), claim.clan());
+        if (rel == Rules.Relation.OWNER) {
+            event.setCancelled(true);
+            deny(p, "core-own");
+            return;
+        }
+        if (rel == Rules.Relation.ALLY) {
+            event.setCancelled(true);
+            deny(p, "ally-cube", "clan", plugin.clans().name(claim.clan()));
+            return;
+        }
+        event.setDropItems(false);
+        plugin.cubeService().coreBroken(p, claim);
+    }
+
+    private void breakGenerator(BlockBreakEvent event, Player p, Generators.Placed g) {
+        Types.Generator type = plugin.types().generator(g.type());
+        UUID mine = clanOf(p);
+        UUID cubeOwner = plugin.cubes().owner(g.pos());
+        boolean ownClan = mine != null && mine.equals(g.clan());
+        event.setCancelled(true);
+        if (type == null) {
+            plugin.gens().remove(g.pos());
+            event.getBlock().setType(Material.AIR);
+            return;
+        }
+        if (ownClan && (cubeOwner == null || cubeOwner.equals(g.clan()))) {
+            pickUp(p, g, type, event.getBlock());
+            return;
+        }
+        if (cubeOwner != null && cubeOwner.equals(g.clan())) {
+            deny(p, "gen-break-core-first");
+            return;
+        }
+        if (mine != null && plugin.clans().isAlly(mine, g.clan())) {
+            deny(p, "ally-cube", "clan", plugin.clans().name(g.clan()));
+            return;
+        }
+        ItemStack tool = p.getInventory().getItemInMainHand();
+        Types.Pickaxe pick = plugin.items().is(tool, GenItems.Kind.PICKAXE)
+                ? plugin.types().pickaxe(plugin.items().id(tool)) : null;
+        if (pick == null || pick.maxTier() < type.tier()) {
+            deny(p, "gen-pickaxe-too-weak", "name", type.name());
+            return;
+        }
+        steal(p, g, type, event.getBlock());
+    }
+
+    /** The owner's clan lifts a generator: one durability lost, the last one asks for a second break. */
+    private void pickUp(Player p, Generators.Placed g, Types.Generator type, Block block) {
+        int left = g.durability() - 1;
+        if (left <= 0) {
+            Pending pending = finalBreak.get(p.getUniqueId());
+            long now = System.currentTimeMillis();
+            if (pending == null || !pending.pos().equals(g.pos()) || pending.until() < now) {
+                finalBreak.put(p.getUniqueId(), new Pending(g.pos(), now + s().finalBreakSeconds() * 1000L));
+                plugin.messages().send(p, "gen-final-break", "name", type.name(), "seconds", s().finalBreakSeconds());
+                plugin.sounds().error(p);
+                return;
+            }
+            finalBreak.remove(p.getUniqueId());
+            plugin.gens().remove(g.pos());
+            block.setType(Material.AIR);
+            plugin.messages().send(p, "gen-destroyed", "name", type.name());
+            return;
+        }
+        plugin.gens().remove(g.pos());
+        block.setType(Material.AIR);
+        give(p, plugin.items().generator(type, left), block.getLocation().add(0.5, 0.5, 0.5));
+        plugin.messages().send(p, "gen-picked-up", "name", type.name(), "durability", left,
+                "max_durability", type.durability());
+    }
+
+    /** A raider takes a generator of a cube that lost its core. */
+    private void steal(Player p, Generators.Placed g, Types.Generator type, Block block) {
+        int left = g.durability() - 1;
+        plugin.gens().remove(g.pos());
+        block.setType(Material.AIR);
+        p.damageItemStack(EquipmentSlot.HAND, 1);
+        Location at = block.getLocation().add(0.5, 0.5, 0.5);
+        if (left > 0) {
+            at.getWorld().dropItemNaturally(at, plugin.items().generator(type, left));
+            plugin.messages().send(p, "gen-stolen", "name", type.name(), "durability", left);
+        } else {
+            plugin.messages().send(p, "gen-shattered", "name", type.name());
+        }
+        Player owner = Bukkit.getPlayer(g.owner());
+        if (owner != null) {
+            plugin.messages().send(owner, "gen-stolen-notify", "name", type.name(), "player", p.getName(),
+                    "x", g.pos().x(), "y", g.pos().y(), "z", g.pos().z());
+        }
+    }
+
+    private void breakProtection(BlockBreakEvent event, Player p, Protections.Block pb) {
+        Types.Protection type = plugin.types().protection(pb.type());
+        boolean active = plugin.rules().active(pb.pos(), pb.clan());
+        if (bypass(p) || !active || type == null) {
+            plugin.protections().remove(pb.pos());
+            event.setDropItems(false);
+            return;
+        }
+        Rules.Relation rel = plugin.rules().relationTo(p.getUniqueId(), pb.clan());
+        if (rel == Rules.Relation.OWNER) {
+            plugin.protections().remove(pb.pos());
+            event.setDropItems(false);
+            if (pb.hits() >= type.hits() || s().returnDamagedProtection()) {
+                give(p, plugin.items().protection(type, 1), event.getBlock().getLocation().add(0.5, 0.5, 0.5));
+            }
+            return;
+        }
+        event.setCancelled(true);
+        if (rel == Rules.Relation.ALLY) {
+            deny(p, "ally-cube", "clan", plugin.clans().name(pb.clan()));
+            return;
+        }
+        int left = plugin.protections().hit(pb, 1);
+        p.damageItemStack(EquipmentSlot.HAND, 1);
+        p.sendActionBar(com.dex.gencore.util.Text.color(com.dex.gencore.util.Text.fill(s().protectionActionbar(),
+                "name", type.name(), "hits", Numbers.grouped(left), "max", Numbers.grouped(type.hits()))));
+        if (left <= 0) event.getBlock().setType(Material.AIR);
+    }
+
+    private void breakBeacon(BlockBreakEvent event, Player p, Beacons.Beacon b) {
+        UUID mine = clanOf(p);
+        boolean own = b.kind() == Beacons.Kind.PERSONAL ? b.owner().equals(p.getUniqueId())
+                : mine != null && mine.equals(b.owner());
+        UUID beaconClan = b.kind() == Beacons.Kind.PERSONAL ? plugin.clans().clanOf(b.owner()) : b.owner();
+        if (!own && !bypass(p) && mine != null && beaconClan != null
+                && (mine.equals(beaconClan) || plugin.clans().isAlly(mine, beaconClan))) {
+            event.setCancelled(true);
+            deny(p, "beacon-not-yours");
+            return;
+        }
+        plugin.beacons().remove(b.pos());
+        event.setDropItems(false);
+        if (own) {
+            give(p, b.kind() == Beacons.Kind.PERSONAL ? plugin.items().personalBeacon() : plugin.items().clanBeacon(),
+                    event.getBlock().getLocation().add(0.5, 0.5, 0.5));
+        }
+    }
+
+    // ================================================================== using
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND) return;
+        Block block = event.getClickedBlock();
+        if (block == null) return;
+        BlockPos pos = BlockPos.of(block);
+        Player p = event.getPlayer();
+        Generators.Placed g = plugin.gens().at(pos);
+        if (g != null) {
+            event.setCancelled(true);
+            UUID mine = clanOf(p);
+            if (mine == null || !mine.equals(g.clan())) return;
+            if (p.isSneaking()) quickUpgrade(p, g);
+            else new GenMenu(plugin, p, g).open();
+            return;
+        }
+        Cubes.Claim core = plugin.cubes().coreAt(pos);
+        if (core != null) {
+            event.setCancelled(true);
+            UUID mine = clanOf(p);
+            if (mine != null && mine.equals(core.clan())) new CubeMenu(plugin, p, core).open();
+            else plugin.messages().send(p, "core-of", "clan", plugin.clans().name(core.clan()));
+            return;
+        }
+        if (plugin.beacons().at(pos) != null) event.setCancelled(true);
+    }
+
+    private void quickUpgrade(Player p, Generators.Placed g) {
+        Types.Generator from = plugin.types().generator(g.type());
+        Types.Generator next = from == null ? null : plugin.types().next(from);
+        if (next == null) {
+            deny(p, "gen-max-tier");
+            return;
+        }
+        switch (plugin.genService().upgrade(p, g, next)) {
+            case OK -> {
+                plugin.messages().send(p, "gen-upgraded", "name", next.name());
+                plugin.sounds().success(p);
+            }
+            case LOCKED -> deny(p, "shop-locked", "week", next.unlockWeek());
+            case NO_MONEY -> deny(p, "not-enough-money", "price",
+                    Numbers.money(plugin.genService().upgradeCost(from, next)),
+                    "balance", Numbers.money(plugin.money().balance(p)));
+            case MAX_TIER -> deny(p, "gen-max-tier");
+        }
+    }
+
+    // ================================================================== world protection
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onEntityExplode(EntityExplodeEvent event) {
+        event.blockList().removeIf(b -> registered(BlockPos.of(b)));
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBlockExplode(BlockExplodeEvent event) {
+        event.blockList().removeIf(b -> registered(BlockPos.of(b)));
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPistonExtend(BlockPistonExtendEvent event) {
+        if (anyRegistered(event.getBlocks())) event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPistonRetract(BlockPistonRetractEvent event) {
+        if (anyRegistered(event.getBlocks())) event.setCancelled(true);
+    }
+
+    private boolean anyRegistered(List<Block> blocks) {
+        for (Block b : blocks) if (registered(BlockPos.of(b))) return true;
+        return false;
+    }
+
+    /** Falling dragon eggs, endermen, ravagers... never move a registered block. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onChangeBlock(EntityChangeBlockEvent event) {
+        if (registered(BlockPos.of(event.getBlock()))) event.setCancelled(true);
+    }
+
+    /** A dragon egg generator teleports through this event. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFromTo(BlockFromToEvent event) {
+        if (registered(BlockPos.of(event.getBlock())) || registered(BlockPos.of(event.getToBlock()))) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBurn(BlockBurnEvent event) {
+        if (registered(BlockPos.of(event.getBlock()))) event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFade(BlockFadeEvent event) {
+        if (registered(BlockPos.of(event.getBlock()))) event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onForm(BlockFormEvent event) {
+        if (registered(BlockPos.of(event.getBlock()))) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        finalBreak.remove(event.getPlayer().getUniqueId());
+    }
+}

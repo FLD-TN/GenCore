@@ -1,0 +1,144 @@
+package com.dex.gencore.menu;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.gui.Icons;
+import com.dex.gencore.shop.ShopConfig;
+import com.dex.gencore.shop.ShopService;
+import com.dex.gencore.util.Numbers;
+import com.dex.gencore.util.Text;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** {@code shop:<category>}: everything of a shop.yml category, bought in place. */
+final class ShopTab implements MenuTab {
+
+    private final GenCorePlugin plugin;
+    private final ShopConfig.Category category;
+
+    ShopTab(GenCorePlugin plugin, ShopConfig.Category category) {
+        this.plugin = plugin;
+        this.category = category;
+    }
+
+    private Cfg gui() {
+        return plugin.gui();
+    }
+
+    @Override
+    public String id() {
+        return "shop:" + category.id();
+    }
+
+    @Override
+    public ItemStack icon(Player viewer) {
+        List<String> lore = new ArrayList<>(category.description());
+        double off = category.discount(plugin.week().week());
+        if (off > 0) {
+            lore.add("");
+            lore.add(Text.fill(gui().str("shop.tab-discount", "&#7CFC9AGiảm %percent%% tuần này"),
+                    "percent", Numbers.format(off)));
+        }
+        lore.add("");
+        lore.add(gui().str("shop.tab-open", "&8[&#7CFC9AChuột trái để mở&8]"));
+        return Icons.of(category.icon(), category.name(), lore);
+    }
+
+    @Override
+    public String title(Player viewer) {
+        return Text.plain(category.name());
+    }
+
+    private List<ShopService.Offer> offers() {
+        List<ShopService.Offer> out = new ArrayList<>();
+        for (ShopService.Offer o : plugin.shopService().offers(category)) if (o != null) out.add(o);
+        return out;
+    }
+
+    @Override
+    public int pages(Player viewer) {
+        int n = offers().size();
+        return Math.max(1, (n + CONTENT - 1) / CONTENT);
+    }
+
+    @Override
+    public void render(Player viewer, int page, Pane pane) {
+        List<ShopService.Offer> all = offers();
+        int week = plugin.week().week();
+        for (int i = 0; i < CONTENT; i++) {
+            int index = page * CONTENT + i;
+            if (index >= all.size()) break;
+            ShopService.Offer o = all.get(index);
+            pane.content(i, item(o, week), click -> buy(viewer, o, click, pane));
+        }
+        pane.footer(1, Icons.of(gui(), "shop.balance", Material.GOLD_NUGGET,
+                "balance", Numbers.money(plugin.money().balance(viewer)), "week", week,
+                "discount", Numbers.format(category.discount(week))), null);
+    }
+
+    private ItemStack item(ShopService.Offer o, int week) {
+        double price = plugin.shopService().price(category, o);
+        boolean discounted = price < o.basePrice() - 1e-9;
+        boolean locked = o.unlockWeek() > week;
+        List<String> lore = new ArrayList<>();
+        lore.add(Text.fill(gui().str("shop.label-line", "&#BFC7D5%label%"), "label", o.label()));
+        lore.add("");
+        lore.add(gui().str("shop.info-header", "&#FFD166Thông tin:"));
+        lore.addAll(o.info());
+        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7• Số lượng: &fx%amount%"),
+                "amount", o.amount()));
+        lore.add(discounted
+                ? Text.fill(gui().str("shop.price-discount", "&7• Giá: &m&#FF8A8A%base%&r &a%price%"),
+                "base", Numbers.money(o.basePrice()), "price", Numbers.money(price))
+                : Text.fill(gui().str("shop.price", "&7• Giá: &a%price%"), "price", Numbers.money(price)));
+        if (o.unlockWeek() > 1) lore.add(Text.fill(gui().str("shop.week-line", "&7• Yêu cầu: &dTuần %week%"),
+                "week", o.unlockWeek()));
+        lore.add("");
+        if (locked) {
+            lore.add(Text.fill(gui().str("shop.locked", "&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)"),
+                    "week", o.unlockWeek()));
+        } else {
+            lore.add(gui().str("shop.click-buy", "&8[&#7CFC9AChuột trái để mua&8]"));
+            if (o.maxStack() > 1) lore.add(Text.fill(gui().str("shop.click-buy-stack",
+                    "&8[&#7FDBFFShift + chuột trái để mua %stack%&8]"), "stack", o.maxStack() * o.amount()));
+        }
+        String name = o.name() == null ? null : o.name();
+        ItemStack base = o.make().apply(1).clone();
+        base.setAmount(Math.min(base.getMaxStackSize(), Math.max(1, o.amount())));
+        return Icons.withLore(base, name, lore);
+    }
+
+    private void buy(Player p, ShopService.Offer o, ClickType click, Pane pane) {
+        if (click != ClickType.LEFT && click != ClickType.SHIFT_LEFT) return;
+        int times = click == ClickType.SHIFT_LEFT ? o.maxStack() : 1;
+        ShopService.Result r = plugin.shopService().buy(p, category, o, times);
+        double price = plugin.shopService().price(category, o) * Math.max(1, Math.min(times, o.maxStack()));
+        String name = o.name() == null ? Text.plain(o.make().apply(1).getType().name()) : o.name();
+        switch (r) {
+            case OK -> {
+                plugin.messages().send(p, "shop-bought", "item", name,
+                        "amount", Math.max(1, Math.min(times, o.maxStack())) * o.amount(), "price", Numbers.money(price));
+                plugin.sounds().success(p);
+                pane.redraw();
+            }
+            case LOCKED -> {
+                plugin.messages().send(p, "shop-locked", "week", o.unlockWeek());
+                plugin.sounds().error(p);
+            }
+            case NO_MONEY -> {
+                plugin.messages().send(p, "not-enough-money", "price", Numbers.money(price),
+                        "balance", Numbers.money(plugin.money().balance(p)));
+                plugin.sounds().error(p);
+            }
+            case NO_ROOM -> {
+                plugin.messages().send(p, "inventory-full");
+                plugin.sounds().error(p);
+            }
+        }
+    }
+}

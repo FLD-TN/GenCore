@@ -1,0 +1,319 @@
+package com.dex.gencore.gen;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.config.Settings;
+import com.dex.gencore.config.Types;
+import com.dex.gencore.item.GenItems;
+import com.dex.gencore.util.BlockPos;
+import com.dex.gencore.util.CubePos;
+import com.dex.gencore.util.Numbers;
+import com.dex.gencore.util.Text;
+import com.dex.gencore.world.Generators;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.World;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.ToDoubleFunction;
+
+/** Generators at work: drops into piles, pile entities, selling, upgrades and repairs. Main thread. */
+public final class GenService {
+
+    private final GenCorePlugin plugin;
+    private final NamespacedKey pileKey;
+    /** Multiplies what a player gets for drops (money totems, outposts: later phases). */
+    private final List<ToDoubleFunction<Player>> boosts = new ArrayList<>();
+
+    public GenService(GenCorePlugin plugin) {
+        this.plugin = plugin;
+        this.pileKey = new NamespacedKey(plugin, "pile");
+    }
+
+    public void addBoost(ToDoubleFunction<Player> boost) {
+        boosts.add(boost);
+    }
+
+    public double multiplier(Player p) {
+        double m = 1;
+        for (ToDoubleFunction<Player> b : boosts) m *= Math.max(0, b.applyAsDouble(p));
+        return m;
+    }
+
+    private Settings s() {
+        return plugin.settings();
+    }
+
+    // ------------------------------------------------------------------ production
+
+    /** Every {@code drops.interval-seconds}: each working generator adds {@code drops.amount} to its pile. */
+    public void produce() {
+        Settings s = s();
+        Map<UUID, Boolean> online = new HashMap<>();
+        Map<Piles.Key, Boolean> changed = new HashMap<>();
+        for (Generators.Placed g : plugin.gens().all()) {
+            if (!plugin.rules().active(g.pos(), g.clan())) continue;
+            if (!g.pos().chunkLoaded()) continue;
+            if (s.dropOnlyWhenOnline()
+                    && !online.computeIfAbsent(g.clan(), c -> plugin.clans().anyOnline(c))) continue;
+            Piles.Key key = new Piles.Key(g.cube(), g.type());
+            if (plugin.piles().add(key, s.dropAmount(), s.pileCap()) > 0) changed.put(key, true);
+        }
+        for (Piles.Key k : changed.keySet()) {
+            Piles.Pile pile = plugin.piles().get(k);
+            feedHopper(pile);
+            show(pile);
+        }
+    }
+
+    /**
+     * A hopper placed right on top of the pile's generator takes the drops (then chests can be chained below it as
+     * usual). The pile floats above the hopper while it is full.
+     */
+    private void feedHopper(Piles.Pile p) {
+        if (p == null || p.count() <= 0) return;
+        Generators.Placed anchor = plugin.gens().anchor(p.key().cube(), p.key().type());
+        if (anchor == null) return;
+        var above = anchor.pos().offset(0, 1, 0).block();
+        if (above == null || above.getType() != org.bukkit.Material.HOPPER) return;
+        if (!(above.getState(false) instanceof org.bukkit.block.Hopper hopper)) return;
+        org.bukkit.inventory.Inventory inv = hopper.getInventory();
+        Types.Generator type = plugin.types().generator(p.key().type());
+        if (type == null) return;
+        ItemStack like = plugin.items().drop(type, 1);
+        int room = 0;
+        for (ItemStack s : inv.getStorageContents()) {
+            if (s == null || s.getType().isAir()) room += like.getMaxStackSize();
+            else if (s.isSimilar(like)) room += Math.max(0, s.getMaxStackSize() - s.getAmount());
+        }
+        int n = (int) Math.min(room, p.count());
+        if (n <= 0) return;
+        plugin.piles().take(p, n);
+        while (n > 0) {
+            int part = Math.min(64, n);
+            inv.addItem(plugin.items().drop(type, part));
+            n -= part;
+        }
+        if (p.count() <= 0) {
+            Entity e = p.entity() == null ? null : Bukkit.getEntity(p.entity());
+            if (e != null) e.remove();
+        }
+    }
+
+    /** Every few seconds: piles in loaded chunks get their entity back (chunk reloads, restarts). */
+    public void syncEntities() {
+        for (Piles.Pile p : List.copyOf(plugin.piles().all())) {
+            Generators.Placed anchor = plugin.gens().anchor(p.key().cube(), p.key().type());
+            if (anchor != null && anchor.pos().chunkLoaded()) feedHopper(p);
+            show(p);
+        }
+    }
+
+    /** Spawns or updates the floating item of a pile. */
+    public void show(Piles.Pile p) {
+        if (p == null || p.count() <= 0) return;
+        Types.Generator type = plugin.types().generator(p.key().type());
+        if (type == null) return;
+        Location at = pileLocation(p);
+        if (at == null || !at.isChunkLoaded()) return;
+        Entity existing = p.entity() == null ? null : Bukkit.getEntity(p.entity());
+        Item item = existing instanceof Item i && i.isValid() ? i : null;
+        if (item == null) {
+            ItemStack stack = plugin.items().drop(type, (int) Math.min(64, p.count()));
+            item = at.getWorld().dropItem(at, stack, i -> {
+                i.setPersistent(false);
+                i.setUnlimitedLifetime(true);
+                i.setCanMobPickup(false);
+                i.setGravity(false);
+                i.setVelocity(new Vector());
+                i.setPickupDelay(10);
+                i.getPersistentDataContainer().set(pileKey, PersistentDataType.STRING, "1");
+            });
+            plugin.piles().entity(p, item.getUniqueId());
+        } else if (item.getLocation().distanceSquared(at) > 0.25) {
+            item.teleport(at);
+        }
+        p.lastLocation = at;
+        ItemStack shown = item.getItemStack();
+        int amount = (int) Math.min(64, p.count());
+        if (shown.getAmount() != amount) {
+            shown.setAmount(amount);
+            item.setItemStack(shown);
+        }
+        item.customName(Text.color(Text.fill(s().pileName(), "name", type.name(),
+                "amount", Numbers.grouped(p.count()))));
+        item.setCustomNameVisible(true);
+        item.setVelocity(new Vector());
+    }
+
+    /** Above the oldest generator of the pile's type in its cube, else where it last was. */
+    private Location pileLocation(Piles.Pile p) {
+        Generators.Placed anchor = plugin.gens().anchor(p.key().cube(), p.key().type());
+        if (anchor != null) {
+            Location c = anchor.pos().center();
+            if (c == null) return null;
+            var above = anchor.pos().offset(0, 1, 0).block();
+            boolean hopper = above != null && above.getType() == org.bukkit.Material.HOPPER;
+            return c.add(0, hopper ? 1.85 : 0.85, 0);
+        }
+        if (p.lastLocation != null) return p.lastLocation;
+        CubePos cube = p.key().cube();
+        World w = Bukkit.getWorld(cube.world());
+        return w == null ? null : new Location(w, cube.minX() + 8.5, cube.minY() + 8.5, cube.minZ() + 8.5);
+    }
+
+    public boolean isPileEntity(Entity e) {
+        return e.getPersistentDataContainer().has(pileKey, PersistentDataType.STRING);
+    }
+
+    public Piles.Pile pileOf(Entity e) {
+        return plugin.piles().byEntity(e.getUniqueId());
+    }
+
+    /** A player stands on a pile: gives full stacks while there is room; returns how many were given. */
+    public long pickUp(Player p, Piles.Pile pile) {
+        Types.Generator type = plugin.types().generator(pile.key().type());
+        if (type == null) return 0;
+        long given = 0;
+        PlayerInventory inv = p.getInventory();
+        while (pile.count() > 0) {
+            int want = (int) Math.min(64, pile.count());
+            ItemStack stack = plugin.items().drop(type, want);
+            Map<Integer, ItemStack> left = inv.addItem(stack);
+            int notFit = left.values().stream().mapToInt(ItemStack::getAmount).sum();
+            int took = want - notFit;
+            if (took > 0) {
+                plugin.piles().take(pile, took);
+                given += took;
+            }
+            if (notFit > 0) break;
+        }
+        afterTake(pile);
+        return given;
+    }
+
+    /** A hopper pulls one stack. Returns the stack to put in it, or {@code null}. */
+    public ItemStack hopperTake(Piles.Pile pile, int room) {
+        Types.Generator type = plugin.types().generator(pile.key().type());
+        if (type == null || room <= 0) return null;
+        int n = (int) Math.min(Math.min(64, room), pile.count());
+        if (n <= 0) return null;
+        plugin.piles().take(pile, n);
+        afterTake(pile);
+        return plugin.items().drop(type, n);
+    }
+
+    private void afterTake(Piles.Pile pile) {
+        if (pile.count() <= 0) {
+            Entity e = pile.entity() == null ? null : Bukkit.getEntity(pile.entity());
+            if (e != null) e.remove();
+        } else {
+            show(pile);
+        }
+    }
+
+    // ------------------------------------------------------------------ selling
+
+    public record Sale(int items, double money) {
+    }
+
+    /** Sells drops: the stack in hand, or every drop in the inventory. */
+    public Sale sell(Player p, boolean all) {
+        PlayerInventory inv = p.getInventory();
+        int count = 0;
+        double money = 0;
+        double mult = multiplier(p);
+        if (all) {
+            ItemStack[] contents = inv.getStorageContents();
+            for (int i = 0; i < contents.length; i++) {
+                double value = value(contents[i]);
+                if (value < 0) continue;
+                count += contents[i].getAmount();
+                money += value * contents[i].getAmount() * mult;
+                contents[i] = null;
+            }
+            inv.setStorageContents(contents);
+            ItemStack off = inv.getItemInOffHand();
+            double v = value(off);
+            if (v >= 0) {
+                count += off.getAmount();
+                money += v * off.getAmount() * mult;
+                inv.setItemInOffHand(null);
+            }
+        } else {
+            ItemStack hand = inv.getItemInMainHand();
+            double value = value(hand);
+            if (value < 0) return new Sale(0, 0);
+            count = hand.getAmount();
+            money = value * count * mult;
+            inv.setItemInMainHand(null);
+        }
+        if (count > 0) plugin.money().give(p, money);
+        return new Sale(count, money);
+    }
+
+    /** Value of one drop item, {@code -1} when the item is not a drop. */
+    public double value(ItemStack item) {
+        if (!plugin.items().is(item, GenItems.Kind.DROP)) return -1;
+        Types.Generator g = plugin.types().generator(plugin.items().id(item));
+        return g == null ? -1 : plugin.items().dropValue(g);
+    }
+
+    // ------------------------------------------------------------------ upgrade / repair
+
+    /** Shop price of a generator this week (discount of its shop category). */
+    public double price(Types.Generator g) {
+        return plugin.shopService().generatorPrice(g);
+    }
+
+    /** Cost to go from {@code from} to {@code to}: the difference of this week's prices, never negative. */
+    public double upgradeCost(Types.Generator from, Types.Generator to) {
+        return Math.max(0, price(to) - price(from));
+    }
+
+    public double repairCost(Types.Generator g, int points) {
+        return g.price() * s().repairPercent() * Math.max(0, points);
+    }
+
+    /** The highest tier reachable now (money, unlocked week). */
+    public Types.Generator maxReachable(Player p, Types.Generator from) {
+        double balance = plugin.money().balance(p);
+        int week = plugin.week().week();
+        Types.Generator best = null;
+        Types.Generator next = plugin.types().next(from);
+        while (next != null && next.unlockWeek() <= week && upgradeCost(from, next) <= balance) {
+            best = next;
+            next = plugin.types().next(next);
+        }
+        return best;
+    }
+
+    public enum UpgradeResult { OK, MAX_TIER, LOCKED, NO_MONEY }
+
+    /** Upgrades a placed generator to {@code to} (one or more tiers higher). */
+    public UpgradeResult upgrade(Player p, Generators.Placed g, Types.Generator to) {
+        Types.Generator from = plugin.types().generator(g.type());
+        if (from == null || to == null || to.tier() <= from.tier()) return UpgradeResult.MAX_TIER;
+        if (to.unlockWeek() > plugin.week().week()) return UpgradeResult.LOCKED;
+        double cost = upgradeCost(from, to);
+        if (!plugin.money().take(p, cost)) return UpgradeResult.NO_MONEY;
+        int durability = Math.min(g.durability(), to.durability());
+        // a pile of the old type keeps its drops; the generator now feeds the new type's pile
+        plugin.gens().change(g, to.id(), Math.max(1, durability));
+        BlockPos pos = g.pos();
+        var block = pos.block();
+        if (block != null) block.setType(to.block(), false);
+        return UpgradeResult.OK;
+    }
+}

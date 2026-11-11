@@ -1,0 +1,6 @@
+# GenCore - season.yml
+# Tuần 1 bắt đầu lúc season-start, mỗi tuần 7 ngày (start Chủ nhật 22:00 = mỗi Chủ nhật 22:00 sang tuần mới).
+# Tuần quyết định máy nào đã mở và mức giảm giá của shop.
+# Test: /genadmin week set <số> (đặt tay), /genadmin week auto (tính lại theo giờ).
+season-start: '2026-12-06 22:00'
+timezone: 'Asia/Ho_Chi_Minh'
