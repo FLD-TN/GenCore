@@ -118,8 +118,6 @@ enchanted-item:
   lore-pickaxe:
     - ''
     - '&#C9D3E0Durability: %durability%/%max%'
-    - ''
-    - '&#FFD24C▸ &eRight Click to Enchant!'
 
 shop:
   tab-discount: '&a-%percent%% this week'
