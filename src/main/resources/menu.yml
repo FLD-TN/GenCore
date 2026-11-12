@@ -369,15 +369,6 @@ tab-info:
       - '&fClaim each class once a day.'
       - ''
       - '&7Right Click a class to preview it.'
-  playtime:
-    material: BOOK
-    name: '&#59AEEEPlaytime Information'
-    lore:
-      - ''
-      - '&fPlay to unlock free rewards.'
-      - '&fClaim them in order.'
-      - ''
-      - '&fYour playtime resets every season.'
   kits:
     material: BOOK
     name: '&#57FA56Kit Information'

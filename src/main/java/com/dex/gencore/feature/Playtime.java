@@ -130,6 +130,12 @@ public final class Playtime {
                         if (click == ClickType.LEFT) claim(viewer, idx, pane);
                     });
                 }
+                // slot 50: Information with the time to the next reward
+                String next;
+                if (claimed >= ids.size()) next = plugin.gui().str("playtime.info.all-claimed", "All rewards claimed!");
+                else if (have >= need(ids.get(claimed))) next = plugin.gui().str("playtime.info.unclaimed", "Unclaimed Reward!");
+                else next = longDuration(need(ids.get(claimed)) - have);
+                pane.slot(50, Icons.of(plugin.gui(), "playtime.info", Material.BOOK, "next", next), null);
             }
         };
     }

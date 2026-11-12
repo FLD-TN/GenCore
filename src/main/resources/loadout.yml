@@ -3,8 +3,8 @@
 player-vaults:
   # Số kho mặc định; quyền genpvp.vaults.<n> cho thêm (lấy số lớn nhất)
   default: 1
-  # Số kho tối đa hiện trong menu
-  max: 9
+  # Số kho tối đa hiện trong menu (Pika: ô 12-16, 21-25, 30-34, tối đa 15). Rank cao nhất (overlord) có 6.
+  max: 6
   # Số hàng mỗi kho (1-6)
   rows: 6
 

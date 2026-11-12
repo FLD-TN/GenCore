@@ -163,7 +163,59 @@ public final class PlayerVaults implements Listener, TabExecutor {
         return out;
     }
 
+    // ------------------------------------------------------------------ name / icon (Pika: right click icon, shift right rename)
+
+    /** viewer -> vault waiting for a new icon (next click on an item of the inventory). */
+    private final Map<UUID, Integer> pickingIcon = new HashMap<>();
+    /** viewer -> vault being renamed in chat. */
+    private final Map<UUID, Integer> renaming = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public String name(UUID owner, int n) {
+        String v = com.dex.gencore.api.GenMenuApi.profile(owner, "pv.name." + n);
+        return v == null || v.isBlank() ? Text.fill(plugin.gui().str("vaults.default-name", "Vault #%n%"), "n", n) : v;
+    }
+
+    private Material vaultIcon(UUID owner, int n) {
+        String v = com.dex.gencore.api.GenMenuApi.profile(owner, "pv.icon." + n);
+        Material m = v == null ? null : Material.matchMaterial(v);
+        return m == null || m.isAir() || !m.isItem() ? Icons.material(plugin.gui().str("vaults.owned.material", "CHEST"),
+                Material.CHEST) : m;
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onChat(io.papermc.paper.event.player.AsyncChatEvent event) {
+        Player p = event.getPlayer();
+        Integer n = renaming.remove(p.getUniqueId());
+        if (n == null) return;
+        event.setCancelled(true);
+        String raw = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                .serialize(event.message()).trim();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!p.isOnline()) return;
+            if (!raw.equalsIgnoreCase("cancel") && !raw.isEmpty()) {
+                // colour codes allowed, formats (bold, magic...) not; at most 24 visible characters
+                String clean = raw.replaceAll("(?i)&[k-o]", "").replace("\u00a7", "");
+                if (Text.plain(clean).length() > 24) {
+                    plugin.messages().send(p, "vault-name-long");
+                } else {
+                    com.dex.gencore.api.GenMenuApi.profile(p.getUniqueId(), "pv.name." + n, clean);
+                    plugin.messages().send(p, "vault-renamed", "n", n, "name", clean);
+                }
+            }
+            plugin.menus().openTab(p, "vaults");
+        });
+    }
+
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        renaming.remove(event.getPlayer().getUniqueId());
+        pickingIcon.remove(event.getPlayer().getUniqueId());
+    }
+
     // ------------------------------------------------------------------ menu
+
+    /** Pika: 15 slots on 3 rows (12-16, 21-25, 30-34): chests owned, red glass locked, grey glass the rest. */
+    private static final int[] SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34};
 
     public MenuTab tab() {
         return new MenuTab() {
@@ -183,20 +235,70 @@ public final class PlayerVaults implements Listener, TabExecutor {
             }
 
             @Override
+            public void left(Player viewer) {
+                pickingIcon.remove(viewer.getUniqueId());
+            }
+
+            @Override
             public void render(Player viewer, int page, Pane pane) {
+                UUID me = viewer.getUniqueId();
                 int owned = owned(viewer);
-                for (int n = 1; n <= max() && n <= CONTENT; n++) {
-                    final int vault = n;
-                    if (n <= owned) {
-                        pane.content(n - 1, Icons.of(plugin.gui(), "vaults.owned", Material.CHEST, "n", n),
-                                click -> open(viewer, viewer.getUniqueId(), vault));
+                Integer picking = pickingIcon.get(me);
+                for (int i = 0; i < SLOTS.length; i++) {
+                    final int vault = i + 1;
+                    if (vault > max()) {
+                        pane.slot(SLOTS[i], Icons.filler(Material.GRAY_STAINED_GLASS_PANE), null);
+                    } else if (vault <= owned) {
+                        boolean pick = picking != null && picking == vault;
+                        List<String> lore = Text.fill(plugin.gui().list(pick ? "vaults.owned.picking-lore"
+                                : "vaults.owned.lore"), "n", vault);
+                        ItemStack item = Icons.of(vaultIcon(me, vault), Text.fill(plugin.gui().str("vaults.owned.name",
+                                "&#FFA800&l%name%"), "name", name(me, vault), "n", vault), lore);
+                        pane.slot(SLOTS[i], item, click -> {
+                            if (click == org.bukkit.event.inventory.ClickType.SHIFT_RIGHT) {
+                                pickingIcon.remove(me);
+                                renaming.put(me, vault);
+                                viewer.closeInventory();
+                                plugin.messages().send(viewer, "vault-rename-prompt", "n", vault);
+                            } else if (click == org.bukkit.event.inventory.ClickType.RIGHT) {
+                                if (pick) pickingIcon.remove(me);
+                                else pickingIcon.put(me, vault);
+                                pane.redraw();
+                            } else if (click == org.bukkit.event.inventory.ClickType.LEFT) {
+                                pickingIcon.remove(me);
+                                open(viewer, me, vault);
+                            }
+                        });
                     } else {
-                        pane.content(n - 1, Icons.of(plugin.gui(), "vaults.locked", Material.RED_STAINED_GLASS_PANE,
-                                "n", n), null);
+                        String rank = plugin.gui().str("vaults.unlock-ranks." + vault, "");
+                        List<String> lore = Text.fill(plugin.gui().list(rank.isBlank() ? "vaults.locked.lore-no-rank"
+                                : "vaults.locked.lore"), "n", vault, "rank", rank);
+                        pane.slot(SLOTS[i], Icons.of(Material.RED_STAINED_GLASS_PANE, Text.fill(plugin.gui().str(
+                                "vaults.locked.name", "&#FF5555&lVault #%n%"), "n", vault), lore), click ->
+                                pane.openTab(plugin.gui().str("vaults.ranks.tab", "xushop:ranks")));
                     }
                 }
-                pane.footer(1, Icons.of(plugin.gui(), "vaults.ranks", Material.GOLD_INGOT), click ->
+                pane.slot(50, Icons.of(plugin.gui(), "vaults.info", Material.BOOK), null);
+                ItemStack head = Icons.of(plugin.gui(), "vaults.profile", Material.PLAYER_HEAD, "player", viewer.getName(),
+                        "owned", owned, "max", max());
+                if (head.getItemMeta() instanceof org.bukkit.inventory.meta.SkullMeta sm) {
+                    com.dex.gencore.util.Heads.owner(sm, me, viewer.getName());
+                    head.setItemMeta(sm);
+                }
+                pane.slot(51, head, null);
+                pane.slot(52, Icons.of(plugin.gui(), "vaults.ranks", Material.GOLD_INGOT), click ->
                         pane.openTab(plugin.gui().str("vaults.ranks.tab", "xushop:ranks")));
+            }
+
+            @Override
+            public void clickInventory(Player viewer, int slot, ItemStack item, org.bukkit.event.inventory.ClickType click,
+                                       Pane pane) {
+                Integer vault = pickingIcon.remove(viewer.getUniqueId());
+                if (vault == null || item == null || item.getType().isAir()) return;
+                com.dex.gencore.api.GenMenuApi.profile(viewer.getUniqueId(), "pv.icon." + vault, item.getType().name());
+                plugin.messages().send(viewer, "vault-icon-set", "n", vault);
+                plugin.sounds().success(viewer);
+                pane.redraw();
             }
         };
     }

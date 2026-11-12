@@ -815,6 +815,21 @@ playtime:
   material-locked: RED_STAINED_GLASS_PANE
   # thứ tự ô các mốc (Pika: xuống, ngang, lên, ngang...)
   slots: [2, 11, 20, 29, 38, 39, 40, 31, 22, 13, 4, 5, 6, 15, 24, 33, 42, 43, 44, 35, 26, 17, 8]
+  # ô 50. %next% = thời gian tới mốc kế
+  info:
+    material: BOOK
+    name: '&e&lInformation'
+    all-claimed: 'All rewards claimed!'
+    unclaimed: 'Unclaimed Reward!'
+    lore:
+      - '&8GenPvP Playtime Information'
+      - ''
+      - '&fEarn rewards for playing on'
+      - '&eGenPvP&f! These rewards can'
+      - '&fbe claimed by reaching'
+      - '&fcertain milestones!'
+      - ''
+      - '&fNext reward in: &#7FDBFF%next%'
   units:
     day: 'day'
     days: 'days'
@@ -898,24 +913,81 @@ vaults:
       - '&#AC8AFF⬩ &fUp to %max% vaults with ranks'
       - ''
       - '&#F9FA6A▸ Click to open Vaults'
+  default-name: 'Vault #%n%'
+  # %name% %n%
   owned:
     material: CHEST
-    name: '&#C8A27AVault #%n%'
+    name: '&#FFA800&l%name%'
     lore:
-      - '&eClick to open!'
+      - ''
+      - '&fOpen using &e/pv %n%'
+      - ''
+      - '&7▪ &eLeft Click &fto open.'
+      - '&7▪ &eRight Click &fto edit icon.'
+      - '&7▪ &eShift Right Click &fto rename.'
+    # sau khi chuột phải: bấm 1 món trong túi để lấy làm icon
+    picking-lore:
+      - ''
+      - '&fClick an item in your inventory'
+      - '&fto use it as the icon.'
+      - ''
+      - '&7▪ &eRight Click &fto cancel.'
+  # %n% %rank%
   locked:
-    material: RED_STAINED_GLASS_PANE
-    name: '&cVault #%n%'
+    name: '&#FF5555&lVault #%n%'
     lore:
-      - '&cLocked'
+      - ''
+      - '&fYou do not have access'
+      - '&fto this player vault yet.'
+      - ''
+      - '&fYou can unlock this vault'
+      - '&fby upgrading your rank'
+      - '&fto &7<%rank%&7>'
+      - ''
+      - '&e▸ Click view the gold shop!'
+    lore-no-rank:
+      - ''
+      - '&fYou do not have access'
+      - '&fto this player vault yet.'
+      - ''
+      - '&e▸ Click view the gold shop!'
+  # rank mở kho thứ n (prefix rank của server; số kho mỗi rank = quyền genpvp.vaults.<n>)
+  unlock-ranks:
+    2: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
+    3: '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ'
+    4: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
+    5: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
+    6: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ'
+  info:
+    material: BOOK
+    name: '&#55FFFF&lInformation'
+    lore:
+      - ''
+      - '&fPlayer vaults are safe storages'
+      - '&fwhere you can securely keep'
+      - '&fyour valuable items.'
+      - '&fIt''s like having extra convenient'
+      - '&finventory space with a simple'
+      - '&fcommand!'
+      - ''
+      - '&fYou can personalize your vaults'
+      - '&fby changing their names or icons.'
+  # ô 51 (ảnh Pika không có tooltip). %player% %owned% %max%
+  profile:
+    material: PLAYER_HEAD
+    name: '&#55D8FF%player%'
+    lore:
+      - ''
+      - '&fVaults Owned: &#AC8AFF%owned%&7/%max%'
   ranks:
     material: GOLD_INGOT
-    name: '&#FFD24CPurchase Ranks'
+    name: '&6Goldshop'
     lore:
+      - ''
       - '&fNeed more vaults? Higher ranks'
       - '&fcome with extra vaults.'
       - ''
-      - '&eClick to buy a rank'
+      - '&e▸ Click to view the gold shop!'
     tab: 'xushop:ranks'
 
 
