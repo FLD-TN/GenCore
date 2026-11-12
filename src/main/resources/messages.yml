@@ -50,9 +50,9 @@ cube-info-spawn: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát spawn, không chiếm 
 cube-info-border: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát viền map, không chiếm được'
 cube-info-claimed:
   - '&#FFD166Cube &f%x% %y% %z%'
-  - '&7&l•&r&7 Chủ: %clan%'
-  - '&7&l•&r&7 Máy: &f%gens%&7/&f%max%'
-  - '&7&l•&r&7 Lõi: &f%core%'
+  - '&7⬩ Chủ: %clan%'
+  - '&7⬩ Máy: &f%gens%&7/&f%max%'
+  - '&7⬩ Lõi: &f%core%'
 
 # ---------------------------------------------------------------- máy
 gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt máy trong cube của clan mình'

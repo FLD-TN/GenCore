@@ -9,12 +9,12 @@ generator:
     - '&#BFC7D5Generator'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7&l•&r&7 Thu nhập: &a%income%/giây'
-    - '&7&l•&r&7 Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7⬩ Thu nhập: &a%income%/giây'
+    - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l•&r&7 Đặt trong cube của clan'
-    - '&7&l•&r&7 Mỗi lần nhấc lên mất 1 độ bền'
+    - '&7⬩ Đặt trong cube của clan'
+    - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
 
 drop:
   name: '%name% &7(đồ máy)'
@@ -23,7 +23,7 @@ drop:
     - '&#BFC7D5Đồ máy rơi ra'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7&l•&r&7 Giá bán: &a%value% &7/ món'
+    - '&7⬩ Giá bán: &a%value% &7/ món'
     - ''
     - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
     - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
@@ -41,8 +41,8 @@ core:
     - '&#BFC7D5cho clan, rồi đặt máy và xây base'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l•&r&7 Mất lõi = máy trong cube ngừng chạy'
-    - '&7&l•&r&7 Hãy bọc lõi bằng block thủ'
+    - '&7⬩ Mất lõi = máy trong cube ngừng chạy'
+    - '&7⬩ Hãy bọc lõi bằng block thủ'
 
 beacon-personal:
   name: '&#C3A6FFRespawn Beacon cá nhân'
@@ -50,8 +50,8 @@ beacon-personal:
     - '&#BFC7D5Hồi sinh tại beacon khi chết'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l•&r&7 Đặt trong cube của clan'
-    - '&7&l•&r&7 Mỗi người 1 beacon'
+    - '&7⬩ Đặt trong cube của clan'
+    - '&7⬩ Mỗi người 1 beacon'
 
 beacon-clan:
   name: '&#7CFC9ARespawn Beacon clan'
@@ -59,8 +59,8 @@ beacon-clan:
     - '&#BFC7D5Cả clan hồi sinh tại beacon'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l•&r&7 Đặt trong cube của clan'
-    - '&7&l•&r&7 Mỗi clan 1 beacon'
+    - '&7⬩ Đặt trong cube của clan'
+    - '&7⬩ Mỗi clan 1 beacon'
 
 protection:
   name: '%name% &7(block thủ)'
@@ -69,10 +69,10 @@ protection:
     - '&#BFC7D5Block thủ'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7&l•&r&7 Độ bền: &e%hits% &7lần đào'
+    - '&7⬩ Độ bền: &e%hits% &7lần đào'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l•&r&7 Chỉ có tác dụng trong cube của clan'
+    - '&7⬩ Chỉ có tác dụng trong cube của clan'
 
 menu:
   material: COMPASS
@@ -91,13 +91,13 @@ turret:
     - '&#BFC7D5Turret'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7&l•&r&7 Máu: &c%health%&7/&c%max_health% ❤'
-    - '&7&l•&r&7 Bắn mỗi: &f%delay% giây'
-    - '&7&l•&r&7 Mục tiêu: &f%targets%'
-    - '&7&l•&r&7 Tầm bắn: &f%range% block'
+    - '&7⬩ Máu: &c%health%&7/&c%max_health% ❤'
+    - '&7⬩ Bắn mỗi: &f%delay% giây'
+    - '&7⬩ Mục tiêu: &f%targets%'
+    - '&7⬩ Tầm bắn: &f%range% block'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l•&r&7 Đặt trong cube của clan'
+    - '&7⬩ Đặt trong cube của clan'
 
 bomb:
   # %damage% %radius% %cooldown% (lore riêng của từng bom thêm vào sau)
@@ -105,14 +105,14 @@ bomb:
     - '&#BFC7D5Đồ raid'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7&l•&r&7 Hồi chiêu: &f%cooldown% giây'
+    - '&7⬩ Hồi chiêu: &f%cooldown% giây'
     - ''
 
 totem:
   # %cooldown%
   lore-bottom:
     - ''
-    - '&7&l•&r&7 Hồi chiêu: &f%cooldown% giây'
+    - '&7⬩ Hồi chiêu: &f%cooldown% giây'
     - ''
     - '&8[&#7CFC9AChuột phải để dùng&8]'
 
@@ -120,8 +120,8 @@ tactical:
   # %seconds% %cooldown%
   lore-bottom:
     - ''
-    - '&7&l•&r&7 Tồn tại: &f%seconds% giây'
-    - '&7&l•&r&7 Hồi chiêu: &f%cooldown% giây'
+    - '&7⬩ Tồn tại: &f%seconds% giây'
+    - '&7⬩ Hồi chiêu: &f%cooldown% giây'
     - ''
     - '&8[&#7CFC9AChuột phải để dùng&8]'
 
