@@ -255,7 +255,7 @@ public final class Mailbox implements Listener {
                 ItemStack head = Icons.of(Material.PLAYER_HEAD, Text.fill(plugin.gui().str("mail.pick-name", "&e%player%"),
                         "player", target.getName()), plugin.gui().list("mail.pick-lore"));
                 if (head.getItemMeta() instanceof SkullMeta sm) {
-                    sm.setOwningPlayer(target);
+                    com.dex.gencore.util.Heads.owner(sm, target.getUniqueId(), target.getName());
                     head.setItemMeta(sm);
                 }
                 set(i++, head, click -> openBox(viewer, target));

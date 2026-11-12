@@ -38,4 +38,45 @@ public final class Heads {
         dst.setPlayerProfile(src.getPlayerProfile());
         to.setItemMeta(dst);
     }
+
+    /** name (lower case) -> resolved profile (no textures = lookup failed: plain head). */
+    private static final java.util.Map<String, PlayerProfile> SKINS = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Set<String> PENDING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * Puts a player's skin on a head WITHOUT asking Mojang on every menu redraw (offline-mode servers got HTTP 429
+     * "Too Many Requests" spam from {@code setOwningPlayer}). The skin is looked up once per name in the background
+     * (by name, so premium names get their real skin even on an offline server) and remembered; until then, or when
+     * the lookup failed, the head stays a plain one.
+     */
+    public static void owner(SkullMeta meta, UUID uuid, String name) {
+        if (meta == null) return;
+        if (name == null && uuid != null) name = Bukkit.getOfflinePlayer(uuid).getName();
+        if (name == null || name.isBlank()) return;
+        String key = name.toLowerCase(java.util.Locale.ROOT);
+        PlayerProfile known = SKINS.get(key);
+        if (known != null) {
+            if (known.hasTextures()) meta.setPlayerProfile(known);
+            return;
+        }
+        org.bukkit.entity.Player online = Bukkit.getPlayerExact(name);
+        if (online != null && online.getPlayerProfile().hasTextures()) {
+            SKINS.put(key, online.getPlayerProfile());
+            meta.setPlayerProfile(online.getPlayerProfile());
+            return;
+        }
+        if (!PENDING.add(key)) return;
+        PlayerProfile lookup = Bukkit.createProfile(name);
+        lookup.update().whenComplete((done, error) -> {
+            SKINS.put(key, done != null ? done : lookup);
+            PENDING.remove(key);
+        });
+    }
+
+    /** {@link #owner(SkullMeta, UUID, String)} for an item. */
+    public static void owner(ItemStack head, UUID uuid, String name) {
+        if (!(head.getItemMeta() instanceof SkullMeta meta)) return;
+        owner(meta, uuid, name);
+        head.setItemMeta(meta);
+    }
 }
