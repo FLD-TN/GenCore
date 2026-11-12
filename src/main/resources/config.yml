@@ -122,11 +122,11 @@ offline:
   max-hours: 24
   # Nhận miễn phí bao nhiêu % (cộng thêm % của Nâng cấp offline)
   free-percent: 15
-  # Trả Gold để nhận đủ 100%: số Gold mỗi giờ (làm tròn lên)
+  # Trả Xu (PlayerPoints) để nhận đủ 100%: số Xu mỗi giờ (làm tròn lên)
   gold-per-hour: 5
-  # Đọc số Gold bằng PlaceholderAPI và trừ Gold bằng lệnh console (%player% %amount%), ví dụ CoinsEngine
-  gold-placeholder: '%coinsengine_balance_raw_gold%'
-  gold-take-command: 'coins take %player% gold %amount%'
+  # Đọc số Xu bằng PlaceholderAPI và trừ Xu bằng lệnh console (%player% %amount%)
+  gold-placeholder: '%playerpoints_points%'
+  gold-take-command: 'points take %player% %amount%'
   # Mỗi Nâng cấp offline (rơi từ boss) +token-step %, tối đa token-max % miễn phí
   token-step: 5
   token-max: 50

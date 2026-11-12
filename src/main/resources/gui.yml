@@ -482,9 +482,9 @@ offline:
     name: '&#FFD166Nhận đủ 100%'
     lore:
       - '&7• Nhận: &a%money%'
-      - '&7• Giá: &e%cost% Gold'
+      - '&7• Giá: &e%cost% Xu'
       - ''
-      - '&8[&#7CFC9AChuột trái để trả Gold&8]'
+      - '&8[&#7CFC9AChuột trái để trả Xu&8]'
 
 phase-names:
   peace: "Hoà bình"
