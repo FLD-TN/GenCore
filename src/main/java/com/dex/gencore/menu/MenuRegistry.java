@@ -22,6 +22,12 @@ public final class MenuRegistry {
     public record Group(String id, String name, List<MenuTab> tabs) {
     }
 
+    /** Team order of menu.yml 0.3.0 (team-shop was merged into team-manage, team-cosmetics is new). */
+    private static final List<String> OLD_TEAM_ORDER = List.of("team-members", "team-shop", "team-manage",
+            "team-logs", "team-top", "team-payouts");
+    private static final List<String> TEAM_ORDER = List.of("team-members", "team-manage", "team-logs",
+            "team-cosmetics", "team-top", "team-payouts");
+
     private final GenCorePlugin plugin;
     /** tab id -> factory (tabs are rebuilt on reload). */
     private final Map<String, Function<GenCorePlugin, MenuTab>> builtins = new LinkedHashMap<>();
@@ -75,6 +81,7 @@ public final class MenuRegistry {
             if (g == null) continue;
             List<MenuTab> tabs = new ArrayList<>();
             List<String> order = g.list("order");
+            if (gid.equals("team") && order.equals(OLD_TEAM_ORDER)) order = TEAM_ORDER;
             for (String tid : g.list("tabs")) {
                 MenuTab t = make(tid);
                 if (t != null) tabs.add(t);

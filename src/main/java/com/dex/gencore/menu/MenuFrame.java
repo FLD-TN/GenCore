@@ -138,7 +138,7 @@ public final class MenuFrame extends Gui {
                         Icons.of(plugin.menuCfg(), "tab-info." + key(current.id()), Material.BOOK), null);
             }
             current.render(viewer, page, pane());
-            if (pages > 1) {
+            if (pages > 1 && current.framePaging(viewer)) {
                 if (page > 0) set(PREV, Icons.of(gui(), "menu.prev", Material.ARROW), click -> {
                     page--;
                     redraw();
@@ -243,6 +243,12 @@ public final class MenuFrame extends Gui {
 
             @Override
             public void redraw() {
+                MenuFrame.this.redraw();
+            }
+
+            @Override
+            public void page(int p) {
+                page = Math.max(0, p);
                 MenuFrame.this.redraw();
             }
 

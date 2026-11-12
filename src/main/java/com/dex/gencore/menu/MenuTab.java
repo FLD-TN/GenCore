@@ -34,6 +34,10 @@ public interface MenuTab {
 
         /** Switches to another tab of the menu by id (e.g. "shop:generators"). */
         void openTab(String tabId);
+
+        /** Shows another page of this tab (tabs drawing their own arrows, see {@link MenuTab#framePaging}). */
+        default void page(int page) {
+        }
     }
 
     int CONTENT = 35;
@@ -52,6 +56,14 @@ public interface MenuTab {
     }
 
     void render(Player viewer, int page, Pane pane);
+
+    /**
+     * {@code false}: the tab draws its own page arrows inside the content (Pika Team Top: arrow at 26) and turns
+     * pages with {@link Pane#page}; the menu still shows "(Page x/y)" in the title.
+     */
+    default boolean framePaging(Player viewer) {
+        return true;
+    }
 
     /**
      * Instead of opening, run something when the tab icon is clicked (commands of other plugins).

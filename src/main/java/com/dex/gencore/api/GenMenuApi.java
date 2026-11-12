@@ -107,6 +107,36 @@ public final class GenMenuApi {
         return plugin().stats().rank(player, key);
     }
 
+    /** Milliseconds left of a clan's raid shield (0 = none). */
+    public static long shieldLeft(java.util.UUID clan) {
+        return plugin().shields().activeLeft(clan);
+    }
+
+    /** "1d 16h 1m 42s" style duration. */
+    public static String duration(long ms) {
+        return com.dex.gencore.season.WeekClock.duration(ms);
+    }
+
+    private static java.util.function.Function<java.util.UUID, long[]> teamStanding;
+
+    /**
+     * GenEvents: the Weekly Top standing of a clan, {@code {points, place}} (place 0 = not ranked);
+     * {@code null} removes the provider.
+     */
+    public static void teamStanding(java.util.function.Function<java.util.UUID, long[]> provider) {
+        teamStanding = provider;
+    }
+
+    /** {@code {points, place}} of a clan in the Weekly Top, {@code null} without GenEvents. */
+    public static long[] teamStanding(java.util.UUID clan) {
+        var f = teamStanding;
+        try {
+            return f == null ? null : f.apply(clan);
+        } catch (RuntimeException ex) {
+            return null;
+        }
+    }
+
     /** Lifetime text value of a player (never wiped), {@code null} when missing. */
     public static String profile(java.util.UUID player, String key) {
         return plugin().profiles().get(player, key);
