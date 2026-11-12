@@ -34,7 +34,7 @@ import java.util.UUID;
  * is opened, slot 5 is clicked or another item is picked - the menu keeps nothing. Slots: 12-16 / 21-25 the item's
  * enchantments (gray panes when none), 29 help / the chosen enchantment, 30-34 / 39-43 its levels (gray bundles
  * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 48 remove mode,
- * 49 armor trims (armor only), 50 repair.
+ * 50 armor trims (armor only), 51 repair (remove 49).
  */
 public final class EnchantTab implements MenuTab {
 
@@ -42,9 +42,9 @@ public final class EnchantTab implements MenuTab {
     private static final int[] ENCHANT_SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25};
     private static final int INFO_SLOT = 29;
     private static final int[] LEVEL_SLOTS = {30, 31, 32, 33, 34, 39, 40, 41, 42, 43};
-    private static final int REMOVE_SLOT = 48;
-    private static final int TRIMS_SLOT = 49;
-    private static final int REPAIR_SLOT = 50;
+    private static final int REMOVE_SLOT = 49;
+    private static final int TRIMS_SLOT = 50;
+    private static final int REPAIR_SLOT = 51;
 
     private final GenCorePlugin plugin;
     /** viewer -> the item placed in the menu (taken out of the inventory). */

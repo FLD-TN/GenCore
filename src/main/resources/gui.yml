@@ -1000,7 +1000,7 @@ vaults:
 
 
 # Combat > Enchantments (bố cục Pika: 5 đồ đang chọn, 12-16/21-25 enchant, 29 hướng dẫn, 30-34/39-43 level,
-# 48 Remove, 49 Armor Trims, 50 Repair)
+# 49 Remove, 50 Armor Trims, 51 Repair)
 enchant-menu:
   title-pick: 'Select an item...'
   title-enchant: 'Select an enchantment...'
@@ -1196,7 +1196,8 @@ confirm:
   filler: GRAY_STAINED_GLASS_PANE
   yes:
     material: LIME_CONCRETE
-    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTc5YTVjOTVlZTE3YWJmZWY0NWM4ZGMyMjQxODk5NjQ5NDRkNTYwZjE5YTQ0ZjE5ZjhhNDZhZWYzZmVlNDc1NiJ9fX0='
+    # đầu có texture bị mất chữ trên một số client (ViaVersion): dùng bê tông
+    texture: ''
     name: '&a✔ Confirm'
     lore:
       - ''
@@ -1213,7 +1214,8 @@ confirm:
       - '&7to buy this item?'
   no:
     material: RED_CONCRETE
-    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTZjNjBkYTQxNGJmMDM3MTU5YzhiZThkMDlhOGVjYjkxOWJmODlhMWEyMTUwMWI1YjJlYTc1OTYzOTE4YjdiIn19fQ=='
+    # đầu có texture bị mất chữ trên một số client (ViaVersion): dùng bê tông
+    texture: ''
     name: '&c✘ Cancel'
     lore:
       - ''
