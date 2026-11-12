@@ -3,6 +3,7 @@ package com.dex.gencore.gui;
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Cfg;
 import com.dex.gencore.util.Heads;
+import com.dex.gencore.util.Text;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
@@ -77,16 +78,12 @@ public final class ConfirmMenu extends Gui {
         ItemStack icon = Icons.of(gui(), path, fallback, "item", itemName, "cost", cost);
         String texture = gui().str(base + ".texture", "");
         if (texture.isBlank()) return icon;
-        ItemStack head = Heads.head(texture, icon.getType());
-        head.setItemMeta(mergeMeta(head, icon));
+        // name / lore / flags on a head first, then only the skin copied onto it (same as turret items):
+        // replacing the whole meta lost the name and lore on some clients
+        ItemStack head = Icons.of(Material.PLAYER_HEAD, Text.fill(gui().str(path + ".name", ""), "item", itemName, "cost", cost),
+                Text.fill(gui().list(path + ".lore"), "item", itemName, "cost", cost));
+        Heads.copyTexture(Heads.head(texture, Material.PLAYER_HEAD), head);
         return head;
-    }
-
-    private static org.bukkit.inventory.meta.ItemMeta mergeMeta(ItemStack head, ItemStack icon) {
-        org.bukkit.inventory.meta.ItemMeta meta = head.getItemMeta();
-        meta.displayName(icon.getItemMeta().displayName());
-        meta.lore(icon.getItemMeta().lore());
-        return meta;
     }
 
     @Override
