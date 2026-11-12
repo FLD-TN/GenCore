@@ -14,7 +14,7 @@ categories:
       hero:
         name: '&x&6&f&b&0&e&3&lʜ&x&5&5&c&1&f&d&lᴇ&lʀ&lᴏ &fRank'
         material: IRON_INGOT
-        price: 1000
+        price: 145
         discount: 40
         owned-permission: 'group.hero'
         lore:
@@ -26,7 +26,7 @@ categories:
       master:
         name: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &fRank'
         material: GOLD_INGOT
-        price: 2500
+        price: 355
         discount: 40
         owned-permission: 'group.master'
         lore:
@@ -38,7 +38,7 @@ categories:
       legend:
         name: '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &fRank'
         material: LAPIS_LAZULI
-        price: 5000
+        price: 715
         discount: 40
         owned-permission: 'group.legend'
         lore:
@@ -50,7 +50,7 @@ categories:
       champion:
         name: '&x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &fRank'
         material: EMERALD
-        price: 8000
+        price: 1145
         discount: 40
         owned-permission: 'group.champion'
         lore:
@@ -62,7 +62,7 @@ categories:
       zeus:
         name: '&x&c&c&c&c&3&3&lᴢ&x&b&5&c&5&3&d&lᴇ&x&9&d&b&f&4&7&lᴜ&x&8&6&b&8&5&1&ls &fRank'
         material: DIAMOND
-        price: 12000
+        price: 1715
         discount: 40
         owned-permission: 'group.zeus'
         lore:
@@ -74,7 +74,7 @@ categories:
       ultimate:
         name: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &fRank'
         material: AMETHYST_SHARD
-        price: 20000
+        price: 2855
         discount: 40
         owned-permission: 'group.ultimate'
         lore:
@@ -86,7 +86,7 @@ categories:
       overlord:
         name: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &fRank'
         material: NETHERITE_INGOT
-        price: 30000
+        price: 4285
         discount: 40
         owned-permission: 'group.overlord'
         lore:
@@ -104,7 +104,7 @@ categories:
       fighter:
         name: '&#FF8A8AClass Fighter'
         material: NETHERITE_CHESTPLATE
-        price: 1500
+        price: 215
         owned-permission: 'gencore.class.fighter'
         lore:
           - '&7⬩ Bộ giáp Netherite Prot 4'
@@ -113,7 +113,7 @@ categories:
       builder:
         name: '&#C3A6FFClass Builder'
         material: OBSIDIAN
-        price: 5000
+        price: 715
         owned-permission: 'gencore.class.builder'
         lore:
           - '&7⬩ 64 Obsidian + 64 End Stone'
@@ -128,18 +128,18 @@ categories:
       money-totem:
         name: '&#7CFC9AMoney Totem x5'
         material: EMERALD
-        price: 600
+        price: 85
         commands:
           - 'genadmin give %player% totem money 5'
       instant-breaker:
         name: '&#C3A6FFInstant Block Breaker x5'
         material: ECHO_SHARD
-        price: 1500
+        price: 215
         commands:
           - 'genadmin give %player% bomb instant-breaker 5'
       offline-token:
         name: '&#FFD166Nâng cấp offline'
         material: CLOCK
-        price: 500
+        price: 70
         commands:
           - 'genadmin give %player% offlinetoken 1'
