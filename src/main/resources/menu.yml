@@ -18,9 +18,11 @@ groups:
   progress:
     name: '&#FFD166Tiến trình'
     tabs: []
+  # GenClans thêm các tab: Clan, Thành viên, Liên minh, Nâng slot, Kho clan, Danh sách clan
+  # (không có GenClans thì dùng tab 'clan' tóm tắt của GenCore: tabs: [clan])
   clan:
     name: '&#7FDBFFClan'
-    tabs: [clan]
+    tabs: []
   other:
     name: '&#C3A6FFKhác'
     tabs: [cmd:auction, cmd:vault, cmd:crates, cmd:spawn]
