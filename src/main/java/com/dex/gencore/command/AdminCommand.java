@@ -62,7 +62,7 @@ public final class AdminCommand implements TabExecutor {
                 if (args.length < 3 || !args[1].equalsIgnoreCase("end") || !args[2].equalsIgnoreCase("confirm")) {
                     say(sender, "&#FFD166(!) Kết thúc mùa: xoá toàn bộ dữ liệu GenCore (cả kho máy), chạy "
                             + "season-end-commands, khôi phục world. Gõ &e/genadmin season end confirm");
-                    say(sender, "&7● Phase: &f" + plugin.season().phase() + " &7- tuần &f" + plugin.week().week());
+                    say(sender, "&7&l•&r&7 Phase: &f" + plugin.season().phase() + " &7- tuần &f" + plugin.week().week());
                 } else {
                     plugin.resetService().reset(true);
                     say(sender, "&#7CFC9A✔ Đã kết thúc mùa");
@@ -204,10 +204,10 @@ public final class AdminCommand implements TabExecutor {
             return;
         }
         say(s, "&#FFD166Cube &f" + cube.text() + " &7(" + cube.world() + ")");
-        say(s, "&7● Chủ: &f" + (claim == null ? "chưa có" : plugin.clans().name(claim.clan())));
-        if (claim != null) say(s, "&7● Lõi: &f" + claim.core().text());
-        say(s, "&7● Máy: &f" + plugin.gens().countIn(cube) + "&7/&f" + plugin.settings().gensPerCube());
-        say(s, "&7● Gần spawn: &f" + plugin.rules().cubeNearSpawn(cube) + " &7- Trong map: &f"
+        say(s, "&7&l•&r&7 Chủ: &f" + (claim == null ? "chưa có" : plugin.clans().name(claim.clan())));
+        if (claim != null) say(s, "&7&l•&r&7 Lõi: &f" + claim.core().text());
+        say(s, "&7&l•&r&7 Máy: &f" + plugin.gens().countIn(cube) + "&7/&f" + plugin.settings().gensPerCube());
+        say(s, "&7&l•&r&7 Gần spawn: &f" + plugin.rules().cubeNearSpawn(cube) + " &7- Trong map: &f"
                 + plugin.rules().cubeInsideMap(cube));
     }
 
@@ -231,7 +231,7 @@ public final class AdminCommand implements TabExecutor {
             return;
         }
         say(s, "&#FFD166Tuần hiện tại: &f" + w.week() + (w.override() > 0 ? " &7(đặt tay)" : ""));
-        say(s, "&7● Sang tuần mới sau: &f" + WeekClock.duration(w.untilNextWeek()));
+        say(s, "&7&l•&r&7 Sang tuần mới sau: &f" + WeekClock.duration(w.untilNextWeek()));
     }
 
     private static int parse(String s, int fallback) {

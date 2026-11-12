@@ -196,7 +196,7 @@ public final class SoulShop implements Listener {
         int left = left(viewer, id);
         lore.addAll(Text.fill(plugin.gui().list("soul-shop.item-lore"),
                 "price", Numbers.grouped(e == null ? 0 : e.longValue("price", 0))));
-        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00● &fStock: &6%left% Left"),
+        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00&l•&r&#FFAA00 &fStock: &6%left% Left"),
                 "left", left));
         if (buyable) {
             lore.add("");
