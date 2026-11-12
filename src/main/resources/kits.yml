@@ -19,7 +19,7 @@ kits:
       - 'LEATHER_CHESTPLATE 1'
       - 'COOKED_BEEF 16'
   hero:
-    name: '&x&6&f&b&0&e&3&lʜ&x&5&5&c&1&f&d&lᴇ&lʀ&lᴏ &fKit'
+    name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fKit'
     icon: IRON_CHESTPLATE
     permission: 'gencore.kit.hero'
     cooldown: 86400
@@ -33,7 +33,7 @@ kits:
       - 'IRON_SWORD 1 sharpness:2'
       - 'GOLDEN_APPLE 4'
   hero-once:
-    name: '&x&6&f&b&0&e&3&lʜ&x&5&5&c&1&f&d&lᴇ&lʀ&lᴏ &fOnce Kit'
+    name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fOnce Kit'
     icon: CHEST
     permission: 'gencore.kit.hero'
     cooldown: -1
@@ -115,7 +115,7 @@ kits:
       - 'DIAMOND_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 10'
   zeus:
-    name: '&x&c&c&c&c&3&3&lᴢ&x&b&5&c&5&3&d&lᴇ&x&9&d&b&f&4&7&lᴜ&x&8&6&b&8&5&1&ls &fKit'
+    name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fKit'
     icon: DIAMOND_CHESTPLATE
     permission: 'gencore.kit.zeus'
     cooldown: 86400
@@ -129,7 +129,7 @@ kits:
       - 'DIAMOND_SWORD 1 sharpness:4'
       - 'GOLDEN_APPLE 12'
   zeus-once:
-    name: '&x&c&c&c&c&3&3&lᴢ&x&b&5&c&5&3&d&lᴇ&x&9&d&b&f&4&7&lᴜ&x&8&6&b&8&5&1&ls &fOnce Kit'
+    name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fOnce Kit'
     icon: CHEST
     permission: 'gencore.kit.zeus'
     cooldown: -1

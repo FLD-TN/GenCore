@@ -12,7 +12,7 @@ categories:
       - '&#BFC7D5Rank theo mùa'
     entries:
       hero:
-        name: '&x&6&f&b&0&e&3&lʜ&x&5&5&c&1&f&d&lᴇ&lʀ&lᴏ &fRank'
+        name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fRank'
         material: IRON_INGOT
         price: 145
         discount: 40
@@ -20,7 +20,7 @@ categories:
         lore:
           - '&7⬩ Giới hạn máy: &f10'
           - '&7⬩ Player Vault: &f1'
-          - '&7⬩ Kit &x&6&f&b&0&e&3&lʜ&x&5&5&c&1&f&d&lᴇ&lʀ&lᴏ &7(mỗi ngày + 1 lần mỗi mùa)'
+          - '&7⬩ Kit &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &7(mỗi ngày + 1 lần mỗi mùa)'
         commands:
           - 'lp user %player% parent add hero'
       master:
@@ -60,7 +60,7 @@ categories:
         commands:
           - 'lp user %player% parent add champion'
       zeus:
-        name: '&x&c&c&c&c&3&3&lᴢ&x&b&5&c&5&3&d&lᴇ&x&9&d&b&f&4&7&lᴜ&x&8&6&b&8&5&1&ls &fRank'
+        name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fRank'
         material: DIAMOND
         price: 1715
         discount: 40
@@ -68,7 +68,7 @@ categories:
         lore:
           - '&7⬩ Giới hạn máy: &f24'
           - '&7⬩ Player Vault: &f4'
-          - '&7⬩ Kit &x&c&c&c&c&3&3&lᴢ&x&b&5&c&5&3&d&lᴇ&x&9&d&b&f&4&7&lᴜ&x&8&6&b&8&5&1&ls &7(mỗi ngày + 1 lần mỗi mùa)'
+          - '&7⬩ Kit &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &7(mỗi ngày + 1 lần mỗi mùa)'
         commands:
           - 'lp user %player% parent add zeus'
       ultimate:
