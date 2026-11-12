@@ -24,6 +24,13 @@ commands:
   offline:
     description: Nhận thu nhập offline
     usage: /offline
+  mail:
+    description: Mail delivery (send items to any player)
+    usage: /mail [send <player>]
+  playervault:
+    description: Player vaults
+    usage: /pv [number]
+    aliases: [pv]
   genadmin:
     description: Quản trị GenCore
     usage: /genadmin help

@@ -15,15 +15,23 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/** {@code shop:<category>}: everything of a shop.yml category, bought in place. */
+/**
+ * {@code shop:<category>}: everything of a shop.yml category, bought in place. {@code shop:a+b} shows several
+ * categories one after the other (Pika: "Turrets & Utility", "Combat & Tools").
+ */
 final class ShopTab implements MenuTab {
+
+    private record Line(ShopConfig.Category category, ShopService.Offer offer) {
+    }
 
     private final GenCorePlugin plugin;
     private final ShopConfig.Category category;
+    private final List<ShopConfig.Category> categories;
 
-    ShopTab(GenCorePlugin plugin, ShopConfig.Category category) {
+    ShopTab(GenCorePlugin plugin, List<ShopConfig.Category> categories) {
         this.plugin = plugin;
-        this.category = category;
+        this.categories = List.copyOf(categories);
+        this.category = categories.get(0);
     }
 
     private Cfg gui() {
@@ -32,7 +40,12 @@ final class ShopTab implements MenuTab {
 
     @Override
     public String id() {
-        return "shop:" + category.id();
+        StringBuilder sb = new StringBuilder("shop:");
+        for (int i = 0; i < categories.size(); i++) {
+            if (i > 0) sb.append('+');
+            sb.append(categories.get(i).id());
+        }
+        return sb.toString();
     }
 
     @Override
@@ -54,9 +67,11 @@ final class ShopTab implements MenuTab {
         return Text.plain(category.name());
     }
 
-    private List<ShopService.Offer> offers() {
-        List<ShopService.Offer> out = new ArrayList<>();
-        for (ShopService.Offer o : plugin.shopService().offers(category)) if (o != null) out.add(o);
+    private List<Line> offers() {
+        List<Line> out = new ArrayList<>();
+        for (ShopConfig.Category c : categories) {
+            for (ShopService.Offer o : plugin.shopService().offers(c)) if (o != null) out.add(new Line(c, o));
+        }
         return out;
     }
 
@@ -68,20 +83,20 @@ final class ShopTab implements MenuTab {
 
     @Override
     public void render(Player viewer, int page, Pane pane) {
-        List<ShopService.Offer> all = offers();
+        List<Line> all = offers();
         int week = plugin.week().week();
         for (int i = 0; i < CONTENT; i++) {
             int index = page * CONTENT + i;
             if (index >= all.size()) break;
-            ShopService.Offer o = all.get(index);
-            pane.content(i, item(o, week), click -> buy(viewer, o, click, pane));
+            Line l = all.get(index);
+            pane.content(i, item(l.category(), l.offer(), week), click -> buy(viewer, l.category(), l.offer(), click, pane));
         }
         pane.footer(1, Icons.of(gui(), "shop.balance", Material.GOLD_NUGGET,
                 "balance", Numbers.money(plugin.money().balance(viewer)), "week", week,
                 "discount", Numbers.format(category.discount(week))), null);
     }
 
-    private ItemStack item(ShopService.Offer o, int week) {
+    private ItemStack item(ShopConfig.Category category, ShopService.Offer o, int week) {
         double price = plugin.shopService().price(category, o);
         boolean discounted = price < o.basePrice() - 1e-9;
         boolean locked = o.unlockWeek() > week;
@@ -113,7 +128,7 @@ final class ShopTab implements MenuTab {
         return Icons.withLore(base, name, lore);
     }
 
-    private void buy(Player p, ShopService.Offer o, ClickType click, Pane pane) {
+    private void buy(Player p, ShopConfig.Category category, ShopService.Offer o, ClickType click, Pane pane) {
         if (click != ClickType.LEFT && click != ClickType.SHIFT_LEFT) return;
         int times = click == ClickType.SHIFT_LEFT ? o.maxStack() : 1;
         ShopService.Result r = plugin.shopService().buy(p, category, o, times);

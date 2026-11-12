@@ -41,7 +41,7 @@ public final class PlayerListener implements Listener {
         this.plugin = plugin;
     }
 
-    private boolean isMenu(ItemStack item) {
+    public boolean isMenu(ItemStack item) {
         return plugin.items().is(item, GenItems.Kind.MENU);
     }
 

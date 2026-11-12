@@ -80,7 +80,8 @@ public final class MenuFrame extends Gui {
     @Override
     protected String title() {
         MenuTab t = currentTab();
-        String base = t == null ? currentGroup().name() : t.title(viewer);
+        String base = t == null ? currentGroup().name()
+                : plugin.menuCfg().str("tab-icons." + key(t.id()) + ".title", t.title(viewer));
         int pages = t == null ? 1 : Math.max(1, t.pages(viewer));
         if (pages > 1) base += Text.fill(gui().str("menu.page-suffix", " (%page%/%pages%)"),
                 "page", page + 1, "pages", pages);
@@ -100,7 +101,7 @@ public final class MenuFrame extends Gui {
             if (i >= tabs.size()) continue;
             MenuTab t = tabs.get(i);
             final int index = i;
-            set(TAB_SLOTS[i], selected(t.icon(viewer), i == tab), click -> {
+            set(TAB_SLOTS[i], selected(icon(t), i == tab), click -> {
                 Runnable direct = t.direct(viewer);
                 if (direct != null) {
                     viewer.closeInventory();
@@ -117,6 +118,11 @@ public final class MenuFrame extends Gui {
         if (current != null) {
             int pages = Math.max(1, current.pages(viewer));
             page = Math.max(0, Math.min(page, pages - 1));
+            Cfg info = plugin.menuCfg().section("tab-info." + key(current.id()));
+            if (info != null) {
+                set(FOOTER[Math.max(0, Math.min(3, info.integer("footer", 0)))],
+                        Icons.of(plugin.menuCfg(), "tab-info." + key(current.id()), Material.BOOK), null);
+            }
             current.render(viewer, page, pane());
             if (pages > 1) {
                 if (page > 0) set(PREV, Icons.of(gui(), "menu.prev", Material.ARROW), click -> {
@@ -138,6 +144,19 @@ public final class MenuFrame extends Gui {
             plugin.sounds().click(viewer);
             redraw();
         });
+    }
+
+    /** Tab ids as yaml keys ("shop:generators" -> "shop-generators"). */
+    static String key(String tabId) {
+        return tabId.replace(':', '-').replace('+', '-').replace('.', '-');
+    }
+
+    /** The tab's own icon, or {@code tab-icons.<id>} of menu.yml (Pika-like tooltips for any tab). */
+    private ItemStack icon(MenuTab t) {
+        String path = "tab-icons." + key(t.id());
+        ItemStack own = t.icon(viewer);
+        if (!plugin.menuCfg().has(path + ".name")) return own;
+        return Icons.of(plugin.menuCfg(), path, own.getType());
     }
 
     private ItemStack selected(ItemStack icon, boolean on) {

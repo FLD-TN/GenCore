@@ -68,4 +68,91 @@ public final class GenMenuApi {
     public static int week() {
         return plugin().week().week();
     }
+
+    // ------------------------------------------------------------------ 0.3.0
+
+    /** Opens the main menu on a tab id; false when no group has it. */
+    public static boolean openTab(Player p, String tabId) {
+        return plugin().menus().openTab(p, tabId);
+    }
+
+    /** Opens the Raid Shield menu of the player's clan. */
+    public static void openShield(Player p) {
+        new com.dex.gencore.gui.ShieldMenu(plugin(), p).open();
+    }
+
+    /** Adds to a lifetime stat (kills, koth-won, duels-won...); returns the new value. */
+    public static double addStat(java.util.UUID player, String key, double amount) {
+        return plugin().stats().add(player, key, amount);
+    }
+
+    /** Keeps the highest value of a lifetime stat. */
+    public static void maxStat(java.util.UUID player, String key, double value) {
+        plugin().stats().max(player, key, value);
+    }
+
+    public static double stat(java.util.UUID player, String key) {
+        return plugin().stats().get(player, key);
+    }
+
+    /** Highest values of a stat: player -> value, best first. */
+    public static java.util.LinkedHashMap<java.util.UUID, Double> topStat(String key, int limit) {
+        java.util.LinkedHashMap<java.util.UUID, Double> out = new java.util.LinkedHashMap<>();
+        for (var e : plugin().stats().top(key, limit)) out.put(e.player(), e.value());
+        return out;
+    }
+
+    /** Rank of a player in a stat (1 = best, 0 = none). */
+    public static int statRank(java.util.UUID player, String key) {
+        return plugin().stats().rank(player, key);
+    }
+
+    /** Lifetime text value of a player (never wiped), {@code null} when missing. */
+    public static String profile(java.util.UUID player, String key) {
+        return plugin().profiles().get(player, key);
+    }
+
+    /** {@code null} removes. */
+    public static void profile(java.util.UUID player, String key, Object value) {
+        plugin().profiles().set(player, key, value);
+    }
+
+    /** Every player with a value for a profile key. */
+    public static java.util.Map<java.util.UUID, String> profilesWith(String key) {
+        return plugin().profiles().withKey(key);
+    }
+
+    public static long souls(java.util.UUID player) {
+        return plugin().soulShop().souls(player);
+    }
+
+    /** Adds (or removes, negative) souls. */
+    public static void addSouls(java.util.UUID player, long amount) {
+        plugin().soulShop().add(player, amount);
+    }
+
+    /** Xu (PlayerPoints) balance, {@code -1} when unavailable. */
+    public static double xu(Player p) {
+        return plugin().xu().balance(p);
+    }
+
+    /** Takes Xu (messages on failure). */
+    public static boolean takeXu(Player p, long amount) {
+        return plugin().xu().take(p, amount);
+    }
+
+    /** The server money (Vault). */
+    public static com.dex.gencore.hook.Money money() {
+        return plugin().money();
+    }
+
+    /** Start of a week of the season (epoch ms, week 1 = season start). */
+    public static long weekStart(int week) {
+        return plugin().week().startMs() + (long) (Math.max(1, week) - 1) * com.dex.gencore.season.WeekClock.WEEK_MS;
+    }
+
+    /** The mailbox: sends items to a player (offline too). */
+    public static void mail(java.util.UUID receiver, String senderName, java.util.List<org.bukkit.inventory.ItemStack> items) {
+        plugin().mailbox().send(receiver, null, senderName, items);
+    }
 }

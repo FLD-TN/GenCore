@@ -72,6 +72,15 @@ public final class PapiHook extends PlaceholderExpansion {
                 var clan = plugin.clans().clanOf(player.getUniqueId());
                 yield clan == null ? "" : WeekClock.duration(plugin.shields().activeLeft(clan));
             }
+            case "tag" -> plugin.cosmetics().tag(player.getUniqueId());
+            case "souls" -> Numbers.grouped(plugin.soulShop().souls(player.getUniqueId()));
+            case "kills" -> Numbers.grouped((long) plugin.stats().get(player.getUniqueId(), "kills"));
+            case "deaths" -> Numbers.grouped((long) plugin.stats().get(player.getUniqueId(), "deaths"));
+            case "kdr" -> {
+                double k = plugin.stats().get(player.getUniqueId(), "kills");
+                double d = plugin.stats().get(player.getUniqueId(), "deaths");
+                yield Numbers.format(d <= 0 ? k : Math.round(k / d * 100) / 100.0);
+            }
             case "offline_owed" -> WeekClock.duration(plugin.offline().owedSeconds(player.getUniqueId()) * 1000);
             default -> null;
         };

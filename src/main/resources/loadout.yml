@@ -1,0 +1,13 @@
+# GenCore - loadout.yml: Player Vaults và hồi chiêu thuốc.
+
+player-vaults:
+  # Số kho mặc định; quyền genpvp.vaults.<n> cho thêm (lấy số lớn nhất)
+  default: 1
+  # Số kho tối đa hiện trong menu
+  max: 9
+  # Số hàng mỗi kho (1-6)
+  rows: 6
+
+potions:
+  # Pika: mọi loại thuốc hồi chiêu 2 phút sau khi dùng (uống / ném). 0 = tắt
+  cooldown-seconds: 120

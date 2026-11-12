@@ -12,17 +12,19 @@ menu:
     material: ARROW
     name: '&#FFD166Trang sau'
     lore: []
+  # Kiểu Pika: "Switch Menus" (chữ tạm tiếng Anh, sửa tự do)
   switch:
     material: CLOCK
-    name: '&#FFD166Đổi nhóm menu'
+    name: '&#FFD24CSwitch Menus'
     lore-top:
-      - '&#BFC7D5Các nhóm:'
-    line: '&7- %name%'
-    line-selected: '&#7CFC9A✔ %name%'
+      - ''
+      - '&#FFD24CSwitch Between:'
+    line: '&#FFD24C• &7%name%'
+    line-selected: '&#FFD24C• &a%name% &a← Selected'
     lore-bottom:
       - ''
-      - '&8[&#7CFC9AChuột trái để sang nhóm sau&8]'
-      - '&8[&#7FDBFFChuột phải để về nhóm trước&8]'
+      - '&#FFD24C» &eLeft Click to open next menu'
+      - '&#FFD24C» &eRight Click to open previous menu'
 
 tabs:
   kits:
@@ -573,3 +575,187 @@ turret-menu:
       - '&7• Máu: &c%health%&7/&c%max%'
       - ''
       - '&8[&#7CFC9AChuột trái để nhấc&8]'
+
+# ------------------------------------------------------------------ 0.3.0: tab mới kiểu Pika (chữ tạm tiếng Anh)
+soul-shop:
+  title: 'Souls Shop'
+  # %souls%
+  tab:
+    material: NETHER_STAR
+    name: '&#B57BFFSoul Shop'
+    lore:
+      - '&fSpend your souls earned from kills'
+      - '&fon exclusive items and rewards.'
+      - ''
+      - '&#B57BFFYour Souls: &f%souls%'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fExclusive Soul Items'
+      - '&#FFD24C• &fRare Rewards'
+      - '&#FFD24C• &fLimited Offers'
+      - ''
+      - '&eClick to open the soul shop'
+  # %price%
+  item-lore:
+    - ''
+    - '&7Price: &#B57BFF%price% Souls'
+    - ''
+    - '&eClick to purchase'
+  item-lore-preview:
+    - ''
+    - '&7Price: &#B57BFF%price% Souls'
+    - '&8Only today''s items can be bought'
+  # %count%
+  view-all:
+    material: BOOK
+    name: '&#B57BFFView All Items'
+    lore:
+      - '&fBrowse every item that can show'
+      - '&fup in the rotating shop.'
+      - ''
+      - '&7Items: &f%count%'
+      - ''
+      - '&eClick to view'
+  back:
+    material: ARROW
+    name: '&#B57BFFToday''s Items'
+    lore:
+      - '&eClick to go back'
+  # %souls% %refresh% %size%
+  info:
+    material: KNOWLEDGE_BOOK
+    name: '&#B57BFFSoul Shop Information'
+    lore:
+      - '&#FF6EC7How to get souls?'
+      - '&#FFD24C• &fKill mobs in the event world &7(+1 Soul)'
+      - '&#FFD24C• &fKill bosses &7(+25 Souls)'
+      - ''
+      - '&#FF6EC7Shop Info:'
+      - '&#FFD24C• &f%size% rotating items'
+      - '&#FFD24C• &fRotates every 24 hours'
+      - '&#FFD24C• &fRefreshes in: &e%refresh%'
+      - ''
+      - '&7Your Souls: &#B57BFF%souls%'
+
+playtime:
+  title: 'Playtime Rewards'
+  # %time% %ready%
+  tab:
+    material: CLOCK
+    name: '&#FFD24CPlaytime Rewards'
+    lore:
+      - '&fEarn exclusive rewards just by'
+      - '&fstaying active and playing longer!'
+      - ''
+      - '&#FFD24CPlaytime: &f%time%'
+      - '&#FFD24CReady to claim: &a%ready%'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fHourly Milestone Prizes'
+      - '&#FFD24C• &fSeason Time Bonuses'
+      - ''
+      - '&eClick to open playtime rewards'
+  name: '&#FFD24C%name%'
+  # %need% %have%
+  lore:
+    - '&fYou can claim free rewards by'
+    - '&fjust playing!'
+    - ''
+    - '&#FF6EC7Requirements:'
+    - '&#FFD24C• &fPlaytime Required: &e%need%'
+    - '&#FFD24C• &fYou Have: &e%have%'
+    - ''
+    - '&#FF6EC7Rewards:'
+  locked-material: RED_STAINED_GLASS_PANE
+  claimed: '&aYou already claimed this!'
+  ready: '&eClick to claim!'
+  previous: '&cClaim previous reward first!'
+  locked: '&cPlay more to unlock!'
+
+mail:
+  title: 'Your Deliveries'
+  box-title: 'Send to %player%'
+  pick-title: 'Send Gift - Pick a player'
+  time-format: 'dd/MM/yyyy HH:mm'
+  # %count%
+  tab:
+    material: ENDER_CHEST
+    name: '&#FF9F43Mail Delivery'
+    lore:
+      - '&fSend items to other players even'
+      - '&fif they''re offline. Collect all'
+      - '&fmail in one place.'
+      - ''
+      - '&#FF9F43Waiting: &f%count%'
+      - ''
+      - '&eClick to open mail'
+  empty:
+    material: MINECART
+    name: '&cNo Deliveries'
+    lore:
+      - '&7Nothing is waiting for you.'
+  entry-name: '&#FF9F43Delivery from %player%'
+  # %player% %time% %count%
+  entry-lore:
+    - '&7Sent: &f%time%'
+    - ''
+    - '&#FF6EC7Items:'
+  item-line: '&#FFD24C• &fx%amount% %item%'
+  more: '&7... and %more% more'
+  entry-click:
+    - ''
+    - '&eClick to collect!'
+  send:
+    material: CAKE
+    name: '&#FF9F43Send Gift'
+    lore:
+      - '&fSend items to other players within'
+      - '&fa single click!'
+      - ''
+      - '&7Offline players: &f/mail send <name>'
+      - ''
+      - '&eClick to pick a player'
+  pick-name: '&#FF9F43%player%'
+  pick-lore:
+    - '&eClick to fill a gift box'
+  pick-info:
+    material: OAK_SIGN
+    name: '&#FF9F43How it works'
+    lore:
+      - '&fPick a player, put the items in'
+      - '&fthe box and close it to send.'
+
+vaults:
+  title: 'Player Vaults'
+  vault-title: 'Vault #%n%'
+  # %owned% %max%
+  tab:
+    material: CHEST
+    name: '&#C8A27APlayer Vaults'
+    lore:
+      - '&fSecure your items inside private,'
+      - '&fpersistent storage spaces. Like'
+      - '&fextra inventory anywhere!'
+      - ''
+      - '&#C8A27AVaults Owned: &f%owned%'
+      - ''
+      - '&eClick to open vaults'
+  owned:
+    material: CHEST
+    name: '&#C8A27AVault #%n%'
+    lore:
+      - '&eClick to open!'
+  locked:
+    material: RED_STAINED_GLASS_PANE
+    name: '&cVault #%n%'
+    lore:
+      - '&cLocked'
+  ranks:
+    material: GOLD_INGOT
+    name: '&#FFD24CPurchase Ranks'
+    lore:
+      - '&fNeed more vaults? Higher ranks'
+      - '&fcome with extra vaults.'
+      - ''
+      - '&eClick to buy a rank'
+    tab: 'xushop:ranks'

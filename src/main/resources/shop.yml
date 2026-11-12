@@ -89,3 +89,22 @@ categories:
       steak: { kind: ITEM, material: COOKED_BEEF, amount: 16, price: 160 }
       golden-apple: { kind: ITEM, material: GOLDEN_APPLE, amount: 1, price: 500000 }
       ender-pearl: { kind: ITEM, material: ENDER_PEARL, amount: 4, price: 20000 }
+  # Potions (Pika: Combat Menu > Potions). potion = loại thuốc vanilla: strength, strong_strength, long_swiftness,
+  # fire_resistance, healing, strong_healing, regeneration... Hồi chiêu dùng thuốc: loadout.yml potions.cooldown-seconds
+  potions:
+    type: ITEMS
+    name: '&#FF7EB6Potions'
+    icon: POTION
+    description:
+      - '&fStock up on potions to gain an edge'
+      - '&fin combat and survival.'
+    discount: { 1: 0 }
+    entries:
+      strength: { kind: ITEM, material: POTION, potion: strength, amount: 1, price: 1000000, name: '&#FF5555Strength Potion', lore: ['&7Consumable Item', '&7Strength I (3:00)'] }
+      strength-2: { kind: ITEM, material: POTION, potion: strong_strength, amount: 1, price: 2500000, name: '&#FF5555Strength Potion II', lore: ['&7Consumable Item', '&7Strength II (1:30)'] }
+      swiftness: { kind: ITEM, material: POTION, potion: swiftness, amount: 1, price: 500000, name: '&#55FFFFSwiftness Potion', lore: ['&7Consumable Item', '&7Speed I (3:00)'] }
+      fire-resistance: { kind: ITEM, material: POTION, potion: long_fire_resistance, amount: 1, price: 750000, name: '&#FFAA00Fire Resistance Potion', lore: ['&7Consumable Item', '&7Fire Resistance (8:00)'] }
+      regeneration: { kind: ITEM, material: POTION, potion: regeneration, amount: 1, price: 1500000, name: '&#FF55FFRegeneration Potion', lore: ['&7Consumable Item', '&7Regeneration I (0:45)'] }
+      healing-splash: { kind: ITEM, material: SPLASH_POTION, potion: strong_healing, amount: 1, price: 800000, name: '&#FF5555Splash Potion of Healing', lore: ['&7Splash Item', '&7Instant Health II'] }
+      harming-splash: { kind: ITEM, material: SPLASH_POTION, potion: harming, amount: 1, price: 1200000, name: '&#AA0000Splash Potion of Harming', lore: ['&7Splash Item', '&7Instant Damage I'] }
+      slowness-splash: { kind: ITEM, material: SPLASH_POTION, potion: slowness, amount: 1, price: 900000, name: '&#5555FFSplash Potion of Slowness', lore: ['&7Splash Item', '&7Slowness I (1:30)'] }

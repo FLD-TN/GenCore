@@ -1,0 +1,59 @@
+# GenCore - soulshop.yml: Soul (Combat > Soul Shop). Soul tính theo mùa.
+# Mỗi ngày (00:00 theo timezone) shop hiện rotation.size món ngẫu nhiên từ items, mọi người thấy giống nhau.
+
+timezone: 'Asia/Ho_Chi_Minh'
+
+earn:
+  # Giết mob ở các world này mới có soul (trống = mọi world)
+  worlds: [genpvp_events]
+  mobs:
+    default: 1
+  # Tên hiển thị của boss (chứa đoạn chữ này, không phân biệt hoa thường) -> soul
+  bosses:
+    'Dragon Boss': 25
+
+rotation:
+  size: 6
+  seed: 7
+
+# item = vật phẩm đưa cho người mua (material, amount, name, lore, enchants, potion). commands chạy thêm (%player%).
+# description = dòng hiện trong shop.
+items:
+  totem:
+    name: '&#FFD166Totem of Undying'
+    price: 40
+    item: { material: TOTEM_OF_UNDYING }
+  gapple:
+    name: '&#FFD166Enchanted Golden Apple'
+    price: 30
+    item: { material: ENCHANTED_GOLDEN_APPLE }
+  pearls:
+    name: '&#55FFFFEnder Pearls x8'
+    price: 10
+    item: { material: ENDER_PEARL, amount: 8 }
+  xp:
+    name: '&#7CFC9AExperience Bottles x32'
+    price: 8
+    item: { material: EXPERIENCE_BOTTLE, amount: 32 }
+  strength:
+    name: '&#FF5555Strength Potion II'
+    price: 15
+    item: { material: POTION, potion: strong_strength, name: '&#FF5555Strength Potion II' }
+  netherite-ingot:
+    name: '&#8B6B61Netherite Ingot'
+    price: 60
+    item: { material: NETHERITE_INGOT }
+  money:
+    name: '&a$5.000.000'
+    price: 20
+    description:
+      - '&7Straight into your balance'
+    commands:
+      - 'eco give %player% 5000000'
+  xu:
+    name: '&e50 Xu'
+    price: 50
+    description:
+      - '&7Xu for the Goldshop'
+    commands:
+      - 'points give %player% 50'

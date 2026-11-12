@@ -154,6 +154,10 @@ public final class ShopService {
                 Enchantment ench = ShopConfig.enchantment(en.getKey());
                 if (ench != null) meta.addEnchant(ench, en.getValue(), true);
             }
+            if (meta instanceof org.bukkit.inventory.meta.PotionMeta pm && !e.potion().isBlank()) {
+                org.bukkit.potion.PotionType type = com.dex.gencore.feature.ItemSpec.potion(e.potion());
+                if (type != null) pm.setBasePotionType(type);
+            }
             item.setItemMeta(meta);
         }
         return item;

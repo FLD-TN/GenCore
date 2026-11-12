@@ -259,7 +259,11 @@ public final class GenService {
             money = value * count * mult;
             inv.setItemInMainHand(null);
         }
-        if (count > 0) plugin.money().give(p, money);
+        if (count > 0) {
+            plugin.money().give(p, money);
+            plugin.stats().add(p.getUniqueId(), com.dex.gencore.profile.Stats.MONEY_EARNED, money);
+            plugin.stats().add(p.getUniqueId(), com.dex.gencore.profile.Stats.DROPS_SOLD, count);
+        }
         return new Sale(count, money);
     }
 

@@ -38,8 +38,23 @@ public final class MenuRegistry {
         builtins.put(id, factory);
     }
 
+    /** Old group ids (0.2.0) keep working for the plugins' configs: progress, clan, xushop, base, other. */
+    public String alias(String groupId) {
+        String a = plugin.menuCfg().str("aliases." + groupId, "");
+        if (!a.isBlank()) return a;
+        return switch (groupId) {
+            case "progress" -> "progression";
+            case "clan" -> "team";
+            case "xushop" -> "goldshop";
+            case "base" -> "shop";
+            case "other" -> "loadout";
+            default -> groupId;
+        };
+    }
+
     /** Adds a tab to a group (created when missing, after the groups of menu.yml). */
     public void register(String groupId, MenuTab tab) {
+        groupId = alias(groupId);
         external.computeIfAbsent(groupId, k -> new ArrayList<>()).removeIf(t -> t.id().equals(tab.id()));
         external.get(groupId).add(tab);
         rebuild();
@@ -59,12 +74,23 @@ public final class MenuRegistry {
             Cfg g = cfg.section("groups." + gid);
             if (g == null) continue;
             List<MenuTab> tabs = new ArrayList<>();
+            List<String> order = g.list("order");
             for (String tid : g.list("tabs")) {
                 MenuTab t = make(tid);
                 if (t != null) tabs.add(t);
                 else plugin.getLogger().warning("[menu.yml] group " + gid + ": unknown tab '" + tid + "'");
             }
             tabs.addAll(external.getOrDefault(gid, List.of()));
+            tabs.removeIf(t -> hidden(t.id()));
+            if (!order.isEmpty()) {
+                // "order": tab ids (built-in or of other plugins) in the wanted order, the others after them
+                List<MenuTab> sorted = new ArrayList<>();
+                for (String id : order) {
+                    for (MenuTab t : tabs) if (t.id().equals(id) && !sorted.contains(t)) sorted.add(t);
+                }
+                for (MenuTab t : tabs) if (!sorted.contains(t)) sorted.add(t);
+                tabs = sorted;
+            }
             if (tabs.size() > MenuFrame.TAB_SLOTS.length) {
                 plugin.getLogger().warning("[menu.yml] group " + gid + " has more than 6 tabs, the rest are hidden");
                 tabs = new ArrayList<>(tabs.subList(0, MenuFrame.TAB_SLOTS.length));
@@ -81,8 +107,12 @@ public final class MenuRegistry {
 
     private MenuTab make(String id) {
         if (id.startsWith("shop:")) {
-            var cat = plugin.shop().category(id.substring(5));
-            return cat == null ? null : new ShopTab(plugin, cat);
+            List<com.dex.gencore.shop.ShopConfig.Category> cats = new ArrayList<>();
+            for (String c : id.substring(5).split("\\+")) {
+                var cat = plugin.shop().category(c.trim());
+                if (cat != null) cats.add(cat);
+            }
+            return cats.isEmpty() ? null : new ShopTab(plugin, cats);
         }
         if (id.startsWith("xushop:")) {
             return plugin.xuCfg().section("categories." + id.substring(7)) == null ? null
@@ -94,6 +124,11 @@ public final class MenuRegistry {
         }
         Function<GenCorePlugin, MenuTab> f = builtins.get(id);
         return f == null ? null : f.apply(plugin);
+    }
+
+    /** {@code hidden-tabs} of menu.yml: tabs (of other plugins too) nobody wants. */
+    private boolean hidden(String tabId) {
+        return plugin.menuCfg().list("hidden-tabs").contains(tabId);
     }
 
     public List<Group> groups() {

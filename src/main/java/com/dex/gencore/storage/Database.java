@@ -134,6 +134,17 @@ public final class Database {
                         world TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, z INTEGER NOT NULL,
                         type TEXT NOT NULL, clan TEXT NOT NULL, owner TEXT NOT NULL,
                         PRIMARY KEY (world, x, y, z))""");
+            // 0.3.0: lifetime data (never wiped by a reset): stats, cosmetics..., mail, player vaults
+            st.execute("CREATE TABLE IF NOT EXISTS stats (uuid TEXT NOT NULL, k TEXT NOT NULL, v REAL NOT NULL, "
+                    + "PRIMARY KEY (uuid, k))");
+            st.execute("CREATE TABLE IF NOT EXISTS profile (uuid TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, "
+                    + "PRIMARY KEY (uuid, k))");
+            st.execute("""
+                    CREATE TABLE IF NOT EXISTS mail (
+                        id INTEGER PRIMARY KEY, receiver TEXT NOT NULL, sender TEXT, sender_name TEXT NOT NULL,
+                        sent_at INTEGER NOT NULL, items BLOB NOT NULL)""");
+            st.execute("CREATE TABLE IF NOT EXISTS player_vaults (uuid TEXT NOT NULL, n INTEGER NOT NULL, "
+                    + "data BLOB NOT NULL, PRIMARY KEY (uuid, n))");
         }
         return c;
     }
@@ -600,5 +611,130 @@ public final class Database {
 
     public void deleteMine(BlockPos p) {
         deleteAt("landmines", p);
+    }
+
+    // ------------------------------------------------------------------ 0.3.0: stats, profile, mail, vaults
+
+    public record MailRow(long id, UUID receiver, UUID sender, String senderName, long sentAt, byte[] items) {
+    }
+
+    public Map<UUID, Map<String, Double>> loadStats() throws SQLException {
+        return read(() -> {
+            Map<UUID, Map<String, Double>> out = new HashMap<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery("SELECT uuid, k, v FROM stats")) {
+                while (rs.next()) {
+                    out.computeIfAbsent(UUID.fromString(rs.getString(1)), x -> new HashMap<>())
+                            .put(rs.getString(2), rs.getDouble(3));
+                }
+            }
+            return out;
+        });
+    }
+
+    public void saveStat(UUID player, String k, double v) {
+        write("stat " + player + " " + k, c -> {
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO stats VALUES (?, ?, ?)")) {
+                ps.setString(1, player.toString());
+                ps.setString(2, k);
+                ps.setDouble(3, v);
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public Map<UUID, Map<String, String>> loadProfiles() throws SQLException {
+        return read(() -> {
+            Map<UUID, Map<String, String>> out = new HashMap<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery("SELECT uuid, k, v FROM profile")) {
+                while (rs.next()) {
+                    out.computeIfAbsent(UUID.fromString(rs.getString(1)), x -> new HashMap<>())
+                            .put(rs.getString(2), rs.getString(3));
+                }
+            }
+            return out;
+        });
+    }
+
+    public void saveProfile(UUID player, String k, String v) {
+        write("profile " + player + " " + k, c -> {
+            if (v == null) {
+                try (PreparedStatement ps = c.prepareStatement("DELETE FROM profile WHERE uuid = ? AND k = ?")) {
+                    ps.setString(1, player.toString());
+                    ps.setString(2, k);
+                    ps.executeUpdate();
+                }
+                return;
+            }
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO profile VALUES (?, ?, ?)")) {
+                ps.setString(1, player.toString());
+                ps.setString(2, k);
+                ps.setString(3, v);
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public List<MailRow> loadMail() throws SQLException {
+        return read(() -> {
+            List<MailRow> out = new ArrayList<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery(
+                    "SELECT id, receiver, sender, sender_name, sent_at, items FROM mail ORDER BY id")) {
+                while (rs.next()) {
+                    String sender = rs.getString(3);
+                    out.add(new MailRow(rs.getLong(1), UUID.fromString(rs.getString(2)),
+                            sender == null || sender.isEmpty() ? null : UUID.fromString(sender), rs.getString(4),
+                            rs.getLong(5), rs.getBytes(6)));
+                }
+            }
+            return out;
+        });
+    }
+
+    public void saveMail(MailRow r) {
+        write("mail " + r.id(), c -> {
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO mail VALUES (?, ?, ?, ?, ?, ?)")) {
+                ps.setLong(1, r.id());
+                ps.setString(2, r.receiver().toString());
+                ps.setString(3, r.sender() == null ? "" : r.sender().toString());
+                ps.setString(4, r.senderName());
+                ps.setLong(5, r.sentAt());
+                ps.setBytes(6, r.items());
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public void deleteMail(long id) {
+        write("mail delete " + id, c -> {
+            try (PreparedStatement ps = c.prepareStatement("DELETE FROM mail WHERE id = ?")) {
+                ps.setLong(1, id);
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    /** One player vault, {@code null} when empty / never saved. Waits for the database thread. */
+    public byte[] loadVault(UUID player, int n) throws SQLException {
+        return read(() -> {
+            try (PreparedStatement ps = connection.prepareStatement(
+                    "SELECT data FROM player_vaults WHERE uuid = ? AND n = ?")) {
+                ps.setString(1, player.toString());
+                ps.setInt(2, n);
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next() ? rs.getBytes(1) : null;
+                }
+            }
+        });
+    }
+
+    public void saveVault(UUID player, int n, byte[] data) {
+        write("vault " + player + " " + n, c -> {
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO player_vaults VALUES (?, ?, ?)")) {
+                ps.setString(1, player.toString());
+                ps.setInt(2, n);
+                ps.setBytes(3, data);
+                ps.executeUpdate();
+            }
+        });
     }
 }

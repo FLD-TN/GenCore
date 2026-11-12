@@ -194,3 +194,40 @@ xushop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này'
 # %item% %price%
 xushop-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %item% &#FFD166với &e%price% Xu'
 xushop-bought: '&#7CFC9A✔ Đã mua %item% &7(&e%price% Xu&7)'
+
+# ---- 0.3.0: menu kiểu Pika (souls, playtime, mail, vault, cosmetics)
+# %player%
+player-not-found: '&#FF6B6B✘ Không tìm thấy người chơi %player%'
+# %amount% %souls%
+souls-gained: '&#C3A6FF+%amount% Soul &7(%souls%)'
+# %price% %souls%
+souls-not-enough: '&#FF6B6B✘ Không đủ Soul: cần &#C3A6FF%price%&#FF6B6B, bạn có &#C3A6FF%souls%'
+# %item% %price%
+souls-bought: '&#7CFC9A✔ Đã mua %item% &7(&#C3A6FF%price% Soul&7)'
+playtime-claimed-already: '&#FF6B6B✘ Bạn đã nhận mốc này rồi'
+# %need%
+playtime-locked: '&#FF6B6B✘ Chưa đủ thời gian chơi (cần %need%)'
+playtime-previous: '&#FF6B6B✘ Nhận mốc trước đó trước đã'
+# %name%
+playtime-claimed: '&#7CFC9A✔ Đã nhận thưởng %name%'
+mail-usage: '&#FFD166/mail send <tên> &7- gửi đồ cho người chơi (kể cả offline)'
+mail-self: '&#FF6B6B✘ Không thể gửi cho chính mình'
+# %player%
+mail-box-hint: '&#BFC7D5Bỏ đồ vào rồi đóng lại để gửi cho &f%player%'
+# %player% %count%
+mail-sent: '&#7CFC9A✔ Đã gửi %count% món cho %player%'
+mail-received: '&#7CFC9A✔ Bạn nhận được đồ từ %player% &7(/mail)'
+mail-collected: '&#7CFC9A✔ Đã nhận đồ của %player%'
+# %count%
+mail-waiting: '&#FFD166(!) Bạn có %count% gói đồ đang chờ &7(/mail)'
+vault-usage: '&#FFD166/pv <số>'
+vault-error: '&#FF6B6B✘ Không đọc được kho, báo admin'
+# %n% %owned%
+vault-locked: '&#FF6B6B✘ Bạn chỉ có %owned% kho'
+cosmetic-cleared: '&#7CFC9A✔ Đã bỏ chọn'
+# %name%
+cosmetic-selected: '&#7CFC9A✔ Đã chọn %name%'
+cosmetic-locked: '&#FF6B6B✘ Bạn chưa sở hữu món này'
+# %name% %price%
+cosmetic-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %name% &#FFD166với &e%price% Xu'
+cosmetic-bought: '&#7CFC9A✔ Đã mua %name% &7(&e%price% Xu&7)'

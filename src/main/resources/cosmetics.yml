@@ -1,0 +1,297 @@
+# GenCore - cosmetics.yml: Cosmetics Menu (Tags, Kill Messages + colours, Glow, Join Messages).
+# Mỗi món: name, material, price (Xu, 0 = không bán), permission (có quyền = sở hữu), lore.
+# Không price và không permission = ai cũng dùng được. Đã mua thì giữ mãi (không mất khi reset mùa).
+# Chữ tạm bằng tiếng Anh theo bố cục Pika; sửa tự do.
+
+none: '&7None'
+
+# Trạng thái cuối lore. %price%
+states:
+  selected:
+    - '&aSelected!'
+    - '&eClick to unselect'
+  owned:
+    - '&aYou own this!'
+    - '&eClick to select'
+  buy:
+    - '&cYou do not own this.'
+    - '&7Price: &e%price% Xu'
+    - '&eClick twice to purchase'
+  locked:
+    - '&cYou do not own this.'
+    - '&7Unlock it with a rank or crates'
+
+# ------------------------------------------------------------------ Tags (%genpvp_tag%)
+tags:
+  title: 'Tags'
+  # %tag% = display của tag đang chọn
+  format: '%tag% '
+  tab:
+    material: NAME_TAG
+    name: '&#FF9F43Tags'
+    # %selected% %owned% %total%
+    lore:
+      - '&fUnlock and equip stylish prefix'
+      - '&ftags that show beside your name.'
+      - ''
+      - '&#FF9F43Selected: &f%selected%'
+      - '&#FF9F43Owned: &f%owned%/%total%'
+      - ''
+      - '&eClick to open tags'
+  item-name: '%display%'
+  # %rarity% %price% %name%
+  item-lore:
+    - '&7%rarity% Tag'
+    - ''
+    - '&fPreview: %display% &f%player%'
+  info:
+    material: BOOK
+    name: '&#FF9F43Tag Goldshop'
+    lore:
+      - '&fMore tags can be bought with Xu'
+      - '&for unlocked with ranks and crates.'
+      - ''
+      - '&eClick to open the Goldshop'
+    open-tab: 'xushop:ranks'
+  clear:
+    material: BARRIER
+    name: '&cClear Tag'
+    lore:
+      - '&fRemove your selected tag.'
+      - ''
+      - '&7Currently Selected: &f%selected%'
+      - ''
+      - '&eClick to clear!'
+  rarities:
+    common: '&fCommon'
+    rare: '&9Rare'
+    epic: '&5Epic'
+    legendary: '&6Legendary'
+  filter:
+    name: '&#FF9F43Filter'
+    lore-top:
+      - '&fShow tags of one rarity.'
+      - ''
+    line: '&7- %name%'
+    line-selected: '&a> %name%'
+    all: '&fAll'
+    lore-bottom:
+      - ''
+      - '&eClick to cycle filters'
+  entries:
+    rookie: { name: 'Rookie', display: '&7[Rookie]', rarity: common, price: 0, material: NAME_TAG }
+    grinder: { name: 'Grinder', display: '&a[Grinder]', rarity: common, price: 100, material: NAME_TAG }
+    raider: { name: 'Raider', display: '&c[Raider]', rarity: rare, price: 210, material: NAME_TAG }
+    builder: { name: 'Builder', display: '&e[Builder]', rarity: rare, price: 210, material: NAME_TAG }
+    tycoon: { name: 'Tycoon', display: '&#FFD166[Tycoon]', rarity: epic, price: 450, material: NAME_TAG }
+    reaper: { name: 'Reaper', display: '&#8E44AD[Reaper]', rarity: epic, price: 450, material: NAME_TAG }
+    warlord: { name: 'Warlord', display: '&#FF4D4D[Warlord]', rarity: legendary, price: 900, material: NAME_TAG }
+    overlord: { name: 'Overlord', display: '&#00E5FF[Overlord]', rarity: legendary, price: 900, material: NAME_TAG }
+
+# ------------------------------------------------------------------ Kill Messages
+# messages: %killer% %victim%. Màu lấy từ Kill Message Colors (kill-colors) hoặc kill-colors.default.
+kill-messages:
+  title: 'Kill Messages'
+  preview-victim: 'Steve'
+  message-line: '&7- %line%'
+  tab:
+    material: REDSTONE
+    name: '&#FF5555Kill Messages'
+    lore:
+      - '&fCustomize the messages shown when'
+      - '&fyou defeat other players.'
+      - ''
+      - '&#FF5555Selected: &f%selected%'
+      - ''
+      - '&eClick to open kill messages'
+  item-name: '&#FF5555%name%'
+  item-lore:
+    - '&7Kill Message'
+    - ''
+    - '&fMessages:'
+  info:
+    material: BOOK
+    name: '&#FF5555Kill Messages Info'
+    lore:
+      - '&fA random line of your style is'
+      - '&fshown in chat when you kill.'
+  clear:
+    material: BARRIER
+    name: '&cClear Kill Message'
+    lore:
+      - '&7Currently Selected: &f%selected%'
+      - ''
+      - '&eClick to clear!'
+  entries:
+    yeet:
+      name: 'Yeet'
+      material: FEATHER
+      price: 600
+      messages:
+        - '%victim% got launched into orbit by %killer%'
+        - '%killer% sent %victim% flying'
+    radioactive:
+      name: 'Radioactive'
+      material: SLIME_BALL
+      price: 600
+      messages:
+        - '%victim% melted down next to %killer%'
+        - '%killer% gave %victim% a lethal dose'
+    galaxy:
+      name: 'Galaxy'
+      material: END_CRYSTAL
+      price: 600
+      messages:
+        - '%victim% was lost among the stars by %killer%'
+        - '%killer% pulled %victim% into a black hole'
+    inferno:
+      name: 'Inferno'
+      material: BLAZE_POWDER
+      price: 600
+      messages:
+        - '%victim% was turned to ash by %killer%'
+        - '%killer% roasted %victim%'
+    storm:
+      name: 'Storm'
+      material: LIGHTNING_ROD
+      price: 600
+      messages:
+        - '%victim% was struck down by %killer%'
+        - '%killer% thundered over %victim%'
+
+kill-colors:
+  title: 'Kill Message Colors'
+  default: '&c'
+  open:
+    material: RED_DYE
+    name: '&#FF5555Kill Message Colors'
+    lore:
+      - '&fStyle your kill message colors to'
+      - '&fshow off in the chat!'
+      - ''
+      - '&eClick to choose colors'
+  back:
+    material: ARROW
+    name: '&#FF5555Back to Kill Messages'
+    lore:
+      - '&eClick to go back'
+  item-name: '%color%%name%'
+  item-lore:
+    - '&7Kill Message Color'
+  info:
+    material: BOOK
+    name: '&#FF5555Kill Message Colors'
+    lore:
+      - '&fThe color of your kill messages.'
+  clear:
+    material: BARRIER
+    name: '&cClear Color'
+    lore:
+      - '&7Currently Selected: &f%selected%'
+      - ''
+      - '&eClick to clear!'
+  entries:
+    red: { name: 'Red', color: '&c', material: RED_DYE, price: 0 }
+    gold: { name: 'Gold', color: '&6', material: ORANGE_DYE, price: 150 }
+    aqua: { name: 'Aqua', color: '&b', material: LIGHT_BLUE_DYE, price: 150 }
+    pink: { name: 'Pink', color: '&#FF7EB6', material: PINK_DYE, price: 300 }
+    lime: { name: 'Lime', color: '&#7CFC9A', material: LIME_DYE, price: 300 }
+
+# ------------------------------------------------------------------ Glow (color = tên màu Minecraft)
+glow:
+  title: 'Select your Glow Color'
+  tab:
+    material: GLOWSTONE_DUST
+    name: '&#FFFF55Glow Colors'
+    lore:
+      - '&fGlow Colors give your name a'
+      - '&fbright glowing effect.'
+      - ''
+      - '&#FFFF55Selected: &f%selected%'
+      - ''
+      - '&eClick to open glow colors'
+  item-name: '%name%'
+  item-lore:
+    - '&7Glow Color'
+  info:
+    material: BOOK
+    name: '&#FFFF55Glow Colors Info'
+    lore:
+      - '&fGlow colors are unlocked by:'
+      - '&7- &fBuying them with Xu'
+      - '&7- &fPurchasing a rank'
+      - ''
+      - '&eClick to open goldshop'
+    open-tab: 'xushop:ranks'
+  clear:
+    material: BARRIER
+    name: '&cClear Glow'
+    lore:
+      - '&7Currently Selected: &f%selected%'
+      - ''
+      - '&eClick to clear!'
+  entries:
+    pink: { name: '&dPink Glow', color: light_purple, material: PINK_DYE, price: 500 }
+    dark-green: { name: '&2Dark Green Glow', color: dark_green, material: GREEN_DYE, price: 500 }
+    aqua: { name: '&bAqua Glow', color: aqua, material: LIGHT_BLUE_DYE, price: 500 }
+    gold: { name: '&6Gold Glow', color: gold, material: ORANGE_DYE, price: 500 }
+    red: { name: '&cRed Glow', color: red, material: RED_DYE, price: 500 }
+    white: { name: '&fWhite Glow', color: white, material: WHITE_DYE, price: 500 }
+
+# ------------------------------------------------------------------ Join Messages (%player%)
+join-messages:
+  title: 'Join Messages'
+  tab:
+    material: OAK_SIGN
+    name: '&#55FF55Join Messages'
+    lore:
+      - '&fPick a join message style that'
+      - '&fshows when you connect.'
+      - ''
+      - '&#55FF55Selected: &f%selected%'
+      - ''
+      - '&eClick to open join messages'
+  item-name: '&#55FF55%name% &7(%tier%)'
+  item-lore:
+    - '&fJoin the server in style with'
+    - '&fthis join message!'
+    - ''
+    - '&fPreview:'
+  info:
+    material: BOOK
+    name: '&#55FF55Join Messages Info'
+    lore:
+      - '&fShown to everyone online when'
+      - '&fyou join the server.'
+  clear:
+    material: BARRIER
+    name: '&cClear Join Message'
+    lore:
+      - '&fDo you want to remove your'
+      - '&fselected join message style?'
+      - ''
+      - '&7Currently Selected: &f%selected%'
+      - ''
+      - '&eClick to clear!'
+  entries:
+    bouncy:
+      name: 'Bouncy'
+      tier: 'Tier 2'
+      material: SLIME_BLOCK
+      price: 400
+      lore: ['&a%player% bounced into the server!']
+      messages: ['&a%player% bounced into the server!']
+    carry:
+      name: 'Carry'
+      tier: 'Tier 3'
+      material: SADDLE
+      price: 800
+      lore: ['&6%player% arrived to carry the team!']
+      messages: ['&6%player% arrived to carry the team!']
+    adventure:
+      name: 'Adventure'
+      tier: 'Tier 2'
+      material: FILLED_MAP
+      price: 400
+      lore: ['&b%player% set out on a new adventure!']
+      messages: ['&b%player% set out on a new adventure!']

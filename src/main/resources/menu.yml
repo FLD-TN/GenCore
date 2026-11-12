@@ -1,95 +1,290 @@
-# GenCore - menu.yml: menu tổng (item ở slot 9, /menu).
-# Mỗi nhóm có tối đa 6 tab (cột trái). Nút góc phải dưới đổi nhóm (chuột trái = sau, chuột phải = trước).
-# Tab có sẵn: my-gens, repair, clan, shop:<nhóm trong shop.yml>, cmd:<id trong command-tabs>
-# Plugin khác (GenEvents, GenLevel) tự thêm tab vào nhóm qua API.
+# GenCore - menu.yml: menu tổng (item ở slot 9, /menu), bố cục theo Pika: 7 nhóm, mỗi nhóm tối đa 6 tab (cột trái).
+# Nút góc phải dưới đổi nhóm (chuột trái = sau, chuột phải = trước).
+# Tab có sẵn của GenCore: my-gens, repair, gen-storage, enchant, kits, clan, soul-shop, playtime, mail, vaults,
+#   tags, kill-messages, glow, join-messages, shop:<nhóm shop.yml> (shop:a+b = gộp 2 nhóm), xushop:<nhóm>,
+#   cmd:<id trong command-tabs>
+# Tab của plugin khác (tự thêm qua API):
+#   GenLevel: level, killstreak, flips, daily-kill, bounty, profile (nhóm progression)
+#   GenClans: team-members, team-shop, team-manage, team-logs (nhóm team)
+#   GenEvents: events, duels (nhóm combat), team-top, team-payouts (nhóm team)
+# order = thứ tự tab (kể cả tab của plugin khác); tab không ghi thì xếp sau.
+# Chữ tạm bằng tiếng Anh theo Pika; sửa tự do.
 
 groups:
-  base:
-    name: '&#FFB86BCăn cứ'
-    tabs: [my-gens, gen-storage, repair]
+  progression:
+    name: 'Progression Menu'
+    tabs: []
+    order: [level, killstreak, flips, daily-kill, bounty, profile]
+  team:
+    name: 'Team Menu'
+    tabs: []
+    order: [team-members, team-shop, team-manage, team-logs, team-top, team-payouts]
   shop:
-    name: '&#7CFC9ACửa hàng'
-    tabs: [shop:generators, shop:utility, shop:protection, shop:turrets, shop:tools, shop:combat]
-  # GenEvents thêm tab Sự kiện, Bảng điểm vào đây
+    name: 'Shop Menu'
+    tabs: [shop:generators, shop:utility+turrets, shop:protection, shop:tools+combat, my-gens, repair]
   combat:
-    name: '&#FF8A8AChiến đấu'
-    tabs: [enchant]
-  # Kit theo rank và class (kits.yml)
+    name: 'Combat Menu'
+    tabs: [shop:potions, enchant, soul-shop]
+    order: [events, duels, shop:potions, enchant, soul-shop]
   loadout:
-    name: '&#C8A27AKit'
-    tabs: [kits]
-  # GenLevel thêm tab Level, BattlePass vào đây
-  progress:
-    name: '&#FFD166Tiến trình'
-    tabs: []
-  # GenClans thêm các tab: Clan, Thành viên, Liên minh, Nâng slot, Kho clan, Danh sách clan
-  # (không có GenClans thì dùng tab 'clan' tóm tắt của GenCore: tabs: [clan])
-  clan:
-    name: '&#7FDBFFClan'
-    tabs: []
-  # Trang trí: mở GUI của BoxColor (và plugin trang trí khác nếu thêm command-tabs)
+    name: 'Loadout Menu'
+    tabs: [kits, playtime, mail, vaults, gen-storage]
   cosmetics:
-    name: '&#E056FDTrang trí'
-    tabs: [cmd:chatcolor, cmd:namecolor]
-  # Shop Xu (PlayerPoints): xushop.yml
-  xushop:
-    name: '&#FFD166Shop Xu'
+    name: 'Cosmetics Menu'
+    tabs: [tags, cmd:chatcolor, cmd:namecolor, kill-messages, glow, join-messages]
+  goldshop:
+    name: 'Goldshop'
     tabs: [xushop:ranks, xushop:classes, xushop:items]
-  other:
-    name: '&#C3A6FFKhác'
-    tabs: [cmd:auction, cmd:vault, cmd:crates, cmd:spawn]
+
+# Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
+# base->shop, other->loadout
+aliases: {}
+
+# Tab không muốn hiện (kể cả tab của plugin khác), ví dụ [team-payouts]
+hidden-tabs: []
 
 # Tab mở thẳng khi gõ /genshop
 shop-command-tab: shop:generators
+
+# Icon / tiêu đề thay cho icon gốc của tab (key = id tab, ':' và '+' đổi thành '-').
+tab-icons:
+  shop-generators:
+    title: 'Generators'
+    material: HOPPER
+    name: '&#FFB86BGenerators'
+    lore:
+      - '&fBuy generators that produce drops'
+      - '&fautomatically on your claimed cubes.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fAll generator tiers'
+      - '&#FFD24C• &fWeekly unlocks & discounts'
+      - '&#FFD24C• &fDurability 3/3'
+      - ''
+      - '&eClick to open generators'
+  shop-utility-turrets:
+    title: 'Turrets & Utility'
+    material: DISPENSER
+    name: '&#55FFFFTurrets & Utility'
+    lore:
+      - '&fAccess both automated defenses and'
+      - '&fessential utility blocks from one menu.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fAll turret types'
+      - '&#FFD24C• &fHealth, tiers & limits'
+      - '&#FFD24C• &fUtility blocks & movement'
+      - '&#FFD24C• &fCube cores & beacons'
+      - ''
+      - '&eClick to open turrets & utility'
+  shop-protection:
+    title: 'Protection Blocks'
+    material: CRYING_OBSIDIAN
+    name: '&#B57BFFProtection Blocks'
+    lore:
+      - '&fPlace protection blocks to add'
+      - '&fdurability-based area protection.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fDurability tiers'
+      - '&#FFD24C• &fCost scales with tier'
+      - '&#FFD24C• &f16x16x16 placement zone'
+      - ''
+      - '&eClick to open protection blocks'
+  shop-tools-combat:
+    title: 'Combat & Tools'
+    material: IRON_SWORD
+    name: '&#FF5555Combat & Tools'
+    lore:
+      - '&fBrowse and purchase combat gear,'
+      - '&fweapons, tools, and equipment.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fArmor & Weapons'
+      - '&#FFD24C• &fPickaxes & Utilities'
+      - '&#FFD24C• &fFood & Projectiles'
+      - ''
+      - '&eClick to open Combat & Tools'
+  my-gens:
+    title: 'My Generators'
+    material: FURNACE
+    name: '&#FFB86BMy Generators'
+    lore:
+      - '&fSee every generator you placed'
+      - '&fand where it is.'
+      - ''
+      - '&eClick to open'
+  repair:
+    title: 'Repair Generators'
+    material: ANVIL
+    name: '&#55FFFFRepair Generators'
+    lore:
+      - '&fRestore the durability of the'
+      - '&fgenerators in your inventory.'
+      - ''
+      - '&eClick to open'
+  shop-potions:
+    title: 'Potions'
+    material: POTION
+    name: '&#FF7EB6Potions'
+    lore:
+      - '&fStock up on potions to gain an edge'
+      - '&fin combat and survival.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fCombat Potions'
+      - '&#FFD24C• &fUtility Potions'
+      - '&#FFD24C• &fSplash Potions'
+      - ''
+      - '&eClick to open potions'
+  enchant:
+    title: 'Select an item...'
+    material: ENCHANTED_BOOK
+    name: '&#B57BFFEnchantments'
+    lore:
+      - '&fPurchase enchantments to power up'
+      - '&fyour gear and weapons.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fWeapon Enchants'
+      - '&#FFD24C• &fArmor Enchants'
+      - '&#FFD24C• &fTool Enchants'
+      - ''
+      - '&eClick to open enchantments'
+  kits:
+    title: 'Kit Menu'
+    material: DIAMOND_SWORD
+    name: '&#55FFFFKits'
+    lore:
+      - '&fEquip pre-built PvP kits containing'
+      - '&farmor, weapons, potions, and tools.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fDonator Kits'
+      - '&#FFD24C• &fStandard Kits'
+      - '&#FFD24C• &fClasses'
+      - ''
+      - '&eClick to open kits'
+  gen-storage:
+    title: 'Generator Storage'
+    material: BARREL
+    name: '&#C8A27AGenerator Storage'
+    lore:
+      - '&fGenerators returned to you by the'
+      - '&fweekly map reset wait here.'
+      - ''
+      - '&eClick to open'
+  cmd-chatcolor:
+    material: ORANGE_DYE
+    name: '&#FF9F43Chat Colors'
+    lore:
+      - '&fExpress the color within you with'
+      - '&fa new chat color!'
+      - ''
+      - '&eClick to open chat colors'
+  cmd-namecolor:
+    material: LIGHT_BLUE_DYE
+    name: '&#55FFFFNickname Colors'
+    lore:
+      - '&fSet your nickname color to better'
+      - '&fmatch your style or rank theme.'
+      - ''
+      - '&#FF6EC7Features:'
+      - '&#FFD24C• &fBasic Colors'
+      - '&#FFD24C• &fGradient Colors'
+      - ''
+      - '&eClick to open nickname colors'
+  xushop-ranks:
+    title: 'Goldshop - Ranks'
+    material: GOLD_INGOT
+    name: '&#FFD24CRanks'
+    lore:
+      - '&fSpend Xu to purchase ranks with'
+      - '&fexclusive perks and cosmetics.'
+      - ''
+      - '&eClick to open'
+  xushop-classes:
+    title: 'Goldshop - Classes'
+    material: BLAZE_ROD
+    name: '&#FFD24CClasses'
+    lore:
+      - '&fUnlock classes with special'
+      - '&fstarting gear.'
+      - ''
+      - '&eClick to open'
+  xushop-items:
+    title: 'Goldshop - Items'
+    material: CHEST
+    name: '&#FFD24CItems'
+    lore:
+      - '&fCrate keys, passes and more.'
+      - ''
+      - '&eClick to open'
+
+# Ô thông tin ở chân tab (footer 0-3, mặc định 0)
+tab-info:
+  shop-generators:
+    material: BOOK
+    name: '&#FFB86BGenerator Information'
+    lore:
+      - '&fThese generators are essential for'
+      - '&fgrowing income. Place them on your'
+      - '&fcubes and they produce drops.'
+      - ''
+      - '&fDurability is how many times you can'
+      - '&fbreak and place a generator. Each one'
+      - '&fhas 3 uses to prevent abuse during'
+      - '&fraids or movement.'
+      - ''
+      - '&7Hold drops and right click to sell.'
+  shop-protection:
+    material: BOOK
+    name: '&#B57BFFProtection Information'
+    lore:
+      - '&fEnemies must break protection blocks'
+      - '&fmany times. Gates and doors only open'
+      - '&ffor you and your team.'
+  shop-potions:
+    material: BOOK
+    name: '&#FF7EB6Potion Information'
+    lore:
+      - '&fSplash potions affect everyone in'
+      - '&ftheir splash radius, enemies or'
+      - '&fteammates.'
+      - ''
+      - '&fAll potions have a cooldown of'
+      - '&f2 minutes before using again.'
 
 # Tab gọi lệnh của plugin khác: bấm vào là đóng menu và chạy lệnh (as-console: true = chạy bằng console,
 # %player% = tên người chơi). Lệnh không có trên server thì báo lỗi của server.
 command-tabs:
   chatcolor:
-    name: '&#E056FDMàu chat'
-    material: PINK_DYE
+    name: '&#FF9F43Chat Colors'
+    material: ORANGE_DYE
     command: 'chatcolor'
     lore:
-      - '&#BFC7D5Đổi màu chữ khi chat'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&eClick to open'
   namecolor:
-    name: '&#7FDBFFMàu tên'
-    material: NAME_TAG
+    name: '&#55FFFFNickname Colors'
+    material: LIGHT_BLUE_DYE
     command: 'namecolor'
     lore:
-      - '&#BFC7D5Đổi màu tên hiển thị'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&eClick to open'
   auction:
-    name: '&#FFD166Đấu giá'
+    name: '&#FFD24CAuction House'
     material: GOLD_INGOT
     command: 'ah'
     lore:
-      - '&#BFC7D5Mua bán đồ với người chơi khác'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-  vault:
-    name: '&#C3A6FFKho cá nhân'
-    material: ENDER_CHEST
-    command: 'pv 1'
-    lore:
-      - '&#BFC7D5Kho đồ riêng theo rank'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&eClick to open'
   crates:
-    name: '&#FF8A8ACrate'
+    name: '&#FF5555Crates'
     material: TRIPWIRE_HOOK
     command: 'warp crates'
     lore:
-      - '&#BFC7D5Tới khu mở crate'
-      - ''
-      - '&8[&#7CFC9AChuột trái để đi&8]'
+      - '&eClick to warp'
   spawn:
-    name: '&#7FDBFFVề spawn'
+    name: '&#55FFFFSpawn'
     material: COMPASS
     command: 'spawn'
     lore:
-      - '&#BFC7D5Dịch chuyển về spawn'
-      - ''
-      - '&8[&#7CFC9AChuột trái để đi&8]'
+      - '&eClick to warp'
