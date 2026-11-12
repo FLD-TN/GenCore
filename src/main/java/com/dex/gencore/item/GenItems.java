@@ -173,14 +173,30 @@ public final class GenItems {
     }
 
     public ItemStack turret(com.dex.gencore.config.Extras.Turret t) {
+        return turret(t, t.health());
+    }
+
+    /** A turret item that remembers its health (picked up after damage). */
+    public ItemStack turret(com.dex.gencore.config.Extras.Turret t, int health) {
+        int hp = Math.max(1, Math.min(health, t.health()));
         ItemStack head = com.dex.gencore.util.Heads.head(t.headTexture(), t.material());
         ItemStack item = build(head.getType(), 1, Kind.TURRET, t.id(),
                 Text.fill(cfg.str("turret.name", "%name%"), "name", t.name()),
-                lore("turret.lore", "health", Numbers.grouped(t.health()),
+                lore("turret.lore", "health", Numbers.grouped(hp), "max_health", Numbers.grouped(t.health()),
                         "delay", Numbers.format(t.delayTicks() / 20.0), "targets", t.targets(),
                         "range", Numbers.format(t.range()), "damage", Numbers.format(t.damage())));
         com.dex.gencore.util.Heads.copyTexture(head, item);
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(durabilityKey, PersistentDataType.INTEGER, hp);
+        item.setItemMeta(meta);
         return item;
+    }
+
+    /** Health stored on a turret item ({@code fallback} when missing). */
+    public int turretHealth(ItemStack item, int fallback) {
+        if (item == null || !item.hasItemMeta()) return fallback;
+        Integer v = item.getItemMeta().getPersistentDataContainer().get(durabilityKey, PersistentDataType.INTEGER);
+        return v == null ? fallback : v;
     }
 
     public ItemStack bomb(com.dex.gencore.config.Extras.Bomb b, int amount) {

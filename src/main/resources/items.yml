@@ -101,7 +101,7 @@ turret:
     - '&#BFC7D5Turret'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7• Máu: &c%health% ❤'
+    - '&7• Máu: &c%health%&7/&c%max_health% ❤'
     - '&7• Bắn mỗi: &f%delay% giây'
     - '&7• Mục tiêu: &f%targets%'
     - '&7• Tầm bắn: &f%range% block'

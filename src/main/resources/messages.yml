@@ -130,7 +130,12 @@ reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD1
 
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của clan mình'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống (hàng rào + đầu)'
-turret-pickup-hint: '&#BFC7D5Shift + chuột trái để nhấc turret'
+turret-pickup-hint: '&#BFC7D5Chuột phải để nâng cấp hoặc nhấc turret'
+# %clan%
+turret-of: '&#BFC7D5Turret của %clan%'
+# %name%
+turret-upgraded: '&#7CFC9A✔ Đã nâng lên %name%'
+turret-picked-up: '&#7CFC9A✔ Đã nhấc %name%&#7CFC9A, đặt lại ở chỗ mới'
 # %max%
 turret-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bturret'
 # %name%

@@ -1,13 +1,13 @@
 # GenCore - turrets.yml: turret, thứ tự từ yếu đến mạnh. Đặt trong cube của clan (tối đa turrets.per-cube mỗi cube).
 # Turret không phải block: là 1 hàng rào (fence) + 1 đầu người chơi phía trên, người chơi đi xuyên qua được.
-# Đặt: chuột phải vào mặt trên 1 block (cần 2 ô trống). Clan nhấc lên: Shift + chuột trái (còn đầy máu mới lấy lại).
+# Đặt: chuột phải vào mặt trên 1 block (cần 2 ô trống). Clan chuột phải vào turret: Nâng cấp / Nhấc lên (giữ máu).
 # Tự bắn MŨI TÊN vào người không cùng clan / đồng minh trong tầm (phải nhìn thấy), Flamethrower phun lửa.
 # Chỉ bắn khi đang PvP và không End of the Week.
 # head-texture: chuỗi base64 "Value" của đầu (minecraft-heads.com > Other > Value). Trống = hiện material thay đầu.
 # head-scale: cỡ đầu (1 = cỡ đầu người chơi), fence: loại hàng rào, arrow-speed: tốc độ mũi tên
 # health = máu (người ngoài đánh 1 lần trừ turrets.hit-damage, RPG trừ theo bombs.yml)
 # shoot-delay = giây giữa 2 lần bắn, targets = số người bắn cùng lúc, range = tầm (block), damage = sát thương mỗi phát
-# Giá gốc theo Pika. Pika công bố: Wooden 100 máu / 2.5s / 1 mục tiêu, Netherite 5.000 máu / 0.2s / 8 mục tiêu.
+# Giá gốc theo Pika. Pika: Wooden 100 máu / 2s / 1 mục tiêu, Stone 500 máu / 2s / 1, Netherite 5.000 / 0.2s / 8.
 turrets:
   wooden:
     name: '&#C8A27AWooden Turret'
@@ -17,8 +17,10 @@ turrets:
     head-scale: 1.0
     arrow-speed: 2.5
     price: 100000
+    # Nâng lên bậc sau (Pika: Wooden > Stone 10M); không ghi = giá của bậc sau
+    upgrade-cost: 10000000
     health: 100
-    shoot-delay: 2.5
+    shoot-delay: 2
     targets: 1
     range: 10
     damage: 2
@@ -30,7 +32,7 @@ turrets:
     head-scale: 1.0
     arrow-speed: 2.5
     price: 1000000
-    health: 250
+    health: 500
     shoot-delay: 2
     targets: 1
     range: 12

@@ -16,7 +16,7 @@ public final class Turrets {
 
     public static final class Turret {
         private final BlockPos pos;
-        private final String type;
+        private String type;
         private int health;
         private final UUID clan;
         private final UUID owner;
@@ -128,6 +128,13 @@ public final class Turrets {
         Turret t = byPos.remove(pos);
         if (t != null && db != null) db.deleteTurret(pos);
         return t;
+    }
+
+    /** Upgrade: another type and health, saved. */
+    public void change(Turret t, String type, int health) {
+        t.type = type;
+        t.health = health;
+        if (db != null) db.saveTurret(new Database.TurretRow(t.pos, t.type, t.health, t.clan, t.owner));
     }
 
     /** Damage; returns the health left (0 = destroyed and removed). */

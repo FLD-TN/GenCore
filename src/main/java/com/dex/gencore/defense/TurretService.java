@@ -131,6 +131,14 @@ public final class TurretService {
         return t;
     }
 
+    /** Upgrade to another tier: new model and health display. */
+    public void upgrade(Turrets.Turret t, Extras.Turret next, int health) {
+        removeModel(t);
+        plugin.turrets().change(t, next.id(), health);
+        showModel(t);
+        showHologram(t);
+    }
+
     /** Removes the whole turret (model, health display, data). */
     public void destroy(Turrets.Turret t) {
         removeModel(t);
@@ -269,7 +277,7 @@ public final class TurretService {
     private void showHologram(Turrets.Turret t) {
         Extras.Turret type = plugin.items().extras().turret(t.type());
         if (type == null) return;
-        String text = Text.fill(plugin.gui().str("turret-hologram", "%name% &c%health%&7/&c%max% ❤"),
+        String text = Text.fill(plugin.gui().str("turret-hologram", "%name%\n&c%health% ❤"),
                 "name", type.name(), "health", Numbers.grouped(t.health()), "max", Numbers.grouped(type.health()));
         Entity e = t.hologram() == null ? null : Bukkit.getEntity(t.hologram());
         if (e instanceof TextDisplay td && td.isValid()) {
@@ -278,7 +286,7 @@ public final class TurretService {
         }
         Location at = t.pos().center();
         if (at == null) return;
-        at.add(0, 1.6, 0);
+        at.add(0, 1.85, 0);
         TextDisplay td = at.getWorld().spawn(at, TextDisplay.class, d -> {
             d.setPersistent(false);
             d.setBillboard(Display.Billboard.CENTER);

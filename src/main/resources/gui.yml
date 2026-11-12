@@ -362,7 +362,7 @@ cube-menu:
     lore: []
 
 # ---------------------------------------------------------------- 0.2.0
-turret-hologram: '%name% &c%health%&7/&c%max% ❤'
+turret-hologram: "%name%\n&c%health% ❤"
 
 gen-storage:
   empty:
@@ -524,3 +524,52 @@ kits:
     material: ARROW
     name: '&#FFD166Quay lại'
     lore: []
+
+turret-menu:
+  title: 'Quản lý turret'
+  # %from% %to% %cost% %health% %next_health% %delay% %next_delay% %targets% %next_targets% %range% %next_range%
+  upgrade:
+    material: SLIME_BALL
+    name: '&#7CFC9ANâng cấp turret'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Nâng: %from% &7> %to%'
+      - '&7• Giá: &a%cost%'
+      - ''
+      - '&#FFD166Chỉ số:'
+      - '&7• Máu: &c%health% &7> &c%next_health%'
+      - '&7• Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
+      - '&7• Mục tiêu: &f%targets% &7> &f%next_targets%'
+      - '&7• Tầm: &f%range% &7> &f%next_range%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nâng&8]'
+  upgrade-poor:
+    material: SLIME_BALL
+    name: '&#7CFC9ANâng cấp turret'
+    lore:
+      - '&#FFD166Thông tin:'
+      - '&7• Nâng: %from% &7> %to%'
+      - '&7• Giá: &a%cost%'
+      - ''
+      - '&#FFD166Chỉ số:'
+      - '&7• Máu: &c%health% &7> &c%next_health%'
+      - '&7• Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
+      - '&7• Mục tiêu: &f%targets% &7> &f%next_targets%'
+      - '&7• Tầm: &f%range% &7> &f%next_range%'
+      - ''
+      - '&#FF6B6B✘ Không đủ tiền'
+  max:
+    material: NETHER_STAR
+    name: '&#7CFC9ABậc cao nhất'
+    lore:
+      - '&7• %name%'
+  # %health% %max%
+  pickup:
+    material: PINK_DYE
+    name: '&#FF8A8ANhấc lên'
+    lore:
+      - '&#BFC7D5Nhấc turret để đặt chỗ khác'
+      - ''
+      - '&7• Máu: &c%health%&7/&c%max%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nhấc&8]'

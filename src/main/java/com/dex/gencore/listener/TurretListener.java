@@ -72,7 +72,8 @@ public final class TurretListener implements Listener {
         }
         hand.setAmount(hand.getAmount() - 1);
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
-        Turrets.Turret t = plugin.turrets().add(pos, type.id(), type.health(), clan, p.getUniqueId());
+        Turrets.Turret t = plugin.turrets().add(pos, type.id(), plugin.items().turretHealth(hand, type.health()),
+                clan, p.getUniqueId());
         plugin.turretService().showModel(t);
         plugin.messages().send(p, "turret-placed", "name", type.name());
         plugin.sounds().success(p);
@@ -88,18 +89,7 @@ public final class TurretListener implements Listener {
         Extras.Turret type = plugin.items().extras().turret(t.type());
         Rules.Relation rel = plugin.rules().relationTo(p.getUniqueId(), t.clan());
         if (rel == Rules.Relation.OWNER) {
-            // the clan lifts it with shift + left click
-            if (!p.isSneaking()) {
-                plugin.messages().actionbar(p, "turret-pickup-hint");
-                return;
-            }
-            plugin.turretService().destroy(t);
-            if (type != null && t.health() >= type.health()) {
-                p.getInventory().addItem(plugin.items().turret(type)).values()
-                        .forEach(left -> p.getWorld().dropItemNaturally(p.getLocation(), left));
-            } else {
-                plugin.messages().send(p, "turret-damaged-lost");
-            }
+            plugin.messages().actionbar(p, "turret-pickup-hint");
             return;
         }
         if (rel == Rules.Relation.ALLY) {
@@ -111,10 +101,19 @@ public final class TurretListener implements Listener {
         plugin.turretService().damage(t, plugin.more().turretHitDamage(), p);
     }
 
-    /** Right clicks on the hit box do nothing. */
+    /** Right click: the clan manages it (upgrade / pick up). */
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEntityEvent event) {
-        if (plugin.turretService().byHitbox(event.getRightClicked()) != null) event.setCancelled(true);
+        Turrets.Turret t = plugin.turretService().byHitbox(event.getRightClicked());
+        if (t == null) return;
+        event.setCancelled(true);
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        Player p = event.getPlayer();
+        if (plugin.rules().relationTo(p.getUniqueId(), t.clan()) == Rules.Relation.OWNER) {
+            new com.dex.gencore.gui.TurretMenu(plugin, p, t).open();
+        } else {
+            plugin.messages().actionbar(p, "turret-of", "clan", plugin.clans().name(t.clan()));
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
