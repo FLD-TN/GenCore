@@ -16,7 +16,8 @@ groups:
   progression:
     name: 'Progression Menu'
     tabs: []
-    order: [level, killstreak, flips, daily-kill, bounty, profile]
+    # Pika: 0 Levels, 9 Killstreak, 18 Daily Kill Challenge, 27 Flips, 36 Bounties, 45 Profile
+    order: [level, killstreak, daily-kill, flips, bounty, profile]
   team:
     name: 'Team Menu'
     tabs: []

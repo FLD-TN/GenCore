@@ -45,7 +45,42 @@ public final class Stats {
     public double add(UUID p, String k, double amount) {
         double v = get(p, k) + amount;
         set(p, k, v);
+        period(p, k, amount, false);
         return v;
+    }
+
+    /**
+     * Daily / weekly / monthly copies of every stat ({@code <key>@day}, {@code @week}, {@code @month}) with the period
+     * they belong to ({@code ...#id}); a new period starts again from 0. Read with {@link #period(UUID, String, String)}.
+     */
+    public static final String[] PERIODS = {"day", "week", "month"};
+
+    public static long periodId(String period) {
+        java.time.LocalDate d = java.time.LocalDate.now();
+        return switch (period) {
+            case "week" -> d.with(java.time.DayOfWeek.MONDAY).toEpochDay();
+            case "month" -> d.getYear() * 12L + d.getMonthValue();
+            default -> d.toEpochDay();
+        };
+    }
+
+    private void period(UUID p, String k, double amount, boolean max) {
+        if (k.indexOf('@') >= 0) return;
+        for (String per : PERIODS) {
+            String vk = k + "@" + per;
+            String ik = vk + "#id";
+            long id = periodId(per);
+            double cur = (long) get(p, ik) == id ? get(p, vk) : 0;
+            double nv = max ? Math.max(cur, amount) : cur + amount;
+            if ((long) get(p, ik) != id) set(p, ik, id);
+            if (nv != get(p, vk)) set(p, vk, nv);
+        }
+    }
+
+    /** A stat in the current day / week / month ({@code null} or "lifetime" = lifetime). */
+    public double period(UUID p, String k, String period) {
+        if (period == null || period.equals("lifetime")) return get(p, k);
+        return (long) get(p, k + "@" + period + "#id") == periodId(period) ? get(p, k + "@" + period) : 0;
     }
 
     public void set(UUID p, String k, double v) {
@@ -56,6 +91,7 @@ public final class Stats {
     /** Keeps the highest value (highest kill streak...). */
     public void max(UUID p, String k, double v) {
         if (v > get(p, k)) set(p, k, v);
+        period(p, k, v, true);
     }
 
     /** Highest values of a stat. */

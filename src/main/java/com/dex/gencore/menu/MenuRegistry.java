@@ -41,6 +41,12 @@ public final class MenuRegistry {
     /** Tabs that must stay reachable by command even when no group of menu.yml lists them. */
     private static final List<String> COMMAND_TABS = List.of("my-gens", "gen-storage");
 
+    /** Pika Progression: Levels, Killstreak, Daily Kill Challenge, Flips, Bounties, Profile. */
+    private static final List<String> OLD_PROGRESSION = List.of("level", "killstreak", "flips", "daily-kill", "bounty",
+            "profile");
+    private static final List<String> PROGRESSION = List.of("level", "killstreak", "daily-kill", "flips", "bounty",
+            "profile");
+
     private final GenCorePlugin plugin;
     /** tab id -> factory (tabs are rebuilt on reload). */
     private final Map<String, Function<GenCorePlugin, MenuTab>> builtins = new LinkedHashMap<>();
@@ -95,6 +101,7 @@ public final class MenuRegistry {
             List<MenuTab> tabs = new ArrayList<>();
             List<String> order = g.list("order");
             if (gid.equals("team") && order.equals(OLD_TEAM_ORDER)) order = TEAM_ORDER;
+            if (gid.equals("progression") && order.equals(OLD_PROGRESSION)) order = PROGRESSION;
             List<String> tabIds = g.list("tabs");
             if (gid.equals("loadout") && (tabIds.equals(OLD_LOADOUT) || tabIds.equals(LOADOUT_030))) tabIds = LOADOUT;
             for (String tid : tabIds) {

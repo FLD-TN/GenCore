@@ -125,6 +125,12 @@ public final class CombatItems implements Listener {
 
     // ------------------------------------------------------------------ tactical items
 
+    /** Profile > Usable Items: consumable items used. */
+    private void tacticalUsed(Player p, Extras.Tactical t) {
+        plugin.stats().add(p.getUniqueId(), "tactical-used", 1);
+        plugin.stats().add(p.getUniqueId(), "tactical-used." + t.id(), 1);
+    }
+
     public void useTactical(Player p, Extras.Tactical t) {
         if (plugin.rules().inSpawn(BlockPos.of(p.getLocation()))) {
             plugin.messages().send(p, "spawn-protected");
@@ -136,6 +142,7 @@ public final class CombatItems implements Listener {
         }
         if (onCooldown(p, "tactical:" + t.id(), t.cooldownSeconds())) return;
         consume(p);
+        tacticalUsed(p, t);
         switch (t.kind()) {
             case ESCAPE_TOWER -> escapeTower(p, t);
             case DEFENCE_WALL -> wall(p, t);
@@ -253,6 +260,7 @@ public final class CombatItems implements Listener {
         if (mark != null && (long) mark[1] > now) {
             recall.remove(p.getUniqueId());
             consume(p);
+            tacticalUsed(p, t);
             Location back = (Location) mark[0];
             p.teleport(back);
             p.getWorld().playSound(back, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);

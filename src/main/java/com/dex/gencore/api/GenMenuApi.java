@@ -95,6 +95,24 @@ public final class GenMenuApi {
         return plugin().stats().get(player, key);
     }
 
+    /** A stat in the current {@code day} / {@code week} / {@code month} ("lifetime" = {@link #stat}). */
+    public static double stat(java.util.UUID player, String key, String period) {
+        return plugin().stats().period(player, key, period);
+    }
+
+    /** Members of a clan (GenClans), empty without one. */
+    public static java.util.Collection<java.util.UUID> clanMembers(java.util.UUID clan) {
+        return clan == null ? java.util.List.of() : plugin().clans().members(clan);
+    }
+
+    public static java.util.UUID clanOf(java.util.UUID player) {
+        return plugin().clans().clanOf(player);
+    }
+
+    public static String clanName(java.util.UUID clan) {
+        return clan == null ? "" : plugin().clans().name(clan);
+    }
+
     /** Highest values of a stat: player -> value, best first. */
     public static java.util.LinkedHashMap<java.util.UUID, Double> topStat(String key, int limit) {
         java.util.LinkedHashMap<java.util.UUID, Double> out = new java.util.LinkedHashMap<>();

@@ -93,9 +93,12 @@ public final class BombService {
         return true;
     }
 
-    private void consume(Player p) {
+    private void consume(Player p, Extras.Bomb b) {
         ItemStack hand = p.getInventory().getItemInMainHand();
         hand.setAmount(hand.getAmount() - 1);
+        // Profile > Usable Items
+        plugin.stats().add(p.getUniqueId(), "bombs-thrown", 1);
+        plugin.stats().add(p.getUniqueId(), "bombs-thrown." + b.kind().name().toLowerCase(java.util.Locale.ROOT), 1);
     }
 
     private boolean friendly(UUID bomber, UUID clan) {
@@ -182,7 +185,7 @@ public final class BombService {
 
     /** TNT / NUKE: a lit charge where the block would go. */
     public void prime(Player p, Extras.Bomb b, Block at) {
-        consume(p);
+        consume(p, b);
         Location c = at.getLocation().add(0.5, 0, 0.5);
         TNTPrimed tnt = at.getWorld().spawn(c, TNTPrimed.class, t -> {
             t.setFuseTicks(Math.max(1, b.fuseTicks()));
@@ -211,7 +214,7 @@ public final class BombService {
 
     /** C4: stuck on a block, it blows that block and its neighbours after the fuse. */
     public void c4(Player p, Extras.Bomb b, Block target) {
-        consume(p);
+        consume(p, b);
         UUID id = p.getUniqueId();
         String name = p.getName();
         Location c = target.getLocation().add(0.5, 0.5, 0.5);
@@ -229,7 +232,7 @@ public final class BombService {
 
     /** RPG: a rocket that hurts the turret it hits. */
     public void rpg(Player p, Extras.Bomb b) {
-        consume(p);
+        consume(p, b);
         Snowball s = p.launchProjectile(Snowball.class);
         s.setItem(new ItemStack(b.material()));
         s.setVelocity(s.getVelocity().multiply(2));
@@ -238,7 +241,7 @@ public final class BombService {
     }
 
     public void grenade(Player p, Extras.Bomb b) {
-        consume(p);
+        consume(p, b);
         Snowball s = p.launchProjectile(Snowball.class);
         s.setItem(new ItemStack(b.material()));
         s.getPersistentDataContainer().set(bombKey, PersistentDataType.STRING, b.id());
@@ -293,7 +296,7 @@ public final class BombService {
             return;
         }
         if (friendly(p.getUniqueId(), pb.clan()) || !plugin.raidGate().allow(p, pb.clan())) return;
-        consume(p);
+        consume(p, b);
         plugin.protections().remove(pb.pos());
         target.setType(Material.AIR);
         target.getWorld().spawnParticle(Particle.BLOCK, target.getLocation().add(0.5, 0.5, 0.5), 30, 0.3, 0.3, 0.3,
@@ -310,7 +313,7 @@ public final class BombService {
             return;
         }
         if (!plugin.raidGate().allow(p, owner)) return;
-        consume(p);
+        consume(p, b);
         plugin.messages().send(p, "mortar-fired", "seconds", b.fuseTicks() / 20);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             for (Turrets.Turret t : plugin.turrets().in(cube)) plugin.turretService().damage(t, Integer.MAX_VALUE, p);
@@ -327,7 +330,7 @@ public final class BombService {
             return;
         }
         if (!plugin.raidGate().allow(p, owner)) return;
-        consume(p);
+        consume(p, b);
         UUID id = p.getUniqueId();
         String name = p.getName();
         World w = target.getWorld();
@@ -355,7 +358,7 @@ public final class BombService {
 
     /** Drill: bores down from the targeted block, hitting each block until it gives way. */
     public void drill(Player p, Extras.Bomb b, Block target) {
-        consume(p);
+        consume(p, b);
         UUID id = p.getUniqueId();
         String name = p.getName();
         int[] steps = {b.steps() * 4};
