@@ -183,9 +183,9 @@ final class ShopTab implements MenuTab {
         String header = gui().str("shop.info-header", "");
         if (!header.isBlank()) lore.add(header);
         String priceLine = discounted
-                ? Text.fill(gui().str("shop.price-discount", "&7• Cost: &c&m%base%&r &a%price%"),
+                ? Text.fill(gui().str("shop.price-discount", "&7● Cost: &c&m%base%&r &a%price%"),
                 "base", Numbers.money(o.basePrice()), "price", Numbers.money(price), "color", color)
-                : Text.fill(gui().str("shop.price", "&7• Cost: &a%price%"), "price", Numbers.money(price), "color", color);
+                : Text.fill(gui().str("shop.price", "&7● Cost: &a%price%"), "price", Numbers.money(price), "color", color);
         // a "{cost}" line in the entry lore places the price there (lines after it come after the price)
         boolean placed = false;
         for (String line : o.info()) {
@@ -196,10 +196,10 @@ final class ShopTab implements MenuTab {
                 lore.add(Text.fill(line, "color", color));
             }
         }
-        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7• Amount: &fx%amount%"),
+        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7● Amount: &fx%amount%"),
                 "amount", o.amount(), "color", color));
         if (!placed) lore.add(priceLine);
-        if (o.unlockWeek() > 1) lore.add(Text.fill(gui().str("shop.week-line", "&7• Required Week: &dWeek %week%"),
+        if (o.unlockWeek() > 1) lore.add(Text.fill(gui().str("shop.week-line", "&7● Required Week: &dWeek %week%"),
                 "week", o.unlockWeek(), "color", color));
         lore.add("");
         if (locked) {

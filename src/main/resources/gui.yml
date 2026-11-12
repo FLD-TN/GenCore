@@ -21,8 +21,8 @@ menu:
     lore-top:
       - ''
       - '&#FFD24CSwitch Between:'
-    line: '&#FFD24C• &7%name%'
-    line-selected: '&#FFD24C• &a%name% &a← Selected'
+    line: '&#FFD24C● &7%name%'
+    line-selected: '&#FFD24C● &a%name% &a← Selected'
     lore-bottom:
       - ''
       - '&#FFD24C» &eLeft Click to open next menu'
@@ -46,7 +46,7 @@ tabs:
       - '&#BFC7D5Máy được trả về khi reset map'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• Trong kho: &f%count%'
+      - '&7● Trong kho: &f%count%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   enchant:
@@ -58,7 +58,7 @@ tabs:
       - '&#BFC7D5Phù phép đồ trong túi'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• Level tối đa của bạn: &f%max%'
+      - '&7● Level tối đa của bạn: &f%max%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   my-gens:
@@ -70,7 +70,7 @@ tabs:
       - '&#BFC7D5Máy bạn đã đặt và nơi đặt'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• Đã đặt: &f%count%&7/&f%limit%'
+      - '&7● Đã đặt: &f%count%&7/&f%limit%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   repair:
@@ -82,7 +82,7 @@ tabs:
       - '&#BFC7D5Sửa máy trong túi đồ'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• +1 độ bền: &f%percent%% &7giá gốc'
+      - '&7● +1 độ bền: &f%percent%% &7giá gốc'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   clan:
@@ -94,7 +94,7 @@ tabs:
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
 
-# Lore món trong shop (kiểu Pika): tên, nhãn xám, dòng thông tin, "• Cost: giá cũ gạch  giá mới", "▸ Click to purchase".
+# Lore món trong shop (kiểu Pika): tên, nhãn xám, dòng thông tin, "● Cost: giá cũ gạch  giá mới", "▸ Click to purchase".
 # Màu theo tier (Pika): tên món trong shop, chấm đầu dòng lore, tên đồ sau khi enchant. default = đồ không có tier.
 tier-colors:
   wood: '&#D2804B'
@@ -131,42 +131,42 @@ shop:
   label-turret: 'Turret'
   # trống = không có dòng tiêu đề
   info-header: ''
-  amount-line: '%color%• &fAmount: &ax%amount%'
-  price: '%color%• &fCost: &a%price%'
-  price-discount: '%color%• &fCost: &c&m%base%&r &a%price%'
-  week-line: '%color%• &fRequired Week: &dWeek %week%'
+  amount-line: '%color%● &fAmount: &ax%amount%'
+  price: '%color%● &fCost: &a%price%'
+  price-discount: '%color%● &fCost: &c&m%base%&r &a%price%'
+  week-line: '%color%● &fRequired Week: &dWeek %week%'
   locked: '&cRequires Map Week #%week%'
   click-buy: '&#FFD24C▸ &eClick to purchase'
   click-buy-stack: '&#FFD24C▸ &eShift Click to purchase %stack%'
   # %income% %durability% %drop_value%
   generator-info:
-    - '%color%• &fGenerates: &a%income% / sec'
-    - '%color%• &fDurability: &e%durability%/%durability%'
+    - '%color%● &fGenerates: &a%income% / sec'
+    - '%color%● &fDurability: &e%durability%/%durability%'
   # %durability% %max%  ({cost} = chỗ đặt dòng giá)
   pickaxe-info:
     - '{cost}'
-    - '%color%• &fDurability: &c%durability%'
+    - '%color%● &fDurability: &c%durability%'
     - ''
     - '&7Can break generators'
     - '&7up-to %max% tier.'
   pickaxe-info-all:
     - '{cost}'
-    - '%color%• &fDurability: &c%durability%'
+    - '%color%● &fDurability: &c%durability%'
     - ''
     - '&7Can break all generators.'
   # %health% %delay% %targets% %range% %damage%
   turret-info:
-    - '%color%• &fHealth: &c%health% ❤'
-    - '%color%• &fFire Rate: &e%delay%s'
-    - '%color%• &fTargets: &e%targets%'
-    - '%color%• &fRange: &e%range% blocks'
+    - '%color%● &fHealth: &c%health% ❤'
+    - '%color%● &fFire Rate: &e%delay%s'
+    - '%color%● &fTargets: &e%targets%'
+    - '%color%● &fRange: &e%range% blocks'
   # %hits%
   protection-info:
-    - '%color%• &fDurability: &e%hits%'
+    - '%color%● &fDurability: &e%hits%'
   # %multiplier%
   core-info:
-    - '%color%• &fClaims one 16x16x16 cube'
-    - '%color%• &fEvery extra core costs more to place'
+    - '%color%● &fClaims one 16x16x16 cube'
+    - '%color%● &fEvery extra core costs more to place'
   beacon-personal-info:
     - '&fSet your respawn point to this'
     - '&flocation. You respawn at the beacon'
@@ -206,9 +206,9 @@ my-gens:
   # %income% %durability% %max_durability% %x% %y% %z%
   lore:
     - '&#FFD166Thông tin:'
-    - '&7• Thu nhập: &a%income%/giây'
-    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
-    - '&7• Vị trí: &f%x% %y% %z%'
+    - '&7● Thu nhập: &a%income%/giây'
+    - '&7● Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7● Vị trí: &f%x% %y% %z%'
     - ''
   working: '&#7CFC9A✔ Đang chạy'
   stopped: '&#FF6B6B✘ Không chạy &7(cube mất lõi)'
@@ -217,8 +217,8 @@ my-gens:
     material: PAPER
     name: '&#FFD166Tổng cộng'
     lore:
-      - '&7• Máy: &f%count%&7/&f%limit%'
-      - '&7• Thu nhập: &a%income%/giây'
+      - '&7● Máy: &f%count%&7/&f%limit%'
+      - '&7● Thu nhập: &a%income%/giây'
 
 repair:
   empty:
@@ -230,8 +230,8 @@ repair:
   # %durability% %missing% %cost%
   item-lore:
     - '&#FFD166Thông tin:'
-    - '&7• Độ bền: &e%durability% &7(thiếu %missing%)'
-    - '&7• Giá sửa: &a%cost%'
+    - '&7● Độ bền: &e%durability% &7(thiếu %missing%)'
+    - '&7● Giá sửa: &a%cost%'
     - ''
     - '&8[&#7CFC9AChuột trái để sửa&8]'
   # %cost% %count%
@@ -240,8 +240,8 @@ repair:
     name: '&#7FDBFFSửa tất cả'
     lore:
       - '&#FFD166Thông tin:'
-      - '&7• Máy cần sửa: &f%count%'
-      - '&7• Tổng giá: &a%cost%'
+      - '&7● Máy cần sửa: &f%count%'
+      - '&7● Tổng giá: &a%cost%'
       - ''
       - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
 
@@ -260,10 +260,10 @@ clan:
     name: '%clan%'
     lore:
       - '&#FFD166Thông tin:'
-      - '&7• Minh Chủ: &f%leader%'
-      - '&7• Thành viên: &f%members%&7/&f%slots%'
-      - '&7• Đồng minh: &f%allies%'
-      - '&7• Cube: &f%cubes%'
+      - '&7● Minh Chủ: &f%leader%'
+      - '&7● Thành viên: &f%members%&7/&f%slots%'
+      - '&7● Đồng minh: &f%allies%'
+      - '&7● Cube: &f%cubes%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
   allies:
@@ -273,31 +273,31 @@ clan:
       - '&#BFC7D5Đồng minh không đánh nhau'
       - '&#BFC7D5và không phá đồ của nhau'
       - ''
-      - '&7• Đồng minh: &f%allies%'
+      - '&7● Đồng minh: &f%allies%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   slots:
     material: EXPERIENCE_BOTTLE
     name: '&#FFB86BNâng slot thành viên'
     lore:
-      - '&7• Slot hiện tại: &f%slots%'
+      - '&7● Slot hiện tại: &f%slots%'
       - ''
       - '&8[&#7CFC9AChuột trái để nâng&8]'
   chat:
     material: WRITABLE_BOOK
     name: '&#C3A6FFChat'
     lore:
-      - '&7• Chat clan: &f/cc <tin nhắn>'
-      - '&7• Chat liên minh: &f/ac <tin nhắn>'
+      - '&7● Chat clan: &f/cc <tin nhắn>'
+      - '&7● Chat liên minh: &f/ac <tin nhắn>'
 
 gen-menu:
   title: '%name%'
   # %income% %durability% %max_durability% %owner%
   info-lore:
     - '&#FFD166Thông tin:'
-    - '&7• Thu nhập: &a%income%/giây'
-    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
-    - '&7• Người đặt: &f%owner%'
+    - '&7● Thu nhập: &a%income%/giây'
+    - '&7● Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7● Người đặt: &f%owner%'
   max-tier:
     material: NETHER_STAR
     name: '&#7CFC9AMáy bậc cao nhất'
@@ -310,8 +310,8 @@ gen-menu:
       - '&#BFC7D5Lên %next%'
       - ''
       - '&#FFD166Thông tin:'
-      - '&7• Thu nhập mới: &a%income%/giây'
-      - '&7• Giá: &a%cost%'
+      - '&7● Thu nhập mới: &a%income%/giây'
+      - '&7● Giá: &a%cost%'
       - ''
       - '&8[&#7CFC9AChuột trái để nâng&8]'
   upgrade-locked:
@@ -329,8 +329,8 @@ gen-menu:
       - '&#BFC7D5Nâng tới bậc cao nhất mà'
       - '&#BFC7D5tiền và tuần hiện tại cho phép'
       - ''
-      - '&7• Lên: %next%'
-      - '&7• Giá: &a%cost%'
+      - '&7● Lên: %next%'
+      - '&7● Giá: &a%cost%'
       - ''
       - '&8[&#7CFC9AChuột trái để nâng&8]'
   # %cost% %durability% %max_durability%
@@ -338,15 +338,15 @@ gen-menu:
     material: ANVIL
     name: '&#7FDBFFSửa +1 độ bền'
     lore:
-      - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
-      - '&7• Giá: &a%cost%'
+      - '&7● Độ bền: &e%durability%&7/&e%max_durability%'
+      - '&7● Giá: &a%cost%'
       - ''
       - '&8[&#7CFC9AChuột trái để sửa&8]'
   repair-full:
     material: LIME_DYE
     name: '&#7CFC9AĐủ độ bền'
     lore:
-      - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
+      - '&7● Độ bền: &e%durability%&7/&e%max_durability%'
 
 cube-menu:
   title: 'Tổng quan cube'
@@ -358,14 +358,14 @@ cube-menu:
     lore:
       - '&#BFC7D5Chặn raid trong 1 khoảng thời gian'
       - ''
-      - '&7• Mua lại sau: &f%cooldown%'
+      - '&7● Mua lại sau: &f%cooldown%'
       - ''
       - '&8[&#7CFC9AChuột trái để mua&8]'
   shield-on:
     material: SHIELD
     name: '&#7CFC9AShield đang bật'
     lore:
-      - '&7• Còn: &f%time%'
+      - '&7● Còn: &f%time%'
       - ''
       - '&8[&#7CFC9AChuột trái để xem&8]'
   # %count% %max%
@@ -373,7 +373,7 @@ cube-menu:
     material: FURNACE
     name: '&#FFB86BMáy trong cube'
     lore:
-      - '&7• Máy: &f%count%&7/&f%max%'
+      - '&7● Máy: &f%count%&7/&f%max%'
       - ''
       - '&8[&#7CFC9AChuột trái để xem&8]'
   # %count% %hits% %max_hits%
@@ -381,8 +381,8 @@ cube-menu:
     material: CRYING_OBSIDIAN
     name: '&#C3A6FFBlock thủ'
     lore:
-      - '&7• Số block: &f%count%'
-      - '&7• Độ bền còn: &e%hits%&7/&e%max_hits%'
+      - '&7● Số block: &f%count%'
+      - '&7● Độ bền còn: &e%hits%&7/&e%max_hits%'
   # %count% %max%
   turrets:
     material: DISPENSER
@@ -390,7 +390,7 @@ cube-menu:
     lore:
       - '&#BFC7D5Tự bắn kẻ xâm nhập'
       - ''
-      - '&7• Turret: &f%count%&7/&f%max%'
+      - '&7● Turret: &f%count%&7/&f%max%'
   unclaim:
     material: BARRIER
     name: '&#FF8A8ABỏ chiếm cube'
@@ -398,16 +398,16 @@ cube-menu:
       - '&#BFC7D5Lõi trở về túi đồ'
       - ''
       - '&#FFD166Lưu ý:'
-      - '&7• Máy trong cube sẽ ngừng chạy'
+      - '&7● Máy trong cube sẽ ngừng chạy'
       - ''
       - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
   # %income% %durability% %max_durability% %owner% %x% %y% %z%
   gen-lore:
     - '&#FFD166Thông tin:'
-    - '&7• Thu nhập: &a%income%/giây'
-    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
-    - '&7• Người đặt: &f%owner%'
-    - '&7• Vị trí: &f%x% %y% %z%'
+    - '&7● Thu nhập: &a%income%/giây'
+    - '&7● Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7● Người đặt: &f%owner%'
+    - '&7● Vị trí: &f%x% %y% %z%'
   back:
     material: ARROW
     name: '&#FFD166Quay lại'
@@ -426,9 +426,9 @@ gen-storage:
   # %income% %durability% %max_durability% %count%
   lore:
     - '&#FFD166Thông tin:'
-    - '&7• Thu nhập: &a%income%/giây'
-    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
-    - '&7• Số lượng: &fx%count%'
+    - '&7● Thu nhập: &a%income%/giây'
+    - '&7● Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7● Số lượng: &fx%count%'
     - ''
     - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
 
@@ -440,7 +440,7 @@ enchant:
       - '&#BFC7D5Bấm vào 1 món trong túi đồ'
       - '&#BFC7D5ở bên dưới'
       - ''
-      - '&7• Level tối đa của bạn: &f%max%'
+      - '&7● Level tối đa của bạn: &f%max%'
   selected-lore:
     - '&#BFC7D5Đang phù phép món này'
     - '&8[&#7FDBFFBấm món khác trong túi để đổi&8]'
@@ -449,14 +449,14 @@ enchant:
     material: BOOK
     name: '&#C3A6FF%enchant%'
     lore:
-      - '&7• Hiện tại: &f%current%'
-      - '&7• Tối đa: &f%max%'
+      - '&7● Hiện tại: &f%current%'
+      - '&7● Tối đa: &f%max%'
   # %enchant% %level% %price%
   level-buy:
     material: ENCHANTED_BOOK
     name: '&#C3A6FF%enchant% %level%'
     lore:
-      - '&7• Giá: &a%price%'
+      - '&7● Giá: &a%price%'
       - ''
       - '&8[&#7CFC9AChuột trái để mua&8]'
   level-have:
@@ -494,8 +494,8 @@ shield-menu:
     material: SHIELD
     name: '&#7CFC9AShield đang bật'
     lore:
-      - '&7• Còn: &f%time%'
-      - '&7• Mua lại sau: &f%cooldown%'
+      - '&7● Còn: &f%time%'
+      - '&7● Mua lại sau: &f%cooldown%'
   status-off:
     material: SHIELD
     name: '&#FF8A8AShield đang tắt'
@@ -503,16 +503,16 @@ shield-menu:
       - '&#BFC7D5Chặn raid mọi cube của clan,'
       - '&#BFC7D5không chặn PvP'
       - ''
-      - '&7• Mua lại sau: &f%cooldown%'
+      - '&7● Mua lại sau: &f%cooldown%'
   # %hours% %price%
   option:
     material: SHIELD
     name: '&#7FDBFFShield %hours% giờ'
     lore:
-      - '&7• Giá: &a%price%'
+      - '&7● Giá: &a%price%'
       - ''
       - '&#FFD166Lưu ý:'
-      - '&7• Hết tác dụng vào End of the Week'
+      - '&7● Hết tác dụng vào End of the Week'
       - ''
       - '&8[&#7CFC9AChuột trái để mua&8]'
 
@@ -526,14 +526,14 @@ offline:
       - '&#BFC7D5Máy của bạn đứng yên khi'
       - '&#BFC7D5cả clan offline'
       - ''
-      - '&7• Thời gian: &f%time%'
-      - '&7• Máy của bạn: &a%rate%/giây'
+      - '&7● Thời gian: &f%time%'
+      - '&7● Máy của bạn: &a%rate%/giây'
   # %percent% %money% %time%
   free:
     material: LIME_DYE
     name: '&#7CFC9ANhận miễn phí %percent%%'
     lore:
-      - '&7• Nhận: &a%money%'
+      - '&7● Nhận: &a%money%'
       - ''
       - '&8[&#7CFC9AChuột trái để nhận&8]'
   # %cost% %money% %time%
@@ -541,8 +541,8 @@ offline:
     material: GOLD_INGOT
     name: '&#FFD166Nhận đủ 100%'
     lore:
-      - '&7• Nhận: &a%money%'
-      - '&7• Giá: &e%cost% Xu'
+      - '&7● Nhận: &a%money%'
+      - '&7● Giá: &e%cost% Xu'
       - ''
       - '&8[&#7CFC9AChuột trái để trả Xu&8]'
 
@@ -559,8 +559,8 @@ xushop:
     material: SUNFLOWER
     name: '&#FFD166Số dư: &e%xu% Xu'
     lore: []
-  price: '&7• Giá: &e%price% Xu'
-  price-discount: '&7• Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
+  price: '&7● Giá: &e%price% Xu'
+  price-discount: '&7● Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
   owned: '&#7CFC9A✔ Đã sở hữu'
   click-buy: '&8[&#7CFC9AChuột trái 2 lần để mua&8]'
 kits:
@@ -585,14 +585,14 @@ turret-menu:
     name: '&#7CFC9ANâng cấp turret'
     lore:
       - '&#FFD166Thông tin:'
-      - '&7• Nâng: %from% &7> %to%'
-      - '&7• Giá: &a%cost%'
+      - '&7● Nâng: %from% &7> %to%'
+      - '&7● Giá: &a%cost%'
       - ''
       - '&#FFD166Chỉ số:'
-      - '&7• Máu: &c%health% &7> &c%next_health%'
-      - '&7• Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
-      - '&7• Mục tiêu: &f%targets% &7> &f%next_targets%'
-      - '&7• Tầm: &f%range% &7> &f%next_range%'
+      - '&7● Máu: &c%health% &7> &c%next_health%'
+      - '&7● Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
+      - '&7● Mục tiêu: &f%targets% &7> &f%next_targets%'
+      - '&7● Tầm: &f%range% &7> &f%next_range%'
       - ''
       - '&8[&#7CFC9AChuột trái để nâng&8]'
   upgrade-poor:
@@ -600,21 +600,21 @@ turret-menu:
     name: '&#7CFC9ANâng cấp turret'
     lore:
       - '&#FFD166Thông tin:'
-      - '&7• Nâng: %from% &7> %to%'
-      - '&7• Giá: &a%cost%'
+      - '&7● Nâng: %from% &7> %to%'
+      - '&7● Giá: &a%cost%'
       - ''
       - '&#FFD166Chỉ số:'
-      - '&7• Máu: &c%health% &7> &c%next_health%'
-      - '&7• Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
-      - '&7• Mục tiêu: &f%targets% &7> &f%next_targets%'
-      - '&7• Tầm: &f%range% &7> &f%next_range%'
+      - '&7● Máu: &c%health% &7> &c%next_health%'
+      - '&7● Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
+      - '&7● Mục tiêu: &f%targets% &7> &f%next_targets%'
+      - '&7● Tầm: &f%range% &7> &f%next_range%'
       - ''
       - '&#FF6B6B✘ Không đủ tiền'
   max:
     material: NETHER_STAR
     name: '&#7CFC9ABậc cao nhất'
     lore:
-      - '&7• %name%'
+      - '&7● %name%'
   # %health% %max%
   pickup:
     material: PINK_DYE
@@ -622,7 +622,7 @@ turret-menu:
     lore:
       - '&#BFC7D5Nhấc turret để đặt chỗ khác'
       - ''
-      - '&7• Máu: &c%health%&7/&c%max%'
+      - '&7● Máu: &c%health%&7/&c%max%'
       - ''
       - '&8[&#7CFC9AChuột trái để nhấc&8]'
 
@@ -641,17 +641,17 @@ soul-shop:
       - '&#B57BFFYour Souls: &f%souls%'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C• &fExclusive Soul Items'
-      - '&#FFD24C• &fRare Rewards'
-      - '&#FFD24C• &fLimited Offers'
+      - '&#FFD24C● &fExclusive Soul Items'
+      - '&#FFD24C● &fRare Rewards'
+      - '&#FFD24C● &fLimited Offers'
       - ''
       - '&eClick to open the soul shop'
   # %price%
   item-lore:
     - ''
-    - '&#FFAA00• &fBuy Price: &#FF6E8A%price% Souls'
+    - '&#FFAA00● &fBuy Price: &#FF6E8A%price% Souls'
   # %left%
-  stock-line: '&#FFAA00• &fStock: &6%left% Left'
+  stock-line: '&#FFAA00● &fStock: &6%left% Left'
   click-buy: '&#FFD24C▸ &eClick to purchase'
   sold-out: '&cSold out for today!'
   # %count%
@@ -684,14 +684,14 @@ soul-shop:
       - '&fOutpost world.'
       - ''
       - '&#FF6E8AHow to get souls?'
-      - '&#FF6E8A• &fKill mini-mobs spawned around the'
+      - '&#FF6E8A● &fKill mini-mobs spawned around the'
       - '&f  Outpost world'
-      - '&#FF6E8A• &fEvery mini-mob kill gives &#FF6E8A+1 Soul'
-      - '&#FF6E8A• &fBoss kills give &#FF6E8A+25 Souls'
+      - '&#FF6E8A● &fEvery mini-mob kill gives &#FF6E8A+1 Soul'
+      - '&#FF6E8A● &fBoss kills give &#FF6E8A+25 Souls'
       - ''
       - '&#FF6E8AShop Info:'
-      - '&#FF6E8A• &f%size% rotating items'
-      - '&#FF6E8A• &fThe shop rotates every &#FF6E8A24 hours'
+      - '&#FF6E8A● &f%size% rotating items'
+      - '&#FF6E8A● &fThe shop rotates every &#FF6E8A24 hours'
       - ''
       - '&fRefreshes in: &#FF6E8A%refresh%'
       - '&fYour Souls: &#FF6E8A%souls%'
@@ -710,8 +710,8 @@ playtime:
       - '&#FFD24CReady to claim: &a%ready%'
       - ''
       - '&#FF6EC7Features:'
-      - '&#FFD24C• &fHourly Milestone Prizes'
-      - '&#FFD24C• &fSeason Time Bonuses'
+      - '&#FFD24C● &fHourly Milestone Prizes'
+      - '&#FFD24C● &fSeason Time Bonuses'
       - ''
       - '&eClick to open playtime rewards'
   name: '&#FFD24C%name%'
@@ -721,8 +721,8 @@ playtime:
     - '&fjust playing!'
     - ''
     - '&#FF6EC7Requirements:'
-    - '&#FFD24C• &fPlaytime Required: &e%need%'
-    - '&#FFD24C• &fYou Have: &e%have%'
+    - '&#FFD24C● &fPlaytime Required: &e%need%'
+    - '&#FFD24C● &fYou Have: &e%have%'
     - ''
     - '&#FF6EC7Rewards:'
   locked-material: RED_STAINED_GLASS_PANE
@@ -759,7 +759,7 @@ mail:
     - '&7Sent: &f%time%'
     - ''
     - '&#FF6EC7Items:'
-  item-line: '&#FFD24C• &fx%amount% %item%'
+  item-line: '&#FFD24C● &fx%amount% %item%'
   more: '&7... and %more% more'
   entry-click:
     - ''

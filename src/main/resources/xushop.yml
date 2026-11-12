@@ -17,8 +17,8 @@ categories:
         discount: 40
         owned-permission: 'group.thug'
         lore:
-          - '&7• Giới hạn máy: &f10'
-          - '&7• Kit Thug'
+          - '&7● Giới hạn máy: &f10'
+          - '&7● Kit Thug'
         commands:
           - 'lp user %player% parent add thug'
   classes:
@@ -33,7 +33,7 @@ categories:
         price: 1500
         owned-permission: 'gencore.class.fighter'
         lore:
-          - '&7• Bộ giáp Netherite Prot 4'
+          - '&7● Bộ giáp Netherite Prot 4'
         commands:
           - 'lp user %player% permission set gencore.class.fighter true'
       builder:
@@ -42,7 +42,7 @@ categories:
         price: 5000
         owned-permission: 'gencore.class.builder'
         lore:
-          - '&7• 64 Obsidian + 64 End Stone'
+          - '&7● 64 Obsidian + 64 End Stone'
         commands:
           - 'lp user %player% permission set gencore.class.builder true'
   items:
