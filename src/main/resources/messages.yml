@@ -98,3 +98,78 @@ beacon-personal-set: '&#7CFC9A✔ Bạn sẽ hồi sinh tại beacon này'
 beacon-clan-set: '&#7CFC9A✔ Cả clan sẽ hồi sinh tại beacon này'
 beacon-moved: '&#FFD166(!) Beacon cũ đã được gỡ và trả về túi đồ'
 beacon-not-yours: '&#FF6B6B✘ Beacon của người khác trong clan, không phá được'
+
+# ---------------------------------------------------------------- 0.2.0
+# %seconds%
+cooldown: '&#FF6B6B✘ Đang hồi chiêu. Thử lại sau &f%seconds% giây'
+# %time%
+raid-peace: '&#FF6B6B✘ Đang hoà bình, chưa raid được. Thử lại sau &f%time%'
+raid-ended: '&#FF6B6B✘ Mùa đã kết thúc, không raid được'
+raid-shield: '&#FF6B6B✘ Clan này đang bật shield. Thử lại sau &f%time%'
+pvp-peace: '&#FF6B6B✘ Đang hoà bình, chưa PvP được'
+
+# %week% %time%
+phase-peace: '&#7FDBFF(!) Tuần &f%week% &#7FDBFFbắt đầu: hoà bình trong &f%time%&#7FDBFF, hãy xây căn cứ'
+phase-pvp: '&#FF8A8A(!) Hết hoà bình: PvP và raid đã mở'
+phase-eotw: '&#E056FD(!) End of the Week: lõi, block thủ, shield, turret mất tác dụng trong &f%time%'
+phase-ended: '&#FFD166(!) Mùa đã kết thúc, cảm ơn mọi người đã chơi'
+phase-peace-title:
+  title: '&#7FDBFFTuần %week%'
+  subtitle: '&7Hoà bình - xây căn cứ'
+phase-pvp-title:
+  title: '&#FF8A8APvP mở'
+  subtitle: '&7Raid đã bắt đầu'
+phase-eotw-title:
+  title: '&#E056FDEnd of the Week'
+  subtitle: '&7Mọi phòng thủ mất tác dụng'
+phase-ended-title:
+  title: '&#FFD166Kết thúc mùa'
+  subtitle: ''
+# %minutes%
+reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy'
+
+turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của clan mình'
+# %max%
+turret-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bturret'
+# %name%
+turret-placed: '&#7CFC9A✔ Đã đặt %name%'
+turret-destroyed: '&#7CFC9A✔ Đã phá %name%'
+turret-damaged-lost: '&#FFD166(!) Turret đã mất máu nên không lấy lại được'
+
+bomb-spawn: '&#FF6B6B✘ Không dùng bom gần spawn'
+bomb-need-block: '&#FF6B6B✘ Hãy chuột phải vào 1 block'
+bomb-need-protection: '&#FF6B6B✘ Hãy chuột phải vào 1 block thủ của địch'
+bomb-need-enemy-cube: '&#FF6B6B✘ Hãy chuột phải vào cube của clan địch'
+# %seconds%
+mortar-fired: '&#7CFC9A✔ Đã bắn mortar, nổ sau &f%seconds% giây'
+airstrike-called: '&#7CFC9A✔ Đã gọi oanh tạc'
+# %player% %x% %y% %z% %seconds%
+nuke-warning: '&#E056FD(!) &f%player% &#E056FDvừa đặt Nuke tại &f%x% %y% %z%&#E056FD, nổ sau &f%seconds% giây'
+
+# %name% %count%
+totem-used: '&#7CFC9A✔ Đã dùng %name% &7(%count% người)'
+# %seconds%
+recall-marked: '&#7CFC9A✔ Đã đánh dấu, dùng lại trong &f%seconds% giây &#7CFC9Ađể quay về'
+recall-back: '&#7CFC9A✔ Đã quay về điểm đánh dấu'
+
+# %time%
+shield-new-member: '&#FF6B6B✘ Mới vào clan, chưa mua được shield. Thử lại sau &f%time%'
+shield-cooldown: '&#FF6B6B✘ Shield đang hồi. Thử lại sau &f%time%'
+shield-eotw: '&#FF6B6B✘ End of the Week, shield không có tác dụng'
+# %player% %hours%
+shield-started: '&#7CFC9A✔ &f%player% &#7CFC9Ađã bật shield &f%hours% giờ &#7CFC9Acho clan'
+
+# %money%
+offline-claimed: '&#7CFC9A✔ Đã nhận &a%money% &#7CFC9Athu nhập offline'
+offline-none: '&#FF6B6B✘ Không có thu nhập offline nào'
+offline-no-gold-plugin: '&#FF6B6B✘ Server chưa cài plugin Gold (cần PlaceholderAPI + plugin tiền Gold)'
+# %cost% %gold%
+offline-not-enough-gold: '&#FF6B6B✘ Không đủ Gold: cần &e%cost%&#FF6B6B, bạn có &e%gold%'
+# %percent%
+offline-token-used: '&#7CFC9A✔ Thu nhập offline miễn phí giờ là &f%percent%%'
+offline-token-max: '&#FF6B6B✘ Đã tối đa &f%percent%% &#FF6B6Bmiễn phí'
+
+# %enchant% %level% %price%
+enchanted: '&#7CFC9A✔ Đã phù phép %enchant% %level% &7(&a%price%&7)'
+# %enchant%
+enchant-conflict: '&#FF6B6B✘ Xung đột với %enchant%'

@@ -1,0 +1,341 @@
+package com.dex.gencore.combat;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.config.Extras;
+import com.dex.gencore.item.GenItems;
+import com.dex.gencore.util.BlockPos;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
+import org.bukkit.Registry;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Totems (buffs / debuffs, money boost), tactical items (escape tower, walls, bunker, smoke, recall beacon) and the
+ * cooldowns of vanilla combat items (fireworks, potions, golden apples, wind charges).
+ */
+public final class CombatItems implements Listener {
+
+    private final GenCorePlugin plugin;
+    private final Map<String, Long> cooldowns = new HashMap<>();
+    /** player -> [multiplier, until ms] of a money totem. */
+    private final Map<UUID, double[]> money = new HashMap<>();
+    /** player -> recall mark (location, until ms). */
+    private final Map<UUID, Object[]> recall = new HashMap<>();
+    private final Set<BlockPos> temporary = new HashSet<>();
+
+    public CombatItems(GenCorePlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    /** Income boost of money totems (registered in GenService). */
+    public double moneyMultiplier(Player p) {
+        double[] m = money.get(p.getUniqueId());
+        if (m == null) return 1;
+        if (m[1] < System.currentTimeMillis()) {
+            money.remove(p.getUniqueId());
+            return 1;
+        }
+        return m[0];
+    }
+
+    private boolean onCooldown(Player p, String id, int seconds) {
+        String key = p.getUniqueId() + ":" + id;
+        long now = System.currentTimeMillis();
+        Long until = cooldowns.get(key);
+        if (until != null && until > now) {
+            plugin.messages().send(p, "cooldown", "seconds", (until - now + 999) / 1000);
+            plugin.sounds().error(p);
+            return true;
+        }
+        cooldowns.put(key, now + seconds * 1000L);
+        return false;
+    }
+
+    private static void consume(Player p) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        hand.setAmount(hand.getAmount() - 1);
+    }
+
+    // ------------------------------------------------------------------ totems
+
+    public void useTotem(Player p, Extras.Totem t) {
+        if (onCooldown(p, "totem:" + t.id(), t.cooldownSeconds())) return;
+        consume(p);
+        List<Player> targets = new ArrayList<>();
+        UUID clan = plugin.clans().clanOf(p.getUniqueId());
+        switch (t.target()) {
+            case SELF -> targets.add(p);
+            case CLAN, ENEMIES -> {
+                double r2 = t.radius() * t.radius();
+                for (Player o : p.getWorld().getPlayers()) {
+                    if (o.getLocation().distanceSquared(p.getLocation()) > r2) continue;
+                    UUID oc = plugin.clans().clanOf(o.getUniqueId());
+                    boolean friend = o.equals(p) || (clan != null && oc != null && plugin.clans().friendly(clan, oc));
+                    if ((t.target() == Extras.TotemTarget.CLAN) == friend) targets.add(o);
+                }
+            }
+        }
+        for (Player o : targets) {
+            for (Extras.Effect e : t.effects()) {
+                PotionEffectType type = effect(e.key());
+                if (type != null) o.addPotionEffect(new PotionEffect(type, e.seconds() * 20, Math.max(0, e.level() - 1)));
+            }
+            if (t.moneyMultiplier() > 0 && t.moneySeconds() > 0) {
+                money.put(o.getUniqueId(), new double[]{t.moneyMultiplier(),
+                        System.currentTimeMillis() + t.moneySeconds() * 1000L});
+            }
+        }
+        p.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, p.getLocation().add(0, 1, 0), 40, 0.5, 0.8, 0.5, 0.2);
+        p.getWorld().playSound(p.getLocation(), Sound.ITEM_TOTEM_USE, 0.6f, 1.4f);
+        plugin.messages().send(p, "totem-used", "name", t.name(), "count", targets.size());
+    }
+
+    static PotionEffectType effect(String key) {
+        NamespacedKey k = NamespacedKey.fromString(key.toLowerCase());
+        return k == null ? null : Registry.EFFECT.get(k);
+    }
+
+    // ------------------------------------------------------------------ tactical items
+
+    public void useTactical(Player p, Extras.Tactical t) {
+        if (plugin.rules().inSpawn(BlockPos.of(p.getLocation()))) {
+            plugin.messages().send(p, "spawn-protected");
+            return;
+        }
+        if (t.kind() == Extras.TacticalKind.RECALL_BEACON) {
+            recallBeacon(p, t);
+            return;
+        }
+        if (onCooldown(p, "tactical:" + t.id(), t.cooldownSeconds())) return;
+        consume(p);
+        switch (t.kind()) {
+            case ESCAPE_TOWER -> escapeTower(p, t);
+            case DEFENCE_WALL -> wall(p, t);
+            case CORNER_BUNKER -> bunker(p, t);
+            case SMOKE_BOMB -> smoke(p, t);
+            default -> {
+            }
+        }
+        p.getWorld().playSound(p.getLocation(), Sound.BLOCK_STONE_PLACE, 1f, 0.8f);
+    }
+
+    /** Places temporary blocks in air only; they vanish after the item's seconds. */
+    private void build(List<Block> blocks, Extras.Tactical t) {
+        List<Block> placed = new ArrayList<>();
+        for (Block b : blocks) {
+            if (!b.getType().isAir()) continue;
+            if (plugin.rules().inSpawn(BlockPos.of(b))) continue;
+            b.setType(t.blockMaterial(), false);
+            temporary.add(BlockPos.of(b));
+            placed.add(b);
+        }
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (Block b : placed) {
+                if (temporary.remove(BlockPos.of(b)) && b.getType() == t.blockMaterial()) b.setType(Material.AIR, false);
+            }
+        }, t.seconds() * 20L);
+    }
+
+    private void escapeTower(Player p, Extras.Tactical t) {
+        Block base = p.getLocation().getBlock();
+        int height = Math.max(3, t.size());
+        List<Block> blocks = new ArrayList<>();
+        for (int y = 0; y < height; y++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) blocks.add(base.getRelative(dx, y, dz));
+            }
+        }
+        build(blocks, t);
+        Location top = base.getLocation().add(0.5, height, 0.5);
+        top.setYaw(p.getLocation().getYaw());
+        top.setPitch(p.getLocation().getPitch());
+        p.teleport(top);
+    }
+
+    private static BlockFace facing(Player p) {
+        Vector d = p.getLocation().getDirection();
+        if (Math.abs(d.getX()) > Math.abs(d.getZ())) return d.getX() > 0 ? BlockFace.EAST : BlockFace.WEST;
+        return d.getZ() > 0 ? BlockFace.SOUTH : BlockFace.NORTH;
+    }
+
+    /** A wall {@code size} wide and 4 high, two blocks behind the player. */
+    private void wall(Player p, Extras.Tactical t) {
+        BlockFace front = facing(p);
+        BlockFace back = front.getOppositeFace();
+        Block centre = p.getLocation().getBlock().getRelative(back, 2);
+        BlockFace side = sideOf(front);
+        int half = t.size() / 2;
+        List<Block> blocks = new ArrayList<>();
+        for (int w = -half; w <= half; w++) {
+            for (int y = 0; y < 4; y++) blocks.add(centre.getRelative(side, w).getRelative(BlockFace.UP, y));
+        }
+        build(blocks, t);
+    }
+
+    /** Two walls in an L around the player: in front and on the left. */
+    private void bunker(Player p, Extras.Tactical t) {
+        BlockFace front = facing(p);
+        BlockFace left = sideOf(front).getOppositeFace();
+        Block origin = p.getLocation().getBlock();
+        int len = Math.max(2, t.size());
+        List<Block> blocks = new ArrayList<>();
+        for (int i = -1; i < len; i++) {
+            for (int y = 0; y < 3; y++) {
+                blocks.add(origin.getRelative(front, 2).getRelative(left, -i + 1).getRelative(BlockFace.UP, y));
+                blocks.add(origin.getRelative(left, 2).getRelative(front, -i + 1).getRelative(BlockFace.UP, y));
+            }
+        }
+        build(blocks, t);
+    }
+
+    private static BlockFace sideOf(BlockFace f) {
+        return switch (f) {
+            case NORTH -> BlockFace.EAST;
+            case SOUTH -> BlockFace.WEST;
+            case EAST -> BlockFace.SOUTH;
+            default -> BlockFace.NORTH;
+        };
+    }
+
+    /** A cloud {@code size} blocks wide: players inside turn invisible (name tags hidden). */
+    private void smoke(Player p, Extras.Tactical t) {
+        Location c = p.getLocation();
+        World w = c.getWorld();
+        double half = t.size() / 2.0;
+        int[] left = {t.seconds() * 2};
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            if (left[0]-- <= 0) {
+                task.cancel();
+                return;
+            }
+            w.spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, c, 40, half / 2, 1.2, half / 2, 0.01);
+            for (Player o : w.getPlayers()) {
+                Location l = o.getLocation();
+                if (Math.abs(l.getX() - c.getX()) <= half && Math.abs(l.getZ() - c.getZ()) <= half
+                        && Math.abs(l.getY() - c.getY()) <= 3) {
+                    o.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 15, 0, false, false));
+                }
+            }
+        }, 0L, 10L);
+    }
+
+    private void recallBeacon(Player p, Extras.Tactical t) {
+        long now = System.currentTimeMillis();
+        Object[] mark = recall.get(p.getUniqueId());
+        if (mark != null && (long) mark[1] > now) {
+            recall.remove(p.getUniqueId());
+            consume(p);
+            Location back = (Location) mark[0];
+            p.teleport(back);
+            p.getWorld().playSound(back, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
+            plugin.messages().send(p, "recall-back");
+            return;
+        }
+        if (onCooldown(p, "tactical:" + t.id(), t.cooldownSeconds())) return;
+        recall.put(p.getUniqueId(), new Object[]{p.getLocation().clone(), now + t.seconds() * 1000L});
+        p.getWorld().spawnParticle(Particle.END_ROD, p.getLocation(), 30, 0.3, 1, 0.3, 0.02);
+        plugin.messages().send(p, "recall-marked", "seconds", t.seconds());
+    }
+
+    public boolean isTemporary(BlockPos pos) {
+        return temporary.contains(pos);
+    }
+
+    /** Removes every temporary block (plugin disable). */
+    public void clearTemporary() {
+        for (BlockPos pos : temporary) {
+            Block b = pos.block();
+            if (b != null) b.setType(Material.AIR, false);
+        }
+        temporary.clear();
+    }
+
+    // ------------------------------------------------------------------ listeners
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onUse(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        Action a = event.getAction();
+        if (a != Action.RIGHT_CLICK_AIR && a != Action.RIGHT_CLICK_BLOCK) return;
+        ItemStack item = event.getItem();
+        GenItems.Kind kind = plugin.items().kind(item);
+        if (kind == GenItems.Kind.TOTEM) {
+            event.setCancelled(true);
+            Extras.Totem t = plugin.items().extras().totem(plugin.items().id(item));
+            if (t != null) useTotem(event.getPlayer(), t);
+        } else if (kind == GenItems.Kind.TACTICAL) {
+            event.setCancelled(true);
+            Extras.Tactical t = plugin.items().extras().tactical(plugin.items().id(item));
+            if (t != null) useTactical(event.getPlayer(), t);
+        } else if (kind == GenItems.Kind.OFFLINE_TOKEN) {
+            event.setCancelled(true);
+            plugin.offline().useToken(event.getPlayer());
+        } else if (item != null && kind == null) {
+            vanillaCooldown(event, item);
+        }
+    }
+
+    /** Fireworks, wind charges, thrown potions: blocked while cooling down, cooldown started after use. */
+    private void vanillaCooldown(PlayerInteractEvent event, ItemStack item) {
+        Integer seconds = plugin.items().extras().cooldowns().items().get(item.getType());
+        if (seconds == null || seconds <= 0 || item.getType().isEdible() || item.getType() == Material.POTION) return;
+        Player p = event.getPlayer();
+        if (p.hasCooldown(item.getType())) {
+            event.setCancelled(true);
+            return;
+        }
+        Material m = item.getType();
+        Bukkit.getScheduler().runTask(plugin, () -> p.setCooldown(m, seconds * 20));
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onConsume(PlayerItemConsumeEvent event) {
+        Material m = event.getItem().getType();
+        Integer seconds = plugin.items().extras().cooldowns().items().get(m);
+        if (seconds == null || seconds <= 0) return;
+        Player p = event.getPlayer();
+        if (p.hasCooldown(m)) {
+            event.setCancelled(true);
+            return;
+        }
+        p.setCooldown(m, seconds * 20);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBreak(BlockBreakEvent event) {
+        if (temporary.remove(BlockPos.of(event.getBlock()))) event.setDropItems(false);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        recall.remove(event.getPlayer().getUniqueId());
+    }
+}

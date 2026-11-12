@@ -1,0 +1,54 @@
+# GenCore - tactical.yml: vật phẩm chiến thuật (phát qua crate / kit: /genadmin give <người> tactical <id> [số]).
+# type: ESCAPE_TOWER (tháp 3x3 cao size block, đưa bạn lên đỉnh), DEFENCE_WALL (tường rộng size, cao 4, sau lưng),
+#       CORNER_BUNKER (2 tường chữ L dài size), SMOKE_BOMB (khói rộng size, người trong khói tàng hình),
+#       RECALL_BEACON (dùng lần 1 đánh dấu, dùng lần 2 trong seconds giây là quay về)
+# seconds = thời gian tồn tại, block = block dựng tạm (chỉ đặt vào ô trống, tự biến mất)
+items:
+  escape-tower:
+    name: '&#7FDBFFEscape Tower'
+    material: LADDER
+    type: ESCAPE_TOWER
+    seconds: 20
+    cooldown: 60
+    size: 10
+    block: COBBLESTONE
+    lore:
+      - '&#BFC7D5Dựng tháp 3x3, đưa bạn lên đỉnh'
+  defence-wall:
+    name: '&#A8A8A8Defence Wall'
+    material: STONE_BRICK_WALL
+    type: DEFENCE_WALL
+    seconds: 15
+    cooldown: 45
+    size: 7
+    block: STONE_BRICKS
+    lore:
+      - '&#BFC7D5Dựng tường 7x4 sau lưng'
+  corner-bunker:
+    name: '&#C8A27ACorner Bunker'
+    material: OAK_FENCE
+    type: CORNER_BUNKER
+    seconds: 15
+    cooldown: 45
+    size: 4
+    block: OAK_PLANKS
+    lore:
+      - '&#BFC7D5Dựng tường chữ L quanh bạn'
+  smoke-bomb:
+    name: '&#BFC7D5Smoke Bomb'
+    material: GUNPOWDER
+    type: SMOKE_BOMB
+    seconds: 8
+    cooldown: 45
+    size: 7
+    lore:
+      - '&#BFC7D5Khói 7x7, người trong khói ẩn tên'
+  recall-beacon:
+    name: '&#C3A6FFRecall Beacon'
+    material: RECOVERY_COMPASS
+    type: RECALL_BEACON
+    seconds: 45
+    cooldown: 60
+    lore:
+      - '&#BFC7D5Dùng lần 1 để đánh dấu,'
+      - '&#BFC7D5dùng lại trong 45 giây để quay về'

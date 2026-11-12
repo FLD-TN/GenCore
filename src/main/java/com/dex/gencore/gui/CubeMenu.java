@@ -62,7 +62,11 @@ public final class CubeMenu extends Gui {
             Types.Protection p = plugin.types().protection(id);
             return p == null ? 0 : p.hits();
         });
-        set(10, Icons.of(gui(), "cube-menu.shield", Material.SHIELD), null);
+        long shield = plugin.shields().activeLeft(claim.clan());
+        set(10, Icons.of(gui(), shield > 0 ? "cube-menu.shield-on" : "cube-menu.shield", Material.SHIELD,
+                "time", com.dex.gencore.season.WeekClock.duration(shield),
+                "cooldown", com.dex.gencore.season.WeekClock.duration(plugin.shields().cooldownLeft(claim.clan()))),
+                click -> new ShieldMenu(plugin, viewer).open());
         set(12, Icons.of(gui(), "cube-menu.generators", Material.FURNACE, "count", gens.size(),
                 "max", plugin.settings().gensPerCube()), click -> {
             showGens = true;
@@ -70,7 +74,9 @@ public final class CubeMenu extends Gui {
         });
         set(14, Icons.of(gui(), "cube-menu.protection", Material.CRYING_OBSIDIAN, "count", t.blocks(),
                 "hits", Numbers.grouped(t.hits()), "max_hits", Numbers.grouped(t.maxHits())), null);
-        set(16, Icons.of(gui(), "cube-menu.turrets", Material.DISPENSER), null);
+        var turrets = plugin.turrets().in(claim.cube());
+        set(16, Icons.of(gui(), "cube-menu.turrets", Material.DISPENSER, "count", turrets.size(),
+                "max", plugin.more().turretsPerCube()), null);
         if (plugin.clans().manages(viewer.getUniqueId())) {
             set(22, Icons.of(gui(), "cube-menu.unclaim", Material.BARRIER), click -> {
                 if (click != ClickType.SHIFT_LEFT) return;

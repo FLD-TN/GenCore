@@ -1,0 +1,188 @@
+package com.dex.gencore.config;
+
+import org.bukkit.Material;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.logging.Logger;
+
+/** {@code turrets.yml}, {@code bombs.yml}, {@code totems.yml}, {@code tactical.yml} (0.2.0). */
+public final class Extras {
+
+    /** A turret: shoots the nearest {@code targets} enemies in {@code range} every {@code delayTicks}. */
+    public record Turret(String id, int tier, String name, Material material, double price, int health, int delayTicks,
+                         int targets, double range, double damage, boolean flame) {
+    }
+
+    public enum BombKind { TNT, NUKE, C4, RPG, GRENADE, INSTANT_BREAKER, MORTAR, AIRSTRIKE, DRILL, LANDMINE }
+
+    /**
+     * A raid tool. {@code damage}: hits off protection blocks (TNT, NUKE, C4, DRILL, AIRSTRIKE), turret health (RPG)
+     * or player hearts x2 (GRENADE, LANDMINE). {@code radius}: blocks around the centre. {@code steps}: drill depth or
+     * airstrike blasts.
+     */
+    public record Bomb(String id, String name, Material material, BombKind kind, int damage, double radius,
+                       int fuseTicks, int cooldownSeconds, int steps, List<String> lore) {
+    }
+
+    public enum TotemTarget { SELF, CLAN, ENEMIES }
+
+    /** A potion effect by key ({@code minecraft:haste}), level 1 = amplifier 0. */
+    public record Effect(String key, int level, int seconds) {
+    }
+
+    public record Totem(String id, String name, Material material, TotemTarget target, double radius,
+                        List<Effect> effects, double moneyMultiplier, int moneySeconds, int cooldownSeconds,
+                        List<String> lore) {
+    }
+
+    public enum TacticalKind { ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON }
+
+    public record Tactical(String id, String name, Material material, TacticalKind kind, int seconds,
+                           int cooldownSeconds, Material blockMaterial, int size, List<String> lore) {
+    }
+
+    /** Vanilla item cooldowns: material -> seconds (fireworks, potions, golden apples, wind charges...). */
+    public record Cooldowns(Map<Material, Integer> items) {
+    }
+
+    private final List<Turret> turrets;
+    private final Map<String, Turret> turretById = new LinkedHashMap<>();
+    private final Map<String, Bomb> bombs = new LinkedHashMap<>();
+    private final Map<String, Totem> totems = new LinkedHashMap<>();
+    private final Map<String, Tactical> tactical = new LinkedHashMap<>();
+    private final Cooldowns cooldowns;
+
+    private Extras(List<Turret> turrets, List<Bomb> bombs, List<Totem> totems, List<Tactical> tactical,
+                   Cooldowns cooldowns) {
+        this.turrets = Collections.unmodifiableList(turrets);
+        for (Turret t : turrets) turretById.put(t.id(), t);
+        for (Bomb b : bombs) this.bombs.put(b.id(), b);
+        for (Totem t : totems) this.totems.put(t.id(), t);
+        for (Tactical t : tactical) this.tactical.put(t.id(), t);
+        this.cooldowns = cooldowns;
+    }
+
+    private static <E extends Enum<E>> E parse(Class<E> type, String value, E fallback, Logger log, String where) {
+        try {
+            return Enum.valueOf(type, value.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException | NullPointerException ex) {
+            if (log != null) log.warning("[" + where + "] unknown value '" + value + "', using " + fallback);
+            return fallback;
+        }
+    }
+
+    public static Extras load(Cfg turretsYml, Cfg bombsYml, Cfg totemsYml, Cfg tacticalYml, Cfg config, Logger log) {
+        List<Turret> turrets = new ArrayList<>();
+        int tier = 0;
+        for (String id : turretsYml.keys("turrets")) {
+            Cfg s = turretsYml.section("turrets." + id);
+            if (s == null) continue;
+            tier++;
+            turrets.add(new Turret(id, tier, s.str("name", id),
+                    Types.material(s.str("material", "DISPENSER"), Material.DISPENSER, log, "turrets.yml " + id),
+                    Math.max(0, s.num("price", 0)), Math.max(1, s.integer("health", 100)),
+                    Math.max(1, (int) Math.round(s.num("shoot-delay", 2.5) * 20)), Math.max(1, s.integer("targets", 1)),
+                    Math.max(1, s.num("range", 12)), Math.max(0, s.num("damage", 2)), s.bool("flame", false)));
+        }
+        List<Bomb> bombs = new ArrayList<>();
+        for (String id : bombsYml.keys("bombs")) {
+            Cfg s = bombsYml.section("bombs." + id);
+            if (s == null) continue;
+            bombs.add(new Bomb(id, s.str("name", id),
+                    Types.material(s.str("material", "TNT"), Material.TNT, log, "bombs.yml " + id),
+                    parse(BombKind.class, s.str("type", "TNT"), BombKind.TNT, log, "bombs.yml " + id),
+                    Math.max(0, s.integer("damage", 10)), Math.max(0, s.num("radius", 2)),
+                    Math.max(0, (int) Math.round(s.num("fuse-seconds", 3) * 20)), Math.max(0, s.integer("cooldown", 15)),
+                    Math.max(1, s.integer("steps", 1)), s.list("lore")));
+        }
+        List<Totem> totems = new ArrayList<>();
+        for (String id : totemsYml.keys("totems")) {
+            Cfg s = totemsYml.section("totems." + id);
+            if (s == null) continue;
+            List<Effect> effects = new ArrayList<>();
+            for (String line : s.list("effects")) {
+                String[] p = line.trim().split("\\s+");
+                if (p.length == 0 || p[0].isEmpty()) continue;
+                int level = p.length > 1 ? parseInt(p[1], 1) : 1;
+                int seconds = p.length > 2 ? parseInt(p[2], 10) : 10;
+                effects.add(new Effect(p[0], level, seconds));
+            }
+            totems.add(new Totem(id, s.str("name", id),
+                    Types.material(s.str("material", "TOTEM_OF_UNDYING"), Material.TOTEM_OF_UNDYING, log, "totems.yml " + id),
+                    parse(TotemTarget.class, s.str("target", "SELF"), TotemTarget.SELF, log, "totems.yml " + id),
+                    Math.max(0, s.num("radius", 16)), effects, Math.max(0, s.num("money-multiplier", 0)),
+                    Math.max(0, s.integer("money-seconds", 0)), Math.max(0, s.integer("cooldown", 60)), s.list("lore")));
+        }
+        List<Tactical> tactical = new ArrayList<>();
+        for (String id : tacticalYml.keys("items")) {
+            Cfg s = tacticalYml.section("items." + id);
+            if (s == null) continue;
+            tactical.add(new Tactical(id, s.str("name", id),
+                    Types.material(s.str("material", "STICK"), Material.STICK, log, "tactical.yml " + id),
+                    parse(TacticalKind.class, s.str("type", "DEFENCE_WALL"), TacticalKind.DEFENCE_WALL, log,
+                            "tactical.yml " + id),
+                    Math.max(1, s.integer("seconds", 15)), Math.max(0, s.integer("cooldown", 30)),
+                    Types.material(s.str("block", "COBBLESTONE"), Material.COBBLESTONE, log, "tactical.yml " + id),
+                    Math.max(1, s.integer("size", 3)), s.list("lore")));
+        }
+        Map<Material, Integer> cd = new LinkedHashMap<>();
+        Cfg c = config.section("item-cooldowns");
+        if (c != null) {
+            for (String k : c.keys()) {
+                Material m = Material.matchMaterial(k.toUpperCase(Locale.ROOT));
+                if (m != null) cd.put(m, Math.max(0, c.integer(k, 0)));
+                else if (log != null) log.warning("[config.yml] item-cooldowns: unknown item " + k);
+            }
+        }
+        return new Extras(turrets, bombs, totems, tactical, new Cooldowns(Collections.unmodifiableMap(cd)));
+    }
+
+    private static int parseInt(String s, int fallback) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException ex) {
+            return fallback;
+        }
+    }
+
+    public List<Turret> turrets() {
+        return turrets;
+    }
+
+    public Turret turret(String id) {
+        return id == null ? null : turretById.get(id);
+    }
+
+    public java.util.Collection<Bomb> bombs() {
+        return bombs.values();
+    }
+
+    public Bomb bomb(String id) {
+        return id == null ? null : bombs.get(id);
+    }
+
+    public java.util.Collection<Totem> totems() {
+        return totems.values();
+    }
+
+    public Totem totem(String id) {
+        return id == null ? null : totems.get(id);
+    }
+
+    public java.util.Collection<Tactical> tacticals() {
+        return tactical.values();
+    }
+
+    public Tactical tactical(String id) {
+        return id == null ? null : tactical.get(id);
+    }
+
+    public Cooldowns cooldowns() {
+        return cooldowns;
+    }
+}

@@ -21,6 +21,9 @@ commands:
   cube:
     description: Thông tin cube bạn đang đứng
     usage: /cube
+  offline:
+    description: Nhận thu nhập offline
+    usage: /offline
   genadmin:
     description: Quản trị GenCore
     usage: /genadmin help

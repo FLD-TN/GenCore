@@ -42,6 +42,28 @@ public final class GenMenuApi {
         plugin().genService().addBoost(boost);
     }
 
+    /** Peace, PvP, End of the Week or ended. */
+    public static com.dex.gencore.season.Season.Phase phase() {
+        return plugin().season().phase();
+    }
+
+    /** Generator drop items (sold with a right click) of a generator id, {@code null} when unknown. */
+    public static org.bukkit.inventory.ItemStack dropItem(String generatorId, int amount) {
+        var g = plugin().types().generator(generatorId);
+        return g == null ? null : plugin().items().drop(g, Math.max(1, Math.min(64, amount)));
+    }
+
+    /** Money one drop of a generator is worth ({@code 0} when unknown). */
+    public static double dropValue(String generatorId) {
+        var g = plugin().types().generator(generatorId);
+        return g == null ? 0 : plugin().items().dropValue(g);
+    }
+
+    /** Ids of every generator, lowest first. */
+    public static java.util.List<String> generators() {
+        return plugin().types().generators().stream().map(com.dex.gencore.config.Types.Generator::id).toList();
+    }
+
     /** The week of the season (1 = first). */
     public static int week() {
         return plugin().week().week();

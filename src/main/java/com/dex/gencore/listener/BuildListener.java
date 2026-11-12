@@ -75,7 +75,8 @@ public final class BuildListener implements Listener {
     /** Whether something of the plugin sits on this block. */
     private boolean registered(BlockPos pos) {
         return plugin.cubes().coreAt(pos) != null || plugin.gens().at(pos) != null
-                || plugin.protections().at(pos) != null || plugin.beacons().at(pos) != null;
+                || plugin.protections().at(pos) != null || plugin.beacons().at(pos) != null
+                || plugin.turrets().at(pos) != null || plugin.bombs().mineAt(pos) != null;
     }
 
     private UUID clanOf(Player p) {
@@ -136,6 +137,8 @@ public final class BuildListener implements Listener {
             case GENERATOR -> placeGenerator(event, p, pos, hand, rel);
             case PROTECTION -> placeProtection(event, p, pos, hand, rel);
             case BEACON_PERSONAL, BEACON_CLAN -> placeBeacon(event, p, pos, kind, rel);
+            case TURRET -> placeTurret(event, p, pos, hand, rel);
+            case TOTEM, TACTICAL, OFFLINE_TOKEN -> event.setCancelled(true);
             default -> {
             }
         }
@@ -215,6 +218,27 @@ public final class BuildListener implements Listener {
         plugin.protections().add(pos, type.id(), type.hits(), clanOf(p));
     }
 
+    private void placeTurret(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
+        com.dex.gencore.config.Extras.Turret type = plugin.items().extras().turret(plugin.items().id(hand));
+        if (type == null) {
+            event.setCancelled(true);
+            return;
+        }
+        if (rel != Rules.Relation.OWNER) {
+            event.setCancelled(true);
+            deny(p, "turret-need-own-cube");
+            return;
+        }
+        int max = plugin.more().turretsPerCube();
+        if (plugin.turrets().in(pos.cube()).size() >= max) {
+            event.setCancelled(true);
+            deny(p, "turret-cube-full", "max", max);
+            return;
+        }
+        plugin.turrets().add(pos, type.id(), type.health(), clanOf(p), p.getUniqueId());
+        plugin.messages().send(p, "turret-placed", "name", type.name());
+    }
+
     private void placeBeacon(BlockPlaceEvent event, Player p, BlockPos pos, GenItems.Kind kind, Rules.Relation rel) {
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
@@ -284,6 +308,16 @@ public final class BuildListener implements Listener {
             breakBeacon(event, p, beacon);
             return;
         }
+        com.dex.gencore.world.Turrets.Turret turret = plugin.turrets().at(pos);
+        if (turret != null) {
+            breakTurret(event, p, turret);
+            return;
+        }
+        if (plugin.bombs().mineAt(pos) != null) {
+            event.setDropItems(false);
+            plugin.bombs().mineRemoved(pos);
+            return;
+        }
         if (bypass(p)) return;
         Rules.Relation rel = plugin.rules().relation(p.getUniqueId(), pos);
         if (rel == Rules.Relation.ALLY) {
@@ -293,6 +327,36 @@ public final class BuildListener implements Listener {
             event.setCancelled(true);
             deny(p, "cube-not-yours", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
         }
+    }
+
+    private void breakTurret(BlockBreakEvent event, Player p, com.dex.gencore.world.Turrets.Turret t) {
+        com.dex.gencore.config.Extras.Turret type = plugin.items().extras().turret(t.type());
+        if (bypass(p) || type == null) {
+            plugin.turretService().removeHologram(t);
+            plugin.turrets().remove(t.pos());
+            event.setDropItems(false);
+            return;
+        }
+        Rules.Relation rel = plugin.rules().relationTo(p.getUniqueId(), t.clan());
+        if (rel == Rules.Relation.OWNER) {
+            plugin.turretService().removeHologram(t);
+            plugin.turrets().remove(t.pos());
+            event.setDropItems(false);
+            if (t.health() >= type.health()) {
+                give(p, plugin.items().turret(type), event.getBlock().getLocation().add(0.5, 0.5, 0.5));
+            } else {
+                plugin.messages().send(p, "turret-damaged-lost");
+            }
+            return;
+        }
+        event.setCancelled(true);
+        if (rel == Rules.Relation.ALLY) {
+            deny(p, "ally-cube", "clan", plugin.clans().name(t.clan()));
+            return;
+        }
+        if (!plugin.raidGate().allow(p, t.clan())) return;
+        p.damageItemStack(EquipmentSlot.HAND, 1);
+        plugin.turretService().damage(t, plugin.more().turretHitDamage(), p);
     }
 
     private void breakCore(BlockBreakEvent event, Player p, Cubes.Claim claim) {
@@ -310,6 +374,10 @@ public final class BuildListener implements Listener {
         if (rel == Rules.Relation.ALLY) {
             event.setCancelled(true);
             deny(p, "ally-cube", "clan", plugin.clans().name(claim.clan()));
+            return;
+        }
+        if (!plugin.raidGate().allow(p, claim.clan())) {
+            event.setCancelled(true);
             return;
         }
         event.setDropItems(false);
@@ -339,6 +407,7 @@ public final class BuildListener implements Listener {
             deny(p, "ally-cube", "clan", plugin.clans().name(g.clan()));
             return;
         }
+        if (!plugin.raidGate().allow(p, g.clan())) return;
         ItemStack tool = p.getInventory().getItemInMainHand();
         Types.Pickaxe pick = plugin.items().is(tool, GenItems.Kind.PICKAXE)
                 ? plugin.types().pickaxe(plugin.items().id(tool)) : null;
@@ -397,6 +466,14 @@ public final class BuildListener implements Listener {
     private void breakProtection(BlockBreakEvent event, Player p, Protections.Block pb) {
         Types.Protection type = plugin.types().protection(pb.type());
         boolean active = plugin.rules().active(pb.pos(), pb.clan());
+        boolean defended = plugin.raidGate().defenses();
+        Rules.Relation relation = plugin.rules().relationTo(p.getUniqueId(), pb.clan());
+        if (!defended && relation == Rules.Relation.OUTSIDER && plugin.raidGate().blocked(pb.clan()) == null) {
+            // End of the Week: protection blocks are only decoration
+            plugin.protections().remove(pb.pos());
+            event.setDropItems(false);
+            return;
+        }
         if (bypass(p) || !active || type == null) {
             plugin.protections().remove(pb.pos());
             event.setDropItems(false);
@@ -416,6 +493,7 @@ public final class BuildListener implements Listener {
             deny(p, "ally-cube", "clan", plugin.clans().name(pb.clan()));
             return;
         }
+        if (!plugin.raidGate().allow(p, pb.clan())) return;
         int left = plugin.protections().hit(pb, 1);
         p.damageItemStack(EquipmentSlot.HAND, 1);
         p.sendActionBar(com.dex.gencore.util.Text.color(com.dex.gencore.util.Text.fill(s().protectionActionbar(),
@@ -468,7 +546,7 @@ public final class BuildListener implements Listener {
             else plugin.messages().send(p, "core-of", "clan", plugin.clans().name(core.clan()));
             return;
         }
-        if (plugin.beacons().at(pos) != null) event.setCancelled(true);
+        if (plugin.beacons().at(pos) != null || plugin.turrets().at(pos) != null) event.setCancelled(true);
     }
 
     private void quickUpgrade(Player p, Generators.Placed g) {

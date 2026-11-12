@@ -49,6 +49,13 @@ public final class PapiHook extends PlaceholderExpansion {
             case "next_week_in" -> {
                 return WeekClock.duration(plugin.week().untilNextWeek());
             }
+            case "phase" -> {
+                return plugin.gui().str("phase-names." + plugin.season().phase().name().toLowerCase(),
+                        plugin.season().phase().name());
+            }
+            case "phase_left" -> {
+                return WeekClock.duration(plugin.season().untilNextPhase());
+            }
             default -> {
             }
         }
@@ -61,6 +68,11 @@ public final class PapiHook extends PlaceholderExpansion {
                 yield clan == null ? "0" : String.valueOf(plugin.cubes().count(clan));
             }
             case "balance" -> Numbers.money(plugin.money().balance(player));
+            case "shield" -> {
+                var clan = plugin.clans().clanOf(player.getUniqueId());
+                yield clan == null ? "" : WeekClock.duration(plugin.shields().activeLeft(clan));
+            }
+            case "offline_owed" -> WeekClock.duration(plugin.offline().owedSeconds(player.getUniqueId()) * 1000);
             default -> null;
         };
     }

@@ -25,6 +25,30 @@ menu:
       - '&8[&#7FDBFFChuột phải để về nhóm trước&8]'
 
 tabs:
+  gen-storage:
+    title: 'Kho máy'
+    material: BARREL
+    name: '&#C8A27AKho máy'
+    # %count%
+    lore:
+      - '&#BFC7D5Máy được trả về khi reset map'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Trong kho: &f%count%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  enchant:
+    title: 'Phù phép'
+    material: ENCHANTED_BOOK
+    name: '&#C3A6FFPhù phép'
+    # %max%
+    lore:
+      - '&#BFC7D5Phù phép đồ trong túi'
+      - ''
+      - '&#FFD166Thông tin:'
+      - '&7• Level tối đa của bạn: &f%max%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   my-gens:
     title: 'Máy của tôi'
     material: FURNACE
@@ -87,6 +111,13 @@ shop:
     - '&7• Độ bền: &f%durability%'
     - '&7• Phá được mọi máy'
   # %hits%
+  # %health% %delay% %targets% %range% %damage%
+  turret-info:
+    - '&7• Máu: &c%health% ❤'
+    - '&7• Bắn mỗi: &f%delay% giây'
+    - '&7• Mục tiêu: &f%targets%'
+    - '&7• Tầm bắn: &f%range% block'
+  label-turret: 'Turret'
   protection-info:
     - '&7• Độ bền: &e%hits% &7lần đào'
   # %multiplier%
@@ -260,13 +291,23 @@ gen-menu:
 cube-menu:
   title: 'Tổng quan cube'
   gens-title: 'Máy trong cube'
+  # %time% %cooldown%
   shield:
     material: SHIELD
     name: '&#7FDBFFShield'
     lore:
       - '&#BFC7D5Chặn raid trong 1 khoảng thời gian'
       - ''
-      - '&#FFD166(!) Mở ở bản sau'
+      - '&7• Mua lại sau: &f%cooldown%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mua&8]'
+  shield-on:
+    material: SHIELD
+    name: '&#7CFC9AShield đang bật'
+    lore:
+      - '&7• Còn: &f%time%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để xem&8]'
   # %count% %max%
   generators:
     material: FURNACE
@@ -282,13 +323,14 @@ cube-menu:
     lore:
       - '&7• Số block: &f%count%'
       - '&7• Độ bền còn: &e%hits%&7/&e%max_hits%'
+  # %count% %max%
   turrets:
     material: DISPENSER
     name: '&#FF8A8ATurret'
     lore:
       - '&#BFC7D5Tự bắn kẻ xâm nhập'
       - ''
-      - '&#FFD166(!) Mở ở bản sau'
+      - '&7• Turret: &f%count%&7/&f%max%'
   unclaim:
     material: BARRIER
     name: '&#FF8A8ABỏ chiếm cube'
@@ -310,3 +352,142 @@ cube-menu:
     material: ARROW
     name: '&#FFD166Quay lại'
     lore: []
+
+# ---------------------------------------------------------------- 0.2.0
+turret-hologram: '%name% &c%health%&7/&c%max% ❤'
+
+gen-storage:
+  empty:
+    material: BARRIER
+    name: '&#FF8A8AKho máy trống'
+    lore:
+      - '&#BFC7D5Máy đang đặt sẽ về đây'
+      - '&#BFC7D5khi map base được làm mới'
+  # %income% %durability% %max_durability% %count%
+  lore:
+    - '&#FFD166Thông tin:'
+    - '&7• Thu nhập: &a%income%/giây'
+    - '&7• Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7• Số lượng: &fx%count%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
+
+enchant:
+  pick:
+    material: BOOK
+    name: '&#C3A6FFChọn đồ để phù phép'
+    lore:
+      - '&#BFC7D5Bấm vào 1 món trong túi đồ'
+      - '&#BFC7D5ở bên dưới'
+      - ''
+      - '&7• Level tối đa của bạn: &f%max%'
+  selected-lore:
+    - '&#BFC7D5Đang phù phép món này'
+    - '&8[&#7FDBFFBấm món khác trong túi để đổi&8]'
+  # %enchant% %current% %max%
+  name:
+    material: BOOK
+    name: '&#C3A6FF%enchant%'
+    lore:
+      - '&7• Hiện tại: &f%current%'
+      - '&7• Tối đa: &f%max%'
+  # %enchant% %level% %price%
+  level-buy:
+    material: ENCHANTED_BOOK
+    name: '&#C3A6FF%enchant% %level%'
+    lore:
+      - '&7• Giá: &a%price%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mua&8]'
+  level-have:
+    material: LIME_DYE
+    name: '&#7CFC9A%enchant% %level%'
+    lore:
+      - '&#7CFC9A✔ Đã có'
+  level-conflict:
+    material: GRAY_DYE
+    name: '&#FF8A8A%enchant% %level%'
+    lore:
+      - '&#FF6B6B✘ Xung đột với phù phép đang có'
+  names:
+    sharpness: 'Sắc bén'
+    protection: 'Bảo vệ'
+    efficiency: 'Hiệu suất'
+    unbreaking: 'Bền vững'
+    fire_aspect: 'Lửa'
+    knockback: 'Đẩy lùi'
+    looting: 'Cướp đoạt'
+    power: 'Sức mạnh'
+    punch: 'Đấm'
+    flame: 'Lửa (cung)'
+    infinity: 'Vô hạn'
+    feather_falling: 'Rơi nhẹ'
+    thorns: 'Gai'
+    mending: 'Sửa chữa'
+    fortune: 'Gia tài'
+    silk_touch: 'Mềm mại'
+
+shield-menu:
+  title: 'Raid shield'
+  # %time% %cooldown%
+  status-on:
+    material: SHIELD
+    name: '&#7CFC9AShield đang bật'
+    lore:
+      - '&7• Còn: &f%time%'
+      - '&7• Mua lại sau: &f%cooldown%'
+  status-off:
+    material: SHIELD
+    name: '&#FF8A8AShield đang tắt'
+    lore:
+      - '&#BFC7D5Chặn raid mọi cube của clan,'
+      - '&#BFC7D5không chặn PvP'
+      - ''
+      - '&7• Mua lại sau: &f%cooldown%'
+  # %hours% %price%
+  option:
+    material: SHIELD
+    name: '&#7FDBFFShield %hours% giờ'
+    lore:
+      - '&7• Giá: &a%price%'
+      - ''
+      - '&#FFD166Lưu ý:'
+      - '&7• Hết tác dụng vào End of the Week'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mua&8]'
+
+offline:
+  title: 'Thu nhập offline'
+  # %time% %rate%
+  info:
+    material: CLOCK
+    name: '&#FFD166Thu nhập offline'
+    lore:
+      - '&#BFC7D5Máy của bạn đứng yên khi'
+      - '&#BFC7D5cả clan offline'
+      - ''
+      - '&7• Thời gian: &f%time%'
+      - '&7• Máy của bạn: &a%rate%/giây'
+  # %percent% %money% %time%
+  free:
+    material: LIME_DYE
+    name: '&#7CFC9ANhận miễn phí %percent%%'
+    lore:
+      - '&7• Nhận: &a%money%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nhận&8]'
+  # %cost% %money% %time%
+  gold:
+    material: GOLD_INGOT
+    name: '&#FFD166Nhận đủ 100%'
+    lore:
+      - '&7• Nhận: &a%money%'
+      - '&7• Giá: &e%cost% Gold'
+      - ''
+      - '&8[&#7CFC9AChuột trái để trả Gold&8]'
+
+phase-names:
+  peace: "Hoà bình"
+  pvp: "PvP"
+  eotw: "End of the Week"
+  ended: "Kết thúc mùa"

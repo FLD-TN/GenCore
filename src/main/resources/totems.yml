@@ -1,0 +1,53 @@
+# GenCore - totems.yml: totem buff / debuff (phát qua crate, lootbox, kit: /genadmin give <người> totem <id> [số]).
+# Chuột phải để dùng. target: SELF (bản thân), CLAN (clan + đồng minh trong radius), ENEMIES (địch trong radius)
+# effects: "<hiệu ứng> <cấp> <giây>" (minecraft:haste, minecraft:regeneration, minecraft:strength, minecraft:weakness...)
+# money-multiplier + money-seconds: nhân tiền bán đồ máy (cộng dồn với buff Outpost)
+totems:
+  money:
+    name: '&#7CFC9AMoney Totem'
+    material: EMERALD
+    target: SELF
+    money-multiplier: 2
+    money-seconds: 300
+    cooldown: 300
+    lore:
+      - '&#BFC7D5Tiền bán đồ máy x2 trong 5 phút'
+  regen:
+    name: '&#FF8A8ARegen Totem'
+    material: GLISTERING_MELON_SLICE
+    target: CLAN
+    radius: 16
+    effects:
+      - "minecraft:regeneration 2 15"
+    cooldown: 90
+    lore:
+      - '&#BFC7D5Hồi máu II 15 giây cho clan quanh bạn'
+  strength:
+    name: '&#FFB86BStrength Totem'
+    material: BLAZE_POWDER
+    target: CLAN
+    radius: 16
+    effects:
+      - "minecraft:strength 1 30"
+    cooldown: 120
+    lore:
+      - '&#BFC7D5Sức mạnh I 30 giây cho clan quanh bạn'
+  weakness:
+    name: '&#C3A6FFWeakness Totem'
+    material: FERMENTED_SPIDER_EYE
+    target: ENEMIES
+    radius: 10
+    effects:
+      - "minecraft:weakness 1 15"
+    cooldown: 120
+    lore:
+      - '&#BFC7D5Yếu đi I 15 giây cho địch quanh bạn'
+  mining:
+    name: '&#FFD166Mining Totem'
+    material: GOLDEN_PICKAXE
+    target: SELF
+    effects:
+      - "minecraft:haste 3 300"
+    cooldown: 300
+    lore:
+      - '&#BFC7D5Đào nhanh III trong 5 phút'

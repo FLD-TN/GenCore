@@ -80,16 +80,23 @@ public final class CubeService {
 
     /** An outsider broke a core: the cube is lost, the clan is warned. */
     public void coreBroken(Player breaker, Cubes.Claim claim) {
-        remove(claim, false);
+        coreBroken(breaker.getName(), breaker, claim, false);
+    }
+
+    /** {@code breaker} may be offline (a bomb); {@code removeBlock} for bombs (the event did not break it). */
+    public void coreBroken(String name, Player breaker, Cubes.Claim claim, boolean removeBlock) {
+        remove(claim, removeBlock);
         for (UUID m : plugin.clans().members(claim.clan())) {
             Player p = Bukkit.getPlayer(m);
             if (p == null) continue;
             plugin.messages().send(p, "core-lost", "x", claim.core().x(), "y", claim.core().y(),
-                    "z", claim.core().z(), "player", breaker.getName());
-            plugin.messages().title(p, "core-lost-title", "player", breaker.getName());
+                    "z", claim.core().z(), "player", name);
+            plugin.messages().title(p, "core-lost-title", "player", name);
             plugin.sounds().error(p);
         }
-        plugin.messages().send(breaker, "core-broken", "clan", plugin.clans().name(claim.clan()));
+        if (breaker != null) plugin.messages().send(breaker, "core-broken", "clan", plugin.clans().name(claim.clan()));
+        Bukkit.getPluginManager().callEvent(new com.dex.gencore.api.event.CoreBreakEvent(claim.cube(), claim.clan(),
+                breaker == null ? null : breaker.getUniqueId()));
     }
 
     /** A clan was disbanded: all its cubes are freed and their cores removed. */

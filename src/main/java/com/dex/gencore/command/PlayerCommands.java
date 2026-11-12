@@ -36,6 +36,9 @@ public final class PlayerCommands implements TabExecutor {
                 if (!plugin.menus().openTab(p, first)) plugin.menus().open(p);
             }
             case "cube" -> cube(p);
+            case "offline" -> {
+                if (!plugin.offline().open(p)) plugin.messages().send(p, "offline-none");
+            }
             default -> {
                 return false;
             }

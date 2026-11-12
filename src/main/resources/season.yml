@@ -4,3 +4,10 @@
 # Test: /genadmin week set <số> (đặt tay), /genadmin week auto (tính lại theo giờ).
 season-start: '2026-12-06 22:00'
 timezone: 'Asia/Ho_Chi_Minh'
+
+# Số tuần chơi của mùa; sau tuần cuối là Kết thúc mùa (không PvP, không raid)
+weeks: 6
+# Mỗi tuần: peace-hours giờ đầu là Hoà bình (không PvP ở map base, không raid),
+# eotw-hours giờ cuối là End of the Week (lõi, block thủ, shield, turret mất tác dụng)
+peace-hours: 24
+eotw-hours: 24

@@ -160,6 +160,16 @@ public final class PlayerListener implements Listener {
                 && !(event.getDamager() instanceof org.bukkit.entity.Projectile pr && pr.getShooter() instanceof Player)) {
             return;
         }
-        if (plugin.rules().inSpawn(BlockPos.of(victim.getLocation()))) event.setCancelled(true);
+        if (plugin.rules().inSpawn(BlockPos.of(victim.getLocation()))) {
+            event.setCancelled(true);
+            return;
+        }
+        // peace and after the season: no PvP in the base world
+        if (plugin.rules().isBaseWorld(victim.getWorld().getName()) && !plugin.season().pvp()) {
+            event.setCancelled(true);
+            Player attacker = event.getDamager() instanceof Player a ? a
+                    : (Player) ((org.bukkit.entity.Projectile) event.getDamager()).getShooter();
+            plugin.messages().actionbar(attacker, "pvp-peace");
+        }
     }
 }

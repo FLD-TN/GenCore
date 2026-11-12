@@ -43,6 +43,13 @@ categories:
       - '&#BFC7D5Người ngoài phải đào nhiều lần'
       - '&#BFC7D5mới phá được'
     discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+  turrets:
+    type: TURRETS
+    name: '&#FF8A8ATurret'
+    icon: DISPENSER
+    description:
+      - '&#BFC7D5Tự bắn kẻ xâm nhập'
+    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
   tools:
     type: PICKAXES
     name: '&#FFD166Cúp'

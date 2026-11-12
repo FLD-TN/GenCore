@@ -1,0 +1,423 @@
+package com.dex.gencore.defense;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.config.Extras;
+import com.dex.gencore.item.GenItems;
+import com.dex.gencore.storage.Database;
+import com.dex.gencore.util.BlockPos;
+import com.dex.gencore.util.CubePos;
+import com.dex.gencore.world.Beacons;
+import com.dex.gencore.world.Cubes;
+import com.dex.gencore.world.Protections;
+import com.dex.gencore.world.Turrets;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Snowball;
+import org.bukkit.entity.TNTPrimed;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * Raid tools from crates and lootboxes. Every block they touch follows the raid rules of its cube (peace, shields,
+ * spawn); generators are never hurt by bombs, they are taken with pickaxes once the core is gone.
+ */
+public final class BombService {
+
+    public record Mine(BlockPos pos, String type, UUID clan, UUID owner) {
+    }
+
+    private final GenCorePlugin plugin;
+    private final NamespacedKey bombKey;
+    private final NamespacedKey ownerKey;
+    private final Map<String, Long> cooldowns = new HashMap<>();
+    private final Map<BlockPos, Mine> mines = new HashMap<>();
+
+    public BombService(GenCorePlugin plugin) {
+        this.plugin = plugin;
+        this.bombKey = new NamespacedKey(plugin, "bomb");
+        this.ownerKey = new NamespacedKey(plugin, "bomb-owner");
+    }
+
+    public void loadMines(List<Database.MineRow> rows) {
+        for (Database.MineRow r : rows) mines.put(r.pos(), new Mine(r.pos(), r.type(), r.clan(), r.owner()));
+    }
+
+    public Mine mineAt(BlockPos p) {
+        return mines.get(p);
+    }
+
+    public void clearMines() {
+        mines.clear();
+    }
+
+    // ------------------------------------------------------------------ checks
+
+    /** Cooldown, world and spawn checks before a bomb is used; true = go on. */
+    public boolean ready(Player p, Extras.Bomb b, Location where) {
+        if (!plugin.rules().isBaseWorld(where.getWorld().getName())) {
+            plugin.messages().send(p, "only-base-world");
+            return false;
+        }
+        if (plugin.rules().inSpawn(BlockPos.of(where), plugin.settings().spawnBuffer())) {
+            plugin.messages().send(p, "bomb-spawn");
+            return false;
+        }
+        String phaseBlock = plugin.raidGate().blocked(null);
+        if (phaseBlock != null && b.kind() != Extras.BombKind.LANDMINE) {
+            plugin.raidGate().allow(p, null);
+            return false;
+        }
+        String key = p.getUniqueId() + ":" + b.id();
+        long now = System.currentTimeMillis();
+        Long until = cooldowns.get(key);
+        if (until != null && until > now) {
+            plugin.messages().send(p, "cooldown", "seconds", (until - now + 999) / 1000);
+            plugin.sounds().error(p);
+            return false;
+        }
+        cooldowns.put(key, now + b.cooldownSeconds() * 1000L);
+        return true;
+    }
+
+    private void consume(Player p) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        hand.setAmount(hand.getAmount() - 1);
+    }
+
+    private boolean friendly(UUID bomber, UUID clan) {
+        UUID mine = bomber == null ? null : plugin.clans().clanOf(bomber);
+        return mine != null && clan != null && plugin.clans().friendly(mine, clan);
+    }
+
+    // ------------------------------------------------------------------ block damage
+
+    /**
+     * Damages blocks in a sphere: protection blocks lose {@code damage} hits (destroyed during End of the Week),
+     * cores and beacons break, normal blocks break when {@code normal}. Cubes of the bomber's clan / allies,
+     * shielded cubes, spawn and generators are skipped.
+     */
+    public void blast(UUID bomber, String bomberName, Location center, double radius, int damage, boolean normal) {
+        World w = center.getWorld();
+        int r = (int) Math.ceil(radius);
+        double r2 = radius * radius;
+        Player online = bomber == null ? null : Bukkit.getPlayer(bomber);
+        Map<CubePos, Boolean> allowed = new HashMap<>();
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dy = -r; dy <= r; dy++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (dx * dx + dy * dy + dz * dz > r2 + 0.01) continue;
+                    Block b = w.getBlockAt(center.getBlockX() + dx, center.getBlockY() + dy, center.getBlockZ() + dz);
+                    if (b.getType().isAir()) continue;
+                    hitBlock(b, bomber, bomberName, online, damage, normal, allowed);
+                }
+            }
+        }
+        w.spawnParticle(Particle.EXPLOSION_EMITTER, center, 1);
+        w.playSound(center, Sound.ENTITY_GENERIC_EXPLODE, 2f, 0.9f);
+    }
+
+    /** Applies bomb damage to one block; returns true when the block is gone. */
+    boolean hitBlock(Block b, UUID bomber, String bomberName, Player online, int damage, boolean normal,
+                     Map<CubePos, Boolean> allowed) {
+        BlockPos pos = BlockPos.of(b);
+        if (plugin.rules().inSpawn(pos)) return false;
+        if (b.getType().getHardness() < 0) return false;
+        UUID owner = plugin.cubes().owner(pos);
+        if (owner != null) {
+            boolean ok = allowed.computeIfAbsent(pos.cube(), c -> !friendly(bomber, owner)
+                    && plugin.raidGate().blocked(owner) == null);
+            if (!ok) return false;
+        }
+        if (plugin.gens().at(pos) != null || plugin.turrets().at(pos) != null) return false;
+        Cubes.Claim core = plugin.cubes().coreAt(pos);
+        if (core != null) {
+            if (friendly(bomber, core.clan()) || plugin.raidGate().blocked(core.clan()) != null) return false;
+            plugin.cubeService().coreBroken(bomberName, online, core, true);
+            return true;
+        }
+        Protections.Block pb = plugin.protections().at(pos);
+        if (pb != null) {
+            if (friendly(bomber, pb.clan())) return false;
+            boolean active = plugin.rules().active(pos, pb.clan()) && plugin.raidGate().defenses();
+            if (!active || plugin.protections().hit(pb, damage) <= 0) {
+                plugin.protections().remove(pos);
+                b.setType(Material.AIR, false);
+                return true;
+            }
+            return false;
+        }
+        Beacons.Beacon beacon = plugin.beacons().at(pos);
+        if (beacon != null) {
+            plugin.beacons().remove(pos);
+            b.setType(Material.AIR, false);
+            return true;
+        }
+        Mine mine = mines.remove(pos);
+        if (mine != null) {
+            if (plugin.db() != null) plugin.db().deleteMine(pos);
+            b.setType(Material.AIR, false);
+            return true;
+        }
+        if (!normal) return false;
+        if (owner == null && !plugin.more().bombsBreakWild()) return false;
+        b.setType(Material.AIR, false);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ uses
+
+    /** TNT / NUKE: a lit charge where the block would go. */
+    public void prime(Player p, Extras.Bomb b, Block at) {
+        consume(p);
+        Location c = at.getLocation().add(0.5, 0, 0.5);
+        TNTPrimed tnt = at.getWorld().spawn(c, TNTPrimed.class, t -> {
+            t.setFuseTicks(Math.max(1, b.fuseTicks()));
+            t.setSource(p);
+            t.getPersistentDataContainer().set(bombKey, PersistentDataType.STRING, b.id());
+            t.getPersistentDataContainer().set(ownerKey, PersistentDataType.STRING, p.getUniqueId() + "|" + p.getName());
+        });
+        if (b.kind() == Extras.BombKind.NUKE) {
+            plugin.messages().broadcast("nuke-warning", "player", p.getName(), "x", at.getX(), "y", at.getY(),
+                    "z", at.getZ(), "seconds", b.fuseTicks() / 20);
+        }
+        tnt.getWorld().playSound(c, Sound.ENTITY_TNT_PRIMED, 1f, 1f);
+    }
+
+    /** A charge of ours exploded: our damage instead of vanilla's. Returns false for other TNT. */
+    public boolean exploded(TNTPrimed tnt) {
+        String id = tnt.getPersistentDataContainer().get(bombKey, PersistentDataType.STRING);
+        if (id == null) return false;
+        Extras.Bomb b = plugin.items().extras().bomb(id);
+        if (b == null) return true;
+        String[] owner = tnt.getPersistentDataContainer().getOrDefault(ownerKey, PersistentDataType.STRING, "|?").split("\\|", 2);
+        UUID uuid = owner[0].isEmpty() ? null : UUID.fromString(owner[0]);
+        blast(uuid, owner.length > 1 ? owner[1] : "?", tnt.getLocation(), b.radius(), b.damage(), true);
+        return true;
+    }
+
+    /** C4: stuck on a block, it blows that block and its neighbours after the fuse. */
+    public void c4(Player p, Extras.Bomb b, Block target) {
+        consume(p);
+        UUID id = p.getUniqueId();
+        String name = p.getName();
+        Location c = target.getLocation().add(0.5, 0.5, 0.5);
+        int[] left = {Math.max(1, b.fuseTicks() / 10)};
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            if (left[0]-- > 0) {
+                c.getWorld().spawnParticle(Particle.SMOKE, c, 6, 0.3, 0.3, 0.3, 0.01);
+                c.getWorld().playSound(c, Sound.BLOCK_NOTE_BLOCK_HAT, 0.8f, 1.8f);
+                return;
+            }
+            task.cancel();
+            blast(id, name, c, Math.max(1, b.radius()), b.damage(), true);
+        }, 0L, 10L);
+    }
+
+    /** RPG: a rocket that hurts the turret it hits. */
+    public void rpg(Player p, Extras.Bomb b) {
+        consume(p);
+        Snowball s = p.launchProjectile(Snowball.class);
+        s.setItem(new ItemStack(b.material()));
+        s.setVelocity(s.getVelocity().multiply(2));
+        s.getPersistentDataContainer().set(bombKey, PersistentDataType.STRING, b.id());
+        p.getWorld().playSound(p.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 0.8f);
+    }
+
+    public void grenade(Player p, Extras.Bomb b) {
+        consume(p);
+        Snowball s = p.launchProjectile(Snowball.class);
+        s.setItem(new ItemStack(b.material()));
+        s.getPersistentDataContainer().set(bombKey, PersistentDataType.STRING, b.id());
+    }
+
+    /** A thrown bomb landed (RPG, grenade); false for other snowballs. */
+    public boolean landed(Snowball s, Block hitBlock, Location at) {
+        String id = s.getPersistentDataContainer().get(bombKey, PersistentDataType.STRING);
+        if (id == null) return false;
+        Extras.Bomb b = plugin.items().extras().bomb(id);
+        Player thrower = s.getShooter() instanceof Player p ? p : null;
+        if (b == null || thrower == null) return true;
+        at.getWorld().spawnParticle(Particle.EXPLOSION, at, 1);
+        at.getWorld().playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.3f);
+        if (b.kind() == Extras.BombKind.RPG) {
+            Turrets.Turret best = null;
+            double bestD = Math.max(1.5, b.radius()) * Math.max(1.5, b.radius());
+            for (Turrets.Turret t : plugin.turrets().all()) {
+                Location c = t.pos().center();
+                if (c == null || c.getWorld() != at.getWorld()) continue;
+                double d = c.distanceSquared(at);
+                if (d <= bestD && !friendly(thrower.getUniqueId(), t.clan())) {
+                    best = t;
+                    bestD = d;
+                }
+            }
+            if (best != null && plugin.raidGate().allow(thrower, best.clan())) {
+                plugin.turretService().damage(best, b.damage(), thrower);
+            }
+            return true;
+        }
+        if (b.kind() == Extras.BombKind.GRENADE) {
+            if (plugin.rules().isBaseWorld(at.getWorld().getName()) && !plugin.season().pvp()) return true;
+            double r = Math.max(1, b.radius());
+            for (Player victim : at.getWorld().getPlayers()) {
+                double d = victim.getLocation().distance(at);
+                if (d > r || victim.equals(thrower)) continue;
+                UUID vc = plugin.clans().clanOf(victim.getUniqueId());
+                if (vc != null && friendly(thrower.getUniqueId(), vc)) continue;
+                if (plugin.rules().inSpawn(BlockPos.of(victim.getLocation()))) continue;
+                victim.damage(b.damage() * (1 - d / r), thrower);
+            }
+        }
+        return true;
+    }
+
+    /** Instant Block Breaker: removes one protection block of an enemy cube. */
+    public void instantBreak(Player p, Extras.Bomb b, Block target) {
+        Protections.Block pb = plugin.protections().at(BlockPos.of(target));
+        if (pb == null) {
+            plugin.messages().send(p, "bomb-need-protection");
+            return;
+        }
+        if (friendly(p.getUniqueId(), pb.clan()) || !plugin.raidGate().allow(p, pb.clan())) return;
+        consume(p);
+        plugin.protections().remove(pb.pos());
+        target.setType(Material.AIR);
+        target.getWorld().spawnParticle(Particle.BLOCK, target.getLocation().add(0.5, 0.5, 0.5), 30, 0.3, 0.3, 0.3,
+                Material.OBSIDIAN.createBlockData());
+        target.getWorld().playSound(target.getLocation(), Sound.BLOCK_ANVIL_LAND, 0.6f, 1.6f);
+    }
+
+    /** Mortar: every turret of the targeted cube is destroyed after the fuse. */
+    public void mortar(Player p, Extras.Bomb b, Block target) {
+        CubePos cube = BlockPos.of(target).cube();
+        UUID owner = plugin.cubes().owner(BlockPos.of(target));
+        if (owner == null || friendly(p.getUniqueId(), owner)) {
+            plugin.messages().send(p, "bomb-need-enemy-cube");
+            return;
+        }
+        if (!plugin.raidGate().allow(p, owner)) return;
+        consume(p);
+        plugin.messages().send(p, "mortar-fired", "seconds", b.fuseTicks() / 20);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (Turrets.Turret t : plugin.turrets().in(cube)) plugin.turretService().damage(t, Integer.MAX_VALUE, p);
+        }, Math.max(1, b.fuseTicks()));
+    }
+
+    /** Airstrike: {@code steps} blasts falling on the top of the targeted cube. */
+    public void airstrike(Player p, Extras.Bomb b, Block target) {
+        CubePos cube = BlockPos.of(target).cube();
+        UUID owner = plugin.cubes().owner(BlockPos.of(target));
+        if (owner == null || friendly(p.getUniqueId(), owner)) {
+            plugin.messages().send(p, "bomb-need-enemy-cube");
+            return;
+        }
+        if (!plugin.raidGate().allow(p, owner)) return;
+        consume(p);
+        UUID id = p.getUniqueId();
+        String name = p.getName();
+        World w = target.getWorld();
+        int[] left = {b.steps()};
+        plugin.messages().send(p, "airstrike-called");
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            if (left[0]-- <= 0) {
+                task.cancel();
+                return;
+            }
+            ThreadLocalRandom rnd = ThreadLocalRandom.current();
+            Location at = new Location(w, cube.minX() + 2 + rnd.nextInt(12) + 0.5, cube.minY() + 15.5,
+                    cube.minZ() + 2 + rnd.nextInt(12) + 0.5);
+            // falls through the cube: blast at the first block from the top
+            for (int y = 15; y >= 0; y--) {
+                Block blk = w.getBlockAt(at.getBlockX(), cube.minY() + y, at.getBlockZ());
+                if (!blk.getType().isAir()) {
+                    at.setY(blk.getY() + 0.5);
+                    break;
+                }
+            }
+            blast(id, name, at, b.radius(), b.damage(), true);
+        }, Math.max(1, b.fuseTicks()), 10L);
+    }
+
+    /** Drill: bores down from the targeted block, hitting each block until it gives way. */
+    public void drill(Player p, Extras.Bomb b, Block target) {
+        consume(p);
+        UUID id = p.getUniqueId();
+        String name = p.getName();
+        int[] steps = {b.steps() * 4};
+        Block[] current = {target};
+        Map<CubePos, Boolean> allowed = new HashMap<>();
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            Block blk = current[0];
+            if (steps[0]-- <= 0 || blk.getY() <= blk.getWorld().getMinHeight()) {
+                task.cancel();
+                return;
+            }
+            Location c = blk.getLocation().add(0.5, 0.5, 0.5);
+            c.getWorld().spawnParticle(Particle.CRIT, c, 12, 0.3, 0.3, 0.3, 0.1);
+            c.getWorld().playSound(c, Sound.BLOCK_GRINDSTONE_USE, 0.6f, 0.7f);
+            if (blk.getType().isAir()) {
+                current[0] = blk.getRelative(BlockFace.DOWN);
+                return;
+            }
+            boolean gone = hitBlock(blk, id, name, Bukkit.getPlayer(id), b.damage(), true, allowed);
+            if (!gone && (plugin.gens().at(BlockPos.of(blk)) != null || blk.getType().getHardness() < 0)) {
+                task.cancel();
+                return;
+            }
+            if (gone) current[0] = blk.getRelative(BlockFace.DOWN);
+        }, 10L, 10L);
+    }
+
+    /** Landmine placed by a clan member; records it. */
+    public void placeMine(Player p, Extras.Bomb b, Block block) {
+        UUID clan = plugin.clans().clanOf(p.getUniqueId());
+        if (clan == null) clan = p.getUniqueId();
+        BlockPos pos = BlockPos.of(block);
+        Mine m = new Mine(pos, b.id(), clan, p.getUniqueId());
+        mines.put(pos, m);
+        if (plugin.db() != null) plugin.db().saveMine(new Database.MineRow(pos, b.id(), clan, p.getUniqueId()));
+    }
+
+    /** Someone stepped on a block: an enemy on a mine dies. */
+    public void stepped(Player p, Block block) {
+        Mine m = mines.get(BlockPos.of(block));
+        if (m == null) return;
+        UUID clan = plugin.clans().clanOf(p.getUniqueId());
+        if ((clan != null && plugin.clans().friendly(clan, m.clan())) || p.getUniqueId().equals(m.owner())) return;
+        if (!plugin.season().pvp()) return;
+        Extras.Bomb b = plugin.items().extras().bomb(m.type());
+        mines.remove(m.pos());
+        if (plugin.db() != null) plugin.db().deleteMine(m.pos());
+        block.setType(Material.AIR);
+        Location c = block.getLocation().add(0.5, 0.2, 0.5);
+        c.getWorld().spawnParticle(Particle.EXPLOSION, c, 2);
+        c.getWorld().playSound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.2f);
+        Player owner = Bukkit.getPlayer(m.owner());
+        p.damage(b == null ? 1000 : b.damage(), owner);
+    }
+
+    /** A mine broken by hand: forgotten (no drop). */
+    public void mineRemoved(BlockPos pos) {
+        if (mines.remove(pos) != null && plugin.db() != null) plugin.db().deleteMine(pos);
+    }
+
+    /** Kind of an item in hand, {@code null} when it is not one of our bombs. */
+    public Extras.Bomb bombOf(ItemStack item) {
+        if (!plugin.items().is(item, GenItems.Kind.BOMB)) return null;
+        return plugin.items().extras().bomb(plugin.items().id(item));
+    }
+}

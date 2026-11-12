@@ -23,8 +23,9 @@ import java.util.Locale;
  */
 public final class AdminCommand implements TabExecutor {
 
-    private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "help");
-    private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop");
+    private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help");
+    private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "totem",
+            "tactical", "offlinetoken");
 
     private final GenCorePlugin plugin;
 
@@ -47,6 +48,26 @@ public final class AdminCommand implements TabExecutor {
             case "give" -> give(sender, args);
             case "cube" -> cube(sender, args);
             case "week" -> week(sender, args);
+            case "shield" -> shield(sender, args);
+            case "reset" -> {
+                if (args.length < 2 || !args[1].equalsIgnoreCase("confirm")) {
+                    say(sender, "&#FFD166(!) Reset map ngay: máy về kho, xoá base, khôi phục world, restart. "
+                            + "Gõ &e/genadmin reset confirm");
+                } else {
+                    plugin.resetService().reset(false);
+                    say(sender, "&#7CFC9A✔ Đã reset map");
+                }
+            }
+            case "season" -> {
+                if (args.length < 3 || !args[1].equalsIgnoreCase("end") || !args[2].equalsIgnoreCase("confirm")) {
+                    say(sender, "&#FFD166(!) Kết thúc mùa: xoá toàn bộ dữ liệu GenCore (cả kho máy), chạy "
+                            + "season-end-commands, khôi phục world. Gõ &e/genadmin season end confirm");
+                    say(sender, "&7• Phase: &f" + plugin.season().phase() + " &7- tuần &f" + plugin.week().week());
+                } else {
+                    plugin.resetService().reset(true);
+                    say(sender, "&#7CFC9A✔ Đã kết thúc mùa");
+                }
+            }
             case "reload" -> {
                 boolean ok = plugin.reload();
                 say(sender, ok ? "&#7CFC9A✔ Đã nạp lại GenCore" : "&#FF6B6B✘ Lỗi cấu hình, xem console (giữ bản cũ)");
@@ -72,6 +93,10 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " cube info &7| &ecube unclaim &7- cube đang đứng");
         say(s, "&e/" + label + " week &7| &eweek set <n> &7| &eweek auto");
         say(s, "&e/" + label + " menuitem [người] &7- phát lại item menu");
+        say(s, "&e/" + label + " give <người> turret|bomb|totem|tactical <id> [số] &7| &eofflinetoken [số]");
+        say(s, "&e/" + label + " shield <người trong clan> <giờ|off> &7- bật / tắt shield của clan");
+        say(s, "&e/" + label + " reset confirm &7- reset map ngay");
+        say(s, "&e/" + label + " season end confirm &7- kết thúc mùa");
         say(s, "&e/" + label + " reload");
     }
 
@@ -107,6 +132,23 @@ public final class AdminCommand implements TabExecutor {
                 Types.Generator g = plugin.types().generator(id);
                 yield g == null ? null : plugin.items().drop(g, Math.max(1, Math.min(64, n)));
             }
+            case "turret" -> {
+                var t = plugin.items().extras().turret(id);
+                yield t == null ? null : plugin.items().turret(t);
+            }
+            case "bomb" -> {
+                var b = plugin.items().extras().bomb(id);
+                yield b == null ? null : plugin.items().bomb(b, Math.max(1, Math.min(64, n)));
+            }
+            case "totem" -> {
+                var t = plugin.items().extras().totem(id);
+                yield t == null ? null : plugin.items().totem(t, Math.max(1, Math.min(64, n)));
+            }
+            case "tactical" -> {
+                var t = plugin.items().extras().tactical(id);
+                yield t == null ? null : plugin.items().tactical(t, Math.max(1, Math.min(64, n)));
+            }
+            case "offlinetoken" -> plugin.items().offlineToken(Math.max(1, Math.min(64, id == null ? 1 : parse(id, 1))));
             default -> null;
         };
         if (item == null) {
@@ -117,6 +159,32 @@ public final class AdminCommand implements TabExecutor {
             target.getWorld().dropItemNaturally(target.getLocation(), left);
         }
         say(s, "&#7CFC9A✔ Đã phát &f" + what + (id == null ? "" : " " + id) + " &#7CFC9Acho &f" + target.getName());
+    }
+
+    private void shield(CommandSender s, String[] a) {
+        if (a.length < 3) {
+            say(s, "&#FF6B6B✘ /genadmin shield <người trong clan> <giờ|off>");
+            return;
+        }
+        Player target = Bukkit.getPlayerExact(a[1]);
+        java.util.UUID clan = target == null ? null : plugin.clans().clanOf(target.getUniqueId());
+        if (clan == null) {
+            say(s, "&#FF6B6B✘ Người chơi không online hoặc không có clan");
+            return;
+        }
+        long cooldown = (long) (plugin.more().shieldCooldownHours() * 3_600_000L);
+        if (a[2].equalsIgnoreCase("off")) {
+            plugin.shields().stop(clan, cooldown);
+            say(s, "&#7CFC9A✔ Đã tắt shield của " + plugin.clans().name(clan));
+            return;
+        }
+        int hours = parse(a[2], 0);
+        if (hours <= 0) {
+            say(s, "&#FF6B6B✘ Số giờ không hợp lệ");
+            return;
+        }
+        plugin.shields().start(clan, hours * 3_600_000L, cooldown);
+        say(s, "&#7CFC9A✔ Bật shield " + hours + " giờ cho " + plugin.clans().name(clan));
     }
 
     private void cube(CommandSender s, String[] a) {
@@ -193,6 +261,10 @@ public final class AdminCommand implements TabExecutor {
                     case "pickaxe" -> plugin.types().pickaxes().forEach(p -> ids.add(p.id()));
                     case "block" -> plugin.types().protections().forEach(p -> ids.add(p.id()));
                     case "beacon" -> ids.addAll(List.of("personal", "clan"));
+                    case "turret" -> plugin.items().extras().turrets().forEach(t -> ids.add(t.id()));
+                    case "bomb" -> plugin.items().extras().bombs().forEach(b -> ids.add(b.id()));
+                    case "totem" -> plugin.items().extras().totems().forEach(t -> ids.add(t.id()));
+                    case "tactical" -> plugin.items().extras().tacticals().forEach(t -> ids.add(t.id()));
                     default -> {
                     }
                 }

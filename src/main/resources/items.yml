@@ -93,3 +93,52 @@ menu:
     - '&#BFC7D5Shop, máy, clan, sự kiện...'
     - ''
     - '&8[&#7CFC9AChuột phải để mở&8]'
+
+turret:
+  name: '%name%'
+  # %health% %delay% %targets% %range% %damage%
+  lore:
+    - '&#BFC7D5Turret'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Máu: &c%health% ❤'
+    - '&7• Bắn mỗi: &f%delay% giây'
+    - '&7• Mục tiêu: &f%targets%'
+    - '&7• Tầm bắn: &f%range% block'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7• Đặt trong cube của clan'
+
+bomb:
+  # %damage% %radius% %cooldown% (lore riêng của từng bom thêm vào sau)
+  lore-top:
+    - '&#BFC7D5Đồ raid'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7• Hồi chiêu: &f%cooldown% giây'
+    - ''
+
+totem:
+  # %cooldown%
+  lore-bottom:
+    - ''
+    - '&7• Hồi chiêu: &f%cooldown% giây'
+    - ''
+    - '&8[&#7CFC9AChuột phải để dùng&8]'
+
+tactical:
+  # %seconds% %cooldown%
+  lore-bottom:
+    - ''
+    - '&7• Tồn tại: &f%seconds% giây'
+    - '&7• Hồi chiêu: &f%cooldown% giây'
+    - ''
+    - '&8[&#7CFC9AChuột phải để dùng&8]'
+
+offline-token:
+  material: CLOCK
+  name: '&#FFD166Nâng cấp offline'
+  lore:
+    - '&#BFC7D5Tăng % thu nhập offline miễn phí'
+    - ''
+    - '&8[&#7CFC9AChuột phải để dùng&8]'

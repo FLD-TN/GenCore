@@ -1,0 +1,102 @@
+# GenCore - bombs.yml: đồ raid, KHÔNG bán trong shop (phát qua crate / lootbox: /genadmin give <người> bomb <id> [số]).
+# type: TNT (đặt xuống, nổ sau fuse), NUKE (như TNT nhưng to hơn, báo toàn server), C4 (chuột phải vào block),
+#       RPG (chuột phải để bắn, trừ máu turret), GRENADE (ném, gây sát thương người), INSTANT_BREAKER (chuột phải
+#       vào block thủ = vỡ ngay), MORTAR (chuột phải vào cube địch = phá hết turret), AIRSTRIKE (chuột phải vào
+#       cube địch = mưa bom từ trên xuống), DRILL (chuột phải = khoan xuống), LANDMINE (đặt xuống, địch giẫm là nổ)
+# damage: số hit trừ vào block thủ (TNT/NUKE/C4/AIRSTRIKE/DRILL), máu turret (RPG), sát thương người (GRENADE/LANDMINE)
+# radius: bán kính (block), fuse-seconds: chờ nổ, cooldown: giây giữa 2 lần dùng cùng loại,
+# steps: số đợt bom (AIRSTRIKE) hoặc độ sâu x4 (DRILL)
+# Không dùng được khi hoà bình, ở spawn, lên cube có shield (trừ End of the Week), lên cube của clan / đồng minh.
+# Pika công bố: TNT 10 / 5x5x5 / 15s, C4 500 / 15s, RPG 250 turret / 15s, Grenade tối đa 10 / bán kính 10 / 15s.
+bombs:
+  tnt:
+    name: '&#FF8A8ATNT'
+    material: TNT
+    type: TNT
+    damage: 10
+    radius: 2.5
+    fuse-seconds: 3
+    cooldown: 15
+    lore:
+      - '&8[&#7CFC9AĐặt xuống để kích nổ&8]'
+  c4:
+    name: '&#FF6B6BC4'
+    material: TNT_MINECART
+    type: C4
+    damage: 500
+    radius: 1
+    fuse-seconds: 3
+    cooldown: 15
+    lore:
+      - '&8[&#7CFC9AChuột phải vào block thủ để gắn&8]'
+  rpg:
+    name: '&#7FDBFFRPG'
+    material: FIREWORK_STAR
+    type: RPG
+    damage: 250
+    radius: 1.5
+    cooldown: 15
+    lore:
+      - '&8[&#7CFC9AChuột phải để bắn vào turret&8]'
+  grenade:
+    name: '&#FFB86BGrenade'
+    material: FIRE_CHARGE
+    type: GRENADE
+    damage: 10
+    radius: 10
+    cooldown: 15
+    lore:
+      - '&8[&#7CFC9AChuột phải để ném&8]'
+  nuke:
+    name: '&#E056FDNuke'
+    material: RESPAWN_ANCHOR
+    type: NUKE
+    damage: 1000
+    radius: 7
+    fuse-seconds: 10
+    cooldown: 120
+    lore:
+      - '&8[&#7CFC9AĐặt xuống để kích nổ&8]'
+  instant-breaker:
+    name: '&#C3A6FFInstant Block Breaker'
+    material: ECHO_SHARD
+    type: INSTANT_BREAKER
+    cooldown: 5
+    lore:
+      - '&8[&#7CFC9AChuột phải vào block thủ để phá ngay&8]'
+  mortar:
+    name: '&#A8E063Mortar'
+    material: DECORATED_POT
+    type: MORTAR
+    fuse-seconds: 3
+    cooldown: 60
+    lore:
+      - '&8[&#7CFC9AChuột phải vào cube địch để phá hết turret&8]'
+  airstrike:
+    name: '&#9FD8FFAirstrike'
+    material: FEATHER
+    type: AIRSTRIKE
+    damage: 100
+    radius: 3
+    fuse-seconds: 3
+    steps: 8
+    cooldown: 120
+    lore:
+      - '&8[&#7CFC9AChuột phải vào cube địch để gọi oanh tạc&8]'
+  drill:
+    name: '&#FFD166Drill'
+    material: HOPPER_MINECART
+    type: DRILL
+    damage: 100
+    steps: 4
+    cooldown: 30
+    lore:
+      - '&8[&#7CFC9AChuột phải vào block để khoan xuống&8]'
+  landmine:
+    name: '&#FF6B6BLandmine'
+    material: STONE_PRESSURE_PLATE
+    type: LANDMINE
+    damage: 1000
+    cooldown: 5
+    lore:
+      - '&8[&#7CFC9AĐặt xuống, địch giẫm là nổ&8]'

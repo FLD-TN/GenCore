@@ -86,6 +86,16 @@ public final class ShopService {
                             p.price(), 1, 64, n -> plugin.items().protection(p, n), info));
                 }
             }
+            case TURRETS -> {
+                for (com.dex.gencore.config.Extras.Turret t : plugin.items().extras().turrets()) {
+                    List<String> info = Text.fill(plugin.gui().list("shop.turret-info"),
+                            "health", Numbers.grouped(t.health()), "delay", Numbers.format(t.delayTicks() / 20.0),
+                            "targets", t.targets(), "range", Numbers.format(t.range()),
+                            "damage", Numbers.format(t.damage()));
+                    out.add(new Offer(t.id(), t.name(), gui("shop.label-turret", "Turret"), t.material(), 1,
+                            t.price(), 1, 1, n -> plugin.items().turret(t), info));
+                }
+            }
             case ITEMS -> {
                 for (ShopConfig.Entry e : c.entries()) out.add(offer(e));
             }
@@ -125,6 +135,8 @@ public final class ShopService {
                         p.material(), 1, e.price() > 0 ? e.price() : p.price(), e.unlockWeek(), 64,
                         n -> plugin.items().protection(p, n), List.of());
             }
+            case OFFLINE_TOKEN -> new Offer(e.id(), null, gui("shop.label-item", "Vật phẩm"), Material.CLOCK, 1,
+                    e.price(), e.unlockWeek(), 1, n -> plugin.items().offlineToken(1), List.of());
             case ITEM -> new Offer(e.id(), e.name().isEmpty() ? null : e.name(),
                     gui("shop.label-item", "Vật phẩm"), e.material(), e.amount(), e.price(), e.unlockWeek(),
                     Math.max(1, e.material().getMaxStackSize() / Math.max(1, e.amount())),

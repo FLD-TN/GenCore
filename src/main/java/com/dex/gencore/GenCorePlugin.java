@@ -61,6 +61,8 @@ public final class GenCorePlugin extends JavaPlugin {
     private volatile Cfg menuCfg;
     private volatile ShopConfig shop;
     private volatile WeekClock week;
+    private volatile com.dex.gencore.season.Season season;
+    private volatile com.dex.gencore.config.MoreSettings more;
     private final GenItems items = new GenItems(this);
     private final Sounds sounds = new Sounds();
 
@@ -72,6 +74,17 @@ public final class GenCorePlugin extends JavaPlugin {
     private Protections protections;
     private Beacons beacons;
     private Piles piles;
+    private com.dex.gencore.world.PlayerData playerData;
+    private com.dex.gencore.world.GenStorage genStorage;
+    private com.dex.gencore.world.Shields shields;
+    private com.dex.gencore.world.Turrets turrets;
+    private com.dex.gencore.defense.TurretService turretService;
+    private com.dex.gencore.defense.BombService bombs;
+    private com.dex.gencore.defense.RaidGate raidGate;
+    private com.dex.gencore.combat.CombatItems combatItems;
+    private com.dex.gencore.gen.OfflineIncome offline;
+    private com.dex.gencore.season.ResetService resetService;
+    private final java.util.Map<String, String> kv = new java.util.HashMap<>();
     private Rules rules;
     private GenService genService;
     private CubeService cubeService;
@@ -83,6 +96,18 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public static GenCorePlugin instance() {
         return instance;
+    }
+
+    /** Before worlds load: a weekly / season reset left a flag, the base world is replaced by its template. */
+    @Override
+    public void onLoad() {
+        try {
+            Cfg config = Cfg.load(this, "config.yml");
+            com.dex.gencore.season.ResetService.restoreIfFlagged(getDataFolder(), getServer().getWorldContainer(),
+                    config.str("weekly-reset.template", "template"), getLogger());
+        } catch (Throwable t) {
+            getLogger().log(Level.SEVERE, "World restore failed", t);
+        }
     }
 
     @Override
@@ -104,15 +129,28 @@ public final class GenCorePlugin extends JavaPlugin {
         protections = new Protections(db);
         beacons = new Beacons(db);
         piles = new Piles(db);
+        playerData = new com.dex.gencore.world.PlayerData(db);
+        genStorage = new com.dex.gencore.world.GenStorage(db);
+        shields = new com.dex.gencore.world.Shields(db, System::currentTimeMillis);
+        turrets = new com.dex.gencore.world.Turrets(db);
+        bombs = new com.dex.gencore.defense.BombService(this);
         try {
             cubes.load(db.loadCubes());
             gens.load(db.loadGenerators());
             protections.load(db.loadProtection());
             beacons.load(db.loadBeacons());
             piles.load(db.loadPiles());
-            Map<String, String> kv = db.loadKv();
+            playerData.load(db.loadPlayerData());
+            genStorage.load(db.loadStorage());
+            shields.load(db.loadShields());
+            turrets.load(db.loadTurrets());
+            bombs.loadMines(db.loadMines());
+            Map<String, String> loadedKv = db.loadKv();
+            for (Map.Entry<String, String> e : loadedKv.entrySet()) {
+                if (!e.getValue().isEmpty()) kv.put(e.getKey(), e.getValue());
+            }
             try {
-                week.override(Integer.parseInt(kv.getOrDefault("week-override", "0")));
+                week.override(Integer.parseInt(loadedKv.getOrDefault("week-override", "0")));
             } catch (NumberFormatException ignored) {
                 // automatic week
             }
@@ -129,6 +167,12 @@ public final class GenCorePlugin extends JavaPlugin {
         rules = new Rules(this::settings, this::clans, cubes);
         genService = new GenService(this);
         cubeService = new CubeService(this);
+        raidGate = new com.dex.gencore.defense.RaidGate(this);
+        turretService = new com.dex.gencore.defense.TurretService(this);
+        combatItems = new com.dex.gencore.combat.CombatItems(this);
+        genService.addBoost(combatItems::moneyMultiplier);
+        offline = new com.dex.gencore.gen.OfflineIncome(this);
+        resetService = new com.dex.gencore.season.ResetService(this);
         shopService = new ShopService(this);
         hookClans();
 
@@ -136,6 +180,8 @@ public final class GenCorePlugin extends JavaPlugin {
         menus.builtin("my-gens", MyGensTab::new);
         menus.builtin("repair", RepairTab::new);
         menus.builtin("clan", ClanTab::new);
+        menus.builtin("gen-storage", com.dex.gencore.menu.StorageTab::new);
+        menus.builtin("enchant", com.dex.gencore.menu.EnchantTab::new);
         menus.rebuild();
 
         playerListener = new PlayerListener(this);
@@ -144,9 +190,12 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new BuildListener(this), this);
         pm.registerEvents(new DropListener(this), this);
         pm.registerEvents(playerListener, this);
+        pm.registerEvents(new com.dex.gencore.listener.BombListener(this), this);
+        pm.registerEvents(combatItems, this);
+        pm.registerEvents(offline, this);
 
         PlayerCommands player = new PlayerCommands(this);
-        for (String c : List.of("menu", "gens", "genshop", "cube")) command(c, player);
+        for (String c : List.of("menu", "gens", "genshop", "cube", "offline")) command(c, player);
         command("genadmin", new AdminCommand(this));
 
         startTasks();
@@ -174,7 +223,9 @@ public final class GenCorePlugin extends JavaPlugin {
             return;
         }
         try {
-            ClanBridge bridge = com.dex.gencore.clan.GenClansBridge.create(this, cubeService::disbanded);
+            ClanBridge bridge = com.dex.gencore.clan.GenClansBridge.create(this, cubeService::disbanded,
+                    player -> playerData.set(player, com.dex.gencore.world.PlayerData.CLAN_JOINED,
+                            System.currentTimeMillis()));
             if (bridge == null) getLogger().warning("GenClans has no ClanService: every player is a clan of one");
             else {
                 clans = bridge;
@@ -205,6 +256,9 @@ public final class GenCorePlugin extends JavaPlugin {
         tasks.add(getServer().getScheduler().runTaskTimer(this, genService::syncEntities, 40L, 40L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, cubeService::syncHolograms, 20L, 100L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, piles::flush, 200L, 200L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, turretService::tick, 5L, 5L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, turretService::syncHolograms, 30L, 100L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, resetService::watch, 20L, 20L));
     }
 
     private void command(String name, TabExecutor executor) {
@@ -232,6 +286,8 @@ public final class GenCorePlugin extends JavaPlugin {
             piles.flush();
         }
         if (cubeService != null) cubeService.removeAllHolograms();
+        if (turretService != null) turretService.removeAllHolograms();
+        if (combatItems != null) combatItems.clearTemporary();
         if (papi != null) {
             try {
                 ((com.dex.gencore.hook.PapiHook) papi).unregister();
@@ -261,6 +317,11 @@ public final class GenCorePlugin extends JavaPlugin {
             WeekClock newWeek = WeekClock.from(season, System::currentTimeMillis, getLogger());
             if (week != null) newWeek.override(week.override());
             Cfg itemsCfg = Cfg.load(this, "items.yml");
+            com.dex.gencore.config.Extras newExtras = com.dex.gencore.config.Extras.load(Cfg.load(this, "turrets.yml"),
+                    Cfg.load(this, "bombs.yml"), Cfg.load(this, "totems.yml"), Cfg.load(this, "tactical.yml"), config,
+                    getLogger());
+            com.dex.gencore.config.MoreSettings newMore = com.dex.gencore.config.MoreSettings.from(config);
+            com.dex.gencore.season.Season newSeason = com.dex.gencore.season.Season.from(season, newWeek);
             settings = newSettings;
             types = newTypes;
             messages = newMessages;
@@ -268,7 +329,9 @@ public final class GenCorePlugin extends JavaPlugin {
             menuCfg = newMenu;
             shop = newShop;
             week = newWeek;
-            items.configure(itemsCfg, newTypes, newSettings);
+            items.configure(itemsCfg, newTypes, newSettings, newExtras);
+            more = newMore;
+            this.season = newSeason;
             sounds.configure(config);
             Numbers.shortFrom(newSettings.shortNumbersFrom());
             if (types.generators().isEmpty()) getLogger().warning("generators.yml has no generator");
@@ -319,6 +382,100 @@ public final class GenCorePlugin extends JavaPlugin {
     }
 
     // ------------------------------------------------------------------ accessors
+
+    public com.dex.gencore.config.MoreSettings more() {
+        return more;
+    }
+
+    public com.dex.gencore.season.Season season() {
+        return season;
+    }
+
+    public com.dex.gencore.world.PlayerData playerData() {
+        return playerData;
+    }
+
+    public com.dex.gencore.world.GenStorage genStorage() {
+        return genStorage;
+    }
+
+    public com.dex.gencore.world.Shields shields() {
+        return shields;
+    }
+
+    public com.dex.gencore.world.Turrets turrets() {
+        return turrets;
+    }
+
+    public com.dex.gencore.defense.TurretService turretService() {
+        return turretService;
+    }
+
+    public com.dex.gencore.defense.BombService bombs() {
+        return bombs;
+    }
+
+    public com.dex.gencore.defense.RaidGate raidGate() {
+        return raidGate;
+    }
+
+    public com.dex.gencore.combat.CombatItems combatItems() {
+        return combatItems;
+    }
+
+    public com.dex.gencore.gen.OfflineIncome offline() {
+        return offline;
+    }
+
+    public com.dex.gencore.season.ResetService resetService() {
+        return resetService;
+    }
+
+    public boolean papiEnabled() {
+        return papi != null;
+    }
+
+    /** Saved key / value; {@code null} removes. */
+    public String kv(String key) {
+        return kv.get(key);
+    }
+
+    public void kv(String key, String value) {
+        if (value == null) kv.remove(key);
+        else kv.put(key, value);
+        if (db != null) db.saveKv(key, value == null ? "" : value);
+    }
+
+    /**
+     * A new map (weekly reset) or a new season: every world-bound thing is forgotten; the season also loses the
+     * generator storage, shields and player data.
+     */
+    public void clearMap(boolean wholeSeason) {
+        for (Piles.Pile pile : piles.all()) {
+            Entity e = pile.entity() == null ? null : Bukkit.getEntity(pile.entity());
+            if (e != null) e.remove();
+        }
+        cubeService.removeAllHolograms();
+        turretService.removeAllHolograms();
+        combatItems.clearTemporary();
+        cubes.clear();
+        gens.clear();
+        protections.clear();
+        beacons.clear();
+        piles.clear();
+        turrets.clear();
+        bombs.clearMines();
+        if (wholeSeason) {
+            genStorage.clear();
+            playerData.clear();
+            shields.clear();
+            kv.clear();
+            week.override(0);
+            db.wipeSeason();
+        } else {
+            db.wipeMap();
+        }
+    }
 
     public Settings settings() {
         return settings;

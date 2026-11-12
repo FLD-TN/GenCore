@@ -46,6 +46,12 @@ public final class Messages {
         }
     }
 
+    /** To every online player (and the console). */
+    public void broadcast(String key, Object... placeholders) {
+        for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) send(p, key, placeholders);
+        send(org.bukkit.Bukkit.getConsoleSender(), key, placeholders);
+    }
+
     public void actionbar(Player to, String key, Object... placeholders) {
         String text = text(key, placeholders);
         if (to != null && !text.isEmpty()) to.sendActionBar(Text.color(text));

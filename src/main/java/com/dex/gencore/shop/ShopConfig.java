@@ -22,9 +22,9 @@ import java.util.logging.Logger;
  */
 public final class ShopConfig {
 
-    public enum CategoryType { GENERATORS, PICKAXES, PROTECTION, ITEMS }
+    public enum CategoryType { GENERATORS, PICKAXES, PROTECTION, TURRETS, ITEMS }
 
-    public enum Kind { CORE, BEACON_PERSONAL, BEACON_CLAN, ITEM, GENERATOR, PICKAXE, PROTECTION }
+    public enum Kind { CORE, BEACON_PERSONAL, BEACON_CLAN, ITEM, GENERATOR, PICKAXE, PROTECTION, OFFLINE_TOKEN }
 
     /** A vanilla item (or a special one: core, beacons). {@code enchants} keys are enchantment keys. */
     public record Entry(String id, Kind kind, Material material, int amount, double price, String name,

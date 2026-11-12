@@ -21,17 +21,19 @@ public final class GenClansBridge implements ClanBridge, Listener {
 
     private final ClanService service;
     private final Consumer<UUID> onDisband;
+    private final Consumer<UUID> onJoin;
 
-    private GenClansBridge(ClanService service, Consumer<UUID> onDisband) {
+    private GenClansBridge(ClanService service, Consumer<UUID> onDisband, Consumer<UUID> onJoin) {
         this.service = service;
         this.onDisband = onDisband;
+        this.onJoin = onJoin;
     }
 
     /** {@code null} when GenClans registered no service. */
-    public static GenClansBridge create(Plugin plugin, Consumer<UUID> onDisband) {
+    public static GenClansBridge create(Plugin plugin, Consumer<UUID> onDisband, Consumer<UUID> onJoin) {
         var rsp = Bukkit.getServicesManager().getRegistration(ClanService.class);
         if (rsp == null) return null;
-        GenClansBridge bridge = new GenClansBridge(rsp.getProvider(), onDisband);
+        GenClansBridge bridge = new GenClansBridge(rsp.getProvider(), onDisband, onJoin);
         Bukkit.getPluginManager().registerEvents(bridge, plugin);
         return bridge;
     }
@@ -39,6 +41,12 @@ public final class GenClansBridge implements ClanBridge, Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDisband(ClanDisbandEvent event) {
         onDisband.accept(event.clan().uuid());
+    }
+
+    /** Joining a clan starts the wait before a raid shield can be bought. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onJoin(com.dex.genclans.api.event.ClanMemberJoinEvent event) {
+        onJoin.accept(event.player());
     }
 
     @Override

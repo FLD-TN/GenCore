@@ -93,3 +93,78 @@ sounds:
   error: 'minecraft:block.note_block.bass 0.8 0.7'
   pickup: 'minecraft:entity.item.pickup 0.5 1.4'
   sell: 'minecraft:block.note_block.pling 0.7 1.6'
+
+# ---------------------------------------------------------------- 0.2.0
+raid:
+  # Bom phá block thường ở ngoài cube (map base reset mỗi tuần)
+  bombs-break-wild-blocks: true
+
+turrets:
+  per-cube: 4
+  # Người ngoài đập turret 1 lần trừ bao nhiêu máu
+  hit-damage: 10
+
+shield:
+  # <số giờ>: <giá>. Shield áp dụng cho mọi cube của clan, không chặn PvP, hết tác dụng vào End of the Week
+  options:
+    2: 7500
+    4: 20000
+    8: 60000
+    12: 150000
+  # Hết shield phải chờ bấy nhiêu giờ mới mua được shield mới
+  cooldown-hours: 12
+  # Mới vào clan phải chờ bấy nhiêu giờ mới mua được shield
+  clan-join-hours: 24
+
+offline:
+  enabled: true
+  # Chỉ tính lúc CẢ clan offline, tối đa max-hours
+  max-hours: 24
+  # Nhận miễn phí bao nhiêu % (cộng thêm % của Nâng cấp offline)
+  free-percent: 15
+  # Trả Gold để nhận đủ 100%: số Gold mỗi giờ (làm tròn lên)
+  gold-per-hour: 5
+  # Đọc số Gold bằng PlaceholderAPI và trừ Gold bằng lệnh console (%player% %amount%), ví dụ CoinsEngine
+  gold-placeholder: '%coinsengine_balance_raw_gold%'
+  gold-take-command: 'coins take %player% gold %amount%'
+  # Mỗi Nâng cấp offline (rơi từ boss) +token-step %, tối đa token-max % miễn phí
+  token-step: 5
+  token-max: 50
+
+weekly-reset:
+  # BẬT khi đã chuẩn bị bản mẫu: plugins/GenCore/<template>/<world.base> (copy cả folder world mẫu vào đây)
+  # Sang tuần mới: máy về kho máy, xoá base / block thủ / turret / lõi, kick người chơi, chạy restart-command,
+  # khởi động lại thì world base được thay bằng bản mẫu. Không có bản mẫu = chỉ xoá dữ liệu, world giữ nguyên.
+  enabled: false
+  template: template
+  warn-minutes: [10, 5, 1]
+  # Lệnh khởi động lại (server phải có script tự bật lại: spigot.yml restart-script hoặc panel host)
+  restart-command: restart
+  kick-message: '&#FFD166Map base đang được làm mới, vào lại sau ít phút'
+
+# Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
+season-end-commands: []
+#  - 'eco reset * 0'
+
+enchant:
+  # Rank có quyền gencore.enchant.tier.<n>: level phù phép cao nhất mua được (không có quyền = tier 0)
+  tier-max-level:
+    0: 2
+    1: 3
+    3: 4
+    5: 5
+  # Giá = price-per-level x level x level
+  default-price-per-level: 5000
+  price-per-level:
+    sharpness: 8000
+    protection: 8000
+    efficiency: 4000
+    unbreaking: 4000
+
+# Thời gian hồi (giây) của đồ vanilla: chặn dùng liên tục khi PvP
+item-cooldowns:
+  firework_rocket: 30
+  enchanted_golden_apple: 180
+  potion: 50
+  splash_potion: 50
+  wind_charge: 5

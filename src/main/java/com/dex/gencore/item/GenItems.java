@@ -24,7 +24,8 @@ import java.util.List;
  */
 public final class GenItems {
 
-    public enum Kind { GENERATOR, DROP, PICKAXE, CORE, BEACON_PERSONAL, BEACON_CLAN, PROTECTION, MENU }
+    public enum Kind { GENERATOR, DROP, PICKAXE, CORE, BEACON_PERSONAL, BEACON_CLAN, PROTECTION, MENU, TURRET, BOMB,
+        TOTEM, TACTICAL, OFFLINE_TOKEN }
 
     private final NamespacedKey kindKey;
     private final NamespacedKey idKey;
@@ -32,6 +33,7 @@ public final class GenItems {
     private volatile Cfg cfg;
     private volatile Types types;
     private volatile Settings settings;
+    private volatile com.dex.gencore.config.Extras extras;
 
     public GenItems(Plugin plugin) {
         this.kindKey = new NamespacedKey(plugin, "kind");
@@ -39,10 +41,11 @@ public final class GenItems {
         this.durabilityKey = new NamespacedKey(plugin, "durability");
     }
 
-    public void configure(Cfg itemsYml, Types types, Settings settings) {
+    public void configure(Cfg itemsYml, Types types, Settings settings, com.dex.gencore.config.Extras extras) {
         this.cfg = itemsYml;
         this.types = types;
         this.settings = settings;
+        this.extras = extras;
     }
 
     // ------------------------------------------------------------------ reading
@@ -167,6 +170,44 @@ public final class GenItems {
         Material m = Material.matchMaterial(cfg.str("menu.material", "COMPASS"));
         return build(m == null ? Material.COMPASS : m, 1, Kind.MENU, null,
                 cfg.str("menu.name", "&#FFD166Menu GenPvP"), lore("menu.lore"));
+    }
+
+    public ItemStack turret(com.dex.gencore.config.Extras.Turret t) {
+        return build(t.material(), 1, Kind.TURRET, t.id(),
+                Text.fill(cfg.str("turret.name", "%name%"), "name", t.name()),
+                lore("turret.lore", "health", Numbers.grouped(t.health()),
+                        "delay", Numbers.format(t.delayTicks() / 20.0), "targets", t.targets(),
+                        "range", Numbers.format(t.range()), "damage", Numbers.format(t.damage())));
+    }
+
+    public ItemStack bomb(com.dex.gencore.config.Extras.Bomb b, int amount) {
+        List<String> lore = new ArrayList<>(Text.fill(cfg.list("bomb.lore-top"), "damage", b.damage(),
+                "radius", Numbers.format(b.radius()), "cooldown", b.cooldownSeconds()));
+        lore.addAll(b.lore());
+        return build(b.material(), amount, Kind.BOMB, b.id(), b.name(), lore);
+    }
+
+    public ItemStack totem(com.dex.gencore.config.Extras.Totem t, int amount) {
+        List<String> lore = new ArrayList<>(t.lore());
+        lore.addAll(Text.fill(cfg.list("totem.lore-bottom"), "cooldown", t.cooldownSeconds()));
+        return build(t.material(), amount, Kind.TOTEM, t.id(), t.name(), lore);
+    }
+
+    public ItemStack tactical(com.dex.gencore.config.Extras.Tactical t, int amount) {
+        List<String> lore = new ArrayList<>(t.lore());
+        lore.addAll(Text.fill(cfg.list("tactical.lore-bottom"), "seconds", t.seconds(), "cooldown", t.cooldownSeconds()));
+        return build(t.material(), amount, Kind.TACTICAL, t.id(), t.name(), lore);
+    }
+
+    /** Raises the player's free share of offline income ({@code offline.token-step} in config.yml). */
+    public ItemStack offlineToken(int amount) {
+        Material m = Material.matchMaterial(cfg.str("offline-token.material", "CLOCK"));
+        return build(m == null ? Material.CLOCK : m, amount, Kind.OFFLINE_TOKEN, "offline",
+                cfg.str("offline-token.name", "&#FFD166Nâng cấp offline"), lore("offline-token.lore"));
+    }
+
+    public com.dex.gencore.config.Extras extras() {
+        return extras;
     }
 
     /** Hotbar slot of the menu item (0-8), from items.yml. */

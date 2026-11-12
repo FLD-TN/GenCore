@@ -112,6 +112,28 @@ public final class Database {
                         type TEXT NOT NULL, count INTEGER NOT NULL,
                         PRIMARY KEY (world, cx, cy, cz, type))""");
             st.execute("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)");
+            // 0.2.0
+            st.execute("""
+                    CREATE TABLE IF NOT EXISTS gen_storage (
+                        owner TEXT NOT NULL, type TEXT NOT NULL, durability INTEGER NOT NULL, count INTEGER NOT NULL,
+                        PRIMARY KEY (owner, type, durability))""");
+            st.execute("""
+                    CREATE TABLE IF NOT EXISTS player_data (
+                        uuid TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL,
+                        PRIMARY KEY (uuid, k))""");
+            st.execute("""
+                    CREATE TABLE IF NOT EXISTS shields (
+                        clan TEXT PRIMARY KEY, active_until INTEGER NOT NULL, cooldown_until INTEGER NOT NULL)""");
+            st.execute("""
+                    CREATE TABLE IF NOT EXISTS turrets (
+                        world TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, z INTEGER NOT NULL,
+                        type TEXT NOT NULL, health INTEGER NOT NULL, clan TEXT NOT NULL, owner TEXT NOT NULL,
+                        PRIMARY KEY (world, x, y, z))""");
+            st.execute("""
+                    CREATE TABLE IF NOT EXISTS landmines (
+                        world TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, z INTEGER NOT NULL,
+                        type TEXT NOT NULL, clan TEXT NOT NULL, owner TEXT NOT NULL,
+                        PRIMARY KEY (world, x, y, z))""");
         }
         return c;
     }
@@ -392,14 +414,191 @@ public final class Database {
         });
     }
 
-    /** Wipes every world-bound table (cubes, generators, protection, beacons, piles): a new map. */
+    /** Wipes every world-bound table (cubes, generators, protection, beacons, piles, turrets, mines): a new map. */
     public void wipeMap() {
         write("wipe map", c -> {
             try (Statement st = c.createStatement()) {
-                for (String t : List.of("cubes", "generators", "protection_blocks", "beacons", "piles")) {
+                for (String t : List.of("cubes", "generators", "protection_blocks", "beacons", "piles", "turrets",
+                        "landmines")) {
                     st.executeUpdate("DELETE FROM " + t);
                 }
             }
         });
+    }
+
+    /** End of the season: the map tables plus storages, shields and player data. */
+    public void wipeSeason() {
+        wipeMap();
+        write("wipe season", c -> {
+            try (Statement st = c.createStatement()) {
+                for (String t : List.of("gen_storage", "player_data", "shields", "kv")) st.executeUpdate("DELETE FROM " + t);
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ 0.2.0 rows
+
+    public record StoredGen(UUID owner, String type, int durability, int count) {
+    }
+
+    public record ShieldRow(UUID clan, long activeUntil, long cooldownUntil) {
+    }
+
+    public record TurretRow(BlockPos pos, String type, int health, UUID clan, UUID owner) {
+    }
+
+    public record MineRow(BlockPos pos, String type, UUID clan, UUID owner) {
+    }
+
+    public List<StoredGen> loadStorage() throws SQLException {
+        return read(() -> {
+            List<StoredGen> out = new ArrayList<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery(
+                    "SELECT owner, type, durability, count FROM gen_storage")) {
+                while (rs.next()) {
+                    out.add(new StoredGen(UUID.fromString(rs.getString(1)), rs.getString(2), rs.getInt(3), rs.getInt(4)));
+                }
+            }
+            return out;
+        });
+    }
+
+    public void saveStored(StoredGen g) {
+        write("gen storage " + g.owner(), c -> {
+            if (g.count() <= 0) {
+                try (PreparedStatement ps = c.prepareStatement(
+                        "DELETE FROM gen_storage WHERE owner = ? AND type = ? AND durability = ?")) {
+                    ps.setString(1, g.owner().toString());
+                    ps.setString(2, g.type());
+                    ps.setInt(3, g.durability());
+                    ps.executeUpdate();
+                }
+                return;
+            }
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO gen_storage VALUES (?, ?, ?, ?)")) {
+                ps.setString(1, g.owner().toString());
+                ps.setString(2, g.type());
+                ps.setInt(3, g.durability());
+                ps.setInt(4, g.count());
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public Map<UUID, Map<String, String>> loadPlayerData() throws SQLException {
+        return read(() -> {
+            Map<UUID, Map<String, String>> out = new HashMap<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery(
+                    "SELECT uuid, k, v FROM player_data")) {
+                while (rs.next()) {
+                    out.computeIfAbsent(UUID.fromString(rs.getString(1)), x -> new HashMap<>())
+                            .put(rs.getString(2), rs.getString(3));
+                }
+            }
+            return out;
+        });
+    }
+
+    public void savePlayerData(UUID player, String k, String v) {
+        write("player data " + player + " " + k, c -> {
+            if (v == null) {
+                try (PreparedStatement ps = c.prepareStatement("DELETE FROM player_data WHERE uuid = ? AND k = ?")) {
+                    ps.setString(1, player.toString());
+                    ps.setString(2, k);
+                    ps.executeUpdate();
+                }
+                return;
+            }
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO player_data VALUES (?, ?, ?)")) {
+                ps.setString(1, player.toString());
+                ps.setString(2, k);
+                ps.setString(3, v);
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public List<ShieldRow> loadShields() throws SQLException {
+        return read(() -> {
+            List<ShieldRow> out = new ArrayList<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery(
+                    "SELECT clan, active_until, cooldown_until FROM shields")) {
+                while (rs.next()) out.add(new ShieldRow(UUID.fromString(rs.getString(1)), rs.getLong(2), rs.getLong(3)));
+            }
+            return out;
+        });
+    }
+
+    public void saveShield(ShieldRow r) {
+        write("shield " + r.clan(), c -> {
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO shields VALUES (?, ?, ?)")) {
+                ps.setString(1, r.clan().toString());
+                ps.setLong(2, r.activeUntil());
+                ps.setLong(3, r.cooldownUntil());
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public List<TurretRow> loadTurrets() throws SQLException {
+        return read(() -> {
+            List<TurretRow> out = new ArrayList<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery(
+                    "SELECT world, x, y, z, type, health, clan, owner FROM turrets")) {
+                while (rs.next()) {
+                    out.add(new TurretRow(new BlockPos(rs.getString(1), rs.getInt(2), rs.getInt(3), rs.getInt(4)),
+                            rs.getString(5), rs.getInt(6), UUID.fromString(rs.getString(7)),
+                            UUID.fromString(rs.getString(8))));
+                }
+            }
+            return out;
+        });
+    }
+
+    public void saveTurret(TurretRow r) {
+        write("save turret " + r.pos(), c -> {
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO turrets VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
+                pos(ps, 1, r.pos());
+                ps.setString(5, r.type());
+                ps.setInt(6, r.health());
+                ps.setString(7, r.clan().toString());
+                ps.setString(8, r.owner().toString());
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public void deleteTurret(BlockPos p) {
+        deleteAt("turrets", p);
+    }
+
+    public List<MineRow> loadMines() throws SQLException {
+        return read(() -> {
+            List<MineRow> out = new ArrayList<>();
+            try (Statement st = connection.createStatement(); ResultSet rs = st.executeQuery(
+                    "SELECT world, x, y, z, type, clan, owner FROM landmines")) {
+                while (rs.next()) {
+                    out.add(new MineRow(new BlockPos(rs.getString(1), rs.getInt(2), rs.getInt(3), rs.getInt(4)),
+                            rs.getString(5), UUID.fromString(rs.getString(6)), UUID.fromString(rs.getString(7))));
+                }
+            }
+            return out;
+        });
+    }
+
+    public void saveMine(MineRow r) {
+        write("save mine " + r.pos(), c -> {
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO landmines VALUES (?, ?, ?, ?, ?, ?, ?)")) {
+                pos(ps, 1, r.pos());
+                ps.setString(5, r.type());
+                ps.setString(6, r.clan().toString());
+                ps.setString(7, r.owner().toString());
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    public void deleteMine(BlockPos p) {
+        deleteAt("landmines", p);
     }
 }
