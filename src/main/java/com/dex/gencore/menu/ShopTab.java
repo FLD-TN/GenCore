@@ -220,6 +220,14 @@ final class ShopTab implements MenuTab {
 
     private void buy(Player p, ShopConfig.Category category, ShopService.Offer o, ClickType click, Pane pane) {
         if (click != ClickType.LEFT && click != ClickType.SHIFT_LEFT) return;
+        int n = click == ClickType.SHIFT_LEFT ? o.maxStack() : 1;
+        double total = plugin.shopService().price(category, o) * Math.max(1, Math.min(n, o.maxStack()));
+        String shown = o.name() != null ? o.name()
+                : accent(category, o) + com.dex.gencore.util.Tiers.pretty(o.icon());
+        pane.confirm("buy", shown, Numbers.money(total), () -> doBuy(p, category, o, click, pane));
+    }
+
+    private void doBuy(Player p, ShopConfig.Category category, ShopService.Offer o, ClickType click, Pane pane) {
         int times = click == ClickType.SHIFT_LEFT ? o.maxStack() : 1;
         ShopService.Result r = plugin.shopService().buy(p, category, o, times);
         double price = plugin.shopService().price(category, o) * Math.max(1, Math.min(times, o.maxStack()));

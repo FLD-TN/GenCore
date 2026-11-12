@@ -25,8 +25,6 @@ public final class XuShopTab implements MenuTab {
 
     private final GenCorePlugin plugin;
     private final String category;
-    private final Map<UUID, String> confirm = new HashMap<>();
-    private final Map<UUID, Long> confirmUntil = new HashMap<>();
 
     public XuShopTab(GenCorePlugin plugin, String category) {
         this.plugin = plugin;
@@ -72,7 +70,14 @@ public final class XuShopTab implements MenuTab {
             Cfg e = c.section("entries." + id);
             if (e == null) continue;
             pane.content(i++, item(viewer, e), click -> {
-                if (click == ClickType.LEFT) buy(viewer, id, e, pane);
+                if (click == ClickType.LEFT) {
+                    if (owned(viewer, e)) {
+                        plugin.messages().send(viewer, "xushop-owned");
+                        return;
+                    }
+                    pane.confirm("buy", e.str("name", id), "&e" + Numbers.grouped(price(e)) + " Xu",
+                            () -> buy(viewer, id, e, pane));
+                }
             });
         }
         double xu = plugin.offline().gold(viewer);
@@ -114,15 +119,7 @@ public final class XuShopTab implements MenuTab {
             plugin.messages().send(p, "xushop-owned");
             return;
         }
-        long now = System.currentTimeMillis();
-        UUID u = p.getUniqueId();
-        if (!id.equals(confirm.get(u)) || confirmUntil.getOrDefault(u, 0L) < now) {
-            confirm.put(u, id);
-            confirmUntil.put(u, now + 5000);
-            plugin.messages().send(p, "xushop-confirm", "item", e.str("name", id), "price", Numbers.grouped(price(e)));
-            return;
-        }
-        confirm.remove(u);
+
         long price = price(e);
         double xu = plugin.offline().gold(p);
         if (xu < 0) {

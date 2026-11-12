@@ -28,13 +28,20 @@ public abstract class Gui implements InventoryHolder {
 
     protected abstract int rows();
 
+    /** A special inventory (hopper...) instead of a chest of {@link #rows()} rows. */
+    protected org.bukkit.event.inventory.InventoryType type() {
+        return null;
+    }
+
     protected abstract String title();
 
     /** Fills the slots ({@link #set}). */
     protected abstract void draw();
 
     public void open() {
-        inventory = Bukkit.createInventory(this, rows() * 9, com.dex.gencore.util.Text.color(title()));
+        inventory = type() != null
+                ? Bukkit.createInventory(this, type(), com.dex.gencore.util.Text.color(title()))
+                : Bukkit.createInventory(this, rows() * 9, com.dex.gencore.util.Text.color(title()));
         handlers.clear();
         draw();
         viewer.openInventory(inventory);

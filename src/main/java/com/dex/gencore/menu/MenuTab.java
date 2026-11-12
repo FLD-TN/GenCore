@@ -19,6 +19,12 @@ public interface MenuTab {
     interface Pane {
         void slot(int slot, ItemStack item, Gui.Handler handler);
 
+        /**
+         * "Are you sure?" before {@code action} ({@code type}: buy, upgrade, remove... = texts of gui.yml confirm),
+         * then back to this tab. Runs at once when the player turned prompts off in /settings.
+         */
+        void confirm(String type, String itemName, String cost, Runnable action);
+
         void content(int index, ItemStack item, Gui.Handler handler);
 
         void footer(int index, ItemStack item, Gui.Handler handler);

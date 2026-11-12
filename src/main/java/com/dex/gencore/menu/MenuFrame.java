@@ -36,6 +36,8 @@ public final class MenuFrame extends Gui {
     private int page;
     /** The tab drawn last time (told when the viewer leaves it). */
     private MenuTab drawn;
+    /** A confirm prompt is open on top: closing the menu for it is not leaving the tab. */
+    private boolean suspended;
 
     public MenuFrame(GenCorePlugin plugin, Player viewer, List<MenuRegistry.Group> groups, int group, int tab) {
         super(viewer);
@@ -93,6 +95,7 @@ public final class MenuFrame extends Gui {
 
     @Override
     protected void closed() {
+        if (suspended) return;
         if (drawn != null) drawn.left(viewer);
         drawn = null;
     }
@@ -222,6 +225,20 @@ public final class MenuFrame extends Gui {
                 // 47-52: footer; 49 / 51 are taken back by the page arrows when the tab has several pages
                 boolean footer = slot >= 47 && slot <= 52;
                 if (content || footer) set(slot, item, handler);
+            }
+
+            @Override
+            public void confirm(String type, String itemName, String cost, Runnable action) {
+                suspended = true;
+                boolean asked = com.dex.gencore.gui.ConfirmMenu.ask(plugin, viewer, type, itemName, cost, action, () -> {
+                    suspended = false;
+                    MenuFrame.this.open();
+                }, () -> {
+                    suspended = false;
+                    if (drawn != null) drawn.left(viewer);
+                    drawn = null;
+                });
+                if (!asked) suspended = false;
             }
 
             @Override

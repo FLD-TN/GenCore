@@ -292,6 +292,13 @@ public final class EnchantTab implements MenuTab {
             pane.slot(ENCHANT_SLOTS[i++], Icons.of(Material.ENCHANTED_BOOK,
                     Text.fill(gui().str("enchant-menu.enchant.name", "%color%%name% &fI - %max%"), ph), lore), click -> {
                 if (removing.contains(u)) {
+                    int lvl = item.getEnchantmentLevel(e);
+                    if (lvl > 1) {
+                        pane.confirm("remove", color(e) + name(e) + " " + roman(lvl), Numbers.money(
+                                price(e, lvl) * Math.max(0, cfg().num("enchant.remove-refund-percent", 10)) / 100.0),
+                                () -> remove(viewer, e));
+                        return;
+                    }
                     remove(viewer, e);
                 } else {
                     chosen.put(u, e.getKey().getKey());
@@ -364,7 +371,8 @@ public final class EnchantTab implements MenuTab {
             icon.setAmount(level);
             pane.slot(LEVEL_SLOTS[i], icon, click -> {
                 if (click == ClickType.LEFT && item.getEnchantmentLevel(e) + 1 == level && level <= rankCap(viewer)) {
-                    buy(viewer, e, level, pane);
+                    pane.confirm("upgrade", color(e) + name(e) + " " + roman(level), Numbers.money(price),
+                            () -> buy(viewer, e, level, pane));
                 }
             });
         }

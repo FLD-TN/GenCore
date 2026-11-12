@@ -1008,3 +1008,117 @@ enchant-menu:
     loyalty: { name: 'Loyalty', color: '&#7CFC9A', description: ['&fThe trident comes back to you.'] }
     impaling: { name: 'Impaling', color: '&#3F76E4', description: ['&fMore damage to wet targets.'] }
     riptide: { name: 'Riptide', color: '&#55FFFF', description: ['&fLaunch yourself in water or rain.'] }
+
+# Hộp xác nhận "Are you sure?" (phễu 5 ô: 0 đồng ý, 2 thông tin, 4 huỷ) trước khi mua / bán / xoá.
+# texture = base64 đầu người chơi (trống = dùng material). Từng loại (buy, upgrade, remove, pickup) có thể ghi đè
+# yes / no / info riêng: confirm.<loại>.yes ... %item% %cost%
+confirm:
+  title: 'Are you sure?'
+  filler: GRAY_STAINED_GLASS_PANE
+  yes:
+    material: LIME_CONCRETE
+    texture: ''
+    name: '&a✔ Confirm'
+    lore:
+      - ''
+      - '&7▪ &fItem: &7%item%'
+      - '&7▪ &fCost: &a%cost%'
+      - ''
+      - '&#FFD24C▸ &eClick to purchase!'
+  info:
+    material: YELLOW_CONCRETE
+    texture: ''
+    name: '&eAre you sure?'
+    lore:
+      - '&7Are you sure you want'
+      - '&7to buy this item?'
+  no:
+    material: RED_CONCRETE
+    texture: ''
+    name: '&c✘ Cancel'
+    lore:
+      - ''
+      - '&7You can use &f/settings &7to'
+      - '&7disable confirmation prompts.'
+      - ''
+      - '&#FFD24C▸ &eClick to cancel.'
+  upgrade:
+    yes:
+      material: LIME_CONCRETE
+      name: '&a✔ Confirm'
+      lore:
+        - ''
+        - '&7▪ &fUpgrade: %item%'
+        - '&7▪ &fCost: &a%cost%'
+        - ''
+        - '&#FFD24C▸ &eClick to upgrade!'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eAre you sure?'
+      lore:
+        - '&7Are you sure you want'
+        - '&7to upgrade this?'
+  remove:
+    yes:
+      material: LIME_CONCRETE
+      name: '&a✔ Confirm'
+      lore:
+        - ''
+        - '&7▪ &fRemove one level of: %item%'
+        - '&7▪ &fRefund: &a%cost%'
+        - ''
+        - '&#FFD24C▸ &eClick to remove!'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eAre you sure?'
+      lore:
+        - '&7Are you sure you want'
+        - '&7to remove this?'
+  pickup:
+    yes:
+      material: LIME_CONCRETE
+      name: '&a✔ Confirm'
+      lore:
+        - ''
+        - '&7▪ &fPick up: %item%'
+        - ''
+        - '&#FFD24C▸ &eClick to pick it up!'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eAre you sure?'
+      lore:
+        - '&7Are you sure you want'
+        - '&7to pick this up?'
+
+# /settings
+settings:
+  title: 'Settings'
+  confirm-on:
+    material: LIME_DYE
+    name: '&#7CFC9AConfirmation Prompts &a(ON)'
+    lore:
+      - '&7Ask "Are you sure?" before buying,'
+      - '&7selling or removing.'
+      - ''
+      - '&#FFD24C▸ &eClick to turn off'
+  confirm-off:
+    material: GRAY_DYE
+    name: '&#7CFC9AConfirmation Prompts &c(OFF)'
+    lore:
+      - '&7Purchases happen with one click.'
+      - ''
+      - '&#FFD24C▸ &eClick to turn on'
+  menu-item-on:
+    material: CLOCK
+    name: '&#FFD24CMenu Item &a(ON)'
+    lore:
+      - '&7The menu item in your hotbar.'
+      - ''
+      - '&#FFD24C▸ &eClick to turn off'
+  menu-item-off:
+    material: GRAY_DYE
+    name: '&#FFD24CMenu Item &c(OFF)'
+    lore:
+      - '&7Open the menu with &f/menu&7.'
+      - ''
+      - '&#FFD24C▸ &eClick to turn on'

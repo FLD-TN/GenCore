@@ -48,6 +48,11 @@ public final class PlayerListener implements Listener {
     /** Puts the menu item in its slot (moving what was there) and removes copies elsewhere. */
     public void giveMenuItem(Player p) {
         PlayerInventory inv = p.getInventory();
+        if (plugin.profiles().has(p.getUniqueId(), com.dex.gencore.gui.SettingsMenu.NO_MENU_ITEM)) {
+            // turned off in /settings: no menu item at all (/menu still works)
+            for (int i = 0; i < inv.getSize(); i++) if (isMenu(inv.getItem(i))) inv.setItem(i, null);
+            return;
+        }
         int slot = plugin.items().menuSlot();
         for (int i = 0; i < inv.getSize(); i++) {
             if (i != slot && isMenu(inv.getItem(i))) inv.setItem(i, null);

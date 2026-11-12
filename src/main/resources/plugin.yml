@@ -24,6 +24,9 @@ commands:
   offline:
     description: Nhận thu nhập offline
     usage: /offline
+  settings:
+    description: Your settings (confirmation prompts, menu item)
+    usage: /settings
   mail:
     description: Mail delivery (send items to any player)
     usage: /mail [send <player>]

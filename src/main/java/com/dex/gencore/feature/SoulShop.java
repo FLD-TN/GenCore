@@ -172,7 +172,11 @@ public final class SoulShop implements Listener {
                         continue;
                     }
                     pane.slot(slot, item(u, id, true), click -> {
-                        if (click == ClickType.LEFT) buy(viewer, id, pane);
+                        if (click != ClickType.LEFT) return;
+                        Cfg e = cfg().section("items." + id);
+                        pane.confirm("buy", e == null ? id : e.str("name", id),
+                                "&#FF6E8A" + Numbers.grouped(e == null ? 0 : e.longValue("price", 0)) + " Souls",
+                                () -> buy(viewer, id, pane));
                     });
                 }
                 pane.slot(cfg().integer("menu.info-slot", 48), Icons.of(plugin.gui(), "soul-shop.info", Material.BOOK,

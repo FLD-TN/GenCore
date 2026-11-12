@@ -57,9 +57,6 @@ public final class Cosmetics implements Listener {
     }
 
     private final GenCorePlugin plugin;
-    /** viewer -> confirm-buy entry (two clicks), and its time limit. */
-    private final Map<UUID, String> confirm = new HashMap<>();
-    private final Map<UUID, Long> confirmUntil = new HashMap<>();
     /** viewer -> rarity filter of the tags tab. */
     private final Map<UUID, Integer> filter = new HashMap<>();
     /** viewers of the kill messages tab looking at the colours. */
@@ -323,20 +320,14 @@ public final class Cosmetics implements Listener {
             plugin.sounds().error(p);
             return;
         }
-        long now = System.currentTimeMillis();
         String key = t.key + "." + id;
-        if (!key.equals(confirm.get(u)) || confirmUntil.getOrDefault(u, 0L) < now) {
-            confirm.put(u, key);
-            confirmUntil.put(u, now + 5000);
-            plugin.messages().send(p, "cosmetic-confirm", "name", e.str("name", id), "price", Numbers.grouped(price));
-            return;
-        }
-        confirm.remove(u);
-        if (!plugin.xu().take(p, price)) return;
-        plugin.profiles().set(u, "cos." + key, 1);
-        select(p, t, id);
-        plugin.messages().send(p, "cosmetic-bought", "name", e.str("name", id), "price", Numbers.grouped(price));
-        plugin.sounds().success(p);
-        pane.redraw();
+        pane.confirm("buy", e.str("name", id), "&e" + Numbers.grouped(price) + " Xu", () -> {
+            if (!plugin.xu().take(p, price)) return;
+            plugin.profiles().set(u, "cos." + key, 1);
+            select(p, t, id);
+            plugin.messages().send(p, "cosmetic-bought", "name", e.str("name", id), "price", Numbers.grouped(price));
+            plugin.sounds().success(p);
+        });
     }
+
 }

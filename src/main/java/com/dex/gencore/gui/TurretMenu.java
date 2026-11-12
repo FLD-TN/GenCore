@@ -57,17 +57,22 @@ public final class TurretMenu extends Gui {
                     "delay", Numbers.format(type.delayTicks() / 20.0), "next_delay", Numbers.format(next.delayTicks() / 20.0),
                     "targets", type.targets(), "next_targets", next.targets(),
                     "range", Numbers.format(type.range()), "next_range", Numbers.format(next.range())),
-                    click -> upgrade(type, next, cost));
+                    click -> ConfirmMenu.ask(plugin, viewer, "upgrade", next.name(), Numbers.money(cost),
+                            () -> upgrade(type, next, cost), () -> new TurretMenu(plugin, viewer, turret).open(), null));
         }
         set(5, Icons.of(gui(), "turret-menu.pickup", Material.PINK_DYE, "health", Numbers.grouped(turret.health()),
-                "max", Numbers.grouped(type.health())), click -> {
-            viewer.closeInventory();
-            plugin.turretService().destroy(turret);
-            viewer.getInventory().addItem(plugin.items().turret(type, turret.health())).values()
-                    .forEach(left -> viewer.getWorld().dropItemNaturally(viewer.getLocation(), left));
-            plugin.messages().send(viewer, "turret-picked-up", "name", type.name());
-            plugin.sounds().success(viewer);
-        });
+                "max", Numbers.grouped(type.health())), click -> ConfirmMenu.ask(plugin, viewer, "pickup", type.name(),
+                "-", () -> pickUp(type), null, null));
+    }
+
+    private void pickUp(Extras.Turret type) {
+        if (plugin.turrets().at(turret.pos()) != turret) return;
+        viewer.closeInventory();
+        plugin.turretService().destroy(turret);
+        viewer.getInventory().addItem(plugin.items().turret(type, turret.health())).values()
+                .forEach(left -> viewer.getWorld().dropItemNaturally(viewer.getLocation(), left));
+        plugin.messages().send(viewer, "turret-picked-up", "name", type.name());
+        plugin.sounds().success(viewer);
     }
 
     private void upgrade(Extras.Turret type, Extras.Turret next, double cost) {

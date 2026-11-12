@@ -239,6 +239,7 @@ public final class GenCorePlugin extends JavaPlugin {
         for (String c : List.of("menu", "gens", "genshop", "cube", "offline")) command(c, player);
         command("genadmin", new AdminCommand(this));
         command("mail", new com.dex.gencore.feature.MailCommand(this));
+        command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
         command("playervault", vaults);
 
         startTasks();
