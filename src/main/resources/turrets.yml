@@ -13,7 +13,7 @@ turrets:
     name: '&#D2804BWooden Turret'
     material: BARREL
     fence: OAK_FENCE
-    head-texture: ''
+    head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjY0MzZmNTc5MWMwZTY1OTQ3MWE0OWE5MWY4MzZjOWZkMzA5YzI4YjA4MzI2NGJkOTJiYTVlOWJkM2E3NjhiOCJ9fX0='
     head-scale: 1.0
     arrow-speed: 2.5
     price: 100000
@@ -28,7 +28,7 @@ turrets:
     name: '&#B4B4B4Stone Turret'
     material: DISPENSER
     fence: OAK_FENCE
-    head-texture: ''
+    head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzIwMTA3MzI0MzM2NTNjZTkzZDBhY2VjNjA3ZTBlODYyYWE3ZjBjZjYzMzRlNGY3MjU5ZGY4ZTMwZmYxMzZmNyJ9fX0='
     head-scale: 1.0
     arrow-speed: 2.5
     price: 1000000
@@ -41,7 +41,7 @@ turrets:
     name: '&#E8E8E8Iron Turret'
     material: DROPPER
     fence: OAK_FENCE
-    head-texture: ''
+    head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQzZTgzNTg4ZTk2NWM4MzU5ZTY0YmJjN2ZlNTNmNDgxY2NhNGY3ZmM2YzI3NzE0ZTRlYWNlOWY1ZTliMDhiZCJ9fX0='
     head-scale: 1.0
     arrow-speed: 2.5
     price: 10000000
@@ -54,7 +54,7 @@ turrets:
     name: '&#F5C542Golden Turret'
     material: GILDED_BLACKSTONE
     fence: OAK_FENCE
-    head-texture: ''
+    head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWY5NjcxN2JlZjYxYzM3Y2U0ZGNkMGIwNjdkYTRiNTdjOGExYjBmODNjMjkyNjg2OGIwODM0NDRmN2VhZGU1NCJ9fX0='
     head-scale: 1.0
     arrow-speed: 2.5
     price: 100000000
@@ -67,7 +67,7 @@ turrets:
     name: '&#4EE2ECDiamond Turret'
     material: CHISELED_QUARTZ_BLOCK
     fence: OAK_FENCE
-    head-texture: ''
+    head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2I1ZmFmNGNkODcxMzhjODcxY2M2YTg2NzU4MTdhODk5ODVhM2NiODk3MjFhNGM3NjJmZTY2NmZmNjE4MWMyNCJ9fX0='
     head-scale: 1.0
     arrow-speed: 2.5
     price: 1000000000
@@ -80,7 +80,7 @@ turrets:
     name: '&#6B6385Netherite Turret'
     material: ANCIENT_DEBRIS
     fence: OAK_FENCE
-    head-texture: ''
+    head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjk4MGZlNzYyZjQ4ODYxMzk3ZjBjOGRjMmY4ZDEzZjdjMTY2MTcwMDM4ZTk3MzAyMDY4OTE5MmE4OTMwOGYzZCJ9fX0='
     head-scale: 1.0
     arrow-speed: 2.5
     price: 10000000000
@@ -94,7 +94,7 @@ turrets:
     name: '&#FF7A59Flamethrower Turret'
     material: BLAST_FURNACE
     fence: OAK_FENCE
-    head-texture: ''
+    head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjk4MGZlNzYyZjQ4ODYxMzk3ZjBjOGRjMmY4ZDEzZjdjMTY2MTcwMDM4ZTk3MzAyMDY4OTE5MmE4OTMwOGYzZCJ9fX0='
     head-scale: 1.0
     arrow-speed: 2.5
     price: 100000000000

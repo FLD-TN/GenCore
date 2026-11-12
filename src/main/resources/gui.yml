@@ -1188,7 +1188,7 @@ confirm:
   filler: GRAY_STAINED_GLASS_PANE
   yes:
     material: LIME_CONCRETE
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTc5YTVjOTVlZTE3YWJmZWY0NWM4ZGMyMjQxODk5NjQ5NDRkNTYwZjE5YTQ0ZjE5ZjhhNDZhZWYzZmVlNDc1NiJ9fX0='
     name: '&a✔ Confirm'
     lore:
       - ''
@@ -1198,14 +1198,14 @@ confirm:
       - '&#FFD24C▸ &eClick to purchase!'
   info:
     material: YELLOW_CONCRETE
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzE4MDc5ZDU4NDc0MTZhYmY0NGU4YzJmZWMyY2NkNDRmMDhkNzM2Y2E4ZTUxZjk1YTQzNmQ4NWY2NDNmYmMifX19'
     name: '&eAre you sure?'
     lore:
       - '&7Are you sure you want'
       - '&7to buy this item?'
   no:
     material: RED_CONCRETE
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTZjNjBkYTQxNGJmMDM3MTU5YzhiZThkMDlhOGVjYjkxOWJmODlhMWEyMTUwMWI1YjJlYTc1OTYzOTE4YjdiIn19fQ=='
     name: '&c✘ Cancel'
     lore:
       - ''
