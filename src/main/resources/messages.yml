@@ -231,3 +231,4 @@ cosmetic-locked: '&#FF6B6B✘ Bạn chưa sở hữu món này'
 # %name% %price%
 cosmetic-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %name% &#FFD166với &e%price% Xu'
 cosmetic-bought: '&#7CFC9A✔ Đã mua %name% &7(&e%price% Xu&7)'
+protection-team-only: '&#FF6B6BChỉ người trong clan sở hữu mới dùng được'

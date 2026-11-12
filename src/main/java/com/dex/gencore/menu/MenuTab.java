@@ -12,8 +12,13 @@ import org.bukkit.inventory.ItemStack;
  */
 public interface MenuTab {
 
-    /** Where a tab draws. {@code index} 0-34 = content (left to right, top to bottom), footer 0-3. */
+    /**
+     * Where a tab draws. {@code index} 0-34 = content (left to right, top to bottom), footer 0-3 (slots 47, 48, 50,
+     * 52). {@link #slot} takes a slot of the 54-slot menu (content columns 2-8 of rows 0-4, or a footer slot).
+     */
     interface Pane {
+        void slot(int slot, ItemStack item, Gui.Handler handler);
+
         void content(int index, ItemStack item, Gui.Handler handler);
 
         void footer(int index, ItemStack item, Gui.Handler handler);

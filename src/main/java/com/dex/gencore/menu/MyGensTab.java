@@ -14,13 +14,30 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/** {@code my-gens}: the generators a player placed, where they are and whether they work. */
+/**
+ * {@code my-gens}: the generators a player placed, where they are and whether they work. The footer button
+ * switches to the repair view (repairing generators of the inventory) and back.
+ */
 public final class MyGensTab implements MenuTab {
 
     private final GenCorePlugin plugin;
+    private final RepairTab repair;
+    private final java.util.Set<java.util.UUID> repairing = new java.util.HashSet<>();
 
     public MyGensTab(GenCorePlugin plugin) {
         this.plugin = plugin;
+        this.repair = new RepairTab(plugin);
+    }
+
+    @Override
+    public void clickInventory(Player viewer, int slot, ItemStack item, org.bukkit.event.inventory.ClickType click,
+                               Pane pane) {
+        if (repairing.contains(viewer.getUniqueId())) repair.clickInventory(viewer, slot, item, click, pane);
+    }
+
+    private void toggle(Player viewer, Pane pane) {
+        if (!repairing.remove(viewer.getUniqueId())) repairing.add(viewer.getUniqueId());
+        pane.redraw();
     }
 
     private Cfg gui() {
@@ -40,17 +57,25 @@ public final class MyGensTab implements MenuTab {
 
     @Override
     public String title(Player viewer) {
+        if (repairing.contains(viewer.getUniqueId())) return repair.title(viewer);
         return gui().str("tabs.my-gens.title", "Máy của tôi");
     }
 
     @Override
     public int pages(Player viewer) {
+        if (repairing.contains(viewer.getUniqueId())) return repair.pages(viewer);
         int n = plugin.gens().countOwnedBy(viewer.getUniqueId());
         return Math.max(1, (n + CONTENT - 1) / CONTENT);
     }
 
     @Override
     public void render(Player viewer, int page, Pane pane) {
+        if (repairing.contains(viewer.getUniqueId())) {
+            repair.render(viewer, page, pane);
+            pane.footer(0, Icons.of(gui(), "my-gens.back", Material.ARROW), click -> toggle(viewer, pane));
+            return;
+        }
+        pane.footer(0, Icons.of(gui(), "my-gens.repair", Material.ANVIL), click -> toggle(viewer, pane));
         List<Generators.Placed> mine = plugin.gens().ownedBy(viewer.getUniqueId());
         if (mine.isEmpty()) {
             pane.content(17, Icons.of(gui(), "my-gens.empty", Material.BARRIER), null);

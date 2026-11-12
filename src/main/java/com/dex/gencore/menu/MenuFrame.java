@@ -15,17 +15,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The main menu (6 rows). Column 0: tabs of the open group, column 1: separators (the selected row lit),
- * columns 2-8 of rows 0-4: content, slots 47-50: footer, 51 / 52: pages, 53: switch group (left = next,
- * right = previous). Changing tab, page or group redraws the same inventory and only retitles it.
+ * The main menu (6 rows, slots 0-53). Column 0: tabs of the open group, column 1: separators (the selected row
+ * lit), columns 2-8 of rows 0-4: content, 49: previous page, 51: next page, footer slots 47, 48, 50, 52
+ * (50 = the information item), 53: switch group (left = next, right = previous). Changing tab, page or group
+ * redraws the same inventory and only retitles it.
  */
 public final class MenuFrame extends Gui {
 
     static final int[] TAB_SLOTS = {0, 9, 18, 27, 36, 45};
     static final int[] SEPARATORS = {1, 10, 19, 28, 37, 46};
-    static final int[] FOOTER = {47, 48, 49, 50};
-    static final int PREV = 51;
-    static final int NEXT = 52;
+    static final int[] FOOTER = {47, 48, 50, 52};
+    static final int PREV = 49;
+    static final int NEXT = 51;
     static final int SWITCH = 53;
 
     private final GenCorePlugin plugin;
@@ -120,7 +121,7 @@ public final class MenuFrame extends Gui {
             page = Math.max(0, Math.min(page, pages - 1));
             Cfg info = plugin.menuCfg().section("tab-info." + key(current.id()));
             if (info != null) {
-                set(FOOTER[Math.max(0, Math.min(3, info.integer("footer", 0)))],
+                set(FOOTER[Math.max(0, Math.min(3, info.integer("footer", 2)))],
                         Icons.of(plugin.menuCfg(), "tab-info." + key(current.id()), Material.BOOK), null);
             }
             current.render(viewer, page, pane());
@@ -201,6 +202,15 @@ public final class MenuFrame extends Gui {
             public void footer(int index, ItemStack item, Handler handler) {
                 if (index < 0 || index >= FOOTER.length) return;
                 set(FOOTER[index], item, handler);
+            }
+
+            @Override
+            public void slot(int slot, ItemStack item, Handler handler) {
+                // content columns 2-8 of rows 0-4 and the footer only
+                int col = slot % 9;
+                boolean content = slot >= 0 && slot < 45 && col >= 2;
+                boolean footer = slot == 47 || slot == 48 || slot == 50 || slot == 52;
+                if (content || footer) set(slot, item, handler);
             }
 
             @Override

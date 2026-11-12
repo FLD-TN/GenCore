@@ -1,16 +1,18 @@
 # GenCore - gui.yml: chữ của các menu. Item: material, name, lore. Placeholder ghi cạnh từng mục.
 
 menu:
-  page-suffix: ' (%page%/%pages%)'
+  page-suffix: ' (Page %page%/%pages%)'
   separator: GRAY_STAINED_GLASS_PANE
   separator-selected: LIME_STAINED_GLASS_PANE
+  # ô 49
   prev:
     material: ARROW
-    name: '&#FFD166Trang trước'
+    name: '&a◀ Previous Page'
     lore: []
+  # ô 51
   next:
     material: ARROW
-    name: '&#FFD166Trang sau'
+    name: '&aNext Page ▶'
     lore: []
   # Kiểu Pika: "Switch Menus" (chữ tạm tiếng Anh, sửa tự do)
   switch:
@@ -147,6 +149,20 @@ shop:
       - '&7• Giảm giá nhóm này: &a%discount%%'
 
 my-gens:
+  # nút chuyển qua lại với Sửa máy (ô 47)
+  repair:
+    material: ANVIL
+    name: '&#55FFFFRepair Generators'
+    lore:
+      - '&fRestore the durability of the'
+      - '&fgenerators in your inventory.'
+      - ''
+      - '&eClick to open'
+  back:
+    material: ARROW
+    name: '&#FFB86BMy Generators'
+    lore:
+      - '&eClick to go back'
   empty:
     material: BARRIER
     name: '&#FF8A8AChưa đặt máy nào'
@@ -759,3 +775,4 @@ vaults:
       - ''
       - '&eClick to buy a rank'
     tab: 'xushop:ranks'
+

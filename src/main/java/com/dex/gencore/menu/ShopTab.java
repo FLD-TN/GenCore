@@ -2,6 +2,7 @@ package com.dex.gencore.menu;
 
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Cfg;
+import com.dex.gencore.gui.Gui;
 import com.dex.gencore.gui.Icons;
 import com.dex.gencore.shop.ShopConfig;
 import com.dex.gencore.shop.ShopService;
@@ -75,25 +76,85 @@ final class ShopTab implements MenuTab {
         return out;
     }
 
+    /** {@code shop-layouts.<tab key>} of menu.yml, {@code null} = the whole content area in order. */
+    private Cfg layout() {
+        return plugin.menuCfg().section("shop-layouts." + MenuFrame.key(id()));
+    }
+
+    /** {@code slots}: slots filled in order, page after page. */
+    private List<Integer> slots(Cfg l) {
+        List<Integer> out = new ArrayList<>();
+        if (l == null) return out;
+        for (String s : l.list("slots")) {
+            try {
+                out.add(Integer.parseInt(s.trim()));
+            } catch (NumberFormatException ignored) {
+                // skip
+            }
+        }
+        return out;
+    }
+
+    /** {@code pages}: one map slot -> offer id per page. */
+    private List<java.util.Map<Integer, String>> fixedPages(Cfg l) {
+        List<java.util.Map<Integer, String>> out = new ArrayList<>();
+        if (l == null) return out;
+        for (String p : l.keys("pages")) {
+            Cfg page = l.section("pages." + p);
+            if (page == null) continue;
+            java.util.Map<Integer, String> m = new java.util.TreeMap<>();
+            for (String slot : page.keys()) {
+                try {
+                    m.put(Integer.parseInt(slot.trim()), page.str(slot, ""));
+                } catch (NumberFormatException ignored) {
+                    // skip
+                }
+            }
+            out.add(m);
+        }
+        return out;
+    }
+
     @Override
     public int pages(Player viewer) {
         int n = offers().size();
-        return Math.max(1, (n + CONTENT - 1) / CONTENT);
+        Cfg l = layout();
+        List<java.util.Map<Integer, String>> fixed = fixedPages(l);
+        if (!fixed.isEmpty()) return fixed.size();
+        List<Integer> slots = slots(l);
+        int per = slots.isEmpty() ? CONTENT : slots.size();
+        return Math.max(1, (n + per - 1) / per);
     }
 
     @Override
     public void render(Player viewer, int page, Pane pane) {
         List<Line> all = offers();
         int week = plugin.week().week();
-        for (int i = 0; i < CONTENT; i++) {
-            int index = page * CONTENT + i;
+        Cfg layout = layout();
+        List<java.util.Map<Integer, String>> fixed = fixedPages(layout);
+        if (!fixed.isEmpty()) {
+            if (page >= fixed.size()) return;
+            for (java.util.Map.Entry<Integer, String> e : fixed.get(page).entrySet()) {
+                for (Line l : all) {
+                    if (!l.offer().id().equals(e.getValue())) continue;
+                    pane.slot(e.getKey(), item(l.category(), l.offer(), week),
+                            click -> buy(viewer, l.category(), l.offer(), click, pane));
+                    break;
+                }
+            }
+            return;
+        }
+        List<Integer> slots = slots(layout);
+        int per = slots.isEmpty() ? CONTENT : slots.size();
+        for (int i = 0; i < per; i++) {
+            int index = page * per + i;
             if (index >= all.size()) break;
             Line l = all.get(index);
-            pane.content(i, item(l.category(), l.offer(), week), click -> buy(viewer, l.category(), l.offer(), click, pane));
+            ItemStack icon = item(l.category(), l.offer(), week);
+            Gui.Handler h = click -> buy(viewer, l.category(), l.offer(), click, pane);
+            if (slots.isEmpty()) pane.content(i, icon, h);
+            else pane.slot(slots.get(i), icon, h);
         }
-        pane.footer(1, Icons.of(gui(), "shop.balance", Material.GOLD_NUGGET,
-                "balance", Numbers.money(plugin.money().balance(viewer)), "week", week,
-                "discount", Numbers.format(category.discount(week))), null);
     }
 
     private ItemStack item(ShopConfig.Category category, ShopService.Offer o, int week) {

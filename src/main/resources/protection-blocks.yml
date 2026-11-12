@@ -74,3 +74,61 @@ blocks:
     material: OBSIDIAN
     hits: 5000
     price: 25000000
+
+  # ---- Cửa / cổng / slab / nút (Pika: "Only accessible to yourself and your Team members").
+  # Người ngoài không mở / bấm được, phải đập đủ hits. Oak / Birch Fence Gate theo Pika, các món khác ước lượng.
+  oak_slab:
+    name: '&#C8A27AOak Slab'
+    material: OAK_SLAB
+    hits: 10
+    price: 50
+  iron_door:
+    name: '&fIron Door'
+    material: IRON_DOOR
+    hits: 100
+    price: 25000
+  oak_trapdoor:
+    name: '&#C8A27AOak Trapdoor'
+    material: OAK_TRAPDOOR
+    hits: 50
+    price: 5000
+  iron_trapdoor:
+    name: '&fIron Trapdoor'
+    material: IRON_TRAPDOOR
+    hits: 100
+    price: 15000
+  stone_button:
+    name: '&7Stone Button'
+    material: STONE_BUTTON
+    hits: 5
+    price: 100
+  oak_fence_gate:
+    name: '&#C8A27AOak Fence Gate'
+    material: OAK_FENCE_GATE
+    hits: 250
+    price: 100000
+  birch_fence_gate:
+    name: '&#F2EDC4Birch Fence Gate'
+    material: BIRCH_FENCE_GATE
+    hits: 500
+    price: 250000
+  spruce_fence_gate:
+    name: '&#8B6B4ASpruce Fence Gate'
+    material: SPRUCE_FENCE_GATE
+    hits: 750
+    price: 500000
+  jungle_fence_gate:
+    name: '&#B07A57Jungle Fence Gate'
+    material: JUNGLE_FENCE_GATE
+    hits: 1000
+    price: 1000000
+  dark_oak_fence_gate:
+    name: '&#5C4033Dark Oak Fence Gate'
+    material: DARK_OAK_FENCE_GATE
+    hits: 1500
+    price: 2500000
+  bamboo_fence_gate:
+    name: '&#E3C565Bamboo Fence Gate'
+    material: BAMBOO_FENCE_GATE
+    hits: 2000
+    price: 5000000

@@ -271,7 +271,7 @@ public final class BuildListener implements Listener {
         BlockPos pos = BlockPos.of(event.getBlock());
         UUID mine = clanOf(p);
         if (mine == null) return;
-        Protections.Block pb = plugin.protections().at(pos);
+        Protections.Block pb = protectionAt(event.getBlock());
         if (pb != null && mine.equals(pb.clan()) && plugin.rules().active(pos, pb.clan())) {
             event.setInstaBreak(true);
             return;
@@ -303,7 +303,7 @@ public final class BuildListener implements Listener {
             breakGenerator(event, p, gen);
             return;
         }
-        Protections.Block pb = plugin.protections().at(pos);
+        Protections.Block pb = protectionAt(block);
         if (pb != null) {
             breakProtection(event, p, pb);
             return;
@@ -551,7 +551,36 @@ public final class BuildListener implements Listener {
             else plugin.messages().send(p, "core-of", "clan", plugin.clans().name(core.clan()));
             return;
         }
-        if (plugin.beacons().at(pos) != null || plugin.turrets().at(pos) != null) event.setCancelled(true);
+        if (plugin.beacons().at(pos) != null || plugin.turrets().at(pos) != null) {
+            event.setCancelled(true);
+            return;
+        }
+        // doors, trapdoors, fence gates, buttons placed as protection blocks: only their team uses them
+        Protections.Block pb = protectionAt(block);
+        if (pb != null && usable(block) && !bypass(p)) {
+            UUID mine = clanOf(p);
+            if (mine == null || !mine.equals(pb.clan())) {
+                event.setCancelled(true);
+                plugin.messages().actionbar(p, "protection-team-only");
+            }
+        }
+    }
+
+    private static boolean usable(Block b) {
+        var data = b.getBlockData();
+        return data instanceof org.bukkit.block.data.type.Door || data instanceof org.bukkit.block.data.type.TrapDoor
+                || data instanceof org.bukkit.block.data.type.Gate || data instanceof org.bukkit.block.data.type.Switch;
+    }
+
+    /** The protection block at a block; the top half of a door counts as its bottom half. */
+    private Protections.Block protectionAt(Block b) {
+        Protections.Block pb = plugin.protections().at(BlockPos.of(b));
+        if (pb != null) return pb;
+        if (b.getBlockData() instanceof org.bukkit.block.data.type.Door door
+                && door.getHalf() == org.bukkit.block.data.Bisected.Half.TOP) {
+            return plugin.protections().at(BlockPos.of(b.getRelative(0, -1, 0)));
+        }
+        return null;
     }
 
     private void quickUpgrade(Player p, Generators.Placed g) {
