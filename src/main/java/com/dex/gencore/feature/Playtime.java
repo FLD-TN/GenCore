@@ -91,45 +91,80 @@ public final class Playtime {
 
             @Override
             public int pages(Player viewer) {
-                return Paging.pages(ids().size(), CONTENT);
+                return Paging.pages(ids().size(), slots().size());
             }
 
             @Override
             public void render(Player viewer, int page, Pane pane) {
                 UUID u = viewer.getUniqueId();
                 List<String> ids = ids();
+                List<Integer> slots = slots();
                 int claimed = claimed(u);
                 long have = seconds(u);
-                for (int i = 0; i < CONTENT; i++) {
-                    int index = page * CONTENT + i;
+                for (int i = 0; i < slots.size(); i++) {
+                    int index = page * slots.size() + i;
                     if (index >= ids.size()) break;
                     String id = ids.get(index);
                     Cfg e = cfg().section("rewards." + id);
                     long need = need(id);
                     String state = index < claimed ? "claimed" : have < need ? "locked"
                             : index == claimed ? "ready" : "previous";
-                    Object[] ph = {"name", e.str("name", id), "need", WeekClock.duration(need * 1000),
-                            "have", WeekClock.duration(have * 1000)};
+                    Object[] ph = {"name", e.str("name", id), "need", longDuration(need), "have", longDuration(have)};
                     List<String> lore = new ArrayList<>(Text.fill(plugin.gui().list("playtime.lore"), ph));
-                    lore.addAll(e.list("rewards"));
+                    for (String r : e.list("rewards")) {
+                        lore.add(Text.fill(plugin.gui().str("playtime.reward-line", "&7▪ %reward%"), "reward", r));
+                    }
                     lore.add("");
                     lore.add(Text.fill(plugin.gui().str("playtime." + state, state), ph));
-                    Material m = state.equals("locked")
-                            ? ItemSpec.material(plugin.gui().str("playtime.locked-material", "RED_STAINED_GLASS_PANE"), Material.RED_STAINED_GLASS_PANE)
-                            : ItemSpec.material(e.str("material", "CHEST"), Material.CHEST);
-                    ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("playtime.name", "&e%name%"), ph), lore);
+                    Material m = ItemSpec.material(plugin.gui().str("playtime.material-" + state,
+                            state.equals("claimed") ? "MINECART" : state.equals("locked") ? "RED_STAINED_GLASS_PANE"
+                                    : "CHEST_MINECART"), Material.CHEST_MINECART);
+                    ItemStack item = Icons.of(m, Text.fill(plugin.gui().str("playtime.name", "&#59AEEE&l%name%"), ph), lore);
                     if (state.equals("ready")) {
                         ItemMeta meta = item.getItemMeta();
                         meta.setEnchantmentGlintOverride(true);
                         item.setItemMeta(meta);
                     }
                     final int idx = index;
-                    pane.content(i, item, click -> {
+                    pane.slot(slots.get(i), item, click -> {
                         if (click == ClickType.LEFT) claim(viewer, idx, pane);
                     });
                 }
             }
         };
+    }
+
+    /** Pika path through the menu (gui.yml playtime.slots): down, across, up, across... */
+    private List<Integer> slots() {
+        List<Integer> out = new ArrayList<>();
+        for (String s : plugin.gui().list("playtime.slots")) {
+            try {
+                out.add(Integer.parseInt(s.trim()));
+            } catch (NumberFormatException ignored) {
+                // skip
+            }
+        }
+        if (out.isEmpty()) {
+            for (int s : new int[]{2, 11, 20, 29, 38, 39, 40, 31, 22, 13, 4, 5, 6, 15, 24, 33, 42, 43, 44, 35, 26, 17, 8}) {
+                out.add(s);
+            }
+        }
+        return out;
+    }
+
+    /** "9 hours 40 minutes 44 seconds", "1 day 6 hours" (gui.yml playtime.units). */
+    public String longDuration(long seconds) {
+        long[] v = {seconds / 86400, seconds % 86400 / 3600, seconds % 3600 / 60, seconds % 60};
+        String[] one = {"day", "hour", "minute", "second"};
+        String[] many = {"days", "hours", "minutes", "seconds"};
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < v.length; i++) {
+            if (v[i] == 0) continue;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(v[i]).append(' ').append(plugin.gui().str("playtime.units." + (v[i] == 1 ? one[i] : many[i]),
+                    v[i] == 1 ? one[i] : many[i]));
+        }
+        return sb.length() == 0 ? "0 " + plugin.gui().str("playtime.units.seconds", "seconds") : sb.toString();
     }
 
     private void claim(Player p, int index, MenuTab.Pane pane) {

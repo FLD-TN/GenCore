@@ -636,6 +636,25 @@ kits:
     lore:
       - '&7Back to the kits'
 
+# Tab Classes (Pika)
+classes:
+  locked-lore:
+    - ''
+    - '&#FF5555You do not have permission!'
+    - ''
+    - '&#FF5555&lLOCKED'
+    - '&fThis item can be purchased'
+    - '&finside the &6Goldshop &funder'
+    - '&6&lClasses &fcategory.'
+    - ''
+  ready: '&#55FF55You can claim this class!'
+  taken-once: '&#FF5555You already claimed this class this season!'
+  # %time%
+  wait: '&#FF5555Claim it again in %time%'
+  click-lines:
+    - '&e▸ Right Click to preview class'
+    - '&e▸ Click to get the class'
+
 turret-menu:
   title: 'Quản lý turret'
   # %from% %to% %cost% %health% %next_health% %delay% %next_delay% %targets% %next_targets% %range% %next_range%
@@ -760,7 +779,7 @@ playtime:
   # %time% %ready%
   tab:
     material: CLOCK
-    name: '&#FFD24CPlaytime Rewards'
+    name: '&#59AEEEPlaytime Rewards'
     lore:
       - '&fEarn exclusive rewards just by'
       - '&fstaying active and playing longer!'
@@ -773,22 +792,38 @@ playtime:
       - '&#FFD24C⬩ &fSeason Time Bonuses'
       - ''
       - '&eClick to open playtime rewards'
-  name: '&#FFD24C%name%'
+  name: '&#59AEEE&l%name%'
   # %need% %have%
   lore:
-    - '&fYou can claim free rewards by'
-    - '&fjust playing!'
+    - '&fYou can claim free rewards'
+    - '&fby just &aplaying&f!'
     - ''
-    - '&#FF6EC7Requirements:'
-    - '&#FFD24C⬩ &fPlaytime Required: &e%need%'
-    - '&#FFD24C⬩ &fYou Have: &e%have%'
+    - '&e&lRequirements:'
+    - '&7▪ &fPlaytime Required: &#59AEEE%need%'
+    - '&7▪ &fYou Have: %have%'
     - ''
-    - '&#FF6EC7Rewards:'
-  locked-material: RED_STAINED_GLASS_PANE
-  claimed: '&aYou already claimed this!'
-  ready: '&eClick to claim!'
-  previous: '&cClaim previous reward first!'
-  locked: '&cPlay more to unlock!'
+    - '&e&lRewards:'
+  # mỗi dòng thưởng (%reward%)
+  reward-line: '&7▪ %reward%'
+  claimed: '&e▸ You already claimed this!'
+  ready: '&a▸ Click here to claim!'
+  previous: '&a▸ Claim previous reward first!'
+  locked: '&c▸ Play more to unlock!'
+  material-claimed: MINECART
+  material-ready: CHEST_MINECART
+  material-previous: CHEST_MINECART
+  material-locked: RED_STAINED_GLASS_PANE
+  # thứ tự ô các mốc (Pika: xuống, ngang, lên, ngang...)
+  slots: [2, 11, 20, 29, 38, 39, 40, 31, 22, 13, 4, 5, 6, 15, 24, 33, 42, 43, 44, 35, 26, 17, 8]
+  units:
+    day: 'day'
+    days: 'days'
+    hour: 'hour'
+    hours: 'hours'
+    minute: 'minute'
+    minutes: 'minutes'
+    second: 'second'
+    seconds: 'seconds'
 
 mail:
   title: 'Your Deliveries'

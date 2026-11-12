@@ -19,7 +19,11 @@ import java.util.function.Function;
  */
 public final class MenuRegistry {
 
-    public record Group(String id, String name, List<MenuTab> tabs) {
+    /** {@code hidden}: not in the menu (switch button), opened only by command (/gens). */
+    public record Group(String id, String name, List<MenuTab> tabs, boolean hidden) {
+        public Group(String id, String name, List<MenuTab> tabs) {
+            this(id, name, tabs, false);
+        }
     }
 
     /** Team order of menu.yml 0.3.0 (team-shop was merged into team-manage, team-cosmetics is new). */
@@ -31,8 +35,11 @@ public final class MenuRegistry {
     /** Loadout of menu.yml 0.3.0; Pika: Kits, Classes, Playtime Rewards, (Mail - removed), Player Vaults. */
     private static final List<String> OLD_LOADOUT = List.of("kits", "playtime", "mail", "vaults", "gen-storage",
             "my-gens");
-    private static final List<String> LOADOUT = List.of("kits", "classes", "playtime", "vaults", "my-gens",
+    private static final List<String> LOADOUT_030 = List.of("kits", "classes", "playtime", "vaults", "my-gens",
             "gen-storage");
+    private static final List<String> LOADOUT = List.of("kits", "classes", "playtime", "vaults");
+    /** Tabs that must stay reachable by command even when no group of menu.yml lists them. */
+    private static final List<String> COMMAND_TABS = List.of("my-gens", "gen-storage");
 
     private final GenCorePlugin plugin;
     /** tab id -> factory (tabs are rebuilt on reload). */
@@ -89,7 +96,7 @@ public final class MenuRegistry {
             List<String> order = g.list("order");
             if (gid.equals("team") && order.equals(OLD_TEAM_ORDER)) order = TEAM_ORDER;
             List<String> tabIds = g.list("tabs");
-            if (gid.equals("loadout") && tabIds.equals(OLD_LOADOUT)) tabIds = LOADOUT;
+            if (gid.equals("loadout") && (tabIds.equals(OLD_LOADOUT) || tabIds.equals(LOADOUT_030))) tabIds = LOADOUT;
             for (String tid : tabIds) {
                 MenuTab t = make(tid);
                 if (t != null) tabs.add(t);
@@ -110,14 +117,33 @@ public final class MenuRegistry {
                 plugin.getLogger().warning("[menu.yml] group " + gid + " has more than 6 tabs, the rest are hidden");
                 tabs = new ArrayList<>(tabs.subList(0, MenuFrame.TAB_SLOTS.length));
             }
-            if (!tabs.isEmpty()) out.add(new Group(gid, g.str("name", gid), List.copyOf(tabs)));
+            if (!tabs.isEmpty()) out.add(new Group(gid, g.str("name", gid), List.copyOf(tabs), g.bool("hidden", false)));
             seen.add(gid);
         }
         for (Map.Entry<String, List<MenuTab>> e : external.entrySet()) {
             if (seen.contains(e.getKey()) || e.getValue().isEmpty()) continue;
             out.add(new Group(e.getKey(), e.getKey(), List.copyOf(e.getValue())));
         }
+        // /gens: My Generators + Generator Storage in a hidden group when no group shows them (Pika Loadout has not)
+        List<MenuTab> loose = new ArrayList<>();
+        for (String id : COMMAND_TABS) {
+            boolean shown = false;
+            for (Group g : out) for (MenuTab t : g.tabs()) if (t.id().equals(id)) shown = true;
+            if (shown || hidden(id)) continue;
+            MenuTab t = make(id);
+            if (t != null) loose.add(t);
+        }
+        if (!loose.isEmpty()) {
+            out.add(new Group("generators", cfg.str("generators-group-name", "My Generators"), List.copyOf(loose), true));
+        }
         groups = List.copyOf(out);
+    }
+
+    /** Groups shown in the menu (switch button). */
+    private List<Group> visible() {
+        List<Group> v = new ArrayList<>();
+        for (Group g : groups) if (!g.hidden()) v.add(g);
+        return v;
     }
 
     private MenuTab make(String id) {
@@ -160,11 +186,12 @@ public final class MenuRegistry {
 
     /** Opens the menu on the group used last time. */
     public void open(Player p) {
-        if (groups.isEmpty()) return;
+        List<Group> v = visible();
+        if (v.isEmpty()) return;
         String last = lastGroup.get(p.getUniqueId());
         int g = 0;
-        for (int i = 0; i < groups.size(); i++) if (groups.get(i).id().equals(last)) g = i;
-        new MenuFrame(plugin, p, groups, g, 0).open();
+        for (int i = 0; i < v.size(); i++) if (v.get(i).id().equals(last)) g = i;
+        new MenuFrame(plugin, p, v, g, 0).open();
     }
 
     /** Opens the menu on a tab ({@code /gens}, {@code /genshop}); false when no group has it. */
@@ -173,8 +200,14 @@ public final class MenuRegistry {
             List<MenuTab> tabs = groups.get(g).tabs();
             for (int t = 0; t < tabs.size(); t++) {
                 if (tabs.get(t).id().equals(tabId)) {
-                    remember(p, groups.get(g).id());
-                    new MenuFrame(plugin, p, groups, g, t).open();
+                    Group found = groups.get(g);
+                    if (found.hidden()) {
+                        new MenuFrame(plugin, p, List.of(found), 0, t).open();
+                        return true;
+                    }
+                    List<Group> v = visible();
+                    remember(p, found.id());
+                    new MenuFrame(plugin, p, v, v.indexOf(found), t).open();
                     return true;
                 }
             }
@@ -184,10 +217,11 @@ public final class MenuRegistry {
 
     /** Opens the first tab of a group. */
     public boolean openGroup(Player p, String groupId) {
-        for (int g = 0; g < groups.size(); g++) {
-            if (groups.get(g).id().equals(groupId)) {
+        List<Group> v = visible();
+        for (int g = 0; g < v.size(); g++) {
+            if (v.get(g).id().equals(groupId)) {
                 remember(p, groupId);
-                new MenuFrame(plugin, p, groups, g, 0).open();
+                new MenuFrame(plugin, p, v, g, 0).open();
                 return true;
             }
         }

@@ -137,6 +137,19 @@ public final class MenuFrame extends Gui {
                 set(FOOTER[Math.max(0, Math.min(3, info.integer("footer", 2)))],
                         Icons.of(plugin.menuCfg(), "tab-info." + key(current.id()), Material.BOOK), null);
             }
+            Cfg extras = plugin.menuCfg().section("tab-extras." + key(current.id()));
+            if (extras != null) {
+                for (String s : extras.keys()) {
+                    int slot;
+                    try {
+                        slot = Integer.parseInt(s.trim());
+                    } catch (NumberFormatException ex) {
+                        continue;
+                    }
+                    String open = extras.str(s + ".open-tab", "");
+                    set(slot, Icons.of(extras, s, Material.BOOK), open.isBlank() ? null : click -> pane().openTab(open));
+                }
+            }
             current.render(viewer, page, pane());
             if (pages > 1 && current.framePaging(viewer)) {
                 if (page > 0) set(PREV, Icons.of(gui(), "menu.prev", Material.ARROW), click -> {
@@ -266,6 +279,8 @@ public final class MenuFrame extends Gui {
                         }
                     }
                 }
+                // a tab of another (hidden) group: open the menu there
+                plugin.menus().openTab(viewer, tabId);
             }
         };
     }

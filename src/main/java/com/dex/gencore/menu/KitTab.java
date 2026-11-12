@@ -147,6 +147,7 @@ public final class KitTab implements MenuTab {
     private ItemStack item(Player viewer, String kid, Cfg k) {
         boolean owned = owns(viewer, k);
         long wait = waitMs(viewer, kid, k);
+        if (category.equals("class")) return classItem(viewer, kid, k, owned, wait);
         List<String> lore = new ArrayList<>(k.list("lore"));
         lore.add("");
         if (!owned) lore.add(gui().str("kits.not-owned", "&#FF5555▸ You are not allowed to claim this kit!"));
@@ -156,6 +157,25 @@ public final class KitTab implements MenuTab {
         else lore.add(gui().str("kits.ready", "&#F9FA6A▸ Left Click to redeem!"));
         lore.add(gui().str("kits.click-preview", "&#F9FA6A▸ Right Click to preview!"));
         Material m = Icons.material(k.str("icon", "CHEST"), Material.CHEST);
+        return Icons.texture(Icons.of(m, k.str("name", kid), lore), k.str("texture", ""));
+    }
+
+    /** Pika class: locked = "You do not have permission!" + where to buy it; owned = its description + status. */
+    private ItemStack classItem(Player viewer, String kid, Cfg k, boolean owned, long wait) {
+        List<String> lore = new ArrayList<>();
+        if (!owned) {
+            lore.addAll(gui().list("classes.locked-lore"));
+        } else {
+            lore.addAll(k.list("lore"));
+            lore.add("");
+            if (wait < 0) lore.add(gui().str("classes.taken-once", "&#FF5555You already claimed this class this season!"));
+            else if (wait > 0) lore.add(Text.fill(gui().str("classes.wait", "&#FF5555Claim it again in %time%"),
+                    "time", WeekClock.duration(wait)));
+            else lore.add(gui().str("classes.ready", "&#55FF55You can claim this class!"));
+            lore.add("");
+        }
+        lore.addAll(gui().list("classes.click-lines"));
+        Material m = Icons.material(k.str("icon", "GRINDSTONE"), Material.GRINDSTONE);
         return Icons.texture(Icons.of(m, k.str("name", kid), lore), k.str("texture", ""));
     }
 

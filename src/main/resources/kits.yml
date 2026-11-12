@@ -276,37 +276,185 @@ kits:
     items:
       - 'NETHERITE_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 16'
-  fighter:
-    name: '&#FF8A8AClass Fighter'
-    icon: NETHERITE_CHESTPLATE
+  # ---- Classes (Pika: tab Classes, mua ở Goldshop > Classes). Đồ trong class là ước lượng (Pika không công bố).
+  generator:
+    name: '&e&lGenerator'
+    icon: GRINDSTONE
     slot: 12
     category: class
-    permission: 'gencore.class.fighter'
-    cooldown: -1
+    permission: 'gencore.class.generator'
+    cooldown: 86400
     lore:
-      - ''
-      - '&fA PvP class with full'
-      - '&fNetherite armor.'
-      - ''
-      - '&#F5C845Unlock it in the /goldshop.'
-    items:
-      - 'NETHERITE_HELMET 1 protection:4 unbreaking:3'
-      - 'NETHERITE_CHESTPLATE 1 protection:4 unbreaking:3'
-      - 'NETHERITE_LEGGINGS 1 protection:4 unbreaking:3'
-      - 'NETHERITE_BOOTS 1 protection:4 unbreaking:3'
-  builder:
-    name: '&#C3A6FFClass Builder'
-    icon: OBSIDIAN
+      - '&7Generators to start your base.'
+    commands:
+      - 'genadmin give %player% gen coal 1'
+      - 'genadmin give %player% gen iron 1'
+  netherite:
+    name: '&e&lNetherite'
+    icon: GRINDSTONE
     slot: 13
     category: class
-    permission: 'gencore.class.builder'
-    cooldown: -1
+    permission: 'gencore.class.netherite'
+    cooldown: 86400
     lore:
-      - ''
-      - '&fA resource class with'
-      - '&fprotection blocks for your base.'
-      - ''
-      - '&#F5C845Unlock it in the /goldshop.'
+      - '&7Full Netherite armor.'
+    items:
+      - 'NETHERITE_HELMET 1 protection:2'
+      - 'NETHERITE_CHESTPLATE 1 protection:2'
+      - 'NETHERITE_LEGGINGS 1 protection:2'
+      - 'NETHERITE_BOOTS 1 protection:2'
+  archer:
+    name: '&e&lArcher'
+    icon: GRINDSTONE
+    slot: 14
+    category: class
+    permission: 'gencore.class.archer'
+    cooldown: 86400
+    lore:
+      - '&7Bow, crossbow and arrows.'
+    items:
+      - 'BOW 1 power:3 unbreaking:2'
+      - 'CROSSBOW 1 quick_charge:2'
+      - 'ARROW 64'
+      - 'CHAINMAIL_CHESTPLATE 1 protection:2'
+  protection:
+    name: '&e&lProtection'
+    icon: GRINDSTONE
+    slot: 15
+    category: class
+    permission: 'gencore.class.protection'
+    cooldown: 86400
+    lore:
+      - '&7Protection blocks for your base.'
     commands:
-      - 'genadmin give %player% block obsidian 64'
-      - 'genadmin give %player% block end_stone 64'
+      - 'genadmin give %player% block obsidian 8'
+      - 'genadmin give %player% block end_stone 16'
+      - 'genadmin give %player% block purple_concrete 32'
+  swordsman:
+    name: '&e&lSwordsman'
+    icon: GRINDSTONE
+    slot: 16
+    category: class
+    permission: 'gencore.class.swordsman'
+    cooldown: 86400
+    lore:
+      - '&7A strong sword and golden apples.'
+    items:
+      - 'DIAMOND_SWORD 1 sharpness:3 unbreaking:2'
+      - 'GOLDEN_APPLE 8'
+  axeman:
+    name: '&e&lAxeman'
+    icon: GRINDSTONE
+    slot: 21
+    category: class
+    permission: 'gencore.class.axeman'
+    cooldown: 86400
+    lore:
+      - '&7A heavy axe and golden apples.'
+    items:
+      - 'DIAMOND_AXE 1 sharpness:3 unbreaking:2'
+      - 'GOLDEN_APPLE 8'
+  fighter:
+    name: '&e&lFighter'
+    icon: GRINDSTONE
+    slot: 22
+    category: class
+    permission: 'gencore.class.fighter'
+    cooldown: 86400
+    lore:
+      - '&7Full Diamond armor.'
+    items:
+      - 'DIAMOND_HELMET 1 protection:3'
+      - 'DIAMOND_CHESTPLATE 1 protection:3'
+      - 'DIAMOND_LEGGINGS 1 protection:3'
+      - 'DIAMOND_BOOTS 1 protection:3'
+  boss:
+    name: '&e&lBoss'
+    icon: GRINDSTONE
+    slot: 23
+    category: class
+    permission: 'gencore.class.boss'
+    cooldown: 86400
+    lore:
+      - '&7Supplies for boss fights.'
+    items:
+      - 'ENCHANTED_GOLDEN_APPLE 2'
+      - 'TOTEM_OF_UNDYING 1'
+      - 'GOLDEN_APPLE 16'
+  base:
+    name: '&e&lBase'
+    icon: GRINDSTONE
+    slot: 24
+    category: class
+    permission: 'gencore.class.base'
+    cooldown: 86400
+    lore:
+      - '&7Utility blocks to build a base.'
+    items:
+      - 'HOPPER 4'
+      - 'CHEST 8'
+      - 'LADDER 32'
+      - 'SCAFFOLDING 32'
+    commands:
+      - 'genadmin give %player% block red_concrete 32'
+  bombs:
+    name: '&e&lBombs'
+    icon: GRINDSTONE
+    slot: 25
+    category: class
+    permission: 'gencore.class.bombs'
+    cooldown: 86400
+    lore:
+      - '&7Bombs to raid other bases.'
+    commands:
+      - 'genadmin give %player% bomb tnt 3'
+      - 'genadmin give %player% bomb grenade 3'
+  totems:
+    name: '&e&lTotems'
+    icon: GRINDSTONE
+    slot: 30
+    category: class
+    permission: 'gencore.class.totems'
+    cooldown: 86400
+    lore:
+      - '&7A Money and a Mining Totem.'
+    commands:
+      - 'genadmin give %player% totem money 1'
+      - 'genadmin give %player% totem mining 1'
+  pets:
+    name: '&e&lPets'
+    icon: GRINDSTONE
+    slot: 31
+    category: class
+    permission: 'gencore.class.pets'
+    cooldown: 86400
+    lore:
+      - '&7Pets are coming soon:'
+      - '&7gives &e25 Xu &7for now.'
+    commands:
+      - 'points give %player% 25'
+  upgrader:
+    name: '&e&lUpgrader'
+    icon: GRINDSTONE
+    slot: 32
+    category: class
+    permission: 'gencore.class.upgrader'
+    cooldown: 86400
+    lore:
+      - '&7Money to upgrade'
+      - '&7your generators.'
+    commands:
+      - 'eco give %player% 500000'
+  generatorplus:
+    name: '&e&lGeneratorPlus'
+    icon: GRINDSTONE
+    slot: 33
+    category: class
+    permission: 'gencore.class.generatorplus'
+    cooldown: 86400
+    lore:
+      - '&7Stronger generators'
+      - '&7for your base.'
+    commands:
+      - 'genadmin give %player% gen gold 1'
+      - 'genadmin give %player% gen redstone 1'

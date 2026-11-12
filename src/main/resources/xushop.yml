@@ -205,29 +205,198 @@ categories:
         commands:
           - 'lp user %player% parent add overlord'
   classes:
-    name: '&#FF8A8AClass'
-    icon: NETHERITE_CHESTPLATE
+    name: '&#FFD24CClasses'
+    icon: GRINDSTONE
     description:
-      - '&#BFC7D5Mở kit class trong nhóm Kit'
+      - '&#BFC7D5Class: kit nhận mỗi ngày ở Loadout > Classes'
+    # Bố cục giống tab Classes (ô 12-16, 21-25, 30-33). Giá ước lượng (Pika không công bố).
+    balance-slot: 48
     entries:
-      fighter:
-        name: '&#FF8A8AClass Fighter'
-        material: NETHERITE_CHESTPLATE
+      generator:
+        name: '&e&lGenerator &fClass'
+        material: FURNACE
+        slot: 12
         price: 215
+        owned-permission: 'gencore.class.generator'
+        lore:
+          - '&7Generators to start your base.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.generator true'
+      netherite:
+        name: '&e&lNetherite &fClass'
+        material: NETHERITE_CHESTPLATE
+        slot: 13
+        price: 715
+        owned-permission: 'gencore.class.netherite'
+        lore:
+          - '&7Full Netherite armor.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.netherite true'
+      archer:
+        name: '&e&lArcher &fClass'
+        material: BOW
+        slot: 14
+        price: 215
+        owned-permission: 'gencore.class.archer'
+        lore:
+          - '&7Bow, crossbow and arrows.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.archer true'
+      protection:
+        name: '&e&lProtection &fClass'
+        material: OBSIDIAN
+        slot: 15
+        price: 285
+        owned-permission: 'gencore.class.protection'
+        lore:
+          - '&7Protection blocks for your base.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.protection true'
+      swordsman:
+        name: '&e&lSwordsman &fClass'
+        material: DIAMOND_SWORD
+        slot: 16
+        price: 215
+        owned-permission: 'gencore.class.swordsman'
+        lore:
+          - '&7A strong sword and golden apples.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.swordsman true'
+      axeman:
+        name: '&e&lAxeman &fClass'
+        material: DIAMOND_AXE
+        slot: 21
+        price: 215
+        owned-permission: 'gencore.class.axeman'
+        lore:
+          - '&7A heavy axe and golden apples.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.axeman true'
+      fighter:
+        name: '&e&lFighter &fClass'
+        material: DIAMOND_CHESTPLATE
+        slot: 22
+        price: 285
         owned-permission: 'gencore.class.fighter'
         lore:
-          - '&7⬩ Bộ giáp Netherite Prot 4'
+          - '&7Full Diamond armor.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
         commands:
           - 'lp user %player% permission set gencore.class.fighter true'
-      builder:
-        name: '&#C3A6FFClass Builder'
-        material: OBSIDIAN
-        price: 715
-        owned-permission: 'gencore.class.builder'
+      boss:
+        name: '&e&lBoss &fClass'
+        material: WITHER_SKELETON_SKULL
+        slot: 23
+        price: 430
+        owned-permission: 'gencore.class.boss'
         lore:
-          - '&7⬩ 64 Obsidian + 64 End Stone'
+          - '&7Supplies for boss fights.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
         commands:
-          - 'lp user %player% permission set gencore.class.builder true'
+          - 'lp user %player% permission set gencore.class.boss true'
+      base:
+        name: '&e&lBase &fClass'
+        material: CHEST
+        slot: 24
+        price: 145
+        owned-permission: 'gencore.class.base'
+        lore:
+          - '&7Utility blocks to build a base.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.base true'
+      bombs:
+        name: '&e&lBombs &fClass'
+        material: TNT
+        slot: 25
+        price: 430
+        owned-permission: 'gencore.class.bombs'
+        lore:
+          - '&7Bombs to raid other bases.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.bombs true'
+      totems:
+        name: '&e&lTotems &fClass'
+        material: TOTEM_OF_UNDYING
+        slot: 30
+        price: 430
+        owned-permission: 'gencore.class.totems'
+        lore:
+          - '&7A Money and a Mining Totem.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.totems true'
+      pets:
+        name: '&e&lPets &fClass'
+        material: BONE
+        slot: 31
+        price: 145
+        owned-permission: 'gencore.class.pets'
+        lore:
+          - '&7Pets are coming soon:'
+          - '&7gives &e25 Xu &7for now.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.pets true'
+      upgrader:
+        name: '&e&lUpgrader &fClass'
+        material: ANVIL
+        slot: 32
+        price: 285
+        owned-permission: 'gencore.class.upgrader'
+        lore:
+          - '&7Money to upgrade'
+          - '&7your generators.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.upgrader true'
+      generatorplus:
+        name: '&e&lGeneratorPlus &fClass'
+        material: BLAST_FURNACE
+        slot: 33
+        price: 715
+        owned-permission: 'gencore.class.generatorplus'
+        lore:
+          - '&7Stronger generators'
+          - '&7for your base.'
+          - ''
+          - '&7Claim it once a day in'
+          - '&7Loadout > Classes.'
+        commands:
+          - 'lp user %player% permission set gencore.class.generatorplus true'
   items:
     name: '&#7CFC9AVật phẩm'
     icon: CHEST

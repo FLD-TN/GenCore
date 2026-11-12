@@ -30,11 +30,15 @@ groups:
     name: 'Combat Menu'
     tabs: [shop:tools+combat, shop:potions, enchant, soul-shop]
     order: [events, shop:tools+combat, shop:potions, enchant, soul-shop, duels]
-  # Pika: 0 Kits, 9 Classes, 18 Playtime Rewards, (Mail Delivery - bỏ, tránh dupe), Player Vaults.
-  # My Generators (có nút sang Sửa máy) và Kho máy để cuối (Pika không có trong nhóm này; vẫn mở bằng /gens).
+  # Pika: 0 Kits, 9 Classes, 18 Playtime Rewards, (Mail Delivery - bỏ, tránh dupe), 27 Player Vaults.
   loadout:
     name: 'Loadout Menu'
-    tabs: [kits, classes, playtime, vaults, my-gens, gen-storage]
+    tabs: [kits, classes, playtime, vaults]
+  # My Generators (+ Sửa máy) và Kho máy: không có trong menu Pika, chỉ mở bằng /gens (hidden = không hiện ở nút đổi nhóm)
+  generators:
+    name: 'My Generators'
+    hidden: true
+    tabs: [my-gens, gen-storage]
   # GenCosmetic: tags, rank-color, kill-messages, glow, join-messages; GenColor: colors
   cosmetics:
     name: 'Cosmetics Menu'
@@ -354,6 +358,26 @@ shop-layouts:
 
 # Ô thông tin ở chân tab. footer: 0 = ô 47, 1 = ô 48, 2 = ô 50 (mặc định), 3 = ô 52
 tab-info:
+  classes:
+    material: BOOK
+    name: '&#57FA56Class Information'
+    lore:
+      - ''
+      - '&fClasses are kits you unlock forever'
+      - '&fin the &6Goldshop&f.'
+      - ''
+      - '&fClaim each class once a day.'
+      - ''
+      - '&7Right Click a class to preview it.'
+  playtime:
+    material: BOOK
+    name: '&#59AEEEPlaytime Information'
+    lore:
+      - ''
+      - '&fPlay to unlock free rewards.'
+      - '&fClaim them in order.'
+      - ''
+      - '&fYour playtime resets every season.'
   kits:
     material: BOOK
     name: '&#57FA56Kit Information'
@@ -427,6 +451,26 @@ tab-info:
       - ''
       - '&fAll potions have a cooldown of'
       - '&f2 minutes before using again.'
+
+# Ô thêm của một tab (key = id tab): ô -> item; open-tab = bấm vào mở tab đó. Ảnh Pika không có tooltip các ô này.
+tab-extras:
+  classes:
+    49:
+      material: ENCHANTED_BOOK
+      name: '&#57FA56Class Previews'
+      lore:
+        - ''
+        - '&fRight Click a class to see'
+        - '&fevery item it gives.'
+    51:
+      material: GOLD_INGOT
+      name: '&6Goldshop'
+      open-tab: 'xushop:classes'
+      lore:
+        - ''
+        - '&fBuy classes in the Goldshop.'
+        - ''
+        - '&e▸ Click to open'
 
 # Tab gọi lệnh của plugin khác: bấm vào là đóng menu và chạy lệnh (as-console: true = chạy bằng console,
 # %player% = tên người chơi). Lệnh không có trên server thì báo lỗi của server.
