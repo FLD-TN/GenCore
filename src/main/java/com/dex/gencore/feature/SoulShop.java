@@ -179,7 +179,7 @@ public final class SoulShop implements Listener {
                                 () -> buy(viewer, id, pane));
                     });
                 }
-                pane.slot(cfg().integer("menu.info-slot", 48), Icons.of(plugin.gui(), "soul-shop.info", Material.BOOK,
+                pane.slot(cfg().integer("menu.info-slot", 49), Icons.of(plugin.gui(), "soul-shop.info", Material.BOOK,
                         "souls", Numbers.grouped(souls(u)), "refresh", WeekClock.duration(untilRefresh()),
                         "size", cfg().integer("rotation.size", 6)), null);
                 pane.slot(cfg().integer("menu.view-all-slot", 51), Icons.of(plugin.gui(), "soul-shop.view-all",

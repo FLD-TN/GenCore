@@ -20,7 +20,7 @@ rotation:
 
 # Ô 48 = thông tin, ô 51 = xem tất cả món
 menu:
-  info-slot: 48
+  info-slot: 49
   view-all-slot: 51
 
 # item = vật phẩm đưa cho người mua (material, amount, name, lore, enchants, potion). commands chạy thêm (%player%).

@@ -972,13 +972,7 @@ vaults:
       - ''
       - '&fYou can personalize your vaults'
       - '&fby changing their names or icons.'
-  # ô 51 (ảnh Pika không có tooltip). %player% %owned% %max%
-  profile:
-    material: PLAYER_HEAD
-    name: '&#55D8FF%player%'
-    lore:
-      - ''
-      - '&fVaults Owned: &#AC8AFF%owned%&7/%max%'
+  # kho khoá: bấm vào mở tab này
   ranks:
     material: GOLD_INGOT
     name: '&6Goldshop'

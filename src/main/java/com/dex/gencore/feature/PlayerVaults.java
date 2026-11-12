@@ -279,15 +279,6 @@ public final class PlayerVaults implements Listener, TabExecutor {
                     }
                 }
                 pane.slot(50, Icons.of(plugin.gui(), "vaults.info", Material.BOOK), null);
-                ItemStack head = Icons.of(plugin.gui(), "vaults.profile", Material.PLAYER_HEAD, "player", viewer.getName(),
-                        "owned", owned, "max", max());
-                if (head.getItemMeta() instanceof org.bukkit.inventory.meta.SkullMeta sm) {
-                    com.dex.gencore.util.Heads.owner(sm, me, viewer.getName());
-                    head.setItemMeta(sm);
-                }
-                pane.slot(51, head, null);
-                pane.slot(52, Icons.of(plugin.gui(), "vaults.ranks", Material.GOLD_INGOT), click ->
-                        pane.openTab(plugin.gui().str("vaults.ranks.tab", "xushop:ranks")));
             }
 
             @Override
