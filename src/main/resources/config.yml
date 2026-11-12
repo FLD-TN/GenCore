@@ -105,12 +105,13 @@ turrets:
   hit-damage: 10
 
 shield:
-  # <số giờ>: <giá>. Shield áp dụng cho mọi cube của clan, không chặn PvP, hết tác dụng vào End of the Week
-  options:
-    2: 7500
-    4: 20000
-    8: 60000
-    12: 150000
+  # Pika: mỗi lần mua thêm amount-hours giờ, mua lúc shield đang bật thì cộng dồn thời gian.
+  # Giá lần đầu = price; mỗi lần mua thêm cho cùng 1 shield nhân price-multiplier (Pika: $10.000 rồi $100.000).
+  # Shield áp dụng cho mọi cube của clan, không chặn PvP, hết tác dụng vào End of the Week.
+  amount-hours: 2
+  price: 10000
+  price-multiplier: 10
+  # (cũ, không dùng nữa) options: các gói giờ / giá
   # Hết shield phải chờ bấy nhiêu giờ mới mua được shield mới
   cooldown-hours: 12
   # Mới vào clan phải chờ bấy nhiêu giờ mới mua được shield

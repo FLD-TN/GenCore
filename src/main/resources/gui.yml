@@ -521,33 +521,33 @@ enchant:
     silk_touch: 'Mềm mại'
 
 shield-menu:
-  title: 'Raid shield'
-  # %time% %cooldown%
-  status-on:
-    material: SHIELD
-    name: '&#7CFC9AShield đang bật'
+  title: 'Raid Shield'
+  none: 'None'
+  active: '&a&lACTIVE'
+  inactive: '&c&lINACTIVE'
+  hour: 'hour'
+  hours: 'hours'
+  # tên món trong hộp xác nhận (%hours%)
+  confirm-item: '&aRaid Shield &f(%hours%h)'
+  # ô 13. %remaining% %status% %amount% %price%
+  purchase:
+    material: PAPER
+    name: '&a&lPurchase Shield'
     lore:
-      - '&7⬩ Còn: &f%time%'
-      - '&7⬩ Mua lại sau: &f%cooldown%'
-  status-off:
-    material: SHIELD
-    name: '&#FF8A8AShield đang tắt'
+      - ''
+      - ' &7▪ &fShield Remaining: &a%remaining%'
+      - ' &7▪ &fShield Status: %status%'
+      - ''
+      - '&aPurchase more:'
+      - ' &7▪ &fAmount: &a%amount%'
+      - ' &7▪ &fCost: &a%price%'
+      - ''
+      - '&e▸ Click to purchase!'
+  no-team:
+    material: BARRIER
+    name: '&cYou are not in a team'
     lore:
-      - '&#BFC7D5Chặn raid mọi cube của clan,'
-      - '&#BFC7D5không chặn PvP'
-      - ''
-      - '&7⬩ Mua lại sau: &f%cooldown%'
-  # %hours% %price%
-  option:
-    material: SHIELD
-    name: '&#7FDBFFShield %hours% giờ'
-    lore:
-      - '&7⬩ Giá: &a%price%'
-      - ''
-      - '&#FFD166Lưu ý:'
-      - '&7⬩ Hết tác dụng vào End of the Week'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mua&8]'
+      - '&fJoin or create a team first.'
 
 offline:
   title: 'Thu nhập offline'

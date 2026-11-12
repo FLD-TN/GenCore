@@ -8,16 +8,17 @@ import com.dex.gencore.world.PlayerData;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
-import java.util.Map;
 import java.util.UUID;
 
 /**
- * Buying a raid shield for the whole clan: one button per duration of {@code shield.options}. Blocked while a
- * shield runs or cools down, and for {@code shield.clan-join-hours} after joining the clan.
+ * Pika "Raid Shield": one item (slot 13) shows the clan's shield (remaining, ACTIVE / INACTIVE) and buys
+ * {@code shield.amount-hours} more. Buying while it runs adds the time; every purchase of the same running shield
+ * costs {@code shield.price-multiplier} times more (Pika: $10,000 then $100,000). After it ends a cooldown runs.
  */
 public final class ShieldMenu extends Gui {
 
-    private static final int[] SLOTS = {10, 11, 12, 13, 14, 15, 16};
+    /** Purchases of the running shield (clan profile), reset when a new shield starts. */
+    private static final String STACK = "shield.stack";
 
     private final GenCorePlugin plugin;
 
@@ -30,6 +31,10 @@ public final class ShieldMenu extends Gui {
         return plugin.gui();
     }
 
+    private Cfg cfg() {
+        return plugin.cfg();
+    }
+
     @Override
     protected int rows() {
         return 3;
@@ -37,26 +42,60 @@ public final class ShieldMenu extends Gui {
 
     @Override
     protected String title() {
-        return gui().str("shield-menu.title", "Raid shield");
+        return gui().str("shield-menu.title", "Raid Shield");
+    }
+
+    private int hours() {
+        return Math.max(1, cfg().integer("shield.amount-hours", 2));
+    }
+
+    private double price(UUID clan) {
+        int stack = 0;
+        if (plugin.shields().active(clan)) {
+            try {
+                String v = plugin.profiles().get(clan, STACK);
+                stack = v == null ? 0 : Integer.parseInt(v.trim());
+            } catch (NumberFormatException ignored) {
+                stack = 0;
+            }
+        }
+        return cfg().num("shield.price", 10000) * Math.pow(Math.max(1, cfg().num("shield.price-multiplier", 10)), stack);
+    }
+
+    /** "1h 59m 59s". */
+    private static String hms(long ms) {
+        long s = Math.max(0, ms / 1000);
+        long h = s / 3600;
+        long m = s % 3600 / 60;
+        long sec = s % 60;
+        StringBuilder b = new StringBuilder();
+        if (h > 0) b.append(h).append("h ");
+        if (h > 0 || m > 0) b.append(m).append("m ");
+        return b.append(sec).append('s').toString();
     }
 
     @Override
     protected void draw() {
         ItemFill.fill(this, Icons.filler(Material.GRAY_STAINED_GLASS_PANE), rows());
         UUID clan = plugin.clans().clanOf(viewer.getUniqueId());
-        if (clan == null) return;
-        long active = plugin.shields().activeLeft(clan);
-        long cooldown = plugin.shields().cooldownLeft(clan);
-        set(4, Icons.of(gui(), active > 0 ? "shield-menu.status-on" : "shield-menu.status-off", Material.SHIELD,
-                "time", WeekClock.duration(active), "cooldown", WeekClock.duration(cooldown)), null);
-        int i = 0;
-        for (Map.Entry<Integer, Double> o : plugin.more().shieldOptions().entrySet()) {
-            if (i >= SLOTS.length) break;
-            int hours = o.getKey();
-            double price = o.getValue();
-            set(SLOTS[i++], Icons.of(gui(), "shield-menu.option", Material.SHIELD, "hours", hours,
-                    "price", Numbers.money(price)), click -> buy(clan, hours, price));
+        if (clan == null) {
+            set(13, Icons.of(gui(), "shield-menu.no-team", Material.BARRIER), null);
+            return;
         }
+        long active = plugin.shields().activeLeft(clan);
+        double price = price(clan);
+        int h = hours();
+        set(13, Icons.of(gui(), "shield-menu.purchase", Material.PAPER,
+                "remaining", active > 0 ? hms(active) : gui().str("shield-menu.none", "None"),
+                "status", gui().str(active > 0 ? "shield-menu.active" : "shield-menu.inactive", active > 0 ? "&a&lACTIVE" : "&c&lINACTIVE"),
+                "amount", h + " " + gui().str(h == 1 ? "shield-menu.hour" : "shield-menu.hours", h == 1 ? "hour" : "hours"),
+                "price", Numbers.money(price)), click -> ask(clan, h, price));
+    }
+
+    private void ask(UUID clan, int hours, double price) {
+        String name = gui().str("shield-menu.confirm-item", "&aRaid Shield &f(%hours%h)").replace("%hours%", String.valueOf(hours));
+        ConfirmMenu.ask(plugin, viewer, "buy", name, Numbers.money(price), () -> buy(clan, hours, price),
+                () -> new ShieldMenu(plugin, viewer).open(), null);
     }
 
     private void buy(UUID clan, int hours, double price) {
@@ -67,8 +106,9 @@ public final class ShieldMenu extends Gui {
             plugin.sounds().error(viewer);
             return;
         }
+        boolean running = plugin.shields().active(clan);
         long cooldown = plugin.shields().cooldownLeft(clan);
-        if (cooldown > 0) {
+        if (!running && cooldown > 0) {
             plugin.messages().send(viewer, "shield-cooldown", "time", WeekClock.duration(cooldown));
             plugin.sounds().error(viewer);
             return;
@@ -78,18 +118,30 @@ public final class ShieldMenu extends Gui {
             plugin.sounds().error(viewer);
             return;
         }
-        if (!plugin.money().take(viewer, price)) {
-            plugin.messages().send(viewer, "not-enough-money", "price", Numbers.money(price),
+        // the price may have changed while the prompt was open
+        double now = price(clan);
+        if (!plugin.money().take(viewer, now)) {
+            plugin.messages().send(viewer, "not-enough-money", "price", Numbers.money(now),
                     "balance", Numbers.money(plugin.money().balance(viewer)));
             plugin.sounds().error(viewer);
             return;
         }
-        plugin.shields().start(clan, hours * 3_600_000L, (long) (plugin.more().shieldCooldownHours() * 3_600_000L));
+        int stack = 0;
+        if (running) {
+            try {
+                String v = plugin.profiles().get(clan, STACK);
+                stack = v == null ? 0 : Integer.parseInt(v.trim());
+            } catch (NumberFormatException ignored) {
+                stack = 0;
+            }
+        }
+        plugin.profiles().set(clan, STACK, stack + 1);
+        plugin.shields().extend(clan, hours * 3_600_000L, (long) (plugin.more().shieldCooldownHours() * 3_600_000L));
         for (UUID m : plugin.clans().members(clan)) {
             Player p = org.bukkit.Bukkit.getPlayer(m);
             if (p != null) plugin.messages().send(p, "shield-started", "player", viewer.getName(), "hours", hours);
         }
         plugin.sounds().success(viewer);
-        refresh();
+        new ShieldMenu(plugin, viewer).open();
     }
 }

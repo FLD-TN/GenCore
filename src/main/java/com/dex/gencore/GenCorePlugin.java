@@ -64,6 +64,8 @@ public final class GenCorePlugin extends JavaPlugin {
     private volatile Cfg soulCfg;
     private volatile Cfg playtimeCfg;
     private volatile Cfg loadoutCfg;
+    /** config.yml as read last (for settings without a typed field). */
+    private volatile Cfg rawConfig;
     private volatile ShopConfig shop;
     private volatile WeekClock week;
     private volatile com.dex.gencore.season.Season season;
@@ -378,6 +380,7 @@ public final class GenCorePlugin extends JavaPlugin {
             soulCfg = newSoul;
             playtimeCfg = newPlaytime;
             loadoutCfg = newLoadout;
+            rawConfig = config;
             shop = newShop;
             week = newWeek;
             items.configure(itemsCfg, newTypes, newSettings, newExtras);
@@ -542,6 +545,10 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public Messages messages() {
         return messages;
+    }
+
+    public Cfg cfg() {
+        return rawConfig;
     }
 
     public Cfg gui() {

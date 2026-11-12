@@ -54,6 +54,20 @@ public final class Shields {
         if (db != null) db.saveShield(new Database.ShieldRow(clan, s[0], s[1]));
     }
 
+    /** Pika: buying while a shield runs adds the time to it; otherwise a new shield starts. */
+    public void extend(UUID clan, long ms, long cooldownMs) {
+        long[] s = byClan.get(clan);
+        long now = clock.getAsLong();
+        if (s == null || s[0] <= now) {
+            start(clan, ms, cooldownMs);
+            return;
+        }
+        long until = s[0] + ms;
+        long[] n = new long[]{until, until + cooldownMs};
+        byClan.put(clan, n);
+        if (db != null) db.saveShield(new Database.ShieldRow(clan, n[0], n[1]));
+    }
+
     /** Ends a shield now (staff), keeping the cooldown from now. */
     public void stop(UUID clan, long cooldownMs) {
         long now = clock.getAsLong();
