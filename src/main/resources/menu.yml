@@ -308,15 +308,19 @@ shop-layouts:
         42: iron-spear
         43: diamond-spear
         44: netherite-spear
-      # Trang 3: chưa có ảnh Pika, tạm xếp đồ còn lại
       3:
-        11: shield
-        12: bow
-        13: crossbow
-        14: arrow
+        12: shield
+        13: wind-charge
         15: steak
         16: golden-apple
-        17: ender-pearl
+        21: bow
+        22: crossbow
+        23: arrow
+        24: spyglass
+        25: fishing-rod
+        31: firework-1
+        32: firework-2
+        33: firework-3
   shop-potions:
     slots: [12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 30, 31, 32, 39, 40, 41, 42, 43]
   shop-protection:

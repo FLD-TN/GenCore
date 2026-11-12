@@ -94,59 +94,64 @@ tabs:
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
 
+# Lore món trong shop (kiểu Pika): tên, nhãn xám, dòng thông tin, "• Cost: giá cũ gạch  giá mới", "▸ Click to purchase".
 shop:
-  tab-discount: '&#7CFC9AGiảm %percent%% tuần này'
-  tab-open: '&8[&#7CFC9AChuột trái để mở&8]'
-  label-line: '&#BFC7D5%label%'
+  tab-discount: '&a-%percent%% this week'
+  tab-open: '&eClick to open'
+  label-line: '&7%label%'
   label-generator: 'Generator'
-  label-tool: 'Công cụ'
-  label-protection: 'Block thủ'
-  label-utility: 'Tiện ích'
-  label-item: 'Vật phẩm'
-  info-header: '&#FFD166Thông tin:'
-  amount-line: '&7• Số lượng: &fx%amount%'
-  price: '&7• Giá: &a%price%'
-  price-discount: '&7• Giá: &m&#FF8A8A%base%&r &a%price%'
-  week-line: '&7• Yêu cầu: &dTuần %week%'
-  locked: '&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)'
-  click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
-  click-buy-stack: '&8[&#7FDBFFShift + chuột trái để mua %stack%&8]'
+  label-tool: 'Tool'
+  label-protection: 'Protection Block'
+  label-utility: 'Utility'
+  label-item: 'Item'
+  label-turret: 'Turret'
+  # trống = không có dòng tiêu đề
+  info-header: ''
+  amount-line: '&#6FA8DC• &fAmount: &ax%amount%'
+  price: '&#6FA8DC• &fCost: &a%price%'
+  price-discount: '&#6FA8DC• &fCost: &c&m%base%&r &a%price%'
+  week-line: '&#6FA8DC• &fRequired Week: &dWeek %week%'
+  locked: '&cRequires Map Week #%week%'
+  click-buy: '&#FFD24C▸ &eClick to purchase'
+  click-buy-stack: '&#FFD24C▸ &eShift Click to purchase %stack%'
   # %income% %durability% %drop_value%
   generator-info:
-    - '&7• Thu nhập: &a%income%/giây'
-    - '&7• Độ bền: &e%durability%&7/&e%durability%'
+    - '&#6FA8DC• &fGenerates: &a%income% / sec'
+    - '&#6FA8DC• &fDurability: &e%durability%/%durability%'
   # %durability% %max%
   pickaxe-info:
-    - '&7• Độ bền: &f%durability%'
-    - '&7• Phá máy tới: %max%'
+    - '&#6FA8DC• &fDurability: &e%durability%'
+    - '&#6FA8DC• &fBreaks generators up to: %max%'
   pickaxe-info-all:
-    - '&7• Độ bền: &f%durability%'
-    - '&7• Phá được mọi máy'
-  # %hits%
+    - '&#6FA8DC• &fDurability: &e%durability%'
+    - '&#6FA8DC• &fBreaks every generator'
   # %health% %delay% %targets% %range% %damage%
   turret-info:
-    - '&7• Máu: &c%health% ❤'
-    - '&7• Bắn mỗi: &f%delay% giây'
-    - '&7• Mục tiêu: &f%targets%'
-    - '&7• Tầm bắn: &f%range% block'
-  label-turret: 'Turret'
+    - '&#6FA8DC• &fHealth: &c%health% ❤'
+    - '&#6FA8DC• &fFire Rate: &e%delay%s'
+    - '&#6FA8DC• &fTargets: &e%targets%'
+    - '&#6FA8DC• &fRange: &e%range% blocks'
+  # %hits%
   protection-info:
-    - '&7• Độ bền: &e%hits% &7lần đào'
+    - '&#6FA8DC• &fDurability: &e%hits%'
   # %multiplier%
   core-info:
-    - '&7• Chiếm 1 cube 16x16x16'
-    - '&7• Lõi thứ 2 trở đi tốn thêm khi đặt'
+    - '&#6FA8DC• &fClaims one 16x16x16 cube'
+    - '&#6FA8DC• &fEvery extra core costs more to place'
   beacon-personal-info:
-    - '&7• Hồi sinh của bạn tại beacon'
+    - '&fSet your respawn point to this'
+    - '&flocation. You respawn at the beacon'
+    - '&fwhen you die.'
   beacon-clan-info:
-    - '&7• Cả clan hồi sinh tại beacon'
+    - '&fYour whole team respawns at this'
+    - '&fbeacon when they die.'
   # %balance% %week% %discount%
   balance:
     material: GOLD_NUGGET
-    name: '&#FFD166Số dư: &a%balance%'
+    name: '&eBalance: &a%balance%'
     lore:
-      - '&7• Tuần: &d%week%'
-      - '&7• Giảm giá nhóm này: &a%discount%%'
+      - '&7Week: &d%week%'
+      - '&7Discount: &a%discount%%'
 
 my-gens:
   # nút chuyển qua lại với Sửa máy (ô 47)
@@ -595,6 +600,7 @@ turret-menu:
 # ------------------------------------------------------------------ 0.3.0: tab mới kiểu Pika (chữ tạm tiếng Anh)
 soul-shop:
   title: 'Souls Shop'
+  all-title: 'All Items'
   # %souls%
   tab:
     material: NETHER_STAR
@@ -614,44 +620,52 @@ soul-shop:
   # %price%
   item-lore:
     - ''
-    - '&7Price: &#B57BFF%price% Souls'
-    - ''
-    - '&eClick to purchase'
-  item-lore-preview:
-    - ''
-    - '&7Price: &#B57BFF%price% Souls'
-    - '&8Only today''s items can be bought'
+    - '&#FFAA00• &fBuy Price: &#FF6E8A%price% Souls'
+  # %left%
+  stock-line: '&#FFAA00• &fStock: &6%left% Left'
+  click-buy: '&#FFD24C▸ &eClick to purchase'
+  sold-out: '&cSold out for today!'
   # %count%
   view-all:
     material: BEACON
-    name: '&#B57BFFView All Items'
+    name: '&#7CFC9AView All Items'
     lore:
-      - '&fBrowse every item that can show'
-      - '&fup in the rotating shop.'
       - ''
-      - '&7Items: &f%count%'
+      - '&fBrowse every item that can show up'
+      - '&fin the shop: rotating specials,'
+      - '&flimited offers and future items.'
       - ''
-      - '&eClick to view'
-  back:
-    material: BEACON
-    name: '&#B57BFFToday''s Items'
+      - '&fUse it to plan ahead and see what'
+      - '&fyou could get in the coming days.'
+      - ''
+      - '&#FFD24C▸ &eClick to view all items'
+  all-back:
+    material: RED_BED
+    name: '&cBack'
     lore:
-      - '&eClick to go back'
+      - '&7Back to the Souls Shop'
   # %souls% %refresh% %size%
   info:
     material: BOOK
-    name: '&#B57BFFSoul Shop Information'
+    name: '&#7CFC9ASoul Shop Information'
     lore:
-      - '&#FF6EC7How to get souls?'
-      - '&#FFD24C• &fKill mobs in the event world &7(+1 Soul)'
-      - '&#FFD24C• &fKill bosses &7(+25 Souls)'
       - ''
-      - '&#FF6EC7Shop Info:'
-      - '&#FFD24C• &f%size% rotating items'
-      - '&#FFD24C• &fRotates every 24 hours'
-      - '&#FFD24C• &fRefreshes in: &e%refresh%'
+      - '&fThe &#FF6E8ASouls &fshop of GenPvP. Buy special'
+      - '&fitems with &#FF6E8ASouls &fearned in the'
+      - '&fOutpost world.'
       - ''
-      - '&7Your Souls: &#B57BFF%souls%'
+      - '&#FF6E8AHow to get souls?'
+      - '&#FF6E8A• &fKill mini-mobs spawned around the'
+      - '&f  Outpost world'
+      - '&#FF6E8A• &fEvery mini-mob kill gives &#FF6E8A+1 Soul'
+      - '&#FF6E8A• &fBoss kills give &#FF6E8A+25 Souls'
+      - ''
+      - '&#FF6E8AShop Info:'
+      - '&#FF6E8A• &f%size% rotating items'
+      - '&#FF6E8A• &fThe shop rotates every &#FF6E8A24 hours'
+      - ''
+      - '&fRefreshes in: &#FF6E8A%refresh%'
+      - '&fYour Souls: &#FF6E8A%souls%'
 
 playtime:
   title: 'Playtime Rewards'

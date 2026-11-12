@@ -24,47 +24,124 @@ menu:
   view-all-slot: 51
 
 # item = vật phẩm đưa cho người mua (material, amount, name, lore, enchants, potion). commands chạy thêm (%player%).
-# description = dòng hiện trong shop.
+# description = dòng hiện trong shop. stock = mỗi người mua tối đa bao nhiêu mỗi ngày (bỏ trống = không giới hạn).
+# Danh sách theo "All Items" của Pika; giá / stock chỉ biết của Lime Concrete (16 Souls, 16), Trim Voucher (350, 2-3),
+# Class Container (360, 4) - còn lại là ước lượng.
 items:
-  totem:
-    name: '&#FFD166Totem of Undying'
-    price: 40
-    item: { material: TOTEM_OF_UNDYING }
-  gapple:
-    name: '&#FFD166Enchanted Golden Apple'
-    price: 30
-    item: { material: ENCHANTED_GOLDEN_APPLE }
-  pearls:
-    name: '&#55FFFFEnder Pearls x8'
-    price: 10
-    item: { material: ENDER_PEARL, amount: 8 }
-  spectral-arrows:
-    name: '&#FFD24CSpectral Arrow x8'
-    price: 6
-    item: { material: SPECTRAL_ARROW, amount: 8 }
-  xp:
-    name: '&#7CFC9AExperience Bottles x32'
+  stone-bricks:
+    name: '&7Stone Bricks [x64]'
     price: 8
-    item: { material: EXPERIENCE_BOTTLE, amount: 32 }
-  strength:
-    name: '&#FF5555Strength Potion II'
-    price: 15
-    item: { material: POTION, potion: strong_strength, name: '&#FF5555Strength Potion II' }
-  netherite-ingot:
-    name: '&#8B6B61Netherite Ingot'
-    price: 60
-    item: { material: NETHERITE_INGOT }
-  money:
-    name: '&a$5.000.000'
+    stock: 16
+    item: { material: STONE_BRICKS, amount: 64 }
+  spectral-arrows:
+    name: '&#FFD24CSpectral Arrow [x8]'
+    price: 6
+    stock: 8
+    item: { material: SPECTRAL_ARROW, amount: 8 }
+  jump-potion:
+    name: '&#55FF55Jump Boost II Potion'
+    price: 10
+    stock: 4
+    item: { material: POTION, potion: strong_leaping, name: '&#55FF55Jump Boost II Potion' }
+  speed-potion:
+    name: '&#55FFAASpeed II Potion'
     price: 20
+    stock: 4
+    item: { material: POTION, potion: strong_swiftness, name: '&#55FFAASpeed II Potion' }
+  deepslate-bricks:
+    name: '&8Deepslate Bricks [x64]'
+    price: 24
+    stock: 16
+    item: { material: DEEPSLATE_BRICKS, amount: 64 }
+  jump-splash:
+    name: '&#55FF55Jump Boost II Splash Potion'
+    price: 12
+    stock: 4
+    item: { material: SPLASH_POTION, potion: strong_leaping, name: '&#55FF55Jump Boost II Splash Potion' }
+  speed-splash:
+    name: '&#55FFAASpeed II Splash Potion'
+    price: 24
+    stock: 4
+    item: { material: SPLASH_POTION, potion: strong_swiftness, name: '&#55FFAASpeed II Splash Potion' }
+  fireworks:
+    name: '&#6FA8DCFirework [x64]'
+    price: 30
+    stock: 4
+    item: { material: FIREWORK_ROCKET, amount: 64 }
+  iron-spear:
+    name: '&fIron Spear'
+    price: 20
+    stock: 2
+    item: { material: IRON_SPEAR }
+  lime-concrete:
+    name: '&aLime Concrete [x64]'
+    price: 16
+    stock: 16
+    item: { material: LIME_CONCRETE, amount: 64 }
+  purple-concrete:
+    name: '&5Purple Concrete [x64]'
+    price: 40
+    stock: 16
+    item: { material: PURPLE_CONCRETE, amount: 64 }
+  golden-apples:
+    name: '&#FFD24CGolden Apple [x3]'
+    price: 30
+    stock: 4
+    item: { material: GOLDEN_APPLE, amount: 3 }
+  diamond-spear:
+    name: '&bDiamond Spear'
+    price: 60
+    stock: 2
+    item: { material: DIAMOND_SPEAR }
+  wind-charges:
+    name: '&#6FA8DCWind Charge [x3]'
+    price: 30
+    stock: 4
+    item: { material: WIND_CHARGE, amount: 3 }
+  netherite-spear:
+    name: '&#8B6B61Netherite Spear'
+    price: 150
+    stock: 1
+    item: { material: NETHERITE_SPEAR }
+  archer-class:
+    name: '&#FFD24CArcher Class &fContainer'
+    price: 360
+    stock: 4
+    item: { material: NOTE_BLOCK, name: '&#FFD24CArcher Class &fContainer' }
+    commands: []
+  base-class:
+    name: '&#FFD24CBase Class &fContainer'
+    price: 360
+    stock: 4
+    item: { material: NOTE_BLOCK, name: '&#FFD24CBase Class &fContainer' }
+    commands: []
+  pets-class:
+    name: '&#FFD24CPets Class &fContainer'
+    price: 360
+    stock: 4
+    item: { material: NOTE_BLOCK, name: '&#FFD24CPets Class &fContainer' }
+    commands: []
+  host-trim:
+    name: '&#FF6E8AHost &fTrim Voucher &7(Seasonal)'
+    price: 350
+    stock: 2
     description:
-      - '&7Straight into your balance'
-    commands:
-      - 'eco give %player% 5000000'
-  xu:
-    name: '&e50 Xu'
-    price: 50
+      - '&7Smithing Template'
+      - ''
+      - '&fApplies to:'
+      - ' &9Armor'
+      - '&fIngredients:'
+      - ' &9Ingots & Crystals'
+    item: { material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE }
+  shaper-trim:
+    name: '&#FF6E8AShaper &fTrim Voucher &7(Seasonal)'
+    price: 350
+    stock: 3
     description:
-      - '&7Xu for the Goldshop'
-    commands:
-      - 'points give %player% 50'
+      - '&7Smithing Template'
+      - ''
+      - '&fApplies to:'
+      - ' &9Armor'
+      - '&fIngredients:'
+      - ' &9Ingots & Crystals'
+    item: { material: SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE }

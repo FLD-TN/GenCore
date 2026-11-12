@@ -174,7 +174,8 @@ enchant:
     chestplate: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
     leggings: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6, swift_sneak: 3 }
     boots: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6, feather_falling: 4, depth_strider: 3 }
-    sword: { sharpness: 6, fire_aspect: 2, knockback: 2, looting: 3, sweeping_edge: 3, unbreaking: 6, vanishing_curse: 1 }
+    # Pika: kiếm có 5 enchant (chưa rõ tên từng cái)
+    sword: { sharpness: 6, fire_aspect: 2, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
     axe: { sharpness: 6, efficiency: 5, unbreaking: 6, vanishing_curse: 1 }
     pickaxe: { efficiency: 6, unbreaking: 6, fortune: 3, vanishing_curse: 1 }
     shovel: { efficiency: 6, unbreaking: 6, vanishing_curse: 1 }

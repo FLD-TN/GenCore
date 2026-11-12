@@ -40,8 +40,6 @@ public final class SoulShop implements Listener {
     public static final String SOULS = "souls";
 
     private final GenCorePlugin plugin;
-    /** Players looking at every item instead of today's. */
-    private final Set<UUID> viewAll = new HashSet<>();
 
     public SoulShop(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -115,6 +113,32 @@ public final class SoulShop implements Listener {
 
     // ------------------------------------------------------------------ the tab
 
+    // ------------------------------------------------------------------ stock (per player, per day)
+
+    private long day() {
+        return LocalDate.now(zone()).toEpochDay();
+    }
+
+    /** How many of an item the player bought today. */
+    private int boughtToday(UUID p, String id) {
+        String v = plugin.playerData().get(p, "soul-bought." + id);
+        if (v == null) return 0;
+        String[] dc = v.split(":");
+        try {
+            return Long.parseLong(dc[0]) == day() ? Integer.parseInt(dc[1]) : 0;
+        } catch (RuntimeException ex) {
+            return 0;
+        }
+    }
+
+    /** Items left for the player today, {@code -1} = no limit. */
+    private int left(UUID p, String id) {
+        int stock = cfg().integer("items." + id + ".stock", -1);
+        return stock < 0 ? -1 : Math.max(0, stock - boughtToday(p, id));
+    }
+
+    // ------------------------------------------------------------------ the tab
+
     public MenuTab tab() {
         return new MenuTab() {
             @Override
@@ -134,57 +158,47 @@ public final class SoulShop implements Listener {
             }
 
             @Override
-            public int pages(Player viewer) {
-                // all items on one page (28 slots): the page arrows would cover the button at 51
-                return 1;
-            }
-
-            @Override
             public void render(Player viewer, int page, Pane pane) {
                 UUID u = viewer.getUniqueId();
-                boolean all = viewAll.contains(u);
-                if (all) {
-                    int i = 0;
-                    for (String id : Paging.page(cfg().keys("items"), 0, 28)) {
-                        pane.content(i++, item(id, false), null);
+                List<String> ids = today();
+                // Pika: 13, 14, 15 and 31, 32, 33 (soulshop.yml rotation.slots)
+                List<String> slots = cfg().list("rotation.slots");
+                for (int i = 0; i < ids.size() && i < slots.size(); i++) {
+                    String id = ids.get(i);
+                    int slot;
+                    try {
+                        slot = Integer.parseInt(slots.get(i).trim());
+                    } catch (NumberFormatException ex) {
+                        continue;
                     }
-                } else {
-                    List<String> ids = today();
-                    // Pika: 13, 14, 15 and 31, 32, 33 (soulshop.yml rotation.slots)
-                    List<String> slots = cfg().list("rotation.slots");
-                    for (int i = 0; i < ids.size() && i < slots.size(); i++) {
-                        String id = ids.get(i);
-                        int slot;
-                        try {
-                            slot = Integer.parseInt(slots.get(i).trim());
-                        } catch (NumberFormatException ex) {
-                            continue;
-                        }
-                        pane.slot(slot, item(id, true), click -> {
-                            if (click == ClickType.LEFT) buy(viewer, id, pane);
-                        });
-                    }
+                    pane.slot(slot, item(u, id, true), click -> {
+                        if (click == ClickType.LEFT) buy(viewer, id, pane);
+                    });
                 }
                 pane.slot(cfg().integer("menu.info-slot", 48), Icons.of(plugin.gui(), "soul-shop.info", Material.BOOK,
                         "souls", Numbers.grouped(souls(u)), "refresh", WeekClock.duration(untilRefresh()),
                         "size", cfg().integer("rotation.size", 6)), null);
-                pane.slot(cfg().integer("menu.view-all-slot", 51), Icons.of(plugin.gui(),
-                        all ? "soul-shop.back" : "soul-shop.view-all", Material.BEACON,
-                        "count", cfg().keys("items").size()), click -> {
-                    if (!viewAll.remove(u)) viewAll.add(u);
-                    pane.redraw();
-                });
+                pane.slot(cfg().integer("menu.view-all-slot", 51), Icons.of(plugin.gui(), "soul-shop.view-all",
+                        Material.BEACON, "count", cfg().keys("items").size()), click -> new AllItems(viewer, 0).open());
             }
         };
     }
 
-    private ItemStack item(String id, boolean buyable) {
+    private ItemStack item(UUID viewer, String id, boolean buyable) {
         Cfg e = cfg().section("items." + id);
         ItemStack base = ItemSpec.make(e == null ? null : e.section("item"));
         if (base == null) base = new ItemStack(ItemSpec.material(e == null ? null : e.str("material", "PAPER"), Material.PAPER));
         List<String> lore = new ArrayList<>(e == null ? List.of() : e.list("description"));
-        lore.addAll(Text.fill(plugin.gui().list(buyable ? "soul-shop.item-lore" : "soul-shop.item-lore-preview"),
+        int left = left(viewer, id);
+        lore.addAll(Text.fill(plugin.gui().list("soul-shop.item-lore"),
                 "price", Numbers.grouped(e == null ? 0 : e.longValue("price", 0))));
+        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00• &fStock: &6%left% Left"),
+                "left", left));
+        if (buyable) {
+            lore.add("");
+            lore.add(plugin.gui().str(left == 0 ? "soul-shop.sold-out" : "soul-shop.click-buy",
+                    left == 0 ? "&cSold out for today!" : "&#FFD24C▸ &eClick to purchase"));
+        }
         return Icons.withLore(base, e == null ? id : e.str("name", null), lore);
     }
 
@@ -193,6 +207,11 @@ public final class SoulShop implements Listener {
         if (e == null || !today().contains(id)) return;
         long price = Math.max(0, e.longValue("price", 0));
         UUID u = p.getUniqueId();
+        if (left(u, id) == 0) {
+            plugin.messages().send(p, "souls-sold-out");
+            plugin.sounds().error(p);
+            return;
+        }
         if (souls(u) < price) {
             plugin.messages().send(p, "souls-not-enough", "price", Numbers.grouped(price),
                     "souls", Numbers.grouped(souls(u)));
@@ -206,6 +225,7 @@ public final class SoulShop implements Listener {
             return;
         }
         add(u, -price);
+        plugin.playerData().set(u, "soul-bought." + id, day() + ":" + (boughtToday(u, id) + 1));
         if (give != null) p.getInventory().addItem(give);
         for (String c : e.list("commands")) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", p.getName()));
@@ -213,5 +233,44 @@ public final class SoulShop implements Listener {
         plugin.messages().send(p, "souls-bought", "item", e.str("name", id), "price", Numbers.grouped(price));
         plugin.sounds().success(p);
         pane.redraw();
+    }
+
+    /** Pika "All Items": every item the shop can show (read only), 28 per page; the bed goes back. */
+    private final class AllItems extends com.dex.gencore.gui.Gui {
+        private static final int[] SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25,
+                28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
+        private int page;
+
+        AllItems(Player viewer, int page) {
+            super(viewer);
+            this.page = page;
+        }
+
+        @Override
+        protected int rows() {
+            return 6;
+        }
+
+        @Override
+        protected String title() {
+            return plugin.gui().str("soul-shop.all-title", "All Items");
+        }
+
+        @Override
+        protected void draw() {
+            List<String> ids = cfg().keys("items");
+            int i = 0;
+            for (String id : Paging.page(ids, page, SLOTS.length)) set(SLOTS[i++], item(viewer.getUniqueId(), id, false), null);
+            if (page > 0) set(48, Icons.of(plugin.gui(), "menu.prev", Material.ARROW), click -> {
+                page--;
+                refresh();
+            });
+            if ((page + 1) * SLOTS.length < ids.size()) set(50, Icons.of(plugin.gui(), "menu.next", Material.ARROW), click -> {
+                page++;
+                refresh();
+            });
+            set(49, Icons.of(plugin.gui(), "soul-shop.all-back", Material.RED_BED),
+                    click -> plugin.menus().openTab(viewer, "soul-shop"));
+        }
     }
 }

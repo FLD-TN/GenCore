@@ -162,16 +162,30 @@ final class ShopTab implements MenuTab {
         boolean discounted = price < o.basePrice() - 1e-9;
         boolean locked = o.unlockWeek() > week;
         List<String> lore = new ArrayList<>();
-        lore.add(Text.fill(gui().str("shop.label-line", "&#BFC7D5%label%"), "label", o.label()));
-        lore.add("");
-        lore.add(gui().str("shop.info-header", "&#FFD166Thông tin:"));
-        lore.addAll(o.info());
-        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7• Số lượng: &fx%amount%"),
-                "amount", o.amount()));
-        lore.add(discounted
-                ? Text.fill(gui().str("shop.price-discount", "&7• Giá: &m&#FF8A8A%base%&r &a%price%"),
+        // label "none": no label line (Pika tipped arrows)
+        if (!o.label().equalsIgnoreCase("none")) {
+            lore.add(Text.fill(gui().str("shop.label-line", "&7%label%"), "label", o.label()));
+            lore.add("");
+        }
+        String header = gui().str("shop.info-header", "");
+        if (!header.isBlank()) lore.add(header);
+        String priceLine = discounted
+                ? Text.fill(gui().str("shop.price-discount", "&7• Cost: &c&m%base%&r &a%price%"),
                 "base", Numbers.money(o.basePrice()), "price", Numbers.money(price))
-                : Text.fill(gui().str("shop.price", "&7• Giá: &a%price%"), "price", Numbers.money(price)));
+                : Text.fill(gui().str("shop.price", "&7• Cost: &a%price%"), "price", Numbers.money(price));
+        // a "{cost}" line in the entry lore places the price there (lines after it come after the price)
+        boolean placed = false;
+        for (String line : o.info()) {
+            if (line.trim().equals("{cost}")) {
+                lore.add(priceLine);
+                placed = true;
+            } else {
+                lore.add(line);
+            }
+        }
+        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7• Amount: &fx%amount%"),
+                "amount", o.amount()));
+        if (!placed) lore.add(priceLine);
         if (o.unlockWeek() > 1) lore.add(Text.fill(gui().str("shop.week-line", "&7• Yêu cầu: &dTuần %week%"),
                 "week", o.unlockWeek()));
         lore.add("");

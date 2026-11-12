@@ -207,7 +207,10 @@ public final class EnchantTab implements MenuTab {
             plugin.sounds().click(viewer);
             pane.redraw();
         });
-        pane.slot(TRIMS_SLOT, Icons.of(gui(), "enchant-menu.trims", Material.SMITHING_TABLE), click -> {
+        // Pika: armor trims only for armor pieces
+        String t = type(item.getType());
+        boolean armor = t.equals("helmet") || t.equals("chestplate") || t.equals("leggings") || t.equals("boots");
+        if (armor) pane.slot(TRIMS_SLOT, Icons.of(gui(), "enchant-menu.trims", Material.SMITHING_TABLE), click -> {
             String cmd = cfg().str("enchant.trims-command", "");
             if (cmd.isBlank()) {
                 plugin.messages().send(viewer, "enchant-trims-soon");

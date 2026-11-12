@@ -138,7 +138,7 @@ public final class ShopService {
             case OFFLINE_TOKEN -> new Offer(e.id(), null, gui("shop.label-item", "Vật phẩm"), Material.CLOCK, 1,
                     e.price(), e.unlockWeek(), 1, n -> plugin.items().offlineToken(1), List.of());
             case ITEM -> new Offer(e.id(), e.name().isEmpty() ? null : e.name(),
-                    gui("shop.label-item", "Vật phẩm"), e.material(), e.amount(), e.price(), e.unlockWeek(),
+                    e.label().isBlank() ? gui("shop.label-item", "Item") : e.label(), e.material(), e.amount(), e.price(), e.unlockWeek(),
                     Math.max(1, e.material().getMaxStackSize() / Math.max(1, e.amount())),
                     n -> vanilla(e, n), e.lore());
         };
@@ -154,9 +154,35 @@ public final class ShopService {
                 Enchantment ench = ShopConfig.enchantment(en.getKey());
                 if (ench != null) meta.addEnchant(ench, en.getValue(), true);
             }
-            if (meta instanceof org.bukkit.inventory.meta.PotionMeta pm && !e.potion().isBlank()) {
-                org.bukkit.potion.PotionType type = com.dex.gencore.feature.ItemSpec.potion(e.potion());
-                if (type != null) pm.setBasePotionType(type);
+            if (meta instanceof org.bukkit.inventory.meta.PotionMeta pm) {
+                if (!e.potion().isBlank()) {
+                    org.bukkit.potion.PotionType type = com.dex.gencore.feature.ItemSpec.potion(e.potion());
+                    if (type != null) pm.setBasePotionType(type);
+                }
+                // effects: "STRENGTH:1:30" = effect, level, seconds (Pika potions last 15-60 s)
+                for (String fx : e.effects()) {
+                    String[] p = fx.split(":");
+                    try {
+                        org.bukkit.potion.PotionEffectType t = org.bukkit.Registry.EFFECT.get(
+                                org.bukkit.NamespacedKey.minecraft(p[0].trim().toLowerCase(java.util.Locale.ROOT)));
+                        if (t == null) continue;
+                        int level = p.length > 1 ? Integer.parseInt(p[1].trim()) : 1;
+                        int seconds = p.length > 2 ? Integer.parseInt(p[2].trim()) : 30;
+                        pm.addCustomEffect(new org.bukkit.potion.PotionEffect(t, seconds * 20, Math.max(0, level - 1)), true);
+                    } catch (RuntimeException ignored) {
+                        // bad effect line
+                    }
+                }
+                if (!e.color().isBlank()) {
+                    try {
+                        pm.setColor(org.bukkit.Color.fromRGB(Integer.parseInt(e.color().replace("#", ""), 16)));
+                    } catch (NumberFormatException ignored) {
+                        // bad colour
+                    }
+                }
+            }
+            if (meta instanceof org.bukkit.inventory.meta.FireworkMeta fm && e.fireworkPower() > 0) {
+                fm.setPower(Math.min(127, e.fireworkPower()));
             }
             item.setItemMeta(meta);
         }
