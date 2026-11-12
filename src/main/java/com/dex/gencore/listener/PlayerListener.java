@@ -66,6 +66,7 @@ public final class PlayerListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         giveMenuItem(event.getPlayer());
+        com.dex.gencore.menu.EnchantTab.recover(plugin, event.getPlayer());
     }
 
     @EventHandler

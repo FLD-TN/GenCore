@@ -147,6 +147,8 @@ season-end-commands: []
 #  - 'eco reset * 0'
 
 enchant:
+  # Pika không giới hạn level theo rank. true = bật giới hạn theo bảng tier-max-level bên dưới
+  rank-limit: false
   # Rank có quyền gencore.enchant.tier.<n>: level phù phép cao nhất mua được (không có quyền = tier 0)
   tier-max-level:
     0: 2

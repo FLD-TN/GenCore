@@ -73,7 +73,8 @@ public final class EnchantTab implements MenuTab {
 
     @Override
     public ItemStack icon(Player viewer) {
-        return Icons.of(gui(), "tabs.enchant", Material.ENCHANTED_BOOK, "max", rankCap(viewer));
+        return Icons.of(gui(), "tabs.enchant", Material.ENCHANTED_BOOK, "max",
+                rankCap(viewer) == Integer.MAX_VALUE ? "VI" : roman(rankCap(viewer)));
     }
 
     @Override
@@ -91,14 +92,51 @@ public final class EnchantTab implements MenuTab {
         return held.get(p.getUniqueId());
     }
 
-    /** Gives the held item back (inventory, else at the feet) and forgets the choices. */
+    /**
+     * Crash safety: the item in the menu is also written to the player's saved data at once (and after every
+     * change), so a client crash, a lost connection or a server crash never loses it - it comes back on the next
+     * join ({@link #recover}).
+     */
+    public static final String SAVED_KEY = "enchant-held";
+
+    private void save(Player p) {
+        ItemStack it = held.get(p.getUniqueId());
+        plugin.profiles().set(p.getUniqueId(), SAVED_KEY, it == null ? null
+                : java.util.Base64.getEncoder().encodeToString(it.serializeAsBytes()));
+    }
+
+    /** Gives the held item back (inventory, else the mailbox) and forgets the choices. */
     private void giveBack(Player p) {
         UUID u = p.getUniqueId();
         ItemStack it = held.remove(u);
         chosen.remove(u);
         removing.remove(u);
         if (it == null || it.getType().isAir()) return;
-        p.getInventory().addItem(it).values().forEach(left -> p.getWorld().dropItemNaturally(p.getLocation(), left));
+        deliver(plugin, p, it);
+        plugin.profiles().set(u, SAVED_KEY, null);
+    }
+
+    /** Into the inventory; what does not fit goes to the mailbox (never dropped: the player may be leaving). */
+    private static void deliver(GenCorePlugin plugin, Player p, ItemStack it) {
+        Map<Integer, ItemStack> left = p.getInventory().addItem(it);
+        if (left.isEmpty()) return;
+        plugin.mailbox().send(p.getUniqueId(), null, plugin.gui().str("enchant-menu.mail-sender", "Enchanting"),
+                new ArrayList<>(left.values()));
+        plugin.messages().send(p, "enchant-returned-mail");
+    }
+
+    /** On join: an item left in the menu by a crash comes back. */
+    public static void recover(GenCorePlugin plugin, Player p) {
+        String v = plugin.profiles().get(p.getUniqueId(), SAVED_KEY);
+        if (v == null || v.isEmpty()) return;
+        plugin.profiles().set(p.getUniqueId(), SAVED_KEY, null);
+        try {
+            ItemStack it = ItemStack.deserializeBytes(java.util.Base64.getDecoder().decode(v));
+            deliver(plugin, p, it);
+            plugin.messages().send(p, "enchant-recovered");
+        } catch (RuntimeException ex) {
+            plugin.getLogger().severe("Could not give back the enchanting item of " + p.getName() + ": " + v);
+        }
     }
 
     @Override
@@ -120,8 +158,9 @@ public final class EnchantTab implements MenuTab {
         ItemStack taken = viewer.getInventory().getItem(slot);
         if (taken == null || taken.getType().isAir()) return;
         giveBack(viewer);
-        viewer.getInventory().setItem(slot, null);
         held.put(viewer.getUniqueId(), taken);
+        save(viewer);
+        viewer.getInventory().setItem(slot, null);
         plugin.sounds().click(viewer);
         pane.redraw();
     }
@@ -141,7 +180,9 @@ public final class EnchantTab implements MenuTab {
         return tier;
     }
 
+    /** Pika: no rank limit - every level can be bought ({@code enchant.rank-limit: true} brings the limit back). */
     private int rankCap(Player p) {
+        if (!cfg().bool("enchant.rank-limit", false)) return Integer.MAX_VALUE;
         return plugin.more().maxEnchantLevel(tier(p));
     }
 
@@ -364,6 +405,7 @@ public final class EnchantTab implements MenuTab {
         }
         item.addUnsafeEnchantment(e, level);
         plugin.itemStyle().restyle(item);
+        save(p);
         plugin.messages().send(p, "enchanted", "enchant", color(e) + name(e), "level", roman(level),
                 "price", Numbers.money(price));
         plugin.sounds().success(p);
@@ -384,6 +426,7 @@ public final class EnchantTab implements MenuTab {
         item.removeEnchantment(e);
         item.addUnsafeEnchantment(e, level - 1);
         plugin.itemStyle().restyle(item);
+        save(p);
         plugin.money().give(p, refund);
         plugin.messages().send(p, "enchant-removed", "enchant", name(e), "level", roman(level - 1),
                 "refund", Numbers.money(refund));
@@ -402,6 +445,7 @@ public final class EnchantTab implements MenuTab {
         d.setDamage(0);
         item.setItemMeta(d);
         plugin.itemStyle().restyle(item);
+        save(p);
         plugin.messages().send(p, "enchant-repaired", "price", Numbers.money(cost));
         plugin.sounds().success(p);
         pane.redraw();
