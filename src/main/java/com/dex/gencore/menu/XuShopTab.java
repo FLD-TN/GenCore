@@ -90,7 +90,8 @@ public final class XuShopTab implements MenuTab {
         }
         double xu = plugin.offline().gold(viewer);
         if (c.has("info.name")) pane.slot(c.integer("info.slot", 49), Icons.of(c, "info", Material.NETHER_STAR), null);
-        pane.slot(c.integer("balance-slot", 48), Icons.of(gui(), "xushop.balance", Material.SUNFLOWER,
+        int balanceSlot = c.integer("balance-slot", 48);
+        if (balanceSlot >= 0) pane.slot(balanceSlot, Icons.of(gui(), "xushop.balance", Material.SUNFLOWER,
                 "xu", xu < 0 ? "?" : Numbers.grouped((long) xu)), null);
     }
 
