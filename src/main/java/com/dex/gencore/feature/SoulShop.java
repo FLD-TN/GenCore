@@ -135,7 +135,8 @@ public final class SoulShop implements Listener {
 
             @Override
             public int pages(Player viewer) {
-                return viewAll.contains(viewer.getUniqueId()) ? Paging.pages(cfg().keys("items").size(), 28) : 1;
+                // all items on one page (28 slots): the page arrows would cover the button at 51
+                return 1;
             }
 
             @Override
@@ -144,28 +145,35 @@ public final class SoulShop implements Listener {
                 boolean all = viewAll.contains(u);
                 if (all) {
                     int i = 0;
-                    for (String id : Paging.page(cfg().keys("items"), page, 28)) {
+                    for (String id : Paging.page(cfg().keys("items"), 0, 28)) {
                         pane.content(i++, item(id, false), null);
                     }
                 } else {
                     List<String> ids = today();
-                    // middle row, centred
-                    int start = 14 + Math.max(0, (7 - ids.size()) / 2);
-                    for (int i = 0; i < ids.size() && i < 7; i++) {
+                    // Pika: 13, 14, 15 and 31, 32, 33 (soulshop.yml rotation.slots)
+                    List<String> slots = cfg().list("rotation.slots");
+                    for (int i = 0; i < ids.size() && i < slots.size(); i++) {
                         String id = ids.get(i);
-                        pane.content(start + i, item(id, true), click -> {
+                        int slot;
+                        try {
+                            slot = Integer.parseInt(slots.get(i).trim());
+                        } catch (NumberFormatException ex) {
+                            continue;
+                        }
+                        pane.slot(slot, item(id, true), click -> {
                             if (click == ClickType.LEFT) buy(viewer, id, pane);
                         });
                     }
                 }
-                pane.footer(1, Icons.of(plugin.gui(), all ? "soul-shop.back" : "soul-shop.view-all", Material.BOOK,
+                pane.slot(cfg().integer("menu.info-slot", 48), Icons.of(plugin.gui(), "soul-shop.info", Material.BOOK,
+                        "souls", Numbers.grouped(souls(u)), "refresh", WeekClock.duration(untilRefresh()),
+                        "size", cfg().integer("rotation.size", 6)), null);
+                pane.slot(cfg().integer("menu.view-all-slot", 51), Icons.of(plugin.gui(),
+                        all ? "soul-shop.back" : "soul-shop.view-all", Material.BEACON,
                         "count", cfg().keys("items").size()), click -> {
                     if (!viewAll.remove(u)) viewAll.add(u);
                     pane.redraw();
                 });
-                pane.footer(2, Icons.of(plugin.gui(), "soul-shop.info", Material.KNOWLEDGE_BOOK,
-                        "souls", Numbers.grouped(souls(u)), "refresh", WeekClock.duration(untilRefresh()),
-                        "size", cfg().integer("rotation.size", 6)), null);
             }
         };
     }

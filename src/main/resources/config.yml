@@ -160,11 +160,34 @@ enchant:
     protection: 8000
     efficiency: 4000
     unbreaking: 4000
+  # Nút Remove Enchantments: hạ 1 level (không dưới I), hoàn % giá của level đó
+  remove-refund-percent: 10
+  # Nút Repair Item: giá mỗi điểm độ bền bị mất
+  repair-cost-per-point: 50
+  # Nút Armor Trims: lệnh chạy bằng người chơi (trống = báo chưa mở)
+  trims-command: ''
+  # Enchant hiện theo loại đồ (thứ tự = ô 12-16 rồi 21-25, tối đa 10), số = level cao nhất.
+  # Loại: helmet chestplate leggings boots sword axe pickaxe shovel hoe spear bow crossbow trident mace
+  # fishing_rod shield elytra. Pika: mũ có Protection, Curse of Vanishing, Unbreaking, Thorns (I - VI).
+  items:
+    helmet: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
+    chestplate: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
+    leggings: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6, swift_sneak: 3 }
+    boots: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6, feather_falling: 4, depth_strider: 3 }
+    sword: { sharpness: 6, fire_aspect: 2, knockback: 2, looting: 3, sweeping_edge: 3, unbreaking: 6, vanishing_curse: 1 }
+    axe: { sharpness: 6, efficiency: 5, unbreaking: 6, vanishing_curse: 1 }
+    pickaxe: { efficiency: 6, unbreaking: 6, fortune: 3, vanishing_curse: 1 }
+    shovel: { efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
+    spear: { sharpness: 6, unbreaking: 6, knockback: 2, vanishing_curse: 1 }
+    bow: { power: 6, punch: 2, flame: 1, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
+    crossbow: { quick_charge: 3, multishot: 1, piercing: 4, unbreaking: 6, vanishing_curse: 1 }
+    mace: { density: 5, breach: 4, wind_burst: 3, unbreaking: 6, vanishing_curse: 1 }
+    trident: { loyalty: 3, impaling: 5, riptide: 3, unbreaking: 6, vanishing_curse: 1 }
+    shield: { unbreaking: 6, vanishing_curse: 1 }
+    elytra: { unbreaking: 6, vanishing_curse: 1 }
 
 # Thời gian hồi (giây) của đồ vanilla: chặn dùng liên tục khi PvP
 item-cooldowns:
   firework_rocket: 30
   enchanted_golden_apple: 180
-  potion: 50
-  splash_potion: 50
   wind_charge: 5

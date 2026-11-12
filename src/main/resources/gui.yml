@@ -623,7 +623,7 @@ soul-shop:
     - '&8Only today''s items can be bought'
   # %count%
   view-all:
-    material: BOOK
+    material: BEACON
     name: '&#B57BFFView All Items'
     lore:
       - '&fBrowse every item that can show'
@@ -633,13 +633,13 @@ soul-shop:
       - ''
       - '&eClick to view'
   back:
-    material: ARROW
+    material: BEACON
     name: '&#B57BFFToday''s Items'
     lore:
       - '&eClick to go back'
   # %souls% %refresh% %size%
   info:
-    material: KNOWLEDGE_BOOK
+    material: BOOK
     name: '&#B57BFFSoul Shop Information'
     lore:
       - '&#FF6EC7How to get souls?'
@@ -776,3 +776,184 @@ vaults:
       - '&eClick to buy a rank'
     tab: 'xushop:ranks'
 
+
+# Combat > Enchantments (bố cục Pika: 5 đồ đang chọn, 12-16/21-25 enchant, 29 hướng dẫn, 30-34/39-43 level,
+# 48 Remove, 49 Armor Trims, 50 Repair)
+enchant-menu:
+  title-pick: 'Select an item...'
+  title-enchant: 'Select an enchantment...'
+  no-item:
+    material: ITEM_FRAME
+    name: '&#FF5555✘ No Item Selected'
+    lore:
+      - '&fClick an item in your inventory'
+      - '&fto begin enchanting!'
+  enchant-empty:
+    material: BOOK
+    name: '&7Enchantment'
+    lore:
+      - '&7Select an item first.'
+  info-no-item:
+    material: BOOK
+    name: '&#FF5555✘ No Item Selected'
+    lore:
+      - '&fClick an item in your inventory'
+      - '&fto begin enchanting!'
+  # ô level khi chưa chọn đồ
+  level-filler: GRAY_STAINED_GLASS_PANE
+  # ô level khi chưa chọn enchant / vượt level tối đa
+  level-empty:
+    material: GRINDSTONE
+    name: '&7Enchantment Level'
+    lore:
+      - '&7Select an enchantment above.'
+  repair-no-item:
+    material: ANVIL
+    name: '&#FFAA00Repair Item'
+    lore:
+      - '&7Item Maintenance'
+      - ''
+      - '&fSelect an item to repair it.'
+  selected:
+    lore-top:
+      - ''
+      - '&#BFC7D5| &fEnchants'
+    none:
+      - '&7No Enchants'
+    line: '&#BFC7D5| %color%%name% &f%level%'
+  # %name% %color% %max% %current%
+  enchant:
+    name: '%color%%name% &fI - %max%'
+    lore-top:
+      - '&7Enchantment Category'
+      - ''
+    lore-click:
+      - '&#FFD24C» &fClick to browse %color%%name% &fupgrades.'
+    lore-remove:
+      - '&#FF5555» &fClick to lower %color%%name% &fby one level.'
+  info-pick:
+    material: BOOK
+    name: '&#7CFC00Select an Enchantment'
+    lore:
+      - '&fClick one of the enchantments above'
+      - '&fto begin upgrading it.'
+  # %name% %color% %current% %max%
+  info-chosen:
+    material: BOOK
+    name: '%color%%name%'
+    lore:
+      - '&7Current Level: &f%current%'
+      - '&7Max Level: &f%max%'
+      - ''
+      - '&fClick a level below to upgrade.'
+  # %name% %color% %level% %price% %conflict%
+  level-owned:
+    material: ENCHANTED_BOOK
+    name: '%color%%name% %level%'
+    lore:
+      - '&aUnlocked!'
+  level-buy:
+    material: BOOK
+    name: '%color%%name% %level%'
+    lore:
+      - '&7Cost: &a%price%'
+      - ''
+      - '&#FFD24C» &eClick to purchase'
+  level-previous:
+    material: BOOK
+    name: '&7%name% %level%'
+    lore:
+      - '&7Cost: &a%price%'
+      - ''
+      - '&cUnlock the previous level first.'
+  level-locked:
+    material: BOOK
+    name: '&7%name% %level%'
+    lore:
+      - '&cLocked'
+  level-conflict:
+    material: BARRIER
+    name: '&7%name% %level%'
+    lore:
+      - '&cCannot be combined with %conflict%.'
+  # %refund%
+  remove:
+    material: GRINDSTONE
+    name: '&#55FFFFRemove Enchantments'
+    lore:
+      - '&7Item Modification'
+      - ''
+      - '&fRemove unwanted enchantments from'
+      - '&fyour item. Only enchantments above'
+      - '&fLevel I can be lowered.'
+      - ''
+      - '&fRefunds %refund%% of the level cost.'
+      - ''
+      - '&#FFD24C» &eClick to select'
+  remove-on:
+    material: GRINDSTONE
+    name: '&#55FFFFRemove Enchantments &a(Active)'
+    lore:
+      - '&fClick an enchantment above to lower'
+      - '&fit by one level.'
+      - ''
+      - '&#FFD24C» &eClick to stop removing'
+  trims:
+    material: SMITHING_TABLE
+    name: '&#FF55FFArmor Trims'
+    lore:
+      - '&7Item Modification'
+      - ''
+      - '&fApply a trim to this piece to'
+      - '&fchange how it looks.'
+      - ''
+      - '&fTrims and their colors are'
+      - '&funlocked separately.'
+      - ''
+      - '&#FFD24C» &eClick to open'
+  # %cost% %damage%
+  repair:
+    material: ANVIL
+    name: '&#FFAA00Repair Item'
+    lore:
+      - '&7Item Maintenance'
+      - ''
+      - '&7Cost: &a%cost%'
+      - ''
+      - '&#FFD24C» &eClick to repair'
+  repair-full:
+    material: ANVIL
+    name: '&#FFAA00Repair Item'
+    lore:
+      - '&7Item Maintenance'
+      - ''
+      - '&aThis item is already at max durability.'
+  # Tên, màu và mô tả từng enchant
+  enchants:
+    protection: { name: 'Protection', color: '&#5B8DEF', description: ['&fReduces the damage you take.'] }
+    vanishing_curse: { name: 'Curse of Vanishing', color: '&#FF5555', description: ['&fThis item vanishes when you die.'] }
+    unbreaking: { name: 'Unbreaking', color: '&#8E7CC3', description: ['&fThe item loses durability slower.'] }
+    thorns: { name: 'Thorns', color: '&#55C855', description: ['&fHurts enemies when they hit you.'] }
+    swift_sneak: { name: 'Swift Sneak', color: '&#55FFFF', description: ['&fMove faster while sneaking.'] }
+    feather_falling: { name: 'Feather Falling', color: '&#F2EDC4', description: ['&fTake less fall damage.'] }
+    depth_strider: { name: 'Depth Strider', color: '&#3F76E4', description: ['&fMove faster under water.'] }
+    sharpness: { name: 'Sharpness', color: '&#FF5555', description: ['&fDeal more melee damage.'] }
+    fire_aspect: { name: 'Fire Aspect', color: '&#FF9900', description: ['&fSets your target on fire.'] }
+    knockback: { name: 'Knockback', color: '&#BFC7D5', description: ['&fPushes your target further away.'] }
+    looting: { name: 'Looting', color: '&#FFD24C', description: ['&fMobs drop more loot.'] }
+    sweeping_edge: { name: 'Sweeping Edge', color: '&#55FFFF', description: ['&fStronger sweep attacks.'] }
+    efficiency: { name: 'Efficiency', color: '&#7CFC9A', description: ['&fMine and chop faster.'] }
+    fortune: { name: 'Fortune', color: '&#FFD24C', description: ['&fBlocks drop more items.'] }
+    power: { name: 'Power', color: '&#FF5555', description: ['&fArrows deal more damage.'] }
+    punch: { name: 'Punch', color: '&#BFC7D5', description: ['&fArrows push targets further.'] }
+    flame: { name: 'Flame', color: '&#FF9900', description: ['&fArrows set targets on fire.'] }
+    infinity: { name: 'Infinity', color: '&#B57BFF', description: ['&fShooting does not use arrows.'] }
+    quick_charge: { name: 'Quick Charge', color: '&#55FFFF', description: ['&fLoad the crossbow faster.'] }
+    multishot: { name: 'Multishot', color: '&#B57BFF', description: ['&fShoots three arrows at once.'] }
+    piercing: { name: 'Piercing', color: '&#BFC7D5', description: ['&fArrows pass through targets.'] }
+    density: { name: 'Density', color: '&#8B6B61', description: ['&fMore damage the further you fall.'] }
+    breach: { name: 'Breach', color: '&#FF5555', description: ['&fIgnores part of the armor.'] }
+    wind_burst: { name: 'Wind Burst', color: '&#55FFFF', description: ['&fLaunches you up after a smash.'] }
+    loyalty: { name: 'Loyalty', color: '&#7CFC9A', description: ['&fThe trident comes back to you.'] }
+    impaling: { name: 'Impaling', color: '&#3F76E4', description: ['&fMore damage to wet targets.'] }
+    riptide: { name: 'Riptide', color: '&#55FFFF', description: ['&fLaunch yourself in water or rain.'] }

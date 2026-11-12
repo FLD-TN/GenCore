@@ -15,6 +15,13 @@ earn:
 rotation:
   size: 6
   seed: 7
+  # Ô của 6 món trong ngày (Pika: 13, 14, 15 và 31, 32, 33)
+  slots: [13, 14, 15, 31, 32, 33]
+
+# Ô 48 = thông tin, ô 51 = xem tất cả món
+menu:
+  info-slot: 48
+  view-all-slot: 51
 
 # item = vật phẩm đưa cho người mua (material, amount, name, lore, enchants, potion). commands chạy thêm (%player%).
 # description = dòng hiện trong shop.
@@ -31,6 +38,10 @@ items:
     name: '&#55FFFFEnder Pearls x8'
     price: 10
     item: { material: ENDER_PEARL, amount: 8 }
+  spectral-arrows:
+    name: '&#FFD24CSpectral Arrow x8'
+    price: 6
+    item: { material: SPECTRAL_ARROW, amount: 8 }
   xp:
     name: '&#7CFC9AExperience Bottles x32'
     price: 8

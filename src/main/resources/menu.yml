@@ -24,10 +24,11 @@ groups:
   shop:
     name: 'Shop Menu'
     tabs: [shop:generators, shop:utility+turrets, shop:protection]
+  # Ô 0 Games & Events, 9 Combat & Tools, 18 Potions, 27 Enchantments, 36 Soul Shop, 45 Duels
   combat:
     name: 'Combat Menu'
-    tabs: [shop:potions, enchant, soul-shop, shop:tools+combat]
-    order: [events, duels, shop:potions, enchant, soul-shop, shop:tools+combat]
+    tabs: [shop:tools+combat, shop:potions, enchant, soul-shop]
+    order: [events, shop:tools+combat, shop:potions, enchant, soul-shop, duels]
   # My Generators có nút chuyển sang Sửa máy (repair)
   loadout:
     name: 'Loadout Menu'
@@ -141,7 +142,6 @@ tab-icons:
       - ''
       - '&eClick to open potions'
   enchant:
-    title: 'Select an item...'
     material: ENCHANTED_BOOK
     name: '&#B57BFFEnchantments'
     lore:
@@ -247,6 +247,78 @@ shop-layouts:
         40: core
         41: beacon-personal
         42: beacon-clan
+  shop-tools-combat:
+    pages:
+      1:
+        11: leather-helmet
+        12: chainmail-helmet
+        13: copper-helmet
+        14: golden-helmet
+        15: iron-helmet
+        16: diamond-helmet
+        17: netherite-helmet
+        20: leather-chestplate
+        21: chainmail-chestplate
+        22: copper-chestplate
+        23: golden-chestplate
+        24: iron-chestplate
+        25: diamond-chestplate
+        26: netherite-chestplate
+        29: leather-leggings
+        30: chainmail-leggings
+        31: copper-leggings
+        32: golden-leggings
+        33: iron-leggings
+        34: diamond-leggings
+        35: netherite-leggings
+        38: leather-boots
+        39: chainmail-boots
+        40: copper-boots
+        41: golden-boots
+        42: iron-boots
+        43: diamond-boots
+        44: netherite-boots
+      2:
+        11: wooden-sword
+        12: stone-sword
+        13: copper-sword
+        14: golden-sword
+        15: iron-sword
+        16: diamond-sword
+        17: netherite-sword
+        20: wooden-axe
+        21: stone-axe
+        22: copper-axe
+        23: golden-axe
+        24: iron-axe
+        25: diamond-axe
+        26: netherite-axe
+        # cúp phá máy của GenCore (pickaxes.yml)
+        29: wooden
+        30: stone
+        31: copper
+        32: golden
+        33: iron
+        34: diamond
+        35: netherite
+        38: wooden-spear
+        39: stone-spear
+        40: copper-spear
+        41: golden-spear
+        42: iron-spear
+        43: diamond-spear
+        44: netherite-spear
+      # Trang 3: chưa có ảnh Pika, tạm xếp đồ còn lại
+      3:
+        11: shield
+        12: bow
+        13: crossbow
+        14: arrow
+        15: steak
+        16: golden-apple
+        17: ender-pearl
+  shop-potions:
+    slots: [12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 30, 31, 32, 39, 40, 41, 42, 43]
   shop-protection:
     pages:
       1:
@@ -304,6 +376,16 @@ tab-info:
       - '&fraids or movement.'
       - ''
       - '&7Hold drops and right click to sell.'
+  shop-tools-combat:
+    material: BOOK
+    name: '&#FF5555Combat & Tools Information'
+    lore:
+      - '&fGear bought here is vanilla gear.'
+      - '&fEnchant it in the Enchantments tab.'
+      - ''
+      - '&fPickaxes break generators: the higher'
+      - '&fthe tier, the stronger the generators'
+      - '&fit can break.'
   shop-protection:
     material: BOOK
     name: '&#B57BFFProtection Information'
