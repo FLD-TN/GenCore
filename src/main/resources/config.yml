@@ -40,8 +40,8 @@ core:
 
 generators:
   per-cube: 8
-  # Giới hạn máy mỗi người khi không có quyền gencore.gens.limit.<số> (rank: lp group thug permission set gencore.gens.limit.10)
-  default-limit: 10
+  # Giới hạn máy khi không có rank (quyền gencore.gens.limit.<số>; rank: hero 10 ... overlord 32, xem LuckPerms)
+  default-limit: 8
   # Không cho đặt máy ở 6 ô sát lõi (chặn lỗi bọc máy quanh lõi làm lõi không phá được)
   block-next-to-core: true
   # Nhấc máy còn 1 độ bền: phải đập lại trong số giây này để xác nhận (máy mất hẳn)
