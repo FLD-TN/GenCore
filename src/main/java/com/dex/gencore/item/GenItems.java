@@ -84,9 +84,10 @@ public final class GenItems {
     private ItemStack build(Material material, int amount, Kind kind, String id, String name, List<String> lore) {
         ItemStack item = new ItemStack(material, Math.max(1, amount));
         ItemMeta meta = item.getItemMeta();
-        meta.displayName(Text.color(name));
-        meta.lore(Text.color(lore));
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        // blank name / no lore = the vanilla look (Pika: bought pickaxes look like vanilla ones)
+        if (name != null && !name.isBlank()) meta.displayName(Text.color(name));
+        if (!lore.isEmpty()) meta.lore(Text.color(lore));
+        if (kind != Kind.PICKAXE) meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
         pdc.set(kindKey, PersistentDataType.STRING, kind.name());
         if (id != null) pdc.set(idKey, PersistentDataType.STRING, id);

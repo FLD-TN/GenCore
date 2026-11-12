@@ -99,6 +99,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Mailbox mailbox;
     private com.dex.gencore.feature.PlayerVaults vaults;
     private com.dex.gencore.feature.Cosmetics cosmetics;
+    private com.dex.gencore.feature.ItemStyle itemStyle;
     private Rules rules;
     private GenService genService;
     private CubeService cubeService;
@@ -207,6 +208,7 @@ public final class GenCorePlugin extends JavaPlugin {
         playtime = new com.dex.gencore.feature.Playtime(this);
         vaults = new com.dex.gencore.feature.PlayerVaults(this);
         cosmetics = new com.dex.gencore.feature.Cosmetics(this);
+        itemStyle = new com.dex.gencore.feature.ItemStyle(this);
         menus.builtin("soul-shop", p -> soulShop.tab());
         menus.builtin("playtime", p -> playtime.tab());
         menus.builtin("mail", p -> mailbox.tab());
@@ -230,6 +232,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(mailbox, this);
         pm.registerEvents(vaults, this);
         pm.registerEvents(cosmetics, this);
+        pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
 
         PlayerCommands player = new PlayerCommands(this);
@@ -599,6 +602,10 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public com.dex.gencore.feature.PlayerVaults vaults() {
         return vaults;
+    }
+
+    public com.dex.gencore.feature.ItemStyle itemStyle() {
+        return itemStyle;
     }
 
     public com.dex.gencore.feature.Cosmetics cosmetics() {

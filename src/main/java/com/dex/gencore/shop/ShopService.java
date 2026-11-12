@@ -73,7 +73,7 @@ public final class ShopService {
                 for (Types.Pickaxe p : plugin.types().pickaxes()) {
                     List<String> info = Text.fill(plugin.gui().list(p.maxTier() == Integer.MAX_VALUE
                                     ? "shop.pickaxe-info-all" : "shop.pickaxe-info"),
-                            "durability", Numbers.grouped(p.durability()), "max", p.maxLabel());
+                            "durability", Numbers.grouped(p.durability()), "max", Text.plain(p.maxLabel()));
                     out.add(new Offer(p.id(), p.name(), gui("shop.label-tool", "Công cụ"), p.material(), 1,
                             p.price(), 1, 1, n -> plugin.items().pickaxe(p), info));
                 }
@@ -149,7 +149,10 @@ public final class ShopService {
         ItemStack item = new ItemStack(e.material(), Math.max(1, e.amount() * n));
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            if (!e.name().isEmpty()) meta.displayName(Text.color(e.name()));
+            // Pika: bought gear looks vanilla; only potions / tipped arrows keep the shop name
+            String mat = e.material().name();
+            boolean named = mat.endsWith("POTION") || mat.equals("TIPPED_ARROW");
+            if (named && !e.name().isEmpty()) meta.displayName(Text.color(e.name()));
             for (Map.Entry<String, Integer> en : e.enchants().entrySet()) {
                 Enchantment ench = ShopConfig.enchantment(en.getKey());
                 if (ench != null) meta.addEnchant(ench, en.getValue(), true);

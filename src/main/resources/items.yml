@@ -28,21 +28,11 @@ drop:
     - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
     - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
 
+# Cúp phá máy: mua về giống cúp vanilla (Pika). Enchant rồi mới có tên màu + lore (gui.yml enchanted-item).
 pickaxe:
-  name: '%name%'
-  # %durability% %max% (tên máy cao nhất phá được)
-  lore:
-    - '&#BFC7D5Cúp phá máy'
-    - ''
-    - '&#FFD166Thông tin:'
-    - '&7• Độ bền: &f%durability%'
-    - '&7• Phá máy tới: %max%'
-  lore-all:
-    - '&#BFC7D5Cúp phá máy'
-    - ''
-    - '&#FFD166Thông tin:'
-    - '&7• Độ bền: &f%durability%'
-    - '&7• Phá được mọi máy'
+  name: ''
+  lore: []
+  lore-all: []
 
 core:
   name: '&#7FDBFFLõi Cube'

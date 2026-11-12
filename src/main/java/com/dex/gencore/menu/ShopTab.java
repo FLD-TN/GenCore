@@ -157,7 +157,20 @@ final class ShopTab implements MenuTab {
         }
     }
 
+    /** Bullet colour: the entry's accent, else the tier colour of the item. */
+    private String accent(ShopConfig.Category category, ShopService.Offer o) {
+        for (ShopConfig.Entry e : category.entries()) {
+            if (e.id().equals(o.id()) && !e.accent().isBlank()) return e.accent();
+        }
+        if (com.dex.gencore.util.Tiers.of(o.icon()) == null && o.name() != null
+                && o.name().matches("(?i)^&#[0-9a-f]{6}.*")) {
+            return o.name().substring(0, 8); // turrets, generators...: the colour of their name
+        }
+        return com.dex.gencore.util.Tiers.color(gui(), o.icon());
+    }
+
     private ItemStack item(ShopConfig.Category category, ShopService.Offer o, int week) {
+        String color = accent(category, o);
         double price = plugin.shopService().price(category, o);
         boolean discounted = price < o.basePrice() - 1e-9;
         boolean locked = o.unlockWeek() > week;
@@ -171,8 +184,8 @@ final class ShopTab implements MenuTab {
         if (!header.isBlank()) lore.add(header);
         String priceLine = discounted
                 ? Text.fill(gui().str("shop.price-discount", "&7• Cost: &c&m%base%&r &a%price%"),
-                "base", Numbers.money(o.basePrice()), "price", Numbers.money(price))
-                : Text.fill(gui().str("shop.price", "&7• Cost: &a%price%"), "price", Numbers.money(price));
+                "base", Numbers.money(o.basePrice()), "price", Numbers.money(price), "color", color)
+                : Text.fill(gui().str("shop.price", "&7• Cost: &a%price%"), "price", Numbers.money(price), "color", color);
         // a "{cost}" line in the entry lore places the price there (lines after it come after the price)
         boolean placed = false;
         for (String line : o.info()) {
@@ -180,14 +193,14 @@ final class ShopTab implements MenuTab {
                 lore.add(priceLine);
                 placed = true;
             } else {
-                lore.add(line);
+                lore.add(Text.fill(line, "color", color));
             }
         }
         if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7• Amount: &fx%amount%"),
-                "amount", o.amount()));
+                "amount", o.amount(), "color", color));
         if (!placed) lore.add(priceLine);
-        if (o.unlockWeek() > 1) lore.add(Text.fill(gui().str("shop.week-line", "&7• Yêu cầu: &dTuần %week%"),
-                "week", o.unlockWeek()));
+        if (o.unlockWeek() > 1) lore.add(Text.fill(gui().str("shop.week-line", "&7• Required Week: &dWeek %week%"),
+                "week", o.unlockWeek(), "color", color));
         lore.add("");
         if (locked) {
             lore.add(Text.fill(gui().str("shop.locked", "&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)"),
@@ -197,7 +210,9 @@ final class ShopTab implements MenuTab {
             if (o.maxStack() > 1) lore.add(Text.fill(gui().str("shop.click-buy-stack",
                     "&8[&#7FDBFFShift + chuột trái để mua %stack%&8]"), "stack", o.maxStack() * o.amount()));
         }
-        String name = o.name() == null ? null : o.name();
+        // no name in the config: the item name in its tier colour (Pika)
+        String name = o.name() != null ? o.name()
+                : color + com.dex.gencore.util.Tiers.pretty(o.icon());
         ItemStack base = o.make().apply(1).clone();
         base.setAmount(Math.min(base.getMaxStackSize(), Math.max(1, o.amount())));
         return Icons.withLore(base, name, lore);

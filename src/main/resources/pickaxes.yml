@@ -5,43 +5,43 @@
 
 pickaxes:
   wooden:
-    name: '&#C8A27AWooden Pickaxe'
+    name: '&#D2804BWooden Pickaxe'
     material: WOODEN_PICKAXE
     price: 500
     durability: 50
     breaks-up-to: iron_block
   stone:
-    name: '&#A8A8A8Stone Pickaxe'
+    name: '&#B4B4B4Stone Pickaxe'
     material: STONE_PICKAXE
     price: 1000
     durability: 100
     breaks-up-to: copper_block
   copper:
-    name: '&#E3A27ACopper Pickaxe'
+    name: '&#E8784ECopper Pickaxe'
     material: COPPER_PICKAXE
     price: 40000
     durability: 250
     breaks-up-to: lapis_block
   golden:
-    name: '&#FFD166Golden Pickaxe'
+    name: '&#F5C542Golden Pickaxe'
     material: GOLDEN_PICKAXE
     price: 225000
     durability: 450
     breaks-up-to: emerald_block
   iron:
-    name: '&#D8D8D8Iron Pickaxe'
+    name: '&#E8E8E8Iron Pickaxe'
     material: IRON_PICKAXE
     price: 1000000
     durability: 750
     breaks-up-to: quartz_block
   diamond:
-    name: '&#7FDBFFDiamond Pickaxe'
+    name: '&#4EE2ECDiamond Pickaxe'
     material: DIAMOND_PICKAXE
     price: 20000000
     durability: 1250
     breaks-up-to: nether_star
   netherite:
-    name: '&#B8B8D1Netherite Pickaxe'
+    name: '&#6B6385Netherite Pickaxe'
     material: NETHERITE_PICKAXE
     price: 500000000
     durability: 2000

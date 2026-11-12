@@ -58,7 +58,8 @@ categories:
       - '&#BFC7D5Cúp càng tốt phá được'
       - '&#BFC7D5máy càng cao'
     discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
-  # Combat & Tools (Pika). Bố cục ô ở menu.yml shop-layouts.shop-tools-combat. Copper cần 1.21.9+, spear 1.21.11.
+  # Combat & Tools (Pika). Giá giáp: mọi món cùng tier cùng giá (theo mũ Pika); kiếm / rìu / giáo = giá cúp cùng tier.
+  # Bố cục ô ở menu.yml shop-layouts.shop-tools-combat. Copper cần 1.21.9+, spear 1.21.11.
   combat:
     type: ITEMS
     name: '&#FF5555Combat & Tools'
@@ -68,68 +69,68 @@ categories:
     # Pika giảm giá cả đồ chiến đấu (Bow 7.500 > 5.250 = -30%)
     discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
     entries:
-      leather-helmet: { kind: ITEM, material: LEATHER_HELMET, amount: 1, price: 250, label: 'Armor' }
-      chainmail-helmet: { kind: ITEM, material: CHAINMAIL_HELMET, amount: 1, price: 750, label: 'Armor' }
-      copper-helmet: { kind: ITEM, material: COPPER_HELMET, amount: 1, price: 1000, label: 'Armor' }
-      golden-helmet: { kind: ITEM, material: GOLDEN_HELMET, amount: 1, price: 1250, label: 'Armor' }
-      iron-helmet: { kind: ITEM, material: IRON_HELMET, amount: 1, price: 2000, label: 'Armor' }
-      diamond-helmet: { kind: ITEM, material: DIAMOND_HELMET, amount: 1, price: 50000, label: 'Armor' }
-      netherite-helmet: { kind: ITEM, material: NETHERITE_HELMET, amount: 1, price: 1250000, label: 'Armor' }
-      leather-chestplate: { kind: ITEM, material: LEATHER_CHESTPLATE, amount: 1, price: 400, label: 'Armor' }
-      chainmail-chestplate: { kind: ITEM, material: CHAINMAIL_CHESTPLATE, amount: 1, price: 1200, label: 'Armor' }
-      copper-chestplate: { kind: ITEM, material: COPPER_CHESTPLATE, amount: 1, price: 1600, label: 'Armor' }
-      golden-chestplate: { kind: ITEM, material: GOLDEN_CHESTPLATE, amount: 1, price: 2000, label: 'Armor' }
-      iron-chestplate: { kind: ITEM, material: IRON_CHESTPLATE, amount: 1, price: 3200, label: 'Armor' }
-      diamond-chestplate: { kind: ITEM, material: DIAMOND_CHESTPLATE, amount: 1, price: 80000, label: 'Armor' }
-      netherite-chestplate: { kind: ITEM, material: NETHERITE_CHESTPLATE, amount: 1, price: 2000000, label: 'Armor' }
-      leather-leggings: { kind: ITEM, material: LEATHER_LEGGINGS, amount: 1, price: 350, label: 'Armor' }
-      chainmail-leggings: { kind: ITEM, material: CHAINMAIL_LEGGINGS, amount: 1, price: 1050, label: 'Armor' }
-      copper-leggings: { kind: ITEM, material: COPPER_LEGGINGS, amount: 1, price: 1400, label: 'Armor' }
-      golden-leggings: { kind: ITEM, material: GOLDEN_LEGGINGS, amount: 1, price: 1750, label: 'Armor' }
-      iron-leggings: { kind: ITEM, material: IRON_LEGGINGS, amount: 1, price: 2800, label: 'Armor' }
-      diamond-leggings: { kind: ITEM, material: DIAMOND_LEGGINGS, amount: 1, price: 70000, label: 'Armor' }
-      netherite-leggings: { kind: ITEM, material: NETHERITE_LEGGINGS, amount: 1, price: 1750000, label: 'Armor' }
-      leather-boots: { kind: ITEM, material: LEATHER_BOOTS, amount: 1, price: 200, label: 'Armor' }
-      chainmail-boots: { kind: ITEM, material: CHAINMAIL_BOOTS, amount: 1, price: 600, label: 'Armor' }
-      copper-boots: { kind: ITEM, material: COPPER_BOOTS, amount: 1, price: 800, label: 'Armor' }
-      golden-boots: { kind: ITEM, material: GOLDEN_BOOTS, amount: 1, price: 1000, label: 'Armor' }
-      iron-boots: { kind: ITEM, material: IRON_BOOTS, amount: 1, price: 1600, label: 'Armor' }
-      diamond-boots: { kind: ITEM, material: DIAMOND_BOOTS, amount: 1, price: 40000, label: 'Armor' }
-      netherite-boots: { kind: ITEM, material: NETHERITE_BOOTS, amount: 1, price: 1000000, label: 'Armor' }
-      wooden-sword: { kind: ITEM, material: WOODEN_SWORD, amount: 1, price: 100, label: 'Weapon' }
-      stone-sword: { kind: ITEM, material: STONE_SWORD, amount: 1, price: 300, label: 'Weapon' }
-      copper-sword: { kind: ITEM, material: COPPER_SWORD, amount: 1, price: 600, label: 'Weapon' }
-      golden-sword: { kind: ITEM, material: GOLDEN_SWORD, amount: 1, price: 800, label: 'Weapon' }
-      iron-sword: { kind: ITEM, material: IRON_SWORD, amount: 1, price: 1500, label: 'Weapon' }
-      diamond-sword: { kind: ITEM, material: DIAMOND_SWORD, amount: 1, price: 40000, label: 'Weapon' }
-      netherite-sword: { kind: ITEM, material: NETHERITE_SWORD, amount: 1, price: 2000000, label: 'Weapon' }
-      wooden-axe: { kind: ITEM, material: WOODEN_AXE, amount: 1, price: 100, label: 'Weapon' }
-      stone-axe: { kind: ITEM, material: STONE_AXE, amount: 1, price: 300, label: 'Weapon' }
-      copper-axe: { kind: ITEM, material: COPPER_AXE, amount: 1, price: 600, label: 'Weapon' }
-      golden-axe: { kind: ITEM, material: GOLDEN_AXE, amount: 1, price: 800, label: 'Weapon' }
-      iron-axe: { kind: ITEM, material: IRON_AXE, amount: 1, price: 1500, label: 'Weapon' }
-      diamond-axe: { kind: ITEM, material: DIAMOND_AXE, amount: 1, price: 40000, label: 'Weapon' }
-      netherite-axe: { kind: ITEM, material: NETHERITE_AXE, amount: 1, price: 2000000, label: 'Weapon' }
-      wooden-spear: { kind: ITEM, material: WOODEN_SPEAR, amount: 1, price: 100, label: 'Weapon' }
-      stone-spear: { kind: ITEM, material: STONE_SPEAR, amount: 1, price: 300, label: 'Weapon' }
-      copper-spear: { kind: ITEM, material: COPPER_SPEAR, amount: 1, price: 600, label: 'Weapon' }
-      golden-spear: { kind: ITEM, material: GOLDEN_SPEAR, amount: 1, price: 800, label: 'Weapon' }
-      iron-spear: { kind: ITEM, material: IRON_SPEAR, amount: 1, price: 1500, label: 'Weapon' }
-      diamond-spear: { kind: ITEM, material: DIAMOND_SPEAR, amount: 1, price: 40000, label: 'Weapon' }
-      netherite-spear: { kind: ITEM, material: NETHERITE_SPEAR, amount: 1, price: 2000000, label: 'Weapon' }
+      leather-helmet: { kind: ITEM, material: LEATHER_HELMET, amount: 1, price: 100, label: 'Armor' }
+      chainmail-helmet: { kind: ITEM, material: CHAINMAIL_HELMET, amount: 1, price: 1000, label: 'Armor' }
+      copper-helmet: { kind: ITEM, material: COPPER_HELMET, amount: 1, price: 40000, label: 'Armor' }
+      golden-helmet: { kind: ITEM, material: GOLDEN_HELMET, amount: 1, price: 225000, label: 'Armor' }
+      iron-helmet: { kind: ITEM, material: IRON_HELMET, amount: 1, price: 1000000, label: 'Armor' }
+      diamond-helmet: { kind: ITEM, material: DIAMOND_HELMET, amount: 1, price: 20000000, label: 'Armor' }
+      netherite-helmet: { kind: ITEM, material: NETHERITE_HELMET, amount: 1, price: 500000000, label: 'Armor' }
+      leather-chestplate: { kind: ITEM, material: LEATHER_CHESTPLATE, amount: 1, price: 100, label: 'Armor' }
+      chainmail-chestplate: { kind: ITEM, material: CHAINMAIL_CHESTPLATE, amount: 1, price: 1000, label: 'Armor' }
+      copper-chestplate: { kind: ITEM, material: COPPER_CHESTPLATE, amount: 1, price: 40000, label: 'Armor' }
+      golden-chestplate: { kind: ITEM, material: GOLDEN_CHESTPLATE, amount: 1, price: 225000, label: 'Armor' }
+      iron-chestplate: { kind: ITEM, material: IRON_CHESTPLATE, amount: 1, price: 1000000, label: 'Armor' }
+      diamond-chestplate: { kind: ITEM, material: DIAMOND_CHESTPLATE, amount: 1, price: 20000000, label: 'Armor' }
+      netherite-chestplate: { kind: ITEM, material: NETHERITE_CHESTPLATE, amount: 1, price: 500000000, label: 'Armor' }
+      leather-leggings: { kind: ITEM, material: LEATHER_LEGGINGS, amount: 1, price: 100, label: 'Armor' }
+      chainmail-leggings: { kind: ITEM, material: CHAINMAIL_LEGGINGS, amount: 1, price: 1000, label: 'Armor' }
+      copper-leggings: { kind: ITEM, material: COPPER_LEGGINGS, amount: 1, price: 40000, label: 'Armor' }
+      golden-leggings: { kind: ITEM, material: GOLDEN_LEGGINGS, amount: 1, price: 225000, label: 'Armor' }
+      iron-leggings: { kind: ITEM, material: IRON_LEGGINGS, amount: 1, price: 1000000, label: 'Armor' }
+      diamond-leggings: { kind: ITEM, material: DIAMOND_LEGGINGS, amount: 1, price: 20000000, label: 'Armor' }
+      netherite-leggings: { kind: ITEM, material: NETHERITE_LEGGINGS, amount: 1, price: 500000000, label: 'Armor' }
+      leather-boots: { kind: ITEM, material: LEATHER_BOOTS, amount: 1, price: 100, label: 'Armor' }
+      chainmail-boots: { kind: ITEM, material: CHAINMAIL_BOOTS, amount: 1, price: 1000, label: 'Armor' }
+      copper-boots: { kind: ITEM, material: COPPER_BOOTS, amount: 1, price: 40000, label: 'Armor' }
+      golden-boots: { kind: ITEM, material: GOLDEN_BOOTS, amount: 1, price: 225000, label: 'Armor' }
+      iron-boots: { kind: ITEM, material: IRON_BOOTS, amount: 1, price: 1000000, label: 'Armor' }
+      diamond-boots: { kind: ITEM, material: DIAMOND_BOOTS, amount: 1, price: 20000000, label: 'Armor' }
+      netherite-boots: { kind: ITEM, material: NETHERITE_BOOTS, amount: 1, price: 500000000, label: 'Armor' }
+      wooden-sword: { kind: ITEM, material: WOODEN_SWORD, amount: 1, price: 500, label: 'Weapon' }
+      stone-sword: { kind: ITEM, material: STONE_SWORD, amount: 1, price: 1000, label: 'Weapon' }
+      copper-sword: { kind: ITEM, material: COPPER_SWORD, amount: 1, price: 40000, label: 'Weapon' }
+      golden-sword: { kind: ITEM, material: GOLDEN_SWORD, amount: 1, price: 225000, label: 'Weapon' }
+      iron-sword: { kind: ITEM, material: IRON_SWORD, amount: 1, price: 1000000, label: 'Weapon' }
+      diamond-sword: { kind: ITEM, material: DIAMOND_SWORD, amount: 1, price: 20000000, label: 'Weapon' }
+      netherite-sword: { kind: ITEM, material: NETHERITE_SWORD, amount: 1, price: 500000000, label: 'Weapon' }
+      wooden-axe: { kind: ITEM, material: WOODEN_AXE, amount: 1, price: 500, label: 'Weapon' }
+      stone-axe: { kind: ITEM, material: STONE_AXE, amount: 1, price: 1000, label: 'Weapon' }
+      copper-axe: { kind: ITEM, material: COPPER_AXE, amount: 1, price: 40000, label: 'Weapon' }
+      golden-axe: { kind: ITEM, material: GOLDEN_AXE, amount: 1, price: 225000, label: 'Weapon' }
+      iron-axe: { kind: ITEM, material: IRON_AXE, amount: 1, price: 1000000, label: 'Weapon' }
+      diamond-axe: { kind: ITEM, material: DIAMOND_AXE, amount: 1, price: 20000000, label: 'Weapon' }
+      netherite-axe: { kind: ITEM, material: NETHERITE_AXE, amount: 1, price: 500000000, label: 'Weapon' }
+      wooden-spear: { kind: ITEM, material: WOODEN_SPEAR, amount: 1, price: 500, label: 'Weapon' }
+      stone-spear: { kind: ITEM, material: STONE_SPEAR, amount: 1, price: 1000, label: 'Weapon' }
+      copper-spear: { kind: ITEM, material: COPPER_SPEAR, amount: 1, price: 40000, label: 'Weapon' }
+      golden-spear: { kind: ITEM, material: GOLDEN_SPEAR, amount: 1, price: 225000, label: 'Weapon' }
+      iron-spear: { kind: ITEM, material: IRON_SPEAR, amount: 1, price: 1000000, label: 'Weapon' }
+      diamond-spear: { kind: ITEM, material: DIAMOND_SPEAR, amount: 1, price: 20000000, label: 'Weapon' }
+      netherite-spear: { kind: ITEM, material: NETHERITE_SPEAR, amount: 1, price: 500000000, label: 'Weapon' }
       # Trang 3 (giá gốc theo Pika)
-      shield: { kind: ITEM, material: SHIELD, amount: 1, price: 7500, name: '&#6FA8DCShield', label: 'Item' }
-      wind-charge: { kind: ITEM, material: WIND_CHARGE, amount: 1, price: 1000000, name: '&#6FA8DCWind Charge', label: 'Item' }
-      steak: { kind: ITEM, material: COOKED_BEEF, amount: 16, price: 160, name: '&#FFAA00Steak', label: 'Food' }
-      golden-apple: { kind: ITEM, material: GOLDEN_APPLE, amount: 1, price: 500000, name: '&#FFD24CGolden Apple', label: 'Food' }
-      bow: { kind: ITEM, material: BOW, amount: 1, price: 7500, name: '&#6FA8DCBow', label: 'Weapon' }
-      crossbow: { kind: ITEM, material: CROSSBOW, amount: 1, price: 1000000, name: '&#6FA8DCCrossbow', label: 'Item' }
-      arrow: { kind: ITEM, material: ARROW, amount: 32, price: 500, name: '&#6FA8DCArrow', label: 'Item' }
-      spyglass: { kind: ITEM, material: SPYGLASS, amount: 1, price: 5000, name: '&#6FA8DCSpyglass', label: 'Item' }
-      fishing-rod: { kind: ITEM, material: FISHING_ROD, amount: 1, price: 1500, name: '&#6FA8DCFishing Rod', label: 'Item' }
-      firework-1: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 1, amount: 1, price: 10000, name: '&#6FA8DCFirework', label: 'Item', lore: ['{cost}', '&#6FA8DC• &fDuration: &a1'] }
-      firework-2: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 2, amount: 1, price: 100000, name: '&#6FA8DCFirework', label: 'Item', lore: ['{cost}', '&#6FA8DC• &fDuration: &a2'] }
-      firework-3: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 3, amount: 1, price: 1000000, name: '&#6FA8DCFirework', label: 'Item', lore: ['{cost}', '&#6FA8DC• &fDuration: &a3'] }
+      shield: { kind: ITEM, material: SHIELD, amount: 1, price: 7500, label: 'Item' }
+      wind-charge: { kind: ITEM, material: WIND_CHARGE, amount: 1, price: 1000000, label: 'Item' }
+      steak: { kind: ITEM, material: COOKED_BEEF, amount: 16, price: 160, label: 'Food' }
+      golden-apple: { kind: ITEM, material: GOLDEN_APPLE, amount: 1, price: 500000, label: 'Food' }
+      bow: { kind: ITEM, material: BOW, amount: 1, price: 7500, label: 'Weapon' }
+      crossbow: { kind: ITEM, material: CROSSBOW, amount: 1, price: 1000000, label: 'Item' }
+      arrow: { kind: ITEM, material: ARROW, amount: 32, price: 500, label: 'Item' }
+      spyglass: { kind: ITEM, material: SPYGLASS, amount: 1, price: 5000, label: 'Item' }
+      fishing-rod: { kind: ITEM, material: FISHING_ROD, amount: 1, price: 1500, label: 'Item' }
+      firework-1: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 1, amount: 1, price: 10000, label: 'Item', lore: ['{cost}', '&#6FA8DC• &fDuration: &a1'] }
+      firework-2: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 2, amount: 1, price: 100000, label: 'Item', lore: ['{cost}', '&#6FA8DC• &fDuration: &a2'] }
+      firework-3: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 3, amount: 1, price: 1000000, label: 'Item', lore: ['{cost}', '&#6FA8DC• &fDuration: &a3'] }
   # Potions (Pika: Combat Menu > Potions). potion = loại thuốc vanilla: strength, strong_strength, long_swiftness,
   # fire_resistance, healing, strong_healing, regeneration... Hồi chiêu dùng thuốc: loadout.yml potions.cooldown-seconds
   potions:
@@ -144,23 +145,23 @@ categories:
     # effects: 'HIỆU_ỨNG:level:giây' (thuốc Pika chỉ 15-60 giây), color = màu chai.
     # Jump Boost I và tên Slowness / Poison / Spectral chưa có tooltip Pika: giá tạm.
     entries:
-      strength: { kind: ITEM, material: POTION, effects: ['STRENGTH:1:30'], color: 'FFC700', amount: 1, price: 1000000, name: '&#FF5555Strength &fPotion', label: 'Consumable Item', lore: ['&#FF5555• &#FF5555Strength I &7(30s)', ''] }
-      speed: { kind: ITEM, material: POTION, effects: ['SPEED:1:30'], color: '33EBFF', amount: 1, price: 100000, name: '&#55FFAASpeed &fPotion', label: 'Consumable Item', lore: ['&#55FFAA• &#55FFAASpeed I &7(30s)', ''] }
-      speed-2: { kind: ITEM, material: POTION, effects: ['SPEED:2:30'], color: '33EBFF', amount: 1, price: 3000000, name: '&#55FFAASpeed II &fPotion', label: 'Consumable Item', lore: ['&#55FFAA• &#55FFAASpeed II &7(30s)', ''] }
-      jump-boost: { kind: ITEM, material: POTION, effects: ['JUMP_BOOST:1:30'], color: 'FDFF84', amount: 1, price: 100000, name: '&#55FF55Jump Boost &fPotion', label: 'Consumable Item', lore: ['&#55FF55• &#55FF55Jump Boost I &7(30s)', ''] }
-      jump-boost-2: { kind: ITEM, material: POTION, effects: ['JUMP_BOOST:2:30'], color: 'FDFF84', amount: 1, price: 350000, name: '&#55FF55Jump Boost II &fPotion', label: 'Consumable Item', lore: ['&#55FF55• &#55FF55Jump Boost II &7(30s)', ''] }
-      fire-resistance: { kind: ITEM, material: POTION, effects: ['FIRE_RESISTANCE:1:60'], color: 'FF9900', amount: 1, price: 1000000, name: '&#FFAA00Fire Resistance &fPotion', label: 'Consumable Item', lore: ['&#FFAA00• &#FFAA00Fire Resistance I &7(60s)', ''] }
-      strength-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['STRENGTH:1:30'], color: 'FFC700', amount: 1, price: 1000000, name: '&#FF5555Strength &fSplash Potion', label: 'Consumable Item', lore: ['&#FF5555• &#FF5555Strength I &7(30s)', ''] }
-      speed-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['SPEED:1:30'], color: '33EBFF', amount: 1, price: 100000, name: '&#55FFAASpeed &fSplash Potion', label: 'Consumable Item', lore: ['&#55FFAA• &#55FFAASpeed I &7(30s)', ''] }
-      speed-2-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['SPEED:2:30'], color: '33EBFF', amount: 1, price: 3000000, name: '&#55FFAASpeed II &fSplash Potion', label: 'Consumable Item', lore: ['&#55FFAA• &#55FFAASpeed II &7(30s)', ''] }
-      jump-boost-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['JUMP_BOOST:1:30'], color: 'FDFF84', amount: 1, price: 100000, name: '&#55FF55Jump Boost &fSplash Potion', label: 'Consumable Item', lore: ['&#55FF55• &#55FF55Jump Boost I &7(30s)', ''] }
-      jump-boost-2-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['JUMP_BOOST:2:30'], color: 'FDFF84', amount: 1, price: 350000, name: '&#55FF55Jump Boost II &fSplash Potion', label: 'Consumable Item', lore: ['&#55FF55• &#55FF55Jump Boost II &7(30s)', ''] }
-      fire-resistance-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['FIRE_RESISTANCE:1:60'], color: 'FF9900', amount: 1, price: 1000000, name: '&#FFAA00Fire Resistance &fSplash Potion', label: 'Consumable Item', lore: ['&#FFAA00• &#FFAA00Fire Resistance I &7(60s)', ''] }
-      poison-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['POISON:1:15'], color: '87A363', amount: 1, price: 1500000, name: '&#AA55FFPoison &fSplash Potion', label: 'Consumable Item', lore: ['&#AA55FF• &#AA55FFPoison I &7(15s)', ''] }
-      invisibility-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['INVISIBILITY:1:20'], color: 'F6F6F6', amount: 1, price: 10000000, name: '&#BFC7D5Invisibility &fSplash Potion', label: 'Consumable Item', lore: ['&#BFC7D5• &#BFC7D5Invisibility &7(20s)', ''] }
-      slowness-splash: { kind: ITEM, material: SPLASH_POTION, effects: ['SLOWNESS:1:15'], color: '8BAFE0', amount: 1, price: 1500000, name: '&#FF5555Slowness &fSplash Potion', label: 'Consumable Item', lore: ['&#FF5555• &#FF5555Slowness I &7(15s)', ''] }
-      spectral-arrow: { kind: ITEM, material: SPECTRAL_ARROW, amount: 1, price: 50000, name: '&#FFD24CSpectral Arrow', label: 'Item', lore: ['&#FFD24CGlowing (00:10)', ''] }
-      slowness-arrow: { kind: ITEM, material: TIPPED_ARROW, potion: slowness, amount: 1, price: 50000, name: '&fArrow of Slowness', label: 'none', lore: ['&#8BAFE0Slowness (00:11)', ''] }
-      slow-falling-arrow: { kind: ITEM, material: TIPPED_ARROW, potion: slow_falling, amount: 1, price: 50000, name: '&fArrow of Slow Falling', label: 'none', lore: ['&#5555FFSlow Falling (00:11)', ''] }
-      weakness-arrow: { kind: ITEM, material: TIPPED_ARROW, potion: weakness, amount: 1, price: 50000, name: '&fArrow of Weakness', label: 'none', lore: ['&#FF5555Weakness (00:11)', ''] }
-      poison-arrow: { kind: ITEM, material: TIPPED_ARROW, potion: poison, amount: 1, price: 50000, name: '&fArrow of Poison', label: 'none', lore: ['&#AA55FFPoison (00:11)', ''] }
+      strength: { kind: ITEM, accent: '&#FF5555', material: POTION, effects: ['STRENGTH:1:30'], color: 'FFC700', amount: 1, price: 1000000, name: '&#FF5555Strength &fPotion', label: 'Consumable Item', lore: ['%color%• &#FF5555Strength I &7(30s)', ''] }
+      speed: { kind: ITEM, accent: '&#55FFAA', material: POTION, effects: ['SPEED:1:30'], color: '33EBFF', amount: 1, price: 100000, name: '&#55FFAASpeed &fPotion', label: 'Consumable Item', lore: ['%color%• &#55FFAASpeed I &7(30s)', ''] }
+      speed-2: { kind: ITEM, accent: '&#55FFAA', material: POTION, effects: ['SPEED:2:30'], color: '33EBFF', amount: 1, price: 3000000, name: '&#55FFAASpeed II &fPotion', label: 'Consumable Item', lore: ['%color%• &#55FFAASpeed II &7(30s)', ''] }
+      jump-boost: { kind: ITEM, accent: '&#55FF55', material: POTION, effects: ['JUMP_BOOST:1:30'], color: 'FDFF84', amount: 1, price: 100000, name: '&#55FF55Jump Boost &fPotion', label: 'Consumable Item', lore: ['%color%• &#55FF55Jump Boost I &7(30s)', ''] }
+      jump-boost-2: { kind: ITEM, accent: '&#55FF55', material: POTION, effects: ['JUMP_BOOST:2:30'], color: 'FDFF84', amount: 1, price: 350000, name: '&#55FF55Jump Boost II &fPotion', label: 'Consumable Item', lore: ['%color%• &#55FF55Jump Boost II &7(30s)', ''] }
+      fire-resistance: { kind: ITEM, accent: '&#FFAA00', material: POTION, effects: ['FIRE_RESISTANCE:1:60'], color: 'FF9900', amount: 1, price: 1000000, name: '&#FFAA00Fire Resistance &fPotion', label: 'Consumable Item', lore: ['%color%• &#FFAA00Fire Resistance I &7(60s)', ''] }
+      strength-splash: { kind: ITEM, accent: '&#FF5555', material: SPLASH_POTION, effects: ['STRENGTH:1:30'], color: 'FFC700', amount: 1, price: 1000000, name: '&#FF5555Strength &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#FF5555Strength I &7(30s)', ''] }
+      speed-splash: { kind: ITEM, accent: '&#55FFAA', material: SPLASH_POTION, effects: ['SPEED:1:30'], color: '33EBFF', amount: 1, price: 100000, name: '&#55FFAASpeed &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#55FFAASpeed I &7(30s)', ''] }
+      speed-2-splash: { kind: ITEM, accent: '&#55FFAA', material: SPLASH_POTION, effects: ['SPEED:2:30'], color: '33EBFF', amount: 1, price: 3000000, name: '&#55FFAASpeed II &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#55FFAASpeed II &7(30s)', ''] }
+      jump-boost-splash: { kind: ITEM, accent: '&#55FF55', material: SPLASH_POTION, effects: ['JUMP_BOOST:1:30'], color: 'FDFF84', amount: 1, price: 100000, name: '&#55FF55Jump Boost &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#55FF55Jump Boost I &7(30s)', ''] }
+      jump-boost-2-splash: { kind: ITEM, accent: '&#55FF55', material: SPLASH_POTION, effects: ['JUMP_BOOST:2:30'], color: 'FDFF84', amount: 1, price: 350000, name: '&#55FF55Jump Boost II &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#55FF55Jump Boost II &7(30s)', ''] }
+      fire-resistance-splash: { kind: ITEM, accent: '&#FFAA00', material: SPLASH_POTION, effects: ['FIRE_RESISTANCE:1:60'], color: 'FF9900', amount: 1, price: 1000000, name: '&#FFAA00Fire Resistance &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#FFAA00Fire Resistance I &7(60s)', ''] }
+      poison-splash: { kind: ITEM, accent: '&#AA55FF', material: SPLASH_POTION, effects: ['POISON:1:15'], color: '87A363', amount: 1, price: 1500000, name: '&#AA55FFPoison &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#AA55FFPoison I &7(15s)', ''] }
+      invisibility-splash: { kind: ITEM, accent: '&#BFC7D5', material: SPLASH_POTION, effects: ['INVISIBILITY:1:20'], color: 'F6F6F6', amount: 1, price: 10000000, name: '&#BFC7D5Invisibility &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#BFC7D5Invisibility &7(20s)', ''] }
+      slowness-splash: { kind: ITEM, accent: '&#FF5555', material: SPLASH_POTION, effects: ['SLOWNESS:1:15'], color: '8BAFE0', amount: 1, price: 1500000, name: '&#FF5555Slowness &fSplash Potion', label: 'Consumable Item', lore: ['%color%• &#FF5555Slowness I &7(15s)', ''] }
+      spectral-arrow: { kind: ITEM, accent: '&#FFD24C', material: SPECTRAL_ARROW, amount: 1, price: 50000, name: '&#FFD24CSpectral Arrow', label: 'Item', lore: ['&#FFD24CGlowing (00:10)', ''] }
+      slowness-arrow: { kind: ITEM, accent: '&#8BAFE0', material: TIPPED_ARROW, potion: slowness, amount: 1, price: 50000, name: '&fArrow of Slowness', label: 'none', lore: ['&#8BAFE0Slowness (00:11)', ''] }
+      slow-falling-arrow: { kind: ITEM, accent: '&#5555FF', material: TIPPED_ARROW, potion: slow_falling, amount: 1, price: 50000, name: '&fArrow of Slow Falling', label: 'none', lore: ['&#5555FFSlow Falling (00:11)', ''] }
+      weakness-arrow: { kind: ITEM, accent: '&#FF5555', material: TIPPED_ARROW, potion: weakness, amount: 1, price: 50000, name: '&fArrow of Weakness', label: 'none', lore: ['&#FF5555Weakness (00:11)', ''] }
+      poison-arrow: { kind: ITEM, accent: '&#AA55FF', material: TIPPED_ARROW, potion: poison, amount: 1, price: 50000, name: '&fArrow of Poison', label: 'none', lore: ['&#AA55FFPoison (00:11)', ''] }

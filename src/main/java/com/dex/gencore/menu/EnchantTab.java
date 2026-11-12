@@ -299,6 +299,7 @@ public final class EnchantTab implements MenuTab {
             return;
         }
         item.addUnsafeEnchantment(e, level);
+        plugin.itemStyle().restyle(item);
         plugin.messages().send(p, "enchanted", "enchant", name(e), "level", roman(level), "price", Numbers.money(price));
         plugin.sounds().success(p);
         pane.redraw();
@@ -317,6 +318,7 @@ public final class EnchantTab implements MenuTab {
         double refund = price(e, level) * Math.max(0, cfg().num("enchant.remove-refund-percent", 10)) / 100.0;
         item.removeEnchantment(e);
         item.addUnsafeEnchantment(e, level - 1);
+        plugin.itemStyle().restyle(item);
         plugin.money().give(p, refund);
         plugin.messages().send(p, "enchant-removed", "enchant", name(e), "level", roman(level - 1),
                 "refund", Numbers.money(refund));
@@ -334,6 +336,7 @@ public final class EnchantTab implements MenuTab {
         }
         d.setDamage(0);
         item.setItemMeta(d);
+        plugin.itemStyle().restyle(item);
         plugin.messages().send(p, "enchant-repaired", "price", Numbers.money(cost));
         plugin.sounds().success(p);
         pane.redraw();
@@ -341,7 +344,9 @@ public final class EnchantTab implements MenuTab {
 
     @Override
     public void clickInventory(Player viewer, int slot, ItemStack item, ClickType click, Pane pane) {
-        if (item == null || item.getType().isAir() || plugin.items().kind(item) != null) return;
+        // GenCore items cannot be enchanted, except generator pickaxes
+        if (item == null || item.getType().isAir()) return;
+        if (plugin.items().kind(item) != null && !plugin.items().is(item, com.dex.gencore.item.GenItems.Kind.PICKAXE)) return;
         if (slot >= viewer.getInventory().getStorageContents().length) return;
         selected.put(viewer.getUniqueId(), slot);
         chosen.remove(viewer.getUniqueId());

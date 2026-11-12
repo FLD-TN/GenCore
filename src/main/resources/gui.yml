@@ -95,6 +95,32 @@ tabs:
       - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Lore món trong shop (kiểu Pika): tên, nhãn xám, dòng thông tin, "• Cost: giá cũ gạch  giá mới", "▸ Click to purchase".
+# Màu theo tier (Pika): tên món trong shop, chấm đầu dòng lore, tên đồ sau khi enchant. default = đồ không có tier.
+tier-colors:
+  wood: '&#D2804B'
+  stone: '&#B4B4B4'
+  copper: '&#E8784E'
+  gold: '&#F5C542'
+  iron: '&#E8E8E8'
+  diamond: '&#4EE2EC'
+  netherite: '&#6B6385'
+  default: '&#7FA7D9'
+
+# Đồ sau khi enchant trong menu (mua về là đồ vanilla, chưa có tên / lore riêng).
+# %color% %name% | dòng enchant: %ecolor% %enchant% %level% | cúp: %durability% %max%
+enchanted-item:
+  name: '%color%%name%'
+  lore-top:
+    - ''
+    - '&#8A9BB0| &#C9D3E0Enchants'
+  line: '&#8A9BB0| %ecolor%%enchant% %level%'
+  lore-bottom: []
+  lore-pickaxe:
+    - ''
+    - '&#C9D3E0Durability: %durability%/%max%'
+    - ''
+    - '&#FFD24C▸ &eRight Click to Enchant!'
+
 shop:
   tab-discount: '&a-%percent%% this week'
   tab-open: '&eClick to open'
@@ -107,37 +133,42 @@ shop:
   label-turret: 'Turret'
   # trống = không có dòng tiêu đề
   info-header: ''
-  amount-line: '&#6FA8DC• &fAmount: &ax%amount%'
-  price: '&#6FA8DC• &fCost: &a%price%'
-  price-discount: '&#6FA8DC• &fCost: &c&m%base%&r &a%price%'
-  week-line: '&#6FA8DC• &fRequired Week: &dWeek %week%'
+  amount-line: '%color%• &fAmount: &ax%amount%'
+  price: '%color%• &fCost: &a%price%'
+  price-discount: '%color%• &fCost: &c&m%base%&r &a%price%'
+  week-line: '%color%• &fRequired Week: &dWeek %week%'
   locked: '&cRequires Map Week #%week%'
   click-buy: '&#FFD24C▸ &eClick to purchase'
   click-buy-stack: '&#FFD24C▸ &eShift Click to purchase %stack%'
   # %income% %durability% %drop_value%
   generator-info:
-    - '&#6FA8DC• &fGenerates: &a%income% / sec'
-    - '&#6FA8DC• &fDurability: &e%durability%/%durability%'
-  # %durability% %max%
+    - '%color%• &fGenerates: &a%income% / sec'
+    - '%color%• &fDurability: &e%durability%/%durability%'
+  # %durability% %max%  ({cost} = chỗ đặt dòng giá)
   pickaxe-info:
-    - '&#6FA8DC• &fDurability: &e%durability%'
-    - '&#6FA8DC• &fBreaks generators up to: %max%'
+    - '{cost}'
+    - '%color%• &fDurability: &c%durability%'
+    - ''
+    - '&7Can break generators'
+    - '&7up-to %max% tier.'
   pickaxe-info-all:
-    - '&#6FA8DC• &fDurability: &e%durability%'
-    - '&#6FA8DC• &fBreaks every generator'
+    - '{cost}'
+    - '%color%• &fDurability: &c%durability%'
+    - ''
+    - '&7Can break all generators.'
   # %health% %delay% %targets% %range% %damage%
   turret-info:
-    - '&#6FA8DC• &fHealth: &c%health% ❤'
-    - '&#6FA8DC• &fFire Rate: &e%delay%s'
-    - '&#6FA8DC• &fTargets: &e%targets%'
-    - '&#6FA8DC• &fRange: &e%range% blocks'
+    - '%color%• &fHealth: &c%health% ❤'
+    - '%color%• &fFire Rate: &e%delay%s'
+    - '%color%• &fTargets: &e%targets%'
+    - '%color%• &fRange: &e%range% blocks'
   # %hits%
   protection-info:
-    - '&#6FA8DC• &fDurability: &e%hits%'
+    - '%color%• &fDurability: &e%hits%'
   # %multiplier%
   core-info:
-    - '&#6FA8DC• &fClaims one 16x16x16 cube'
-    - '&#6FA8DC• &fEvery extra core costs more to place'
+    - '%color%• &fClaims one 16x16x16 cube'
+    - '%color%• &fEvery extra core costs more to place'
   beacon-personal-info:
     - '&fSet your respawn point to this'
     - '&flocation. You respawn at the beacon'
