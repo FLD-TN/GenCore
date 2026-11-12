@@ -1,7 +1,7 @@
 # GenCore - menu.yml: menu tổng (item ở slot 9, /menu), bố cục theo Pika: 7 nhóm, mỗi nhóm tối đa 6 tab (cột trái).
 # Nút góc phải dưới đổi nhóm (chuột trái = sau, chuột phải = trước).
 # Tab có sẵn của GenCore: my-gens, repair, gen-storage, enchant, kits, clan, soul-shop, playtime, mail, vaults,
-#   tags, kill-messages, glow, join-messages, shop:<nhóm shop.yml> (shop:a+b = gộp 2 nhóm), xushop:<nhóm>,
+#   shop:<nhóm shop.yml> (shop:a+b = gộp 2 nhóm), xushop:<nhóm>,
 #   cmd:<id trong command-tabs>
 # Tab của plugin khác (tự thêm qua API):
 #   GenLevel: level, killstreak, flips, daily-kill, bounty, profile (nhóm progression)
@@ -33,9 +33,11 @@ groups:
   loadout:
     name: 'Loadout Menu'
     tabs: [kits, playtime, mail, vaults, gen-storage, my-gens]
+  # GenCosmetic: tags, rank-color, kill-messages, glow, join-messages; GenColor: colors
   cosmetics:
     name: 'Cosmetics Menu'
-    tabs: [tags, cmd:chatcolor, cmd:namecolor, kill-messages, glow, join-messages]
+    tabs: []
+    order: [tags, rank-color, colors, kill-messages, glow, join-messages]
   goldshop:
     name: 'Goldshop'
     tabs: [xushop:ranks, xushop:classes, xushop:items]
@@ -177,26 +179,6 @@ tab-icons:
       - '&fweekly map reset wait here.'
       - ''
       - '&eClick to open'
-  cmd-chatcolor:
-    material: ORANGE_DYE
-    name: '&#FF9F43Chat Colors'
-    lore:
-      - '&fExpress the color within you with'
-      - '&fa new chat color!'
-      - ''
-      - '&eClick to open chat colors'
-  cmd-namecolor:
-    material: LIGHT_BLUE_DYE
-    name: '&#55FFFFNickname Colors'
-    lore:
-      - '&fSet your nickname color to better'
-      - '&fmatch your style or rank theme.'
-      - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fBasic Colors'
-      - '&#FFD24C⬩ &fGradient Colors'
-      - ''
-      - '&eClick to open nickname colors'
   xushop-ranks:
     title: 'Goldshop - Ranks'
     material: GOLD_INGOT
@@ -411,18 +393,6 @@ tab-info:
 # Tab gọi lệnh của plugin khác: bấm vào là đóng menu và chạy lệnh (as-console: true = chạy bằng console,
 # %player% = tên người chơi). Lệnh không có trên server thì báo lỗi của server.
 command-tabs:
-  chatcolor:
-    name: '&#FF9F43Chat Colors'
-    material: ORANGE_DYE
-    command: 'chatcolor'
-    lore:
-      - '&eClick to open'
-  namecolor:
-    name: '&#55FFFFNickname Colors'
-    material: LIGHT_BLUE_DYE
-    command: 'namecolor'
-    lore:
-      - '&eClick to open'
   auction:
     name: '&#FFD24CAuction House'
     material: GOLD_INGOT

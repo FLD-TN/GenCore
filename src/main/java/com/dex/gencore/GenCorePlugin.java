@@ -63,7 +63,6 @@ public final class GenCorePlugin extends JavaPlugin {
     private volatile Cfg xuCfg;
     private volatile Cfg soulCfg;
     private volatile Cfg playtimeCfg;
-    private volatile Cfg cosmeticsCfg;
     private volatile Cfg loadoutCfg;
     private volatile ShopConfig shop;
     private volatile WeekClock week;
@@ -98,7 +97,6 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Playtime playtime;
     private com.dex.gencore.feature.Mailbox mailbox;
     private com.dex.gencore.feature.PlayerVaults vaults;
-    private com.dex.gencore.feature.Cosmetics cosmetics;
     private com.dex.gencore.feature.ItemStyle itemStyle;
     private Rules rules;
     private GenService genService;
@@ -207,15 +205,11 @@ public final class GenCorePlugin extends JavaPlugin {
         soulShop = new com.dex.gencore.feature.SoulShop(this);
         playtime = new com.dex.gencore.feature.Playtime(this);
         vaults = new com.dex.gencore.feature.PlayerVaults(this);
-        cosmetics = new com.dex.gencore.feature.Cosmetics(this);
         itemStyle = new com.dex.gencore.feature.ItemStyle(this);
         menus.builtin("soul-shop", p -> soulShop.tab());
         menus.builtin("playtime", p -> playtime.tab());
         menus.builtin("mail", p -> mailbox.tab());
         menus.builtin("vaults", p -> vaults.tab());
-        for (com.dex.gencore.feature.Cosmetics.Type t : com.dex.gencore.feature.Cosmetics.Type.values()) {
-            if (t != com.dex.gencore.feature.Cosmetics.Type.KILL_COLORS) menus.builtin(t.key(), p -> cosmetics.tab(t));
-        }
         menus.rebuild();
 
         playerListener = new PlayerListener(this);
@@ -231,7 +225,6 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(soulShop, this);
         pm.registerEvents(mailbox, this);
         pm.registerEvents(vaults, this);
-        pm.registerEvents(cosmetics, this);
         pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
 
@@ -363,7 +356,6 @@ public final class GenCorePlugin extends JavaPlugin {
             Cfg newXu = Cfg.load(this, "xushop.yml");
             Cfg newSoul = Cfg.load(this, "soulshop.yml");
             Cfg newPlaytime = Cfg.load(this, "playtime.yml");
-            Cfg newCosmetics = Cfg.load(this, "cosmetics.yml");
             Cfg newLoadout = Cfg.load(this, "loadout.yml");
             ShopConfig newShop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
             Cfg season = Cfg.load(this, "season.yml");
@@ -384,7 +376,6 @@ public final class GenCorePlugin extends JavaPlugin {
             xuCfg = newXu;
             soulCfg = newSoul;
             playtimeCfg = newPlaytime;
-            cosmeticsCfg = newCosmetics;
             loadoutCfg = newLoadout;
             shop = newShop;
             week = newWeek;
@@ -569,10 +560,6 @@ public final class GenCorePlugin extends JavaPlugin {
         return playtimeCfg;
     }
 
-    public Cfg cosmeticsCfg() {
-        return cosmeticsCfg;
-    }
-
     public Cfg loadoutCfg() {
         return loadoutCfg;
     }
@@ -607,10 +594,6 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public com.dex.gencore.feature.ItemStyle itemStyle() {
         return itemStyle;
-    }
-
-    public com.dex.gencore.feature.Cosmetics cosmetics() {
-        return cosmetics;
     }
 
     /** xushop.yml */

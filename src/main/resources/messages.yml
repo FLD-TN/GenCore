@@ -225,13 +225,6 @@ vault-usage: '&#FFD166/pv <số>'
 vault-error: '&#FF6B6B✘ Không đọc được kho, báo admin'
 # %n% %owned%
 vault-locked: '&#FF6B6B✘ Bạn chỉ có %owned% kho'
-cosmetic-cleared: '&#7CFC9A✔ Đã bỏ chọn'
-# %name%
-cosmetic-selected: '&#7CFC9A✔ Đã chọn %name%'
-cosmetic-locked: '&#FF6B6B✘ Bạn chưa sở hữu món này'
-# %name% %price%
-cosmetic-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %name% &#FFD166với &e%price% Xu'
-cosmetic-bought: '&#7CFC9A✔ Đã mua %name% &7(&e%price% Xu&7)'
 protection-team-only: '&#FF6B6BChỉ người trong clan sở hữu mới dùng được'
 enchant-trims-soon: '&#FF6B6BArmor Trims chưa mở'
 enchant-remove-min: '&#FF6B6B✘ Chỉ hạ được enchant từ level II trở lên'
