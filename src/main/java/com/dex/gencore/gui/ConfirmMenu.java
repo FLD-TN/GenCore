@@ -72,9 +72,24 @@ public final class ConfirmMenu extends Gui {
         return gui().str("confirm.title", "Are you sure?");
     }
 
+    /**
+     * YAML 1.1 reads an unquoted {@code yes:} / {@code no:} key as true / false, so Bukkit stores it as
+     * {@code confirm.true} / {@code confirm.false}: look for both spellings.
+     */
+    private String section(String parent, String key) {
+        String p = parent + "." + key;
+        if (gui().has(p + ".name") || gui().has(p + ".material")) return p;
+        String alias = key.equals("yes") ? "true" : key.equals("no") ? "false" : null;
+        if (alias != null && (gui().has(parent + "." + alias + ".name") || gui().has(parent + "." + alias + ".material"))) {
+            return parent + "." + alias;
+        }
+        return p;
+    }
+
     private ItemStack button(String key, Material fallback) {
-        String base = "confirm." + key;
-        String path = gui().has("confirm." + type + "." + key + ".name") ? "confirm." + type + "." + key : base;
+        String base = section("confirm", key);
+        String typed = section("confirm." + type, key);
+        String path = gui().has(typed + ".name") ? typed : base;
         ItemStack icon = Icons.of(gui(), path, fallback, "item", itemName, "cost", cost);
         String texture = gui().str(base + ".texture", "");
         if (texture.isBlank()) return icon;

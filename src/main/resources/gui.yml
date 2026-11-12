@@ -1191,10 +1191,11 @@ enchant-menu:
 # Hộp xác nhận "Are you sure?" (phễu 5 ô: 0 đồng ý, 2 thông tin, 4 huỷ) trước khi mua / bán / xoá.
 # texture = base64 đầu người chơi (trống = dùng material). Từng loại (buy, upgrade, remove, pickup) có thể ghi đè
 # yes / no / info riêng: confirm.<loại>.yes ... %item% %cost%
+# 'yes' / 'no' phải có dấu nháy (YAML đọc yes / no không nháy thành true / false)
 confirm:
   title: 'Are you sure?'
   filler: GRAY_STAINED_GLASS_PANE
-  yes:
+  'yes':
     material: LIME_CONCRETE
     # đầu có texture bị mất chữ trên một số client (ViaVersion): dùng bê tông
     texture: ''
@@ -1212,7 +1213,7 @@ confirm:
     lore:
       - '&7Are you sure you want'
       - '&7to buy this item?'
-  no:
+  'no':
     material: RED_CONCRETE
     # đầu có texture bị mất chữ trên một số client (ViaVersion): dùng bê tông
     texture: ''
@@ -1224,7 +1225,7 @@ confirm:
       - ''
       - '&#FFD24C▸ &eClick to cancel.'
   upgrade:
-    yes:
+    'yes':
       material: LIME_CONCRETE
       name: '&a✔ Confirm'
       lore:
@@ -1240,7 +1241,7 @@ confirm:
         - '&7Are you sure you want'
         - '&7to upgrade this?'
   remove:
-    yes:
+    'yes':
       material: LIME_CONCRETE
       name: '&a✔ Confirm'
       lore:
@@ -1257,7 +1258,7 @@ confirm:
         - '&7to remove this?'
   # GenClans: %item% = việc (Giải tán bang hội, Kick thành viên...), %cost% = người / clan
   clan:
-    yes:
+    'yes':
       material: LIME_CONCRETE
       name: '&a✔ Confirm'
       lore:
@@ -1272,7 +1273,7 @@ confirm:
       lore:
         - '&7%item%: &f%cost%'
   pickup:
-    yes:
+    'yes':
       material: LIME_CONCRETE
       name: '&a✔ Confirm'
       lore:
