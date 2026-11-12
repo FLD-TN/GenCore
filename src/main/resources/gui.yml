@@ -1097,6 +1097,22 @@ confirm:
       lore:
         - '&7Are you sure you want'
         - '&7to remove this?'
+  # GenClans: %item% = việc (Giải tán bang hội, Kick thành viên...), %cost% = người / clan
+  clan:
+    yes:
+      material: LIME_CONCRETE
+      name: '&a✔ Confirm'
+      lore:
+        - ''
+        - '&7▪ &f%item%'
+        - '&7▪ &f%cost%'
+        - ''
+        - '&#FFD24C▸ &eClick to confirm!'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eAre you sure?'
+      lore:
+        - '&7%item%: &f%cost%'
   pickup:
     yes:
       material: LIME_CONCRETE
