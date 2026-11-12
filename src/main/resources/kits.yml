@@ -212,7 +212,8 @@ kits:
     cooldown: 86400
     lore:
       - ''
-      - '&fUnlock this rank &#55D8FFCrates &for through'
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
       - '&fyour regular &#7BC812Gameplay &fprogress.'
       - ''
       - '&#F5C845Higher ranks unlocks new perks & rewards.'
@@ -231,7 +232,8 @@ kits:
     cooldown: -1
     lore:
       - ''
-      - '&fUnlock this rank &#55D8FFCrates &for through'
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
       - '&fyour regular &#7BC812Gameplay &fprogress.'
       - ''
       - '&#F5C845Higher ranks unlocks new perks & rewards.'
@@ -246,10 +248,11 @@ kits:
     cooldown: 86400
     lore:
       - ''
-      - '&fEarn this rank by opening &#F9E04BWeekly Boxes'
-      - '&for progressing further in your journey.'
-      - '&fHigher ranks unlock exclusive features,'
-      - '&fbonuses, and prestige cosmetics.'
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'NETHERITE_HELMET 1 protection:4'
       - 'NETHERITE_CHESTPLATE 1 protection:4'
@@ -265,10 +268,11 @@ kits:
     cooldown: -1
     lore:
       - ''
-      - '&fEarn this rank by opening &#F9E04BWeekly Boxes'
-      - '&for progressing further in your journey.'
-      - '&fHigher ranks unlock exclusive features,'
-      - '&fbonuses, and prestige cosmetics.'
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'NETHERITE_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 16'
