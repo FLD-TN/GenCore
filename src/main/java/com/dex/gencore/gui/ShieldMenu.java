@@ -85,11 +85,21 @@ public final class ShieldMenu extends Gui {
         long active = plugin.shields().activeLeft(clan);
         double price = price(clan);
         int h = hours();
-        set(13, Icons.of(gui(), "shield-menu.purchase", Material.PAPER,
+        boolean afford = plugin.money().balance(viewer) >= price;
+        set(13, Icons.of(gui(), afford ? "shield-menu.purchase" : "shield-menu.purchase-poor",
+                afford ? Material.PAPER : Material.FIRE_CORAL,
                 "remaining", active > 0 ? hms(active) : gui().str("shield-menu.none", "None"),
                 "status", gui().str(active > 0 ? "shield-menu.active" : "shield-menu.inactive", active > 0 ? "&a&lACTIVE" : "&c&lINACTIVE"),
                 "amount", h + " " + gui().str(h == 1 ? "shield-menu.hour" : "shield-menu.hours", h == 1 ? "hour" : "hours"),
-                "price", Numbers.money(price)), click -> ask(clan, h, price));
+                "price", Numbers.money(price)), click -> {
+            if (afford) {
+                ask(clan, h, price);
+                return;
+            }
+            plugin.messages().send(viewer, "not-enough-money", "price", Numbers.money(price),
+                    "balance", Numbers.money(plugin.money().balance(viewer)));
+            plugin.sounds().error(viewer);
+        });
     }
 
     private void ask(UUID clan, int hours, double price) {

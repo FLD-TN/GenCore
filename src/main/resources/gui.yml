@@ -543,6 +543,20 @@ shield-menu:
       - ' &7▪ &fCost: &a%price%'
       - ''
       - '&e▸ Click to purchase!'
+  # không đủ tiền (Pika: chữ đỏ, icon đỏ)
+  purchase-poor:
+    material: FIRE_CORAL
+    name: '&c&lPurchase Shield'
+    lore:
+      - ''
+      - ' &7▪ &fShield Remaining: &a%remaining%'
+      - ' &7▪ &fShield Status: %status%'
+      - ''
+      - '&cPurchase more:'
+      - ' &7▪ &fAmount: &e%amount%'
+      - ' &7▪ &fCost: &a%price%'
+      - ''
+      - '&c▸ You cannot afford this!'
   no-team:
     material: BARRIER
     name: '&cYou are not in a team'
