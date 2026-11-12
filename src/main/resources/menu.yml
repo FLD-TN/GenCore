@@ -14,6 +14,10 @@ groups:
   combat:
     name: '&#FF8A8AChiến đấu'
     tabs: [enchant]
+  # Kit theo rank và class (kits.yml)
+  loadout:
+    name: '&#C8A27AKit'
+    tabs: [kits]
   # GenLevel thêm tab Level, BattlePass vào đây
   progress:
     name: '&#FFD166Tiến trình'
@@ -23,6 +27,14 @@ groups:
   clan:
     name: '&#7FDBFFClan'
     tabs: []
+  # Trang trí: mở GUI của BoxColor (và plugin trang trí khác nếu thêm command-tabs)
+  cosmetics:
+    name: '&#E056FDTrang trí'
+    tabs: [cmd:chatcolor, cmd:namecolor]
+  # Shop Xu (PlayerPoints): xushop.yml
+  xushop:
+    name: '&#FFD166Shop Xu'
+    tabs: [xushop:ranks, xushop:classes, xushop:items]
   other:
     name: '&#C3A6FFKhác'
     tabs: [cmd:auction, cmd:vault, cmd:crates, cmd:spawn]
@@ -33,6 +45,22 @@ shop-command-tab: shop:generators
 # Tab gọi lệnh của plugin khác: bấm vào là đóng menu và chạy lệnh (as-console: true = chạy bằng console,
 # %player% = tên người chơi). Lệnh không có trên server thì báo lỗi của server.
 command-tabs:
+  chatcolor:
+    name: '&#E056FDMàu chat'
+    material: PINK_DYE
+    command: 'chatcolor'
+    lore:
+      - '&#BFC7D5Đổi màu chữ khi chat'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  namecolor:
+    name: '&#7FDBFFMàu tên'
+    material: NAME_TAG
+    command: 'namecolor'
+    lore:
+      - '&#BFC7D5Đổi màu tên hiển thị'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   auction:
     name: '&#FFD166Đấu giá'
     material: GOLD_INGOT

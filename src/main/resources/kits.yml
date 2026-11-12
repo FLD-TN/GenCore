@@ -1,0 +1,64 @@
+# GenCore - kits.yml: kit trong nhóm Kit của menu tổng.
+# permission: quyền cần có ('' = ai cũng có). Rank: gencore.kit.<rank>, class mua ở Shop Xu: gencore.class.<id>
+# cooldown: giây giữa 2 lần nhận; -1 = chỉ nhận 1 lần mỗi mùa (Pika: /kit thug và /kit thugonce)
+# items: '<VẬT PHẨM> <số lượng> <phù phép:cấp> ...', commands: lệnh console thêm (%player%)
+# Đồ trong kit là ví dụ, sửa theo kinh tế server.
+kits:
+  starter:
+    name: '&#7CFC9AKit Tân thủ'
+    icon: STONE_SWORD
+    permission: ''
+    cooldown: 1800
+    lore:
+      - '&#BFC7D5Đồ cơ bản cho người mới'
+    items:
+      - 'STONE_SWORD 1'
+      - 'STONE_PICKAXE 1'
+      - 'LEATHER_CHESTPLATE 1'
+      - 'COOKED_BEEF 16'
+  thug:
+    name: '&#FFD166Kit Thug'
+    icon: IRON_CHESTPLATE
+    permission: 'gencore.kit.thug'
+    cooldown: 86400
+    lore:
+      - '&#BFC7D5Kit rank Thug, mỗi ngày 1 lần'
+    items:
+      - 'IRON_HELMET 1 protection:2'
+      - 'IRON_CHESTPLATE 1 protection:2'
+      - 'IRON_LEGGINGS 1 protection:2'
+      - 'IRON_BOOTS 1 protection:2'
+      - 'IRON_SWORD 1 sharpness:2'
+      - 'GOLDEN_APPLE 4'
+  thug-once:
+    name: '&#FFD166Kit Thug (1 lần)'
+    icon: CHEST
+    permission: 'gencore.kit.thug'
+    cooldown: -1
+    lore:
+      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+    items:
+      - 'DIAMOND_PICKAXE 1 efficiency:3 unbreaking:3'
+      - 'ENDER_PEARL 8'
+  fighter:
+    name: '&#FF8A8AClass Fighter'
+    icon: NETHERITE_CHESTPLATE
+    permission: 'gencore.class.fighter'
+    cooldown: -1
+    lore:
+      - '&#BFC7D5Class: giáp Netherite'
+    items:
+      - 'NETHERITE_HELMET 1 protection:4 unbreaking:3'
+      - 'NETHERITE_CHESTPLATE 1 protection:4 unbreaking:3'
+      - 'NETHERITE_LEGGINGS 1 protection:4 unbreaking:3'
+      - 'NETHERITE_BOOTS 1 protection:4 unbreaking:3'
+  builder:
+    name: '&#C3A6FFClass Builder'
+    icon: OBSIDIAN
+    permission: 'gencore.class.builder'
+    cooldown: -1
+    lore:
+      - '&#BFC7D5Class: block thủ cho căn cứ'
+    commands:
+      - 'genadmin give %player% block obsidian 64'
+      - 'genadmin give %player% block end_stone 64'

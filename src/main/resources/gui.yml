@@ -25,6 +25,14 @@ menu:
       - '&8[&#7FDBFFChuột phải để về nhóm trước&8]'
 
 tabs:
+  kits:
+    title: 'Kit'
+    material: IRON_CHESTPLATE
+    name: '&#C8A27AKit'
+    lore:
+      - '&#BFC7D5Kit theo rank và class'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   gen-storage:
     title: 'Kho máy'
     material: BARREL
@@ -491,3 +499,28 @@ phase-names:
   pvp: "PvP"
   eotw: "End of the Week"
   ended: "Kết thúc mùa"
+
+tabs-extra: {}
+xushop:
+  # %xu%
+  balance:
+    material: SUNFLOWER
+    name: '&#FFD166Số dư: &e%xu% Xu'
+    lore: []
+  price: '&7• Giá: &e%price% Xu'
+  price-discount: '&7• Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
+  owned: '&#7CFC9A✔ Đã sở hữu'
+  click-buy: '&8[&#7CFC9AChuột trái 2 lần để mua&8]'
+kits:
+  not-owned: '&#FF6B6B✘ Chưa sở hữu'
+  taken-once: '&#FF6B6B✘ Đã nhận mùa này'
+  # %time%
+  wait: '&#FFD166Nhận lại sau &f%time%'
+  ready: '&#7CFC9A✔ Sẵn sàng'
+  ready-once: '&#7CFC9A✔ Sẵn sàng &7(1 lần mỗi mùa)'
+  click-take: '&8[&#7CFC9AChuột trái để nhận&8]'
+  click-preview: '&8[&#7FDBFFChuột phải để xem đồ&8]'
+  back:
+    material: ARROW
+    name: '&#FFD166Quay lại'
+    lore: []

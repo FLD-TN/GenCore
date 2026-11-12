@@ -1,0 +1,71 @@
+# GenCore - xushop.yml: Shop Xu (PlayerPoints) trong menu tổng. Mỗi nhóm là 1 tab (menu.yml: xushop:<nhóm>).
+# Xu được đọc / trừ theo offline.gold-placeholder và offline.gold-take-command trong config.yml.
+# Mỗi món: name, material, lore, price (Xu), discount (% giảm, tuỳ chọn),
+#   owned-permission: có quyền này = hiện "Đã sở hữu" và không mua lại, commands: chạy khi mua (%player%)
+# Giá và rank dưới đây là ví dụ (Pika: rank Thug 1.000, đang giảm 40%).
+categories:
+  ranks:
+    name: '&#FFD166Rank'
+    icon: DIAMOND
+    description:
+      - '&#BFC7D5Rank theo mùa'
+    entries:
+      thug:
+        name: '&#FFD166Rank Thug'
+        material: IRON_INGOT
+        price: 1000
+        discount: 40
+        owned-permission: 'group.thug'
+        lore:
+          - '&7• Giới hạn máy: &f10'
+          - '&7• Kit Thug'
+        commands:
+          - 'lp user %player% parent add thug'
+  classes:
+    name: '&#FF8A8AClass'
+    icon: NETHERITE_CHESTPLATE
+    description:
+      - '&#BFC7D5Mở kit class trong nhóm Kit'
+    entries:
+      fighter:
+        name: '&#FF8A8AClass Fighter'
+        material: NETHERITE_CHESTPLATE
+        price: 1500
+        owned-permission: 'gencore.class.fighter'
+        lore:
+          - '&7• Bộ giáp Netherite Prot 4'
+        commands:
+          - 'lp user %player% permission set gencore.class.fighter true'
+      builder:
+        name: '&#C3A6FFClass Builder'
+        material: OBSIDIAN
+        price: 5000
+        owned-permission: 'gencore.class.builder'
+        lore:
+          - '&7• 64 Obsidian + 64 End Stone'
+        commands:
+          - 'lp user %player% permission set gencore.class.builder true'
+  items:
+    name: '&#7CFC9AVật phẩm'
+    icon: CHEST
+    description:
+      - '&#BFC7D5Totem, đồ raid, nâng cấp'
+    entries:
+      money-totem:
+        name: '&#7CFC9AMoney Totem x5'
+        material: EMERALD
+        price: 600
+        commands:
+          - 'genadmin give %player% totem money 5'
+      instant-breaker:
+        name: '&#C3A6FFInstant Block Breaker x5'
+        material: ECHO_SHARD
+        price: 1500
+        commands:
+          - 'genadmin give %player% bomb instant-breaker 5'
+      offline-token:
+        name: '&#FFD166Nâng cấp offline'
+        material: CLOCK
+        price: 500
+        commands:
+          - 'genadmin give %player% offlinetoken 1'

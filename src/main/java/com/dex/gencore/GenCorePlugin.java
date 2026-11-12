@@ -59,6 +59,8 @@ public final class GenCorePlugin extends JavaPlugin {
     private volatile Messages messages;
     private volatile Cfg gui;
     private volatile Cfg menuCfg;
+    private volatile Cfg kitsCfg;
+    private volatile Cfg xuCfg;
     private volatile ShopConfig shop;
     private volatile WeekClock week;
     private volatile com.dex.gencore.season.Season season;
@@ -182,6 +184,7 @@ public final class GenCorePlugin extends JavaPlugin {
         menus.builtin("clan", ClanTab::new);
         menus.builtin("gen-storage", com.dex.gencore.menu.StorageTab::new);
         menus.builtin("enchant", com.dex.gencore.menu.EnchantTab::new);
+        menus.builtin("kits", com.dex.gencore.menu.KitTab::new);
         menus.rebuild();
 
         playerListener = new PlayerListener(this);
@@ -312,6 +315,8 @@ public final class GenCorePlugin extends JavaPlugin {
             Messages newMessages = new Messages(Cfg.load(this, "messages.yml"));
             Cfg newGui = Cfg.load(this, "gui.yml");
             Cfg newMenu = Cfg.load(this, "menu.yml");
+            Cfg newKits = Cfg.load(this, "kits.yml");
+            Cfg newXu = Cfg.load(this, "xushop.yml");
             ShopConfig newShop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
             Cfg season = Cfg.load(this, "season.yml");
             WeekClock newWeek = WeekClock.from(season, System::currentTimeMillis, getLogger());
@@ -327,6 +332,8 @@ public final class GenCorePlugin extends JavaPlugin {
             messages = newMessages;
             gui = newGui;
             menuCfg = newMenu;
+            kitsCfg = newKits;
+            xuCfg = newXu;
             shop = newShop;
             week = newWeek;
             items.configure(itemsCfg, newTypes, newSettings, newExtras);
@@ -495,6 +502,16 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public Cfg gui() {
         return gui;
+    }
+
+    /** kits.yml */
+    public Cfg kitsCfg() {
+        return kitsCfg;
+    }
+
+    /** xushop.yml */
+    public Cfg xuCfg() {
+        return xuCfg;
     }
 
     public Cfg menuCfg() {

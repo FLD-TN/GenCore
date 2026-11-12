@@ -173,3 +173,17 @@ offline-token-max: '&#FF6B6B✘ Đã tối đa &f%percent%% &#FF6B6Bmiễn phí'
 enchanted: '&#7CFC9A✔ Đã phù phép %enchant% %level% &7(&a%price%&7)'
 # %enchant%
 enchant-conflict: '&#FF6B6B✘ Xung đột với %enchant%'
+
+# ---------------------------------------------------------------- kit, shop Xu
+kit-not-owned: '&#FF6B6B✘ Chưa sở hữu kit này'
+kit-once: '&#FF6B6B✘ Kit này chỉ nhận 1 lần mỗi mùa'
+# %time%
+kit-cooldown: '&#FF6B6B✘ Kit đang hồi. Thử lại sau &f%time%'
+# %slots%
+kit-no-room: '&#FF6B6B✘ Cần &f%slots% &#FF6B6Bô trống trong túi đồ'
+# %kit%
+kit-taken: '&#7CFC9A✔ Đã nhận %kit%'
+xushop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này'
+# %item% %price%
+xushop-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %item% &#FFD166với &e%price% Xu'
+xushop-bought: '&#7CFC9A✔ Đã mua %item% &7(&e%price% Xu&7)'

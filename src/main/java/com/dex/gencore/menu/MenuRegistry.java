@@ -84,6 +84,10 @@ public final class MenuRegistry {
             var cat = plugin.shop().category(id.substring(5));
             return cat == null ? null : new ShopTab(plugin, cat);
         }
+        if (id.startsWith("xushop:")) {
+            return plugin.xuCfg().section("categories." + id.substring(7)) == null ? null
+                    : new XuShopTab(plugin, id.substring(7));
+        }
         if (id.startsWith("cmd:")) {
             Cfg c = plugin.menuCfg().section("command-tabs." + id.substring(4));
             return c == null ? null : new CommandTab(id, c);
