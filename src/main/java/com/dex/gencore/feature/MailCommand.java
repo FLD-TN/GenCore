@@ -26,6 +26,12 @@ public final class MailCommand implements TabExecutor {
             sender.sendMessage("Players only");
             return true;
         }
+        // GenPvP: no /mail send (dupe risk); /mail collects the server deliveries
+        if (!plugin.gui().bool("mail.player-send", false)) {
+            if (plugin.mailbox().of(p.getUniqueId()).isEmpty()) plugin.messages().send(p, "mail-empty");
+            else plugin.mailbox().deliver(p);
+            return true;
+        }
         if (args.length >= 2 && args[0].equalsIgnoreCase("send")) {
             OfflinePlayer target = Bukkit.getPlayerExact(args[1]);
             if (target == null) target = Bukkit.getOfflinePlayerIfCached(args[1]);

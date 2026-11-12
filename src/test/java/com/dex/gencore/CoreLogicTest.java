@@ -80,7 +80,7 @@ class CoreLogicTest {
             assertTrue(p.maxTier() > last, p.id());
             last = p.maxTier();
         }
-        assertEquals(25, t.protections().size()); // 14 blocks + slab, doors, trapdoors, button, 6 fence gates
+        assertEquals(26, t.protections().size()); // 14 blocks + pressure plate, slab, doors, trapdoors, button, 6 gates
         assertEquals(300, t.protection("lime_concrete").hits());
         assertEquals(2500, t.protection("lime_concrete").price());
     }

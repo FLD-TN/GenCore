@@ -202,6 +202,7 @@ public final class GenCorePlugin extends JavaPlugin {
         menus.builtin("gen-storage", com.dex.gencore.menu.StorageTab::new);
         menus.builtin("enchant", com.dex.gencore.menu.EnchantTab::new);
         menus.builtin("kits", com.dex.gencore.menu.KitTab::new);
+        menus.builtin("classes", p -> new com.dex.gencore.menu.KitTab(p, "classes", "class"));
         soulShop = new com.dex.gencore.feature.SoulShop(this);
         playtime = new com.dex.gencore.feature.Playtime(this);
         vaults = new com.dex.gencore.feature.PlayerVaults(this);

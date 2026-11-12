@@ -28,6 +28,12 @@ public final class MenuRegistry {
     private static final List<String> TEAM_ORDER = List.of("team-members", "team-manage", "team-logs",
             "team-cosmetics", "team-top", "team-payouts");
 
+    /** Loadout of menu.yml 0.3.0; Pika: Kits, Classes, Playtime Rewards, (Mail - removed), Player Vaults. */
+    private static final List<String> OLD_LOADOUT = List.of("kits", "playtime", "mail", "vaults", "gen-storage",
+            "my-gens");
+    private static final List<String> LOADOUT = List.of("kits", "classes", "playtime", "vaults", "my-gens",
+            "gen-storage");
+
     private final GenCorePlugin plugin;
     /** tab id -> factory (tabs are rebuilt on reload). */
     private final Map<String, Function<GenCorePlugin, MenuTab>> builtins = new LinkedHashMap<>();
@@ -82,7 +88,9 @@ public final class MenuRegistry {
             List<MenuTab> tabs = new ArrayList<>();
             List<String> order = g.list("order");
             if (gid.equals("team") && order.equals(OLD_TEAM_ORDER)) order = TEAM_ORDER;
-            for (String tid : g.list("tabs")) {
+            List<String> tabIds = g.list("tabs");
+            if (gid.equals("loadout") && tabIds.equals(OLD_LOADOUT)) tabIds = LOADOUT;
+            for (String tid : tabIds) {
                 MenuTab t = make(tid);
                 if (t != null) tabs.add(t);
                 else plugin.getLogger().warning("[menu.yml] group " + gid + ": unknown tab '" + tid + "'");

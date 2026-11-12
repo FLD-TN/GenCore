@@ -162,6 +162,11 @@ final class ShopTab implements MenuTab {
         for (ShopConfig.Entry e : category.entries()) {
             if (e.id().equals(o.id()) && !e.accent().isBlank()) return e.accent();
         }
+        // Pika: grey bullets on protection blocks
+        if (category.type() == ShopConfig.CategoryType.PROTECTION) {
+            String a = gui().str("shop.protection-accent", "");
+            if (!a.isBlank()) return a;
+        }
         if (com.dex.gencore.util.Tiers.of(o.icon()) == null && o.name() != null
                 && o.name().matches("(?i)^&#[0-9a-f]{6}.*")) {
             return o.name().substring(0, 8); // turrets, generators...: the colour of their name
@@ -199,8 +204,11 @@ final class ShopTab implements MenuTab {
         if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7⬩ Amount: &fx%amount%"),
                 "amount", o.amount(), "color", color));
         if (!placed) lore.add(priceLine);
-        if (o.unlockWeek() > 1) lore.add(Text.fill(gui().str("shop.week-line", "&7⬩ Required Week: &dWeek %week%"),
-                "week", o.unlockWeek(), "color", color));
+        if (o.unlockWeek() > 1) {
+            List<String> req = gui().list("shop.week-lines");
+            if (req.isEmpty()) req = List.of(gui().str("shop.week-line", "&7⬩ Required Week: &dWeek %week%"));
+            lore.addAll(Text.fill(req, "week", o.unlockWeek(), "color", color));
+        }
         lore.add("");
         if (locked) {
             lore.add(Text.fill(gui().str("shop.locked", "&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)"),

@@ -142,11 +142,45 @@ public final class Mailbox implements Listener {
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        int n = of(event.getPlayer().getUniqueId()).size();
-        if (n > 0) {
-            Bukkit.getScheduler().runTaskLater(plugin, () ->
-                    plugin.messages().send(event.getPlayer(), "mail-waiting", "count", n), 40L);
+        Player p = event.getPlayer();
+        if (of(p.getUniqueId()).isEmpty()) return;
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline()) deliver(p);
+        }, 40L);
+    }
+
+    /**
+     * GenPvP: players cannot mail each other (dupe risk); only the server sends deliveries (enchanting item that
+     * did not fit...). They go into the inventory on join / {@code /mail}; a delivery that does not fit waits.
+     * Returns how many deliveries still wait.
+     */
+    public int deliver(Player p) {
+        List<Mail> list = boxes.get(p.getUniqueId());
+        if (list == null || list.isEmpty()) return 0;
+        for (Mail m : List.copyOf(list)) {
+            if (!fits(p, m.items())) continue;
+            if (!list.remove(m)) continue;
+            plugin.db().deleteMail(m.id());
+            for (ItemStack i : m.items()) if (i != null && !i.getType().isAir()) p.getInventory().addItem(i.clone());
+            plugin.messages().send(p, "mail-collected", "player", m.senderName());
+            plugin.sounds().success(p);
         }
+        int left = list.size();
+        if (left > 0) plugin.messages().send(p, "mail-waiting", "count", left);
+        return left;
+    }
+
+    private static boolean fits(Player p, ItemStack[] items) {
+        org.bukkit.inventory.Inventory copy = Bukkit.createInventory(null, 36);
+        ItemStack[] own = p.getInventory().getStorageContents();
+        ItemStack[] clone = new ItemStack[36];
+        for (int i = 0; i < Math.min(36, own.length); i++) clone[i] = own[i] == null ? null : own[i].clone();
+        copy.setContents(clone);
+        for (ItemStack i : items) {
+            if (i == null || i.getType().isAir()) continue;
+            if (!copy.addItem(i.clone()).isEmpty()) return false;
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ menu

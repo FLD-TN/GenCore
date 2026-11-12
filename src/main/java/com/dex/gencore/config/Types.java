@@ -28,7 +28,18 @@ public final class Types {
     }
 
     /** A protection block: outsiders need {@code hits} breaks to remove it. */
-    public record Protection(String id, int tier, String name, Material material, int hits, double price) {
+    /**
+     * {@code accessible}: a door / gate / trapdoor / button / pressure plate only the team can use;
+     * {@code showHits}: the shop shows its durability (Pika hides it for buttons and pressure plates).
+     */
+    public record Protection(String id, int tier, String name, Material material, int hits, double price,
+                             boolean accessible, boolean showHits) {
+    }
+
+    static boolean accessible(Material m) {
+        String n = m.name();
+        return n.endsWith("_DOOR") || n.endsWith("_TRAPDOOR") || n.endsWith("_FENCE_GATE") || n.endsWith("_BUTTON")
+                || n.endsWith("_PRESSURE_PLATE");
     }
 
     private final List<Generator> generators;
@@ -115,9 +126,10 @@ public final class Types {
             Cfg s = prots.section("blocks." + id);
             if (s == null) continue;
             tier++;
-            pr.add(new Protection(id, tier, s.str("name", id),
-                    material(s.str("material", "STONE"), Material.STONE, log, "protection-blocks.yml " + id),
-                    Math.max(1, s.integer("hits", 1)), Math.max(0, s.num("price", 0))));
+            Material pm = material(s.str("material", "STONE"), Material.STONE, log, "protection-blocks.yml " + id);
+            pr.add(new Protection(id, tier, s.str("name", id), pm,
+                    Math.max(1, s.integer("hits", 1)), Math.max(0, s.num("price", 0)),
+                    s.bool("accessible", accessible(pm)), s.bool("show-durability", true)));
         }
         return new Types(g, p, pr);
     }

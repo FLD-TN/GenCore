@@ -529,6 +529,15 @@ public final class BuildListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent event) {
+        if (event.getAction() == Action.PHYSICAL && event.getClickedBlock() != null
+                && event.getClickedBlock().getType().name().endsWith("_PRESSURE_PLATE")) {
+            Protections.Block plate = plugin.protections().at(BlockPos.of(event.getClickedBlock()));
+            if (plate != null && !bypass(event.getPlayer())) {
+                UUID mine = clanOf(event.getPlayer());
+                if (mine == null || !mine.equals(plate.clan())) event.setCancelled(true);
+            }
+            return;
+        }
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND) return;
         Block block = event.getClickedBlock();
         if (block == null) return;

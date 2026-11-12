@@ -25,9 +25,9 @@ categories:
       - '&#BFC7D5hopper và đồ xây dựng'
     discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
     entries:
-      core: { kind: CORE }
-      beacon-personal: { kind: BEACON_PERSONAL }
-      beacon-clan: { kind: BEACON_CLAN }
+      core: { kind: CORE, accent: '&#E02A2A' }
+      beacon-personal: { kind: BEACON_PERSONAL, accent: '&#6F8BFF' }
+      beacon-clan: { kind: BEACON_CLAN, accent: '&#3DDC84' }
       hopper: { kind: ITEM, material: HOPPER, amount: 1, price: 500 }
       chest: { kind: ITEM, material: CHEST, amount: 1, price: 100 }
       ladder: { kind: ITEM, material: LADDER, amount: 16, price: 50 }

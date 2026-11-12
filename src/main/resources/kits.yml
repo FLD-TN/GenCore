@@ -4,15 +4,21 @@
 # Rank GenPvP dùng tên BoxPvP: hero = Thug, master = Ronin, legend = Bandit, champion = Phantom,
 # zeus = Mythic, ultimate = Reaper, overlord = Kingpin.
 # items: '<VẬT PHẨM> <số lượng> <phù phép:cấp> ...', commands: lệnh console thêm (%player%)
+# slot: ô trong menu 54 ô (Pika Kit Menu: kit ngày 11-17, kit 1 lần 20-26; Classes: 12-16...),
+#   không ghi = tự xếp vào ô trống. category: kit / class (tab Kits hay tab Classes; quyền gencore.class.* = class)
+# texture: base64 đầu người (khi icon: PLAYER_HEAD)
 # Đồ trong kit là ví dụ, sửa theo kinh tế server.
 kits:
   starter:
     name: '&#7CFC9AKit Tân thủ'
-    icon: STONE_SWORD
+    icon: DIAMOND_SWORD
+    slot: 5
     permission: ''
     cooldown: 1800
     lore:
-      - '&#BFC7D5Đồ cơ bản cho người mới'
+      - ''
+      - '&fA free kit with the basics'
+      - '&ffor every player.'
     items:
       - 'STONE_SWORD 1'
       - 'STONE_PICKAXE 1'
@@ -20,11 +26,17 @@ kits:
       - 'COOKED_BEEF 16'
   hero:
     name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fKit'
-    icon: IRON_CHESTPLATE
+    icon: AMETHYST_SHARD
+    slot: 11
     permission: 'gencore.kit.hero'
     cooldown: 86400
     lore:
-      - '&#BFC7D5Kit rank, mỗi ngày 1 lần'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'IRON_HELMET 1 protection:2'
       - 'IRON_CHESTPLATE 1 protection:2'
@@ -34,21 +46,33 @@ kits:
       - 'GOLDEN_APPLE 4'
   hero-once:
     name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fOnce Kit'
-    icon: CHEST
+    icon: COAL_BLOCK
+    slot: 20
     permission: 'gencore.kit.hero'
     cooldown: -1
     lore:
-      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'IRON_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 4'
   master:
     name: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &fKit'
-    icon: IRON_CHESTPLATE
+    icon: IRON_INGOT
+    slot: 12
     permission: 'gencore.kit.master'
     cooldown: 86400
     lore:
-      - '&#BFC7D5Kit rank, mỗi ngày 1 lần'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'IRON_HELMET 1 protection:3'
       - 'IRON_CHESTPLATE 1 protection:3'
@@ -58,21 +82,33 @@ kits:
       - 'GOLDEN_APPLE 6'
   master-once:
     name: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &fOnce Kit'
-    icon: CHEST
+    icon: IRON_BLOCK
+    slot: 21
     permission: 'gencore.kit.master'
     cooldown: -1
     lore:
-      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'IRON_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 6'
   legend:
     name: '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &fKit'
-    icon: DIAMOND_CHESTPLATE
+    icon: GOLD_INGOT
+    slot: 13
     permission: 'gencore.kit.legend'
     cooldown: 86400
     lore:
-      - '&#BFC7D5Kit rank, mỗi ngày 1 lần'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'DIAMOND_HELMET 1 protection:2'
       - 'DIAMOND_CHESTPLATE 1 protection:2'
@@ -82,21 +118,33 @@ kits:
       - 'GOLDEN_APPLE 8'
   legend-once:
     name: '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &fOnce Kit'
-    icon: CHEST
+    icon: GOLD_BLOCK
+    slot: 22
     permission: 'gencore.kit.legend'
     cooldown: -1
     lore:
-      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'DIAMOND_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 8'
   champion:
     name: '&x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &fKit'
-    icon: DIAMOND_CHESTPLATE
+    icon: REDSTONE
+    slot: 14
     permission: 'gencore.kit.champion'
     cooldown: 86400
     lore:
-      - '&#BFC7D5Kit rank, mỗi ngày 1 lần'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'DIAMOND_HELMET 1 protection:3'
       - 'DIAMOND_CHESTPLATE 1 protection:3'
@@ -106,21 +154,33 @@ kits:
       - 'GOLDEN_APPLE 10'
   champion-once:
     name: '&x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &fOnce Kit'
-    icon: CHEST
+    icon: REDSTONE_BLOCK
+    slot: 23
     permission: 'gencore.kit.champion'
     cooldown: -1
     lore:
-      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'DIAMOND_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 10'
   zeus:
     name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fKit'
-    icon: DIAMOND_CHESTPLATE
+    icon: DIAMOND
+    slot: 15
     permission: 'gencore.kit.zeus'
     cooldown: 86400
     lore:
-      - '&#BFC7D5Kit rank, mỗi ngày 1 lần'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'DIAMOND_HELMET 1 protection:4'
       - 'DIAMOND_CHESTPLATE 1 protection:4'
@@ -130,21 +190,32 @@ kits:
       - 'GOLDEN_APPLE 12'
   zeus-once:
     name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fOnce Kit'
-    icon: CHEST
+    icon: DIAMOND_BLOCK
+    slot: 24
     permission: 'gencore.kit.zeus'
     cooldown: -1
     lore:
-      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+      - ''
+      - '&fUnlock this rank through &#FFD24C/goldshop&f,'
+      - '&fby purchasing &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'DIAMOND_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 12'
   ultimate:
     name: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &fKit'
-    icon: NETHERITE_CHESTPLATE
+    icon: EMERALD
+    slot: 16
     permission: 'gencore.kit.ultimate'
     cooldown: 86400
     lore:
-      - '&#BFC7D5Kit rank, mỗi ngày 1 lần'
+      - ''
+      - '&fUnlock this rank &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'NETHERITE_HELMET 1 protection:3'
       - 'NETHERITE_CHESTPLATE 1 protection:3'
@@ -154,21 +225,31 @@ kits:
       - 'ENCHANTED_GOLDEN_APPLE 1'
   ultimate-once:
     name: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &fOnce Kit'
-    icon: CHEST
+    icon: EMERALD_BLOCK
+    slot: 25
     permission: 'gencore.kit.ultimate'
     cooldown: -1
     lore:
-      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+      - ''
+      - '&fUnlock this rank &#55D8FFCrates &for through'
+      - '&fyour regular &#7BC812Gameplay &fprogress.'
+      - ''
+      - '&#F5C845Higher ranks unlocks new perks & rewards.'
     items:
       - 'NETHERITE_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 14'
   overlord:
     name: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &fKit'
-    icon: NETHERITE_CHESTPLATE
+    icon: OBSIDIAN
+    slot: 17
     permission: 'gencore.kit.overlord'
     cooldown: 86400
     lore:
-      - '&#BFC7D5Kit rank, mỗi ngày 1 lần'
+      - ''
+      - '&fEarn this rank by opening &#F9E04BWeekly Boxes'
+      - '&for progressing further in your journey.'
+      - '&fHigher ranks unlock exclusive features,'
+      - '&fbonuses, and prestige cosmetics.'
     items:
       - 'NETHERITE_HELMET 1 protection:4'
       - 'NETHERITE_CHESTPLATE 1 protection:4'
@@ -178,21 +259,32 @@ kits:
       - 'ENCHANTED_GOLDEN_APPLE 2'
   overlord-once:
     name: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &fOnce Kit'
-    icon: CHEST
+    icon: NETHERITE_BLOCK
+    slot: 26
     permission: 'gencore.kit.overlord'
     cooldown: -1
     lore:
-      - '&#BFC7D5Nhận 1 lần mỗi mùa'
+      - ''
+      - '&fEarn this rank by opening &#F9E04BWeekly Boxes'
+      - '&for progressing further in your journey.'
+      - '&fHigher ranks unlock exclusive features,'
+      - '&fbonuses, and prestige cosmetics.'
     items:
       - 'NETHERITE_PICKAXE 1 efficiency:3 unbreaking:3'
       - 'ENDER_PEARL 16'
   fighter:
     name: '&#FF8A8AClass Fighter'
     icon: NETHERITE_CHESTPLATE
+    slot: 12
+    category: class
     permission: 'gencore.class.fighter'
     cooldown: -1
     lore:
-      - '&#BFC7D5Class: giáp Netherite'
+      - ''
+      - '&fA PvP class with full'
+      - '&fNetherite armor.'
+      - ''
+      - '&#F5C845Unlock it in the /goldshop.'
     items:
       - 'NETHERITE_HELMET 1 protection:4 unbreaking:3'
       - 'NETHERITE_CHESTPLATE 1 protection:4 unbreaking:3'
@@ -201,10 +293,16 @@ kits:
   builder:
     name: '&#C3A6FFClass Builder'
     icon: OBSIDIAN
+    slot: 13
+    category: class
     permission: 'gencore.class.builder'
     cooldown: -1
     lore:
-      - '&#BFC7D5Class: block thủ cho căn cứ'
+      - ''
+      - '&fA resource class with'
+      - '&fprotection blocks for your base.'
+      - ''
+      - '&#F5C845Unlock it in the /goldshop.'
     commands:
       - 'genadmin give %player% block obsidian 64'
       - 'genadmin give %player% block end_stone 64'

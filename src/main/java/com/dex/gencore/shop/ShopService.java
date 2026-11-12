@@ -80,8 +80,9 @@ public final class ShopService {
             }
             case PROTECTION -> {
                 for (Types.Protection p : plugin.types().protections()) {
-                    List<String> info = Text.fill(plugin.gui().list("shop.protection-info"),
-                            "hits", Numbers.grouped(p.hits()));
+                    List<String> info = new java.util.ArrayList<>(Text.fill(plugin.gui().list(p.showHits()
+                            ? "shop.protection-info" : "shop.protection-info-no-durability"), "hits", p.hits()));
+                    if (p.accessible()) info.addAll(plugin.gui().list("shop.protection-access"));
                     out.add(new Offer(p.id(), p.name(), gui("shop.label-protection", "Block thủ"), p.material(), 1,
                             p.price(), 1, 64, n -> plugin.items().protection(p, n), info));
                 }
@@ -91,9 +92,11 @@ public final class ShopService {
                     List<String> info = Text.fill(plugin.gui().list("shop.turret-info"),
                             "health", Numbers.grouped(t.health()), "delay", Numbers.format(t.delayTicks() / 20.0),
                             "targets", t.targets(), "range", Numbers.format(t.range()),
-                            "damage", Numbers.format(t.damage()));
+                            "damage", Numbers.format(t.damage()),
+                            "enemies", gui(t.targets() == 1 ? "shop.enemy" : "shop.enemies",
+                                    t.targets() == 1 ? "Enemy" : "Enemies"));
                     out.add(new Offer(t.id(), t.name(), gui("shop.label-turret", "Turret"), t.material(), 1,
-                            t.price(), 1, 1, n -> plugin.items().turret(t), info));
+                            t.price(), t.unlockWeek(), 1, n -> plugin.items().turret(t), info));
                 }
             }
             case ITEMS -> {

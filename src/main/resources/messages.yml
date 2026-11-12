@@ -220,7 +220,8 @@ mail-sent: '&#7CFC9A✔ Đã gửi %count% món cho %player%'
 mail-received: '&#7CFC9A✔ Bạn nhận được đồ từ %player% &7(/mail)'
 mail-collected: '&#7CFC9A✔ Đã nhận đồ của %player%'
 # %count%
-mail-waiting: '&#FFD166(!) Bạn có %count% gói đồ đang chờ &7(/mail)'
+mail-waiting: '&#FFD166Bạn có %count% gói đồ đang chờ, dọn túi rồi gõ &f/mail &#FFD166để nhận'
+mail-empty: '&7Không có gói đồ nào đang chờ.'
 vault-usage: '&#FFD166/pv <số>'
 vault-error: '&#FF6B6B✘ Không đọc được kho, báo admin'
 # %n% %owned%

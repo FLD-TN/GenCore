@@ -7,7 +7,7 @@
 # head-scale: cỡ đầu (1 = cỡ đầu người chơi), fence: loại hàng rào, arrow-speed: tốc độ mũi tên
 # health = máu (người ngoài đánh 1 lần trừ turrets.hit-damage, RPG trừ theo bombs.yml)
 # shoot-delay = giây giữa 2 lần bắn, targets = số người bắn cùng lúc, range = tầm (block), damage = sát thương mỗi phát
-# Giá gốc theo Pika. Pika: Wooden 100 máu / 2s / 1 mục tiêu, Stone 500 máu / 2s / 1, Netherite 5.000 / 0.2s / 8.
+# Giá + máu / tốc bắn / số mục tiêu theo Pika (11/2026). unlock-week = tuần map mới mua được (Pika: Netherite #2, Flamethrower #3).
 turrets:
   wooden:
     name: '&#D2804BWooden Turret'
@@ -20,7 +20,7 @@ turrets:
     # Nâng lên bậc sau (Pika: Wooden > Stone 10M); không ghi = giá của bậc sau
     upgrade-cost: 10000000
     health: 100
-    shoot-delay: 2
+    shoot-delay: 2.5
     targets: 1
     range: 10
     damage: 2
@@ -45,9 +45,9 @@ turrets:
     head-scale: 1.0
     arrow-speed: 2.5
     price: 10000000
-    health: 500
-    shoot-delay: 1.5
-    targets: 2
+    health: 1000
+    shoot-delay: 1.75
+    targets: 1
     range: 14
     damage: 3
   golden:
@@ -58,7 +58,7 @@ turrets:
     head-scale: 1.0
     arrow-speed: 2.5
     price: 100000000
-    health: 1000
+    health: 1500
     shoot-delay: 1
     targets: 3
     range: 16
@@ -71,9 +71,9 @@ turrets:
     head-scale: 1.0
     arrow-speed: 2.5
     price: 1000000000
-    health: 2000
-    shoot-delay: 0.6
-    targets: 4
+    health: 2500
+    shoot-delay: 0.5
+    targets: 5
     range: 18
     damage: 4
   netherite:
@@ -89,17 +89,19 @@ turrets:
     targets: 8
     range: 20
     damage: 3
+    unlock-week: 2
   flamethrower:
-    name: '&#FF7A59Flamethrower'
+    name: '&#FF7A59Flamethrower Turret'
     material: BLAST_FURNACE
     fence: OAK_FENCE
     head-texture: ''
     head-scale: 1.0
     arrow-speed: 2.5
     price: 100000000000
-    health: 8000
-    shoot-delay: 0.5
-    targets: 4
+    health: 3500
+    shoot-delay: 1
+    targets: 1
     range: 10
     damage: 5
     flame: true
+    unlock-week: 3

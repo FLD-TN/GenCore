@@ -35,7 +35,7 @@ pickaxe:
   lore-all: []
 
 core:
-  name: '&#7FDBFFLõi Cube'
+  name: '&#E02A2ACube Core'
   lore:
     - '&#BFC7D5Đặt xuống để chiếm cube 16x16x16'
     - '&#BFC7D5cho clan, rồi đặt máy và xây base'
@@ -45,7 +45,7 @@ core:
     - '&7⬩ Hãy bọc lõi bằng block thủ'
 
 beacon-personal:
-  name: '&#C3A6FFRespawn Beacon cá nhân'
+  name: '&#6F8BFFPersonal &fRespawn Beacon'
   lore:
     - '&#BFC7D5Hồi sinh tại beacon khi chết'
     - ''
@@ -54,7 +54,7 @@ beacon-personal:
     - '&7⬩ Mỗi người 1 beacon'
 
 beacon-clan:
-  name: '&#7CFC9ARespawn Beacon clan'
+  name: '&#3DDC84Team &fRespawn Beacon'
   lore:
     - '&#BFC7D5Cả clan hồi sinh tại beacon'
     - ''
@@ -75,14 +75,18 @@ protection:
     - '&7⬩ Chỉ có tác dụng trong cube của clan'
 
 menu:
-  material: COMPASS
+  material: CLOCK
   # Ô trên thanh công cụ: 0-8 (8 = ô thứ 9)
   slot: 8
-  name: '&#FFD166Menu GenPvP'
+  name: '&#84EFF5Menu &f(Right Click)'
   lore:
-    - '&#BFC7D5Shop, máy, clan, sự kiện...'
+    - '&fView most of the genpvp'
+    - '&fcommands your progress and'
+    - '&fand more, by clicking this!'
     - ''
-    - '&8[&#7CFC9AChuột phải để mở&8]'
+    - '&7Disable it within /settings'
+    - ''
+    - '&#F9FA6AClick to open!'
 
 turret:
   name: '%name%'

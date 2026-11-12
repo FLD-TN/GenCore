@@ -76,7 +76,15 @@ blocks:
     price: 25000000
 
   # ---- Cửa / cổng / slab / nút (Pika: "Only accessible to yourself and your Team members").
-  # Người ngoài không mở / bấm được, phải đập đủ hits. Oak / Birch Fence Gate theo Pika, các món khác ước lượng.
+  # Người ngoài không mở / bấm / dẫm được, phải đập đủ hits. Độ bền + giá theo Pika (11/2026); Dark Oak giá ước lượng.
+  # accessible: true/false (mặc định tự nhận cửa / cổng / cửa sập / nút / tấm áp suất), show-durability: hiện độ bền ở shop
+  # Pika thay slab bằng tấm áp suất (oak_slab giữ lại cho block đã đặt, không bán nữa)
+  oak_pressure_plate:
+    name: '&fPressure Plate'
+    material: OAK_PRESSURE_PLATE
+    hits: 10
+    price: 1250
+    show-durability: false
   oak_slab:
     name: '&#C8A27AOak Slab'
     material: OAK_SLAB
@@ -85,50 +93,51 @@ blocks:
   iron_door:
     name: '&fIron Door'
     material: IRON_DOOR
-    hits: 100
-    price: 25000
+    hits: 3000
+    price: 1500000
   oak_trapdoor:
-    name: '&#C8A27AOak Trapdoor'
+    name: '&fOak Trap Door'
     material: OAK_TRAPDOOR
-    hits: 50
-    price: 5000
+    hits: 300
+    price: 20000
   iron_trapdoor:
-    name: '&fIron Trapdoor'
+    name: '&fIron Trap Door'
     material: IRON_TRAPDOOR
-    hits: 100
-    price: 15000
+    hits: 3000
+    price: 1500000
   stone_button:
-    name: '&7Stone Button'
+    name: '&fButton'
     material: STONE_BUTTON
     hits: 5
-    price: 100
+    price: 1250
+    show-durability: false
   oak_fence_gate:
-    name: '&#C8A27AOak Fence Gate'
+    name: '&fOak Fence Gate'
     material: OAK_FENCE_GATE
     hits: 250
     price: 100000
   birch_fence_gate:
-    name: '&#F2EDC4Birch Fence Gate'
+    name: '&fBirch Fence Gate'
     material: BIRCH_FENCE_GATE
     hits: 500
     price: 250000
   spruce_fence_gate:
-    name: '&#8B6B4ASpruce Fence Gate'
+    name: '&fSpruce Fence Gate'
     material: SPRUCE_FENCE_GATE
     hits: 750
-    price: 500000
-  jungle_fence_gate:
-    name: '&#B07A57Jungle Fence Gate'
-    material: JUNGLE_FENCE_GATE
-    hits: 1000
     price: 1000000
-  dark_oak_fence_gate:
-    name: '&#5C4033Dark Oak Fence Gate'
-    material: DARK_OAK_FENCE_GATE
+  jungle_fence_gate:
+    name: '&fJungle Fence Gate'
+    material: JUNGLE_FENCE_GATE
     hits: 1500
-    price: 2500000
+    price: 2000000
+  dark_oak_fence_gate:
+    name: '&fDark Oak Fence Gate'
+    material: DARK_OAK_FENCE_GATE
+    hits: 3000
+    price: 4000000
   bamboo_fence_gate:
-    name: '&#E3C565Bamboo Fence Gate'
+    name: '&fBamboo Fence Gate'
     material: BAMBOO_FENCE_GATE
-    hits: 2000
-    price: 5000000
+    hits: 5000
+    price: 6000000

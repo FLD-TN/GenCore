@@ -126,15 +126,25 @@ shop:
   label-generator: 'Generator'
   label-tool: 'Tool'
   label-protection: 'Protection Block'
-  label-utility: 'Utility'
+  label-utility: 'Item'
   label-item: 'Item'
-  label-turret: 'Turret'
+  label-turret: 'Turret Information'
+  # Targets: 1 Enemy / 3 Enemies
+  enemy: 'Enemy'
+  enemies: 'Enemies'
+  # Block thủ: chấm xám như Pika
+  protection-accent: '&7'
   # trống = không có dòng tiêu đề
   info-header: ''
   amount-line: '%color%⬩ &fAmount: &ax%amount%'
   price: '%color%⬩ &fCost: &a%price%'
   price-discount: '%color%⬩ &fCost: &c&m%base%&r &a%price%'
   week-line: '%color%⬩ &fRequired Week: &dWeek %week%'
+  # Pika: khối Requirements sau giá (turret Netherite / Flamethrower)
+  week-lines:
+    - ''
+    - '&fRequirements:'
+    - '&7⬩ &fMap Week #%week%'
   locked: '&cRequires Map Week #%week%'
   click-buy: '&#FFD24C▸ &eClick to purchase'
   click-buy-stack: '&#FFD24C▸ &eShift Click to purchase %stack%'
@@ -154,26 +164,49 @@ shop:
     - '%color%⬩ &fDurability: &c%durability%'
     - ''
     - '&7Can break all generators.'
-  # %health% %delay% %targets% %range% %damage%
+  # %health% %delay% %targets% %enemies% %range% %damage%  ({cost} = chỗ đặt dòng giá)
   turret-info:
-    - '%color%⬩ &fHealth: &c%health% ❤'
-    - '%color%⬩ &fFire Rate: &e%delay%s'
-    - '%color%⬩ &fTargets: &e%targets%'
-    - '%color%⬩ &fRange: &e%range% blocks'
-  # %hits%
+    - '%color%⬩ &fHealth: &#FF5555%health% ❤'
+    - '%color%⬩ &fShoot Delay: &#55AAFF%delay%s'
+    - '%color%⬩ &fTargets: &#FF55FF%targets% %enemies%'
+    - ''
+    - '{cost}'
+  # %hits% (Pika: số không dấu chấm, màu đỏ)
   protection-info:
-    - '%color%⬩ &fDurability: &e%hits%'
+    - '%color%⬩ &fDurability: &#FF5555%hits%'
+    - '{cost}'
+  # nút / tấm áp suất: Pika không hiện độ bền
+  protection-info-no-durability:
+    - '{cost}'
+  # cửa / cổng / cửa sập / nút / tấm áp suất: chỉ clan dùng được
+  protection-access:
+    - ''
+    - '&7Only accessible to yourself'
+    - '&7and your Team members.'
   # %multiplier%
   core-info:
-    - '%color%⬩ &fClaims one 16x16x16 cube'
-    - '%color%⬩ &fEvery extra core costs more to place'
+    - '&fClaim a chunk cube (16x16x16)'
+    - '&ffor your &#FF55FFTeam&f, allowing you to'
+    - '&fplace generators and build'
+    - '&fyour base!'
+    - ''
+    - '{cost}'
   beacon-personal-info:
-    - '&fSet your respawn point to this'
-    - '&flocation. You respawn at the beacon'
-    - '&fwhen you die.'
+    - '&fSet your respawn point to'
+    - '&fthis location.'
+    - ''
+    - '&fYou will respawn at the'
+    - '&fbeacon location when you die.'
+    - ''
+    - '{cost}'
   beacon-clan-info:
-    - '&fYour whole team respawns at this'
-    - '&fbeacon when they die.'
+    - '&fSet your &#3DDC84Team &frespawn'
+    - '&fpoint to this location.'
+    - ''
+    - '&fAll team members will respawn'
+    - '&fat the beacon location when they die.'
+    - ''
+    - '{cost}'
   # %balance% %week% %discount%
   balance:
     material: GOLD_NUGGET
@@ -587,18 +620,21 @@ xushop:
       lore:
         - '&7Back to Ranks'
 kits:
-  not-owned: '&#FF6B6B✘ Chưa sở hữu'
-  taken-once: '&#FF6B6B✘ Đã nhận mùa này'
+  not-owned: '&#FF5555▸ You are not allowed to claim this kit!'
+  taken-once: '&#FF5555▸ You already claimed this kit this season!'
   # %time%
-  wait: '&#FFD166Nhận lại sau &f%time%'
-  ready: '&#7CFC9A✔ Sẵn sàng'
-  ready-once: '&#7CFC9A✔ Sẵn sàng &7(1 lần mỗi mùa)'
-  click-take: '&8[&#7CFC9AChuột trái để nhận&8]'
-  click-preview: '&8[&#7FDBFFChuột phải để xem đồ&8]'
+  wait: '&#FF5555▸ You can claim this kit again in %time%'
+  ready: '&#F9FA6A▸ Left Click to redeem!'
+  click-preview: '&#F9FA6A▸ Right Click to preview!'
+  empty:
+    material: BARRIER
+    name: '&#FF5555Nothing here yet'
+    lore: []
   back:
     material: ARROW
-    name: '&#FFD166Quay lại'
-    lore: []
+    name: '&#FF5555Back'
+    lore:
+      - '&7Back to the kits'
 
 turret-menu:
   title: 'Quản lý turret'
@@ -812,16 +848,21 @@ vaults:
   vault-title: 'Vault #%n%'
   # %owned% %max%
   tab:
-    material: CHEST
-    name: '&#C8A27APlayer Vaults'
+    material: ENDER_CHEST
+    name: '&#AC8AFFPlayer Vaults'
     lore:
-      - '&fSecure your items inside private,'
-      - '&fpersistent storage spaces. Like'
-      - '&fextra inventory anywhere!'
       - ''
-      - '&#C8A27AVaults Owned: &f%owned%'
+      - '&fSecure your &#AC8AFFitems &finside'
+      - '&fprivate, persistent &#AC8AFFstorage spaces&f.'
+      - '&fLike extra inventory anywhere!'
       - ''
-      - '&eClick to open vaults'
+      - ' &fVaults Owned: &#AC8AFF%owned%'
+      - ''
+      - '&#AC8AFFFeatures:'
+      - '&#AC8AFF⬩ &fAccess unlocked vaults'
+      - '&#AC8AFF⬩ &fUp to %max% vaults with ranks'
+      - ''
+      - '&#F9FA6A▸ Click to open Vaults'
   owned:
     material: CHEST
     name: '&#C8A27AVault #%n%'

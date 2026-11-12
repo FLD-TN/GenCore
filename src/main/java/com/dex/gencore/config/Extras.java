@@ -20,7 +20,7 @@ public final class Extras {
      */
     public record Turret(String id, int tier, String name, Material material, double price, int health, int delayTicks,
                          int targets, double range, double damage, boolean flame, Material fence, String headTexture,
-                         float headScale, double arrowSpeed, double upgradeCost) {
+                         float headScale, double arrowSpeed, double upgradeCost, int unlockWeek) {
     }
 
     public enum BombKind { TNT, NUKE, C4, RPG, GRENADE, INSTANT_BREAKER, MORTAR, AIRSTRIKE, DRILL, LANDMINE }
@@ -95,7 +95,8 @@ public final class Extras {
                     Math.max(1, s.num("range", 12)), Math.max(0, s.num("damage", 2)), s.bool("flame", false),
                     Types.material(s.str("fence", "OAK_FENCE"), Material.OAK_FENCE, log, "turrets.yml " + id),
                     s.str("head-texture", ""), (float) Math.max(0.1, s.num("head-scale", 1.0)),
-                    Math.max(0.5, s.num("arrow-speed", 2.5)), s.num("upgrade-cost", -1)));
+                    Math.max(0.5, s.num("arrow-speed", 2.5)), s.num("upgrade-cost", -1),
+                    Math.max(1, s.integer("unlock-week", 1))));
         }
         List<Bomb> bombs = new ArrayList<>();
         for (String id : bombsYml.keys("bombs")) {

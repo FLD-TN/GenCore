@@ -30,10 +30,11 @@ groups:
     name: 'Combat Menu'
     tabs: [shop:tools+combat, shop:potions, enchant, soul-shop]
     order: [events, shop:tools+combat, shop:potions, enchant, soul-shop, duels]
-  # My Generators có nút chuyển sang Sửa máy (repair)
+  # Pika: 0 Kits, 9 Classes, 18 Playtime Rewards, (Mail Delivery - bỏ, tránh dupe), Player Vaults.
+  # My Generators (có nút sang Sửa máy) và Kho máy để cuối (Pika không có trong nhóm này; vẫn mở bằng /gens).
   loadout:
     name: 'Loadout Menu'
-    tabs: [kits, playtime, mail, vaults, gen-storage, my-gens]
+    tabs: [kits, classes, playtime, vaults, my-gens, gen-storage]
   # GenCosmetic: tags, rank-color, kill-messages, glow, join-messages; GenColor: colors
   cosmetics:
     name: 'Cosmetics Menu'
@@ -160,17 +161,32 @@ tab-icons:
   kits:
     title: 'Kit Menu'
     material: DIAMOND_SWORD
-    name: '&#55FFFFKits'
+    name: '&#57FA56Kits'
     lore:
+      - ''
       - '&fEquip pre-built PvP kits containing'
       - '&farmor, weapons, potions, and tools.'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fDonator Kits'
-      - '&#FFD24C⬩ &fStandard Kits'
-      - '&#FFD24C⬩ &fClasses'
+      - '&#57FA56Features:'
+      - '&#57FA56⬩ &fDonator Kits'
+      - '&#57FA56⬩ &fStandard Kits'
       - ''
-      - '&eClick to open kits'
+      - '&#F9FA6A▸ Click to open kits'
+  classes:
+    title: 'Classes'
+    material: CHEST_MINECART
+    name: '&#57FA56Classes'
+    lore:
+      - ''
+      - '&fUnlock powerful combat &#57FA56Classes'
+      - '&fwith unique abilities and rewards.'
+      - ''
+      - '&#57FA56Features:'
+      - '&#57FA56⬩ &fPvP-focused Classes'
+      - '&#57FA56⬩ &fUtility & Resource Classes'
+      - '&#57FA56⬩ &fSpecial Classes'
+      - ''
+      - '&#F9FA6A▸ Click to open classes menu'
   gen-storage:
     title: 'Generator Storage'
     material: BARREL
@@ -323,7 +339,7 @@ shop-layouts:
         31: blackstone
         32: end_stone
         33: obsidian
-        34: oak_slab
+        34: oak_pressure_plate
         39: iron_door
         40: oak_trapdoor
         41: iron_trapdoor
@@ -338,17 +354,38 @@ shop-layouts:
 
 # Ô thông tin ở chân tab. footer: 0 = ô 47, 1 = ô 48, 2 = ô 50 (mặc định), 3 = ô 52
 tab-info:
-  shop-utility-turrets:
+  kits:
     material: BOOK
-    name: '&#55FFFFUtility Information'
+    name: '&#57FA56Kit Information'
     lore:
-      - '&fTurrets shoot every enemy who walks'
-      - '&finto their range. Right click one of'
-      - '&fyours to upgrade or pick it up.'
       - ''
-      - '&fPlace a cube core to claim a cube'
-      - '&fand respawn beacons to set where'
-      - '&fyou respawn.'
+      - '&fRank kits can be claimed once a day,'
+      - '&fOnce kits one time every season.'
+      - ''
+      - '&fYou get the kits of your rank'
+      - '&fand every rank below it.'
+      - ''
+      - '&7Right Click a kit to preview it.'
+  shop-utility-turrets:
+    material: ENCHANTED_BOOK
+    name: '&fTurrets & Utility Information'
+    lore:
+      - ''
+      - '&fThis menu includes both automated'
+      - '&fdefenses and essential utility blocks.'
+      - ''
+      - '&#57FA56Turrets:'
+      - '&fAutomatically defend your area.'
+      - '&fUpgrading boosts &#FF5555Health&f,'
+      - '&freduces &#55AAFFShoot Delay&f, and'
+      - '&fincreases &#FF55FFTargets&f.'
+      - ''
+      - '&#57FA56Utility:'
+      - '&fVarious blocks that help navigate,'
+      - '&fstore items, and support your base.'
+      - ''
+      - '&fPlace on solid ground to activate.'
+      - '&fLimits apply per &#FF55FF16x16x16 &fcube.'
   shop-generators:
     material: BOOK
     name: '&#FFB86BGenerator Information'
