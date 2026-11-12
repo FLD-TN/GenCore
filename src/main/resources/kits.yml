@@ -429,10 +429,9 @@ kits:
     permission: 'gencore.class.pets'
     cooldown: 86400
     lore:
-      - '&7Pets are coming soon:'
-      - '&7gives &e25 Xu &7for now.'
-    commands:
-      - 'points give %player% 25'
+      - '&7A pet for your adventures.'
+    # chưa có hệ thống pet: thêm lệnh phát pet khi có
+    commands: []
   upgrader:
     name: '&e&lUpgrader'
     icon: GRINDSTONE

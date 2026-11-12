@@ -362,8 +362,7 @@ categories:
         price: 145
         owned-permission: 'gencore.class.pets'
         lore:
-          - '&7Pets are coming soon:'
-          - '&7gives &e25 Xu &7for now.'
+          - '&7A pet for your adventures.'
           - ''
           - '&7Claim it once a day in'
           - '&7Loadout > Classes.'
