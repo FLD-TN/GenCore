@@ -2,6 +2,7 @@ package com.dex.gencore.menu;
 
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Cfg;
+import com.dex.gencore.gui.Gui;
 import com.dex.gencore.gui.Icons;
 import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Text;
@@ -69,7 +70,12 @@ public final class XuShopTab implements MenuTab {
             if (i >= CONTENT) break;
             Cfg e = c.section("entries." + id);
             if (e == null) continue;
-            pane.content(i++, item(viewer, e), click -> {
+            // 'slot' = a slot of the 54-slot menu (Pika rank layout), else the next content slot
+            Gui.Handler handler = click -> {
+                if (click == ClickType.RIGHT && !e.list("preview-kits").isEmpty()) {
+                    new ContentsMenu(viewer, id, e).open();
+                    return;
+                }
                 if (click == ClickType.LEFT) {
                     if (owned(viewer, e)) {
                         plugin.messages().send(viewer, "xushop-owned");
@@ -78,10 +84,13 @@ public final class XuShopTab implements MenuTab {
                     pane.confirm("buy", e.str("name", id), "&e" + Numbers.grouped(price(e)) + " Xu",
                             () -> buy(viewer, id, e, pane));
                 }
-            });
+            };
+            if (e.has("slot")) pane.slot(e.integer("slot", 0), item(viewer, e), handler);
+            else pane.content(i++, item(viewer, e), handler);
         }
         double xu = plugin.offline().gold(viewer);
-        pane.footer(1, Icons.of(gui(), "xushop.balance", Material.SUNFLOWER,
+        if (c.has("info.name")) pane.slot(c.integer("info.slot", 49), Icons.of(c, "info", Material.NETHER_STAR), null);
+        pane.slot(c.integer("balance-slot", 48), Icons.of(gui(), "xushop.balance", Material.SUNFLOWER,
                 "xu", xu < 0 ? "?" : Numbers.grouped((long) xu)), null);
     }
 
@@ -97,6 +106,7 @@ public final class XuShopTab implements MenuTab {
     }
 
     private ItemStack item(Player p, Cfg e) {
+        if (e.bool("full-lore", false)) return fullItem(p, e);
         List<String> lore = new ArrayList<>(e.list("lore"));
         lore.add("");
         long price = price(e);
@@ -142,5 +152,70 @@ public final class XuShopTab implements MenuTab {
         plugin.messages().send(p, "xushop-bought", "item", e.str("name", id), "price", Numbers.grouped(price));
         plugin.sounds().success(p);
         pane.redraw();
+    }
+
+    /**
+     * Pika rank look: the whole lore is written in xushop.yml with {@code %price%} (after discount), {@code %base%},
+     * {@code %off%}; a discount shows {@code price-discount-lines}, else {@code price-lines}; then the owned / click
+     * lines of the entry.
+     */
+    private ItemStack fullItem(Player p, Cfg e) {
+        long price = price(e);
+        long base = Math.round(e.num("price", 0));
+        Object[] ph = {"price", Numbers.grouped(price), "base", Numbers.grouped(base),
+                "off", Numbers.format(e.num("discount", 0))};
+        List<String> lore = new ArrayList<>();
+        for (String line : e.list("lore")) {
+            if (line.trim().equals("%price-lines%")) {
+                lore.addAll(Text.fill(gui().list(price < base ? "xushop.rank.price-discount-lines"
+                        : "xushop.rank.price-lines"), ph));
+            } else {
+                lore.add(Text.fill(line, ph));
+            }
+        }
+        lore.addAll(Text.fill(gui().list(owned(p, e) ? "xushop.rank.owned-lines" : "xushop.rank.click-lines"), ph));
+        return Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore);
+    }
+
+    /** Right click on a rank: the items of its kits ({@code preview-kits}), read only; the arrow goes back. */
+    private final class ContentsMenu extends Gui {
+        private final String id;
+        private final Cfg entry;
+
+        ContentsMenu(Player viewer, String id, Cfg entry) {
+            super(viewer);
+            this.id = id;
+            this.entry = entry;
+        }
+
+        @Override
+        protected int rows() {
+            return 6;
+        }
+
+        @Override
+        protected String title() {
+            return Text.fill(gui().str("xushop.rank.contents-title", "%name% Contents"), "name",
+                    Text.plain(entry.str("name", id)));
+        }
+
+        @Override
+        protected void draw() {
+            int slot = 0;
+            for (String kit : entry.list("preview-kits")) {
+                Cfg k = plugin.kitsCfg().section("kits." + kit);
+                if (k == null) continue;
+                if (slot % 9 != 0) slot = (slot / 9 + 1) * 9;
+                if (slot >= 45) break;
+                set(slot++, Icons.of(Icons.material(k.str("icon", "CHEST"), Material.CHEST), k.str("name", kit),
+                        gui().list("xushop.rank.kit-header-lore")), null);
+                for (ItemStack it : KitTab.items(k)) {
+                    if (slot >= 45) break;
+                    set(slot++, it, null);
+                }
+            }
+            set(49, Icons.of(gui(), "xushop.rank.back", Material.ARROW),
+                    click -> plugin.menus().openTab(viewer, "xushop:" + category));
+        }
     }
 }

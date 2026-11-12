@@ -562,7 +562,30 @@ xushop:
   price: '&7⬩ Giá: &e%price% Xu'
   price-discount: '&7⬩ Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
   owned: '&#7CFC9A✔ Đã sở hữu'
-  click-buy: '&8[&#7CFC9AChuột trái 2 lần để mua&8]'
+  click-buy: '&#FFD24C▸ &eClick to purchase'
+  # Rank (Pika): %price% %base% %off%
+  rank:
+    price-lines:
+      - '&e⬩ &fPrice: &e%price% Xu'
+      - ''
+    price-discount-lines:
+      - '&e⬩ &fPrice: &c&m%base% Xu&r &e%price% Xu'
+      - '&7%off%% OFF'
+      - ''
+    click-lines:
+      - '&#FFD24C▸ &eLeft Click to purchase this item.'
+      - '&#FFD24C▸ &eRight Click to view rank contents'
+    owned-lines:
+      - '&aYou own this rank!'
+      - '&#FFD24C▸ &eRight Click to view rank contents'
+    contents-title: '%name% Contents'
+    kit-header-lore:
+      - '&7Items of this kit:'
+    back:
+      material: ARROW
+      name: '&cBack'
+      lore:
+        - '&7Back to Ranks'
 kits:
   not-owned: '&#FF6B6B✘ Chưa sở hữu'
   taken-once: '&#FF6B6B✘ Đã nhận mùa này'
