@@ -5,6 +5,7 @@ import com.dex.gencore.config.Cfg;
 import com.dex.gencore.gui.Icons;
 import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Text;
+import com.dex.gencore.util.Tiers;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -14,24 +15,26 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.permissions.PermissionAttachmentInfo;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.UUID;
 
 /**
- * {@code enchant} (Pika "Select an item..." / "Select an enchantment..."). Slots of the 54-slot menu
- * ({@code gui.yml enchant-menu}): 5 = the item clicked in the inventory, 12-16 / 21-25 = its enchantments
- * ({@code config.yml enchant.items.<type>}: key -> highest level), 29 = help / the chosen enchantment, 30-34 /
- * 39-43 = its levels (bought one after the other; levels above the rank's {@code enchant.tier-max-level} are
- * locked), 48 = remove mode (lowers an enchantment by one level, refund), 49 = armor trims, 50 = repair.
+ * {@code enchant} (Pika "Select an item..." / "Select an enchantment..." / "Upgrading X..."). A click on an item of
+ * the inventory moves it into the menu (slot 5); it goes back to the inventory when the menu is closed, another tab
+ * is opened, slot 5 is clicked or another item is picked - the menu keeps nothing. Slots: 12-16 / 21-25 the item's
+ * enchantments (gray panes when none), 29 help / the chosen enchantment, 30-34 / 39-43 its levels (gray bundles
+ * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 48 remove mode,
+ * 49 armor trims (armor only), 50 repair.
  */
 public final class EnchantTab implements MenuTab {
 
@@ -44,10 +47,10 @@ public final class EnchantTab implements MenuTab {
     private static final int REPAIR_SLOT = 50;
 
     private final GenCorePlugin plugin;
-    private final Map<UUID, Integer> selected = new HashMap<>();
+    /** viewer -> the item placed in the menu (taken out of the inventory). */
+    private final Map<UUID, ItemStack> held = new HashMap<>();
     private final Map<UUID, String> chosen = new HashMap<>();
     private final Set<UUID> removing = new HashSet<>();
-    /** config.yml, read when the menu is built (again on /genadmin reload). */
     private final Cfg config;
 
     public EnchantTab(GenCorePlugin plugin) {
@@ -75,8 +78,52 @@ public final class EnchantTab implements MenuTab {
 
     @Override
     public String title(Player viewer) {
-        return item(viewer) == null ? gui().str("enchant-menu.title-pick", "Select an item...")
-                : gui().str("enchant-menu.title-enchant", "Select an enchantment...");
+        UUID u = viewer.getUniqueId();
+        if (held.get(u) == null) return gui().str("enchant-menu.title-pick", "Select an item...");
+        Enchantment e = chosen.containsKey(u) ? enchantment(chosen.get(u)) : null;
+        if (e == null) return gui().str("enchant-menu.title-enchant", "Select an enchantment...");
+        return Text.fill(gui().str("enchant-menu.title-upgrading", "Upgrading %name%..."), "name", name(e));
+    }
+
+    // ------------------------------------------------------------------ the held item
+
+    private ItemStack item(Player p) {
+        return held.get(p.getUniqueId());
+    }
+
+    /** Gives the held item back (inventory, else at the feet) and forgets the choices. */
+    private void giveBack(Player p) {
+        UUID u = p.getUniqueId();
+        ItemStack it = held.remove(u);
+        chosen.remove(u);
+        removing.remove(u);
+        if (it == null || it.getType().isAir()) return;
+        p.getInventory().addItem(it).values().forEach(left -> p.getWorld().dropItemNaturally(p.getLocation(), left));
+    }
+
+    @Override
+    public void left(Player viewer) {
+        giveBack(viewer);
+    }
+
+    @Override
+    public void clickInventory(Player viewer, int slot, ItemStack item, ClickType click, Pane pane) {
+        if (item == null || item.getType().isAir()) return;
+        // GenCore items cannot be enchanted, except generator pickaxes
+        if (plugin.items().kind(item) != null && !plugin.items().is(item, com.dex.gencore.item.GenItems.Kind.PICKAXE)) return;
+        if (offered(item).isEmpty()) {
+            plugin.messages().send(viewer, "enchant-not-enchantable");
+            plugin.sounds().error(viewer);
+            return;
+        }
+        if (slot < 0 || slot >= viewer.getInventory().getSize()) return;
+        ItemStack taken = viewer.getInventory().getItem(slot);
+        if (taken == null || taken.getType().isAir()) return;
+        giveBack(viewer);
+        viewer.getInventory().setItem(slot, null);
+        held.put(viewer.getUniqueId(), taken);
+        plugin.sounds().click(viewer);
+        pane.redraw();
     }
 
     // ------------------------------------------------------------------ rules
@@ -98,17 +145,10 @@ public final class EnchantTab implements MenuTab {
         return plugin.more().maxEnchantLevel(tier(p));
     }
 
-    private ItemStack item(Player p) {
-        Integer slot = selected.get(p.getUniqueId());
-        if (slot == null) return null;
-        ItemStack it = p.getInventory().getItem(slot);
-        return it == null || it.getType().isAir() ? null : it;
-    }
-
     /** Type of an item for {@code enchant.items}: helmet, sword, bow... */
     static String type(Material m) {
         String n = m.name();
-        for (String t : new String[]{"HELMET", "CHESTPLATE", "LEGGINGS", "BOOTS", "SWORD", "AXE", "PICKAXE", "SHOVEL",
+        for (String t : new String[]{"HELMET", "CHESTPLATE", "LEGGINGS", "BOOTS", "SWORD", "PICKAXE", "AXE", "SHOVEL",
                 "HOE", "SPEAR"}) {
             if (n.endsWith("_" + t)) return t.toLowerCase(Locale.ROOT);
         }
@@ -116,9 +156,8 @@ public final class EnchantTab implements MenuTab {
         return n.toLowerCase(Locale.ROOT);
     }
 
-    /** The enchantments offered for an item, in menu order, with their highest level. */
     private Map<Enchantment, Integer> offered(ItemStack item) {
-        Map<Enchantment, Integer> out = new java.util.LinkedHashMap<>();
+        Map<Enchantment, Integer> out = new LinkedHashMap<>();
         Cfg list = cfg().section("enchant.items." + type(item.getType()));
         if (list == null) return out;
         for (String key : list.keys()) {
@@ -136,8 +175,37 @@ public final class EnchantTab implements MenuTab {
         }
     }
 
+    /** Base price: {@code enchant.prices.<key>} list (level I, II...), else {@code enchant.default-prices}. */
+    private double basePrice(Enchantment e, int level) {
+        List<String> list = cfg().list("enchant.prices." + e.getKey().getKey());
+        if (list.isEmpty()) list = cfg().list("enchant.default-prices");
+        if (list.isEmpty()) return plugin.more().enchantPrice(e.getKey().getKey(), level);
+        String v = list.get(Math.min(level, list.size()) - 1);
+        try {
+            return Double.parseDouble(v.trim());
+        } catch (NumberFormatException ex) {
+            return 0;
+        }
+    }
+
+    /** Percent off this week ({@code enchant.discount}: week -> percent, highest week not above the current). */
+    private double discount() {
+        Cfg d = cfg().section("enchant.discount");
+        if (d == null) return 0;
+        TreeMap<Integer, Double> t = new TreeMap<>();
+        for (String k : d.keys()) {
+            try {
+                t.put(Integer.parseInt(k.trim()), d.num(k, 0));
+            } catch (NumberFormatException ignored) {
+                // skip
+            }
+        }
+        Map.Entry<Integer, Double> e = t.floorEntry(plugin.week().week());
+        return e == null ? 0 : Math.max(0, Math.min(100, e.getValue()));
+    }
+
     private double price(Enchantment e, int level) {
-        return plugin.more().enchantPrice(e.getKey().getKey(), level);
+        return basePrice(e, level) * (100 - discount()) / 100.0;
     }
 
     private String color(Enchantment e) {
@@ -154,36 +222,34 @@ public final class EnchantTab implements MenuTab {
     public void render(Player viewer, int page, Pane pane) {
         UUID u = viewer.getUniqueId();
         ItemStack item = item(viewer);
+        ItemStack noEnchant = Icons.filler(Icons.material(gui().str("enchant-menu.enchant-filler",
+                "GRAY_STAINED_GLASS_PANE"), Material.GRAY_STAINED_GLASS_PANE));
+        ItemStack bundle = Icons.of(gui(), "enchant-menu.level-empty", Material.GRAY_BUNDLE);
         if (item == null) {
-            chosen.remove(u);
-            removing.remove(u);
             pane.slot(ITEM_SLOT, Icons.of(gui(), "enchant-menu.no-item", Material.ITEM_FRAME), null);
-            for (int s : ENCHANT_SLOTS) pane.slot(s, Icons.of(gui(), "enchant-menu.enchant-empty", Material.BOOK), null);
+            for (int s : ENCHANT_SLOTS) pane.slot(s, noEnchant, null);
             pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-no-item", Material.BOOK), null);
-            ItemStack filler = Icons.filler(Icons.material(gui().str("enchant-menu.level-filler", "GRAY_STAINED_GLASS_PANE"),
-                    Material.GRAY_STAINED_GLASS_PANE));
-            for (int s : LEVEL_SLOTS) pane.slot(s, filler, null);
-            pane.slot(REPAIR_SLOT, Icons.of(gui(), "enchant-menu.repair-no-item", Material.ANVIL), null);
+            for (int s : LEVEL_SLOTS) pane.slot(s, bundle, null);
             return;
         }
-        pane.slot(ITEM_SLOT, selectedItem(item), null);
+        pane.slot(ITEM_SLOT, selectedItem(item), click -> {
+            giveBack(viewer);
+            pane.redraw();
+        });
         Map<Enchantment, Integer> offered = offered(item);
         Enchantment chosenE = chosen.containsKey(u) ? enchantment(chosen.get(u)) : null;
         if (chosenE != null && !offered.containsKey(chosenE)) chosenE = null;
         int i = 0;
         for (Map.Entry<Enchantment, Integer> en : offered.entrySet()) {
             Enchantment e = en.getKey();
-            int max = en.getValue();
-            Object[] ph = {"name", name(e), "color", color(e), "max", roman(max), "current", roman(item.getEnchantmentLevel(e))};
+            Object[] ph = {"name", name(e), "color", color(e), "max", roman(en.getValue())};
             List<String> lore = new ArrayList<>(Text.fill(gui().list("enchant-menu.enchant.lore-top"), ph));
             lore.addAll(Text.fill(gui().list("enchant-menu.enchants." + e.getKey().getKey() + ".description"), ph));
             lore.add("");
             lore.addAll(Text.fill(gui().list(removing.contains(u) ? "enchant-menu.enchant.lore-remove"
                     : "enchant-menu.enchant.lore-click"), ph));
-            ItemStack book = Icons.of(Material.ENCHANTED_BOOK,
-                    Text.fill(gui().str("enchant-menu.enchant.name", "%color%%name% &fI - %max%"), ph), lore);
-            if (e.equals(chosenE)) glint(book);
-            pane.slot(ENCHANT_SLOTS[i++], book, click -> {
+            pane.slot(ENCHANT_SLOTS[i++], Icons.of(Material.ENCHANTED_BOOK,
+                    Text.fill(gui().str("enchant-menu.enchant.name", "%color%%name% &fI - %max%"), ph), lore), click -> {
                 if (removing.contains(u)) {
                     remove(viewer, e);
                 } else {
@@ -193,10 +259,10 @@ public final class EnchantTab implements MenuTab {
                 pane.redraw();
             });
         }
+        for (; i < ENCHANT_SLOTS.length; i++) pane.slot(ENCHANT_SLOTS[i], noEnchant, null);
         if (chosenE == null) {
             pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-pick", Material.BOOK), null);
-            ItemStack empty = Icons.of(gui(), "enchant-menu.level-empty", Material.GRINDSTONE);
-            for (int s : LEVEL_SLOTS) pane.slot(s, empty, null);
+            for (int s : LEVEL_SLOTS) pane.slot(s, bundle, null);
         } else {
             renderLevels(viewer, item, chosenE, offered.get(chosenE), pane);
         }
@@ -207,7 +273,6 @@ public final class EnchantTab implements MenuTab {
             plugin.sounds().click(viewer);
             pane.redraw();
         });
-        // Pika: armor trims only for armor pieces
         String t = type(item.getType());
         boolean armor = t.equals("helmet") || t.equals("chestplate") || t.equals("leggings") || t.equals("boots");
         if (armor) pane.slot(TRIMS_SLOT, Icons.of(gui(), "enchant-menu.trims", Material.SMITHING_TABLE), click -> {
@@ -234,27 +299,31 @@ public final class EnchantTab implements MenuTab {
         for (Enchantment has : item.getEnchantments().keySet()) {
             if (!has.equals(e) && has.conflictsWith(e)) conflict = has;
         }
-        Object[] info = {"name", name(e), "color", color(e), "current", current == 0 ? "-" : roman(current),
-                "max", roman(max)};
-        pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-chosen", Material.BOOK, info), null);
-        ItemStack empty = Icons.of(gui(), "enchant-menu.level-empty", Material.GRINDSTONE);
-        for (int i = 0; i < LEVEL_SLOTS.length; i++) {
+        pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-chosen", Material.ENCHANTED_BOOK,
+                "name", name(e), "color", color(e)), null);
+        double off = discount();
+        for (int i = 0; i < LEVEL_SLOTS.length && i < max; i++) {
             int level = i + 1;
-            if (level > max) {
-                pane.slot(LEVEL_SLOTS[i], empty, null);
-                continue;
-            }
             double price = price(e, level);
+            boolean afford = plugin.money().balance(viewer) >= price;
             String state = level <= current ? "owned" : conflict != null ? "conflict" : level > cap ? "locked"
-                    : level == current + 1 ? "buy" : "previous";
-            Object[] ph = {"name", name(e), "color", color(e), "level", roman(level), "price", Numbers.money(price),
+                    : level == current + 1 ? (afford ? "buy" : "poor") : "previous";
+            String priceText = off > 0
+                    ? Text.fill(gui().str("enchant-menu.price-discount", "&c&m%base%&r &a%price%"),
+                    "base", Numbers.money(basePrice(e, level)), "price", Numbers.money(price))
+                    : Text.fill(gui().str("enchant-menu.price", "&a%price%"), "price", Numbers.money(price));
+            Object[] ph = {"name", name(e), "color", color(e), "level", roman(level), "price", priceText,
                     "conflict", conflict == null ? "" : name(conflict)};
-            ItemStack icon = Icons.of(gui(), "enchant-menu.level-" + state,
-                    state.equals("owned") ? Material.ENCHANTED_BOOK : Material.BOOK, ph);
-            int lv = level;
+            Material m = switch (state) {
+                case "owned" -> Material.LIME_STAINED_GLASS_PANE;
+                case "buy", "poor" -> Material.YELLOW_STAINED_GLASS_PANE;
+                default -> Material.RED_STAINED_GLASS_PANE;
+            };
+            ItemStack icon = Icons.of(gui(), "enchant-menu.level-" + state, m, ph);
+            icon.setAmount(level);
             pane.slot(LEVEL_SLOTS[i], icon, click -> {
-                if (click == ClickType.LEFT && lv == item.getEnchantmentLevel(e) + 1 && lv <= rankCap(viewer)) {
-                    buy(viewer, e, lv, price, pane);
+                if (click == ClickType.LEFT && item.getEnchantmentLevel(e) + 1 == level && level <= rankCap(viewer)) {
+                    buy(viewer, e, level, pane);
                 }
             });
         }
@@ -266,23 +335,17 @@ public final class EnchantTab implements MenuTab {
             lore.addAll(gui().list("enchant-menu.selected.none"));
         } else {
             for (Map.Entry<Enchantment, Integer> e : item.getEnchantments().entrySet()) {
-                lore.add(Text.fill(gui().str("enchant-menu.selected.line", "&7- %color%%name% %level%"),
-                        "color", color(e.getKey()), "name", name(e.getKey()), "level", roman(e.getValue())));
+                lore.add(Text.fill(gui().str("enchant-menu.selected.line", "&7| %color%%name% %level%"),
+                        "color", color(e.getKey()), "name", name(e.getKey()), "level", e.getValue()));
             }
         }
-        return Icons.withLore(item, null, lore);
-    }
-
-    private static void glint(ItemStack item) {
-        ItemMeta meta = item.getItemMeta();
-        if (meta == null) return;
-        meta.setEnchantmentGlintOverride(true);
-        item.setItemMeta(meta);
+        lore.addAll(gui().list("enchant-menu.selected.lore-bottom"));
+        return Icons.withLore(item, Tiers.color(gui(), item.getType()) + Tiers.pretty(item.getType()), lore);
     }
 
     // ------------------------------------------------------------------ actions
 
-    private void buy(Player p, Enchantment e, int level, double price, Pane pane) {
+    private void buy(Player p, Enchantment e, int level, Pane pane) {
         ItemStack item = item(p);
         if (item == null) return;
         for (Enchantment has : item.getEnchantments().keySet()) {
@@ -292,6 +355,7 @@ public final class EnchantTab implements MenuTab {
                 return;
             }
         }
+        double price = price(e, level);
         if (!plugin.money().take(p, price)) {
             plugin.messages().send(p, "not-enough-money", "price", Numbers.money(price),
                     "balance", Numbers.money(plugin.money().balance(p)));
@@ -300,7 +364,8 @@ public final class EnchantTab implements MenuTab {
         }
         item.addUnsafeEnchantment(e, level);
         plugin.itemStyle().restyle(item);
-        plugin.messages().send(p, "enchanted", "enchant", name(e), "level", roman(level), "price", Numbers.money(price));
+        plugin.messages().send(p, "enchanted", "enchant", color(e) + name(e), "level", roman(level),
+                "price", Numbers.money(price));
         plugin.sounds().success(p);
         pane.redraw();
     }
@@ -339,18 +404,6 @@ public final class EnchantTab implements MenuTab {
         plugin.itemStyle().restyle(item);
         plugin.messages().send(p, "enchant-repaired", "price", Numbers.money(cost));
         plugin.sounds().success(p);
-        pane.redraw();
-    }
-
-    @Override
-    public void clickInventory(Player viewer, int slot, ItemStack item, ClickType click, Pane pane) {
-        // GenCore items cannot be enchanted, except generator pickaxes
-        if (item == null || item.getType().isAir()) return;
-        if (plugin.items().kind(item) != null && !plugin.items().is(item, com.dex.gencore.item.GenItems.Kind.PICKAXE)) return;
-        if (slot >= viewer.getInventory().getStorageContents().length) return;
-        selected.put(viewer.getUniqueId(), slot);
-        chosen.remove(viewer.getUniqueId());
-        plugin.sounds().click(viewer);
         pane.redraw();
     }
 

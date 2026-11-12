@@ -177,7 +177,8 @@ offline-token-used: '&#7CFC9A✔ Thu nhập offline miễn phí giờ là &f%per
 offline-token-max: '&#FF6B6B✘ Đã tối đa &f%percent%% &#FF6B6Bmiễn phí'
 
 # %enchant% %level% %price%
-enchanted: '&#7CFC9A✔ Đã phù phép %enchant% %level% &7(&a%price%&7)'
+enchanted: '%enchant% &fđã được nâng lên level &6%level%&f! &7(%price%)'
+enchant-not-enchantable: '&#FF6B6B✘ Món này không enchant được'
 # %enchant%
 enchant-conflict: '&#FF6B6B✘ Xung đột với %enchant%'
 

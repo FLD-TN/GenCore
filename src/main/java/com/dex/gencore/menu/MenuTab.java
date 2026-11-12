@@ -55,6 +55,13 @@ public interface MenuTab {
         return null;
     }
 
+    /**
+     * The viewer left this tab (another tab, another group or the menu was closed): give back anything the tab
+     * holds (the enchanting item).
+     */
+    default void left(Player viewer) {
+    }
+
     /** A click on an item of the player's own inventory while this tab is open (enchanting, phase 2). */
     default void clickInventory(Player viewer, int slot, ItemStack item, ClickType click, Pane pane) {
     }

@@ -34,6 +34,8 @@ public final class MenuFrame extends Gui {
     private int group;
     private int tab;
     private int page;
+    /** The tab drawn last time (told when the viewer leaves it). */
+    private MenuTab drawn;
 
     public MenuFrame(GenCorePlugin plugin, Player viewer, List<MenuRegistry.Group> groups, int group, int tab) {
         super(viewer);
@@ -90,8 +92,16 @@ public final class MenuFrame extends Gui {
     }
 
     @Override
+    protected void closed() {
+        if (drawn != null) drawn.left(viewer);
+        drawn = null;
+    }
+
+    @Override
     protected void draw() {
         MenuTab current = currentTab();
+        if (drawn != null && drawn != current) drawn.left(viewer);
+        drawn = current;
         List<MenuTab> tabs = currentGroup().tabs();
         ItemStack sep = Icons.filler(Icons.material(gui().str("menu.separator", "GRAY_STAINED_GLASS_PANE"),
                 Material.GRAY_STAINED_GLASS_PANE));

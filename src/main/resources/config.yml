@@ -160,6 +160,12 @@ enchant:
     protection: 8000
     efficiency: 4000
     unbreaking: 4000
+  # Giá từng level (I, II, III...). Pika: Protection I 500, II 25.000, III 500.000; từ IV trở đi là ước lượng.
+  # Enchant không có trong prices dùng default-prices.
+  default-prices: [500, 25000, 500000, 5000000, 50000000, 500000000]
+  prices: {}
+  # Giảm giá enchant theo tuần (tuần: %). Pika đang giảm 50%.
+  discount: { 1: 50 }
   # Nút Remove Enchantments: hạ 1 level (không dưới I), hoàn % giá của level đó
   remove-refund-percent: 10
   # Nút Repair Item: giá mỗi điểm độ bền bị mất
@@ -172,8 +178,8 @@ enchant:
   items:
     helmet: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
     chestplate: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
-    leggings: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6, swift_sneak: 3 }
-    boots: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6, feather_falling: 4, depth_strider: 3 }
+    leggings: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
+    boots: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
     # Pika: kiếm có 5 enchant (chưa rõ tên từng cái)
     sword: { sharpness: 6, fire_aspect: 2, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
     axe: { sharpness: 6, efficiency: 5, unbreaking: 6, vanishing_curse: 1 }
