@@ -1,13 +1,21 @@
 # GenCore - turrets.yml: turret, thứ tự từ yếu đến mạnh. Đặt trong cube của clan (tối đa turrets.per-cube mỗi cube).
-# Tự bắn người không cùng clan / đồng minh trong tầm (phải nhìn thấy), chỉ khi đang PvP và không End of the Week.
-# health = máu (người ngoài đập 1 lần trừ turrets.hit-damage, RPG trừ theo bombs.yml)
+# Turret không phải block: là 1 hàng rào (fence) + 1 đầu người chơi phía trên, người chơi đi xuyên qua được.
+# Đặt: chuột phải vào mặt trên 1 block (cần 2 ô trống). Clan nhấc lên: Shift + chuột trái (còn đầy máu mới lấy lại).
+# Tự bắn MŨI TÊN vào người không cùng clan / đồng minh trong tầm (phải nhìn thấy), Flamethrower phun lửa.
+# Chỉ bắn khi đang PvP và không End of the Week.
+# head-texture: chuỗi base64 "Value" của đầu (minecraft-heads.com > Other > Value). Trống = hiện material thay đầu.
+# head-scale: cỡ đầu (1 = cỡ đầu người chơi), fence: loại hàng rào, arrow-speed: tốc độ mũi tên
+# health = máu (người ngoài đánh 1 lần trừ turrets.hit-damage, RPG trừ theo bombs.yml)
 # shoot-delay = giây giữa 2 lần bắn, targets = số người bắn cùng lúc, range = tầm (block), damage = sát thương mỗi phát
-# Giá gốc theo Pika (Wooden 100k ... Flamethrower 100B). Pika công bố: Wooden 100 máu / 2.5s / 1 mục tiêu,
-# Netherite 5.000 máu / 0.2s / 8 mục tiêu. Các số khác là ước lượng.
+# Giá gốc theo Pika. Pika công bố: Wooden 100 máu / 2.5s / 1 mục tiêu, Netherite 5.000 máu / 0.2s / 8 mục tiêu.
 turrets:
   wooden:
     name: '&#C8A27AWooden Turret'
     material: BARREL
+    fence: OAK_FENCE
+    head-texture: ''
+    head-scale: 1.0
+    arrow-speed: 2.5
     price: 100000
     health: 100
     shoot-delay: 2.5
@@ -17,6 +25,10 @@ turrets:
   stone:
     name: '&#A8A8A8Stone Turret'
     material: DISPENSER
+    fence: OAK_FENCE
+    head-texture: ''
+    head-scale: 1.0
+    arrow-speed: 2.5
     price: 1000000
     health: 250
     shoot-delay: 2
@@ -26,6 +38,10 @@ turrets:
   iron:
     name: '&#D8D8D8Iron Turret'
     material: DROPPER
+    fence: OAK_FENCE
+    head-texture: ''
+    head-scale: 1.0
+    arrow-speed: 2.5
     price: 10000000
     health: 500
     shoot-delay: 1.5
@@ -35,6 +51,10 @@ turrets:
   golden:
     name: '&#FFD166Golden Turret'
     material: GILDED_BLACKSTONE
+    fence: OAK_FENCE
+    head-texture: ''
+    head-scale: 1.0
+    arrow-speed: 2.5
     price: 100000000
     health: 1000
     shoot-delay: 1
@@ -44,6 +64,10 @@ turrets:
   diamond:
     name: '&#7FDBFFDiamond Turret'
     material: CHISELED_QUARTZ_BLOCK
+    fence: OAK_FENCE
+    head-texture: ''
+    head-scale: 1.0
+    arrow-speed: 2.5
     price: 1000000000
     health: 2000
     shoot-delay: 0.6
@@ -53,6 +77,10 @@ turrets:
   netherite:
     name: '&#B8B8D1Netherite Turret'
     material: ANCIENT_DEBRIS
+    fence: OAK_FENCE
+    head-texture: ''
+    head-scale: 1.0
+    arrow-speed: 2.5
     price: 10000000000
     health: 5000
     shoot-delay: 0.2
@@ -62,6 +90,10 @@ turrets:
   flamethrower:
     name: '&#FF7A59Flamethrower'
     material: BLAST_FURNACE
+    fence: OAK_FENCE
+    head-texture: ''
+    head-scale: 1.0
+    arrow-speed: 2.5
     price: 100000000000
     health: 8000
     shoot-delay: 0.5

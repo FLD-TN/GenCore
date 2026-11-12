@@ -13,9 +13,14 @@ import java.util.logging.Logger;
 /** {@code turrets.yml}, {@code bombs.yml}, {@code totems.yml}, {@code tactical.yml} (0.2.0). */
 public final class Extras {
 
-    /** A turret: shoots the nearest {@code targets} enemies in {@code range} every {@code delayTicks}. */
+    /**
+     * A turret: shoots arrows (fire for {@code flame}) at the nearest {@code targets} enemies in {@code range} every
+     * {@code delayTicks}. Shown as a {@code fence} with a player head on top ({@code headTexture} = base64 skin
+     * value; empty = {@code material} is shown instead). Players walk through it.
+     */
     public record Turret(String id, int tier, String name, Material material, double price, int health, int delayTicks,
-                         int targets, double range, double damage, boolean flame) {
+                         int targets, double range, double damage, boolean flame, Material fence, String headTexture,
+                         float headScale, double arrowSpeed) {
     }
 
     public enum BombKind { TNT, NUKE, C4, RPG, GRENADE, INSTANT_BREAKER, MORTAR, AIRSTRIKE, DRILL, LANDMINE }
@@ -87,7 +92,10 @@ public final class Extras {
                     Types.material(s.str("material", "DISPENSER"), Material.DISPENSER, log, "turrets.yml " + id),
                     Math.max(0, s.num("price", 0)), Math.max(1, s.integer("health", 100)),
                     Math.max(1, (int) Math.round(s.num("shoot-delay", 2.5) * 20)), Math.max(1, s.integer("targets", 1)),
-                    Math.max(1, s.num("range", 12)), Math.max(0, s.num("damage", 2)), s.bool("flame", false)));
+                    Math.max(1, s.num("range", 12)), Math.max(0, s.num("damage", 2)), s.bool("flame", false),
+                    Types.material(s.str("fence", "OAK_FENCE"), Material.OAK_FENCE, log, "turrets.yml " + id),
+                    s.str("head-texture", ""), (float) Math.max(0.1, s.num("head-scale", 1.0)),
+                    Math.max(0.5, s.num("arrow-speed", 2.5))));
         }
         List<Bomb> bombs = new ArrayList<>();
         for (String id : bombsYml.keys("bombs")) {

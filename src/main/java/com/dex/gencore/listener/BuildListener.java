@@ -119,6 +119,11 @@ public final class BuildListener implements Listener {
             deny(p, "only-base-world");
             return;
         }
+        if (plugin.turrets().at(pos) != null || plugin.turrets().at(pos.offset(0, -1, 0)) != null) {
+            event.setCancelled(true);
+            deny(p, "turret-no-space");
+            return;
+        }
         if (kind == GenItems.Kind.CORE) {
             placeCore(event, p, block);
             return;
@@ -137,7 +142,7 @@ public final class BuildListener implements Listener {
             case GENERATOR -> placeGenerator(event, p, pos, hand, rel);
             case PROTECTION -> placeProtection(event, p, pos, hand, rel);
             case BEACON_PERSONAL, BEACON_CLAN -> placeBeacon(event, p, pos, kind, rel);
-            case TURRET -> placeTurret(event, p, pos, hand, rel);
+            case TURRET -> event.setCancelled(true);
             case TOTEM, TACTICAL, OFFLINE_TOKEN -> event.setCancelled(true);
             default -> {
             }

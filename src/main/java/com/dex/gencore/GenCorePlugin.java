@@ -194,6 +194,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new DropListener(this), this);
         pm.registerEvents(playerListener, this);
         pm.registerEvents(new com.dex.gencore.listener.BombListener(this), this);
+        pm.registerEvents(new com.dex.gencore.listener.TurretListener(this), this);
         pm.registerEvents(combatItems, this);
         pm.registerEvents(offline, this);
 

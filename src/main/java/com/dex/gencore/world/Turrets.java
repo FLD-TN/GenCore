@@ -22,6 +22,9 @@ public final class Turrets {
         private final UUID owner;
         long nextShot;
         UUID hologram;
+        UUID fence;
+        UUID head;
+        UUID hitbox;
 
         Turret(BlockPos pos, String type, int health, UUID clan, UUID owner) {
             this.pos = pos;
@@ -58,6 +61,25 @@ public final class Turrets {
 
         public void nextShot(long tick) {
             this.nextShot = tick;
+        }
+
+        /** Model entities: fence display, head display, interaction hit box ({@code null} when not spawned). */
+        public UUID fence() {
+            return fence;
+        }
+
+        public UUID head() {
+            return head;
+        }
+
+        public UUID hitbox() {
+            return hitbox;
+        }
+
+        public void model(UUID fence, UUID head, UUID hitbox) {
+            this.fence = fence;
+            this.head = head;
+            this.hitbox = hitbox;
         }
 
         /** Health display entity, {@code null} when not shown. */

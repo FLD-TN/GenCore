@@ -314,6 +314,7 @@ public final class BombService {
         plugin.messages().send(p, "mortar-fired", "seconds", b.fuseTicks() / 20);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             for (Turrets.Turret t : plugin.turrets().in(cube)) plugin.turretService().damage(t, Integer.MAX_VALUE, p);
+            // turrets are models: nothing else to clear
         }, Math.max(1, b.fuseTicks()));
     }
 

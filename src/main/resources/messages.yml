@@ -129,6 +129,8 @@ phase-ended-title:
 reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy'
 
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của clan mình'
+turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống (hàng rào + đầu)'
+turret-pickup-hint: '&#BFC7D5Shift + chuột trái để nhấc turret'
 # %max%
 turret-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bturret'
 # %name%

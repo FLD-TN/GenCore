@@ -173,11 +173,14 @@ public final class GenItems {
     }
 
     public ItemStack turret(com.dex.gencore.config.Extras.Turret t) {
-        return build(t.material(), 1, Kind.TURRET, t.id(),
+        ItemStack head = com.dex.gencore.util.Heads.head(t.headTexture(), t.material());
+        ItemStack item = build(head.getType(), 1, Kind.TURRET, t.id(),
                 Text.fill(cfg.str("turret.name", "%name%"), "name", t.name()),
                 lore("turret.lore", "health", Numbers.grouped(t.health()),
                         "delay", Numbers.format(t.delayTicks() / 20.0), "targets", t.targets(),
                         "range", Numbers.format(t.range()), "damage", Numbers.format(t.damage())));
+        com.dex.gencore.util.Heads.copyTexture(head, item);
+        return item;
     }
 
     public ItemStack bomb(com.dex.gencore.config.Extras.Bomb b, int amount) {

@@ -3,44 +3,142 @@ package com.dex.gencore.defense;
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Extras;
 import com.dex.gencore.util.BlockPos;
+import com.dex.gencore.util.Heads;
 import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Text;
 import com.dex.gencore.world.Turrets;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
-import org.bukkit.block.Block;
+import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Arrow;
+import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Interaction;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /**
- * Turrets shoot enemies (not the clan, not allies) in range with line of sight, while their cube still belongs to
- * their clan, PvP is on and defenses work (not End of the Week). Main thread, every 5 ticks.
+ * Turrets are models, not blocks: a fence display with a textured player head on top and an invisible interaction
+ * box to hit them, so players walk through. They shoot real arrows (fire for flamethrowers) at enemies in range
+ * and in sight, while their cube still belongs to their clan, PvP is on and defenses work. Main thread.
  */
 public final class TurretService {
 
     private final GenCorePlugin plugin;
+    private final NamespacedKey turretKey;
+    private final NamespacedKey arrowKey;
+    /** hit box entity -> turret position */
+    private final Map<UUID, BlockPos> byHitbox = new HashMap<>();
     private long tick;
 
     public TurretService(GenCorePlugin plugin) {
         this.plugin = plugin;
+        this.turretKey = new NamespacedKey(plugin, "turret");
+        this.arrowKey = new NamespacedKey(plugin, "turret-arrow");
     }
 
     private boolean working(Turrets.Turret t) {
         return plugin.rules().active(t.pos(), t.clan()) && plugin.season().pvp() && plugin.season().defenses();
     }
+
+    // ------------------------------------------------------------------ model
+
+    /** Spawns the missing model entities of every turret in a loaded chunk (start-up, chunk loads). */
+    public void syncModels() {
+        for (Turrets.Turret t : List.copyOf(plugin.turrets().all())) {
+            if (t.pos().chunkLoaded()) {
+                showModel(t);
+                showHologram(t);
+            }
+        }
+    }
+
+    private static boolean alive(UUID id) {
+        if (id == null) return false;
+        Entity e = Bukkit.getEntity(id);
+        return e != null && e.isValid();
+    }
+
+    public void showModel(Turrets.Turret t) {
+        Extras.Turret type = plugin.items().extras().turret(t.type());
+        if (type == null) return;
+        if (alive(t.fence()) && alive(t.head()) && alive(t.hitbox())) return;
+        removeModel(t);
+        World w = Bukkit.getWorld(t.pos().world());
+        if (w == null) return;
+        Location base = new Location(w, t.pos().x(), t.pos().y(), t.pos().z());
+        BlockDisplay fence = w.spawn(base, BlockDisplay.class, d -> {
+            d.setPersistent(false);
+            d.setBlock(type.fence().createBlockData());
+        });
+        float s = type.headScale();
+        ItemDisplay head = w.spawn(base.clone().add(0.5, 1.25, 0.5), ItemDisplay.class, d -> {
+            d.setPersistent(false);
+            d.setItemStack(Heads.head(type.headTexture(), type.material()));
+            d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.HEAD);
+            d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(s, s, s),
+                    new AxisAngle4f()));
+            d.setTeleportDuration(3);
+        });
+        Interaction box = w.spawn(base.clone().add(0.5, 0, 0.5), Interaction.class, i -> {
+            i.setPersistent(false);
+            i.setInteractionWidth(0.8f);
+            i.setInteractionHeight(1.6f);
+            i.setResponsive(true);
+            i.getPersistentDataContainer().set(turretKey, PersistentDataType.STRING, "1");
+        });
+        t.model(fence.getUniqueId(), head.getUniqueId(), box.getUniqueId());
+        byHitbox.put(box.getUniqueId(), t.pos());
+    }
+
+    public void removeModel(Turrets.Turret t) {
+        for (UUID id : new UUID[]{t.fence(), t.head(), t.hitbox()}) {
+            Entity e = id == null ? null : Bukkit.getEntity(id);
+            if (e != null) e.remove();
+        }
+        if (t.hitbox() != null) byHitbox.remove(t.hitbox());
+        t.model(null, null, null);
+    }
+
+    /** The turret an interaction entity belongs to, {@code null} for other entities. */
+    public Turrets.Turret byHitbox(Entity e) {
+        if (!(e instanceof Interaction) || !e.getPersistentDataContainer().has(turretKey, PersistentDataType.STRING)) {
+            return null;
+        }
+        BlockPos pos = byHitbox.get(e.getUniqueId());
+        Turrets.Turret t = pos == null ? null : plugin.turrets().at(pos);
+        if (t == null) e.remove();
+        return t;
+    }
+
+    /** Removes the whole turret (model, health display, data). */
+    public void destroy(Turrets.Turret t) {
+        removeModel(t);
+        removeHologram(t);
+        plugin.turrets().remove(t.pos());
+    }
+
+    // ------------------------------------------------------------------ shooting
 
     /** Every 5 ticks. */
     public void tick() {
@@ -49,14 +147,20 @@ public final class TurretService {
             if (!t.pos().chunkLoaded() || tick < t.nextShot()) continue;
             Extras.Turret type = plugin.items().extras().turret(t.type());
             if (type == null || !working(t)) continue;
-            Location eye = t.pos().center();
+            Location eye = eye(t);
             if (eye == null) continue;
-            eye.add(0, 0.6, 0);
             List<Player> targets = targets(t, type, eye);
             if (targets.isEmpty()) continue;
             t.nextShot(tick + type.delayTicks());
+            face(t, targets.get(0));
             for (Player p : targets) shoot(t, type, eye, p);
         }
+    }
+
+    /** Where shots leave: the centre of the head. */
+    private static Location eye(Turrets.Turret t) {
+        Location c = t.pos().center();
+        return c == null ? null : c.add(0, 1.25, 0);
     }
 
     private List<Player> targets(Turrets.Turret t, Extras.Turret type, Location eye) {
@@ -73,42 +177,80 @@ public final class TurretService {
             double dist = dir.length();
             if (dist < 0.1) continue;
             RayTraceResult hit = w.rayTraceBlocks(eye, dir.normalize(), dist, org.bukkit.FluidCollisionMode.NEVER, true);
-            if (hit != null && hit.getHitBlock() != null && !BlockPos.of(hit.getHitBlock()).equals(t.pos())) continue;
+            if (hit != null && hit.getHitBlock() != null) continue;
             out.add(p);
         }
         out.sort(Comparator.comparingDouble(p -> p.getLocation().distanceSquared(eye)));
         return out.size() > type.targets() ? new ArrayList<>(out.subList(0, type.targets())) : out;
     }
 
+    /** The head turns to the target. */
+    private void face(Turrets.Turret t, Player target) {
+        Entity head = t.head() == null ? null : Bukkit.getEntity(t.head());
+        if (head == null) return;
+        Location from = head.getLocation();
+        Vector d = target.getEyeLocation().toVector().subtract(from.toVector());
+        float yaw = (float) Math.toDegrees(Math.atan2(-d.getX(), d.getZ()));
+        float pitch = (float) Math.toDegrees(-Math.atan2(d.getY(), Math.hypot(d.getX(), d.getZ())));
+        head.setRotation(yaw, pitch);
+    }
+
     private void shoot(Turrets.Turret t, Extras.Turret type, Location eye, Player p) {
+        if (type.flame()) {
+            flame(eye, p, type);
+            return;
+        }
+        Location to = p.getEyeLocation().subtract(0, 0.4, 0);
+        Vector dir = to.toVector().subtract(eye.toVector());
+        double dist = dir.length();
+        // arrows fall: aim a little higher on long shots
+        dir.setY(dir.getY() + dist * 0.05);
+        Location from = eye.clone().add(dir.clone().normalize().multiply(0.6));
+        Arrow arrow = eye.getWorld().spawnArrow(from, dir.normalize(), (float) type.arrowSpeed(), 1.0f);
+        arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
+        arrow.setPersistent(false);
+        arrow.setCritical(false);
+        arrow.getPersistentDataContainer().set(arrowKey, PersistentDataType.STRING,
+                t.clan() + "|" + type.damage());
+        eye.getWorld().playSound(eye, Sound.ENTITY_ARROW_SHOOT, 0.7f, 1.1f);
+    }
+
+    private void flame(Location eye, Player p, Extras.Turret type) {
         Location to = p.getEyeLocation().subtract(0, 0.3, 0);
         Vector step = to.toVector().subtract(eye.toVector());
         double len = step.length();
         step.normalize().multiply(0.5);
         Location at = eye.clone();
-        Particle particle = type.flame() ? Particle.FLAME : Particle.CRIT;
         for (double d = 0; d < len; d += 0.5) {
-            eye.getWorld().spawnParticle(particle, at, 1, 0, 0, 0, 0);
+            eye.getWorld().spawnParticle(Particle.FLAME, at, 2, 0.05, 0.05, 0.05, 0.01);
             at.add(step);
         }
-        eye.getWorld().playSound(eye, type.flame() ? Sound.ITEM_FIRECHARGE_USE : Sound.ENTITY_ARROW_SHOOT, 0.6f, 1.2f);
+        eye.getWorld().playSound(eye, Sound.ITEM_FIRECHARGE_USE, 0.6f, 1.2f);
         p.damage(type.damage());
-        if (type.flame()) p.setFireTicks(Math.max(p.getFireTicks(), 60));
+        p.setFireTicks(Math.max(p.getFireTicks(), 60));
+    }
+
+    /** {clan, damage} of a turret arrow, {@code null} for other arrows. */
+    public String[] arrowData(Entity arrow) {
+        String v = arrow.getPersistentDataContainer().get(arrowKey, PersistentDataType.STRING);
+        return v == null ? null : v.split("\\|", 2);
     }
 
     // ------------------------------------------------------------------ health
 
-    /** Damages a turret; shows its health; removes the block when it is destroyed. */
+    /** Damages a turret; shows its health; removes it when destroyed. */
     public void damage(Turrets.Turret t, int amount, Player by) {
         Extras.Turret type = plugin.items().extras().turret(t.type());
         int left = plugin.turrets().damage(t, amount);
-        Location c = t.pos().center();
-        if (c != null) c.getWorld().spawnParticle(Particle.DAMAGE_INDICATOR, c.add(0, 0.6, 0), 4, 0.2, 0.2, 0.2, 0);
+        Location c = eye(t);
+        if (c != null) c.getWorld().spawnParticle(Particle.DAMAGE_INDICATOR, c, 4, 0.2, 0.2, 0.2, 0);
         if (left <= 0) {
-            Block b = t.pos().block();
-            if (b != null) b.setType(org.bukkit.Material.AIR);
+            removeModel(t);
             removeHologram(t);
-            if (c != null) c.getWorld().playSound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.4f);
+            if (c != null) {
+                c.getWorld().spawnParticle(Particle.EXPLOSION, c, 1);
+                c.getWorld().playSound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.8f, 1.4f);
+            }
             if (by != null) plugin.messages().send(by, "turret-destroyed", "name", type == null ? t.type() : type.name());
             return;
         }
@@ -119,11 +261,9 @@ public final class TurretService {
         showHologram(t);
     }
 
-    /** Health floating over each turret (every few seconds, loaded chunks only). */
+    /** Health floating over each turret. */
     public void syncHolograms() {
-        for (Turrets.Turret t : List.copyOf(plugin.turrets().all())) {
-            if (t.pos().chunkLoaded()) showHologram(t);
-        }
+        syncModels();
     }
 
     private void showHologram(Turrets.Turret t) {
@@ -131,15 +271,14 @@ public final class TurretService {
         if (type == null) return;
         String text = Text.fill(plugin.gui().str("turret-hologram", "%name% &c%health%&7/&c%max% ❤"),
                 "name", type.name(), "health", Numbers.grouped(t.health()), "max", Numbers.grouped(type.health()));
-        UUID id = t.hologram();
-        Entity e = id == null ? null : Bukkit.getEntity(id);
+        Entity e = t.hologram() == null ? null : Bukkit.getEntity(t.hologram());
         if (e instanceof TextDisplay td && td.isValid()) {
             td.text(Text.color(text));
             return;
         }
         Location at = t.pos().center();
         if (at == null) return;
-        at.add(0, 0.9, 0);
+        at.add(0, 1.6, 0);
         TextDisplay td = at.getWorld().spawn(at, TextDisplay.class, d -> {
             d.setPersistent(false);
             d.setBillboard(Display.Billboard.CENTER);
@@ -149,13 +288,17 @@ public final class TurretService {
     }
 
     public void removeHologram(Turrets.Turret t) {
-        UUID id = t.hologram();
-        Entity e = id == null ? null : Bukkit.getEntity(id);
+        Entity e = t.hologram() == null ? null : Bukkit.getEntity(t.hologram());
         if (e != null) e.remove();
         t.hologram(null);
     }
 
+    /** Plugin disable / map reset: every model and display goes. */
     public void removeAllHolograms() {
-        for (Turrets.Turret t : plugin.turrets().all()) removeHologram(t);
+        for (Turrets.Turret t : plugin.turrets().all()) {
+            removeHologram(t);
+            removeModel(t);
+        }
+        byHitbox.clear();
     }
 }
