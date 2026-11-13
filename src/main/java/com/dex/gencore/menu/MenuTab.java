@@ -50,6 +50,11 @@ public interface MenuTab {
     /** Title shown while the tab is open ({@code &} codes; the page is added when there are several). */
     String title(Player viewer);
 
+    /** A title used instead of the configured one (a preview inside the tab); null = normal title. */
+    default String overrideTitle(Player viewer) {
+        return null;
+    }
+
     /** Pages of content (at least 1). */
     default int pages(Player viewer) {
         return 1;

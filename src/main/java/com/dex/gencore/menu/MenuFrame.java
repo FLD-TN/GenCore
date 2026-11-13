@@ -85,7 +85,8 @@ public final class MenuFrame extends Gui {
     @Override
     protected String title() {
         MenuTab t = currentTab();
-        String base = t == null ? currentGroup().name()
+        String over = t == null ? null : t.overrideTitle(viewer);
+        String base = t == null ? currentGroup().name() : over != null ? over
                 : plugin.menuCfg().str("tab-icons." + key(t.id()) + ".title", t.title(viewer));
         int pages = t == null ? 1 : Math.max(1, t.pages(viewer));
         if (pages > 1) base += Text.fill(gui().str("menu.page-suffix", " (%page%/%pages%)"),

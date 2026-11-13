@@ -755,6 +755,24 @@ xushop:
       lore:
         - '&7Back to Ranks'
 kits:
+  # Xem trước (chuột phải): %name% %cooldown% %menu%
+  preview:
+    title: 'Previewing %name%'
+    once: 'Once per season'
+    info:
+      material: BOOK
+      name: '&a&lClass %name%'
+      lore:
+        - ''
+        - '&fCooldown: &e%cooldown%'
+    back:
+      material: BARRIER
+      name: '&c&lGo Back'
+      lore:
+        - ''
+        - '&fReturn to the %menu% menu.'
+        - ''
+        - '&e▸ Click to go back'
   not-owned: '&#FF5555▸ You are not allowed to claim this kit!'
   taken-once: '&#FF5555▸ You already claimed this kit this season!'
   # %time%

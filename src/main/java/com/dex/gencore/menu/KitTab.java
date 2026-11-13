@@ -179,14 +179,30 @@ public final class KitTab implements MenuTab {
         return Icons.texture(Icons.of(m, k.str("name", kid), lore), k.str("texture", ""));
     }
 
+    private static final int[] PREVIEW_SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40,
+            41, 42, 43};
+
     private void renderPreview(Player viewer, String kid, Pane pane) {
         Cfg k = kits().section("kits." + kid);
-        List<ItemStack> items = items(k);
-        for (int i = 0; i < items.size() && i < CONTENT; i++) pane.content(i, items.get(i), null);
-        pane.slot(48, Icons.of(gui(), "kits.back", Material.ARROW), click -> {
+        List<ItemStack> items = previewItems(k);
+        for (int i = 0; i < items.size() && i < PREVIEW_SLOTS.length; i++) pane.slot(PREVIEW_SLOTS[i], items.get(i), null);
+        int cd = k.integer("cooldown", 0);
+        String cooldown = cd < 0 ? gui().str("kits.preview.once", "Once per season") : WeekClock.duration(cd * 1000L);
+        pane.slot(49, Icons.of(gui(), "kits.preview.info", Material.BOOK, "name", Text.plain(k.str("name", kid)),
+                "cooldown", cooldown), null);
+        pane.slot(50, Icons.of(gui(), "kits.preview.back", Material.BARRIER,
+                "menu", gui().str("tabs." + id + ".title", category.equals("class") ? "Classes" : "Kit Menu")), click -> {
             preview.remove(viewer.getUniqueId());
             pane.redraw();
         });
+    }
+
+    @Override
+    public String overrideTitle(Player viewer) {
+        String kid = preview.get(viewer.getUniqueId());
+        Cfg k = kid == null ? null : kits().section("kits." + kid);
+        if (k == null) return null;
+        return Text.fill(gui().str("kits.preview.title", "Previewing %name%"), "name", Text.plain(k.str("name", kid)));
     }
 
     private boolean owns(Player p, Cfg k) {
@@ -238,30 +254,132 @@ public final class KitTab implements MenuTab {
         plugin.sounds().success(p);
     }
 
-    /** Items of a kit: {@code 'DIAMOND_SWORD 1 sharpness:3 unbreaking:2'}. */
+    /** One line of a kit: what the preview shows and the stacks given. */
+    private record Entry(ItemStack shown, List<ItemStack> given) {
+    }
+
+    /** Items given by a kit (stacks of at most their max size). */
     static List<ItemStack> items(Cfg k) {
         List<ItemStack> out = new ArrayList<>();
+        for (Entry e : entries(k)) out.addAll(e.given());
+        return out;
+    }
+
+    /** Items shown in the preview: one per line (amount on the icon), then the display-only {@code show} entries. */
+    static List<ItemStack> previewItems(Cfg k) {
+        List<ItemStack> out = new ArrayList<>();
+        for (Entry e : entries(k)) out.add(e.shown());
+        if (k != null) {
+            for (String id : k.keys("show")) {
+                Cfg s = k.section("show." + id);
+                if (s == null) continue;
+                ItemStack it = Icons.of(Icons.material(s.str("material", "PAPER"), Material.PAPER), s.str("name", id),
+                        s.list("lore"));
+                it.setAmount(Math.max(1, Math.min(64, s.integer("amount", 1))));
+                out.add(it);
+            }
+        }
+        return out;
+    }
+
+    private static List<ItemStack> split(ItemStack one, int amount) {
+        List<ItemStack> out = new ArrayList<>();
+        int max = Math.max(1, one.getMaxStackSize());
+        for (int left = Math.max(1, amount); left > 0; left -= max) {
+            ItemStack c = one.clone();
+            c.setAmount(Math.min(max, left));
+            out.add(c);
+        }
+        return out;
+    }
+
+    /** Preview icon: amount on the item; "(xN)" after the name when told so (Pika: blocks, bombs). */
+    private static ItemStack shown(ItemStack one, int amount, boolean suffix) {
+        ItemStack c = one.clone();
+        c.setAmount(Math.max(1, Math.min(64, amount)));
+        if (suffix && amount > 1) {
+            ItemMeta meta = c.getItemMeta();
+            if (meta != null && meta.hasDisplayName()) {
+                meta.displayName(meta.displayName().append(Text.color(" &7(x" + amount + ")")));
+                c.setItemMeta(meta);
+            }
+        }
+        return c;
+    }
+
+    /**
+     * Kit lines: 'DIAMOND_SWORD 1 sharpness:3 name:&9&lArcher_Bow' (vanilla, _ = space in the name) or GenCore items
+     * 'gen:<id> <n>', 'block:<id> <n>', 'turret:<id> <n>', 'bomb:<id> <n>', 'totem:<id> <n>', 'tactical:<id> <n>'.
+     */
+    private static List<Entry> entries(Cfg k) {
+        List<Entry> out = new ArrayList<>();
         if (k == null) return out;
+        GenCorePlugin core = GenCorePlugin.instance();
         for (String line : k.list("items")) {
             String[] p = line.trim().split("\\s+");
-            if (p.length == 0) continue;
+            if (p.length == 0 || p[0].isEmpty()) continue;
+            boolean counted = p.length > 1 && p[1].matches("\\d+");
+            int amount = counted ? Integer.parseInt(p[1]) : 1;
+            int colon = p[0].indexOf(':');
+            if (colon > 0 && core != null) {
+                String kind = p[0].substring(0, colon).toLowerCase(Locale.ROOT);
+                String id = p[0].substring(colon + 1);
+                var items = core.items();
+                ItemStack one = null;
+                boolean suffix = true;
+                switch (kind) {
+                    case "gen" -> {
+                        var g = core.types().generator(id);
+                        if (g != null) one = items.generator(g, g.durability());
+                        suffix = false;
+                    }
+                    case "block" -> {
+                        var pr = core.types().protection(id);
+                        if (pr != null) one = items.protection(pr, 1);
+                    }
+                    case "turret" -> {
+                        var t = items.extras().turret(id);
+                        if (t != null) one = items.turret(t);
+                        suffix = false;
+                    }
+                    case "bomb" -> {
+                        var b = items.extras().bomb(id);
+                        if (b != null) one = items.bomb(b, 1);
+                    }
+                    case "totem" -> {
+                        var t = items.extras().totem(id);
+                        if (t != null) one = items.totem(t, 1);
+                    }
+                    case "tactical" -> {
+                        var t = items.extras().tactical(id);
+                        if (t != null) one = items.tactical(t, 1);
+                    }
+                    default -> {
+                    }
+                }
+                if (one == null) {
+                    core.getLogger().warning("[kits.yml] unknown item '" + p[0] + "'");
+                    continue;
+                }
+                out.add(new Entry(shown(one, amount, suffix), split(one, amount)));
+                continue;
+            }
             Material m = Material.matchMaterial(p[0].toUpperCase(Locale.ROOT));
             if (m == null) continue;
-            int amount = 1;
-            int start = 1;
-            if (p.length > 1 && p[1].matches("\\d+")) {
-                amount = Integer.parseInt(p[1]);
-                start = 2;
-            }
-            ItemStack it = new ItemStack(m, Math.max(1, amount));
+            int start = counted ? 2 : 1;
+            ItemStack it = new ItemStack(m, 1);
             ItemMeta meta = it.getItemMeta();
             for (int i = start; i < p.length && meta != null; i++) {
+                if (p[i].startsWith("name:")) {
+                    meta.displayName(Text.color(p[i].substring(5).replace('_', ' ')));
+                    continue;
+                }
                 String[] e = p[i].split(":");
                 Enchantment ench = ShopConfig.enchantment(e[0]);
                 if (ench != null) meta.addEnchant(ench, e.length > 1 ? Integer.parseInt(e[1]) : 1, true);
             }
             if (meta != null) it.setItemMeta(meta);
-            out.add(it);
+            out.add(new Entry(shown(it, amount, false), split(it, amount)));
         }
         return out;
     }
