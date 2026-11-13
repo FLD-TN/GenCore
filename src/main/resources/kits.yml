@@ -280,7 +280,7 @@ kits:
   # show = món chỉ hiện trong xem trước (server chưa có: trứng boss, hộp pet, Block Strength Bomb, Upgrade Token)
   generator:
     name: '&e&lGenerator'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 12
     category: class
     permission: 'gencore.class.generator'
@@ -293,7 +293,7 @@ kits:
       - 'gen:beacon 2'
   netherite:
     name: '&e&lNetherite'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 13
     category: class
     permission: 'gencore.class.netherite'
@@ -310,7 +310,7 @@ kits:
       - 'NETHERITE_PICKAXE 1'
   archer:
     name: '&e&lArcher'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 14
     category: class
     permission: 'gencore.class.archer'
@@ -323,7 +323,7 @@ kits:
       - 'ARROW 1'
   protection:
     name: '&e&lProtection'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 15
     category: class
     permission: 'gencore.class.protection'
@@ -335,7 +335,7 @@ kits:
       - 'block:obsidian 64'
   swordsman:
     name: '&e&lSwordsman'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 16
     category: class
     permission: 'gencore.class.swordsman'
@@ -346,7 +346,7 @@ kits:
       - 'NETHERITE_SWORD 1 sharpness:5 unbreaking:3 fire_aspect:2'
   axeman:
     name: '&e&lAxeman'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 21
     category: class
     permission: 'gencore.class.axeman'
@@ -357,7 +357,7 @@ kits:
       - 'NETHERITE_AXE 1 sharpness:5 unbreaking:3 fire_aspect:2'
   fighter:
     name: '&e&lFighter'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 22
     category: class
     permission: 'gencore.class.fighter'
@@ -372,7 +372,7 @@ kits:
       - 'NETHERITE_SWORD 1 sharpness:4 unbreaking:4'
   boss:
     name: '&e&lBoss'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 23
     category: class
     permission: 'gencore.class.boss'
@@ -417,7 +417,7 @@ kits:
           - '&fto summon this boss.'
   base:
     name: '&e&lBase'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 24
     category: class
     permission: 'gencore.class.base'
@@ -432,7 +432,7 @@ kits:
       - 'turret:golden 1'
   bombs:
     name: '&e&lBombs'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 25
     category: class
     permission: 'gencore.class.bombs'
@@ -447,7 +447,7 @@ kits:
       - 'bomb:nuke 3'
   totems:
     name: '&e&lTotems'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 30
     category: class
     permission: 'gencore.class.totems'
@@ -462,7 +462,7 @@ kits:
       - 'totem:weakness 1'
   pets:
     name: '&e&lPets'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 31
     category: class
     permission: 'gencore.class.pets'
@@ -489,7 +489,7 @@ kits:
           - '&e▸ Right Click to open your Random Pet Box'
   upgrader:
     name: '&e&lUpgrader'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 32
     category: class
     permission: 'gencore.class.upgrader'
@@ -527,7 +527,7 @@ kits:
           - '&e▸ Right Click a generator to use!'
   generatorplus:
     name: '&e&lGeneratorPlus'
-    icon: GRINDSTONE
+    icon: BOOK
     slot: 33
     category: class
     permission: 'gencore.class.generatorplus'

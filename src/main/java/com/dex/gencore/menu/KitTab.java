@@ -175,7 +175,7 @@ public final class KitTab implements MenuTab {
             lore.add("");
         }
         lore.addAll(gui().list("classes.click-lines"));
-        Material m = Icons.material(k.str("icon", "GRINDSTONE"), Material.GRINDSTONE);
+        Material m = Icons.material(k.str("icon", "BOOK"), Material.BOOK);
         return Icons.texture(Icons.of(m, k.str("name", kid), lore), k.str("texture", ""));
     }
 
