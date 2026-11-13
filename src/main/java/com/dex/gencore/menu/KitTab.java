@@ -175,8 +175,11 @@ public final class KitTab implements MenuTab {
             lore.add("");
         }
         lore.addAll(gui().list("classes.click-lines"));
-        Material m = Icons.material(k.str("icon", "BOOK"), Material.BOOK);
-        return Icons.texture(Icons.of(m, k.str("name", kid), lore), k.str("texture", ""));
+        // claimable now = lime dye; locked / on cooldown / taken = gray dye (gui.yml classes.icon-ready / icon-locked)
+        boolean ready = owned && wait == 0;
+        Material m = ready ? Icons.material(gui().str("classes.icon-ready", "LIME_DYE"), Material.LIME_DYE)
+                : Icons.material(gui().str("classes.icon-locked", "GRAY_DYE"), Material.GRAY_DYE);
+        return Icons.of(m, k.str("name", kid), lore);
     }
 
     private static final int[] PREVIEW_SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40,

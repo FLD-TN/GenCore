@@ -809,6 +809,9 @@ kits:
 
 # Tab Classes (Pika)
 classes:
+  # Icon class: nhận được ngay = icon-ready, chưa mở khoá / đang hồi = icon-locked (icon trong kits.yml không dùng)
+  icon-ready: LIME_DYE
+  icon-locked: GRAY_DYE
   locked-lore:
     - ''
     - '&#FF5555You do not have permission!'
