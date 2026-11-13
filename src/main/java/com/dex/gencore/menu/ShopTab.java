@@ -351,7 +351,8 @@ final class ShopTab implements MenuTab {
                     plugin.messages().send(viewer, "shop-bought-qty", "item", name, "amount", qty * offer.amount(),
                             "price", Numbers.money(price));
                     plugin.sounds().success(viewer);
-                    refresh();
+                    // bought: back to the shop tab it came from
+                    plugin.menus().openTab(viewer, id());
                 }
                 case LOCKED -> {
                     plugin.messages().send(viewer, "shop-locked", "week", offer.unlockWeek());
