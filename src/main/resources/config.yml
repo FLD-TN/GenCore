@@ -68,7 +68,7 @@ drops:
 sell:
   # Shift + chuột phải = bán hết đồ máy trong túi (tạm tắt: dùng /sell all theo rank, Sell Wand)
   sneak-sells-all: false
-  # /sell all: quyền gencore.sell.all (rank hero trở lên); /sell auto: gencore.sell.auto (rank champion trở lên).
+  # /sell all: quyền gencore.sell.all (rank master trở lên); /sell auto: gencore.sell.auto (rank ultimate trở lên).
   # Tự bán: đống đồ máy nhặt lên được bán luôn (không bán khi đang combat).
   # Không bán khi đang combat: placeholder của plugin combat (cần PlaceholderAPI), '' = tắt
   # Ví dụ DeluxeCombat: '%deluxecombat_in_combat%' với combat-value: 'true'
