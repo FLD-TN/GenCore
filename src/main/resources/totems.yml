@@ -8,7 +8,7 @@ totems:
   money:
     name: '&aMoney &fTotem'
     material: LIME_GLAZED_TERRACOTTA
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWI3YTFjNWRhMWQzNjJmYTM1N2RiOTg4OWZhNmEwNmE2MDMyZTI0NTA4NDgxZGFjYTkxNGU3NjI2NjBiOTQ4In19fQ=='
     target: SELF
     money-multiplier: 3
     duration-minutes: 30
@@ -21,7 +21,7 @@ totems:
   mining:
     name: '&6Mining &fTotem'
     material: LIGHT_BLUE_GLAZED_TERRACOTTA
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjczNTc5NTc1Y2E4OGIzYThhZmUxZWQxODkwN2IzMTI1ZmUwOTg3YjAyYTg4ZWYwZThhMDEwODdjM2QwMjRjNCJ9fX0='
     target: SELF
     radius: 8
     duration-minutes: 30
@@ -36,7 +36,7 @@ totems:
   strength:
     name: '&cStrength &fTotem'
     material: ORANGE_GLAZED_TERRACOTTA
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTJlMzg4Y2EyYzRlNDc2NjVlNjE5M2ZlNDg3NjRjYzMzNjgwYTM5MjJiNWEwMzYzMmEyYTNhMjJjZGIwNjE1NSJ9fX0='
     target: SELF
     radius: 16
     duration-minutes: 30
@@ -51,7 +51,7 @@ totems:
   regen:
     name: '&dRegeneration &fTotem'
     material: MAGENTA_GLAZED_TERRACOTTA
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDAxYWNhNjRmY2QxZTgwMTlhYTU1ODA0YWE0ZTAyY2Q3YjFmZWY4Y2MyNThhMzNhNWVlNTUwZWJjZWU3NjdhMyJ9fX0='
     target: SELF
     radius: 16
     duration-minutes: 30
@@ -66,7 +66,7 @@ totems:
   weakness:
     name: '&#9AB8E0Weakness &fTotem'
     material: LIGHT_GRAY_GLAZED_TERRACOTTA
-    texture: ''
+    texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI0NzE1YTNlYjBkOTUxMjU4NDM1ZWY1MWQ2ZDIzMjBmNjM0NmNhYmExNmYzNjA5ZWRmYzBjMGM5NWYwZWUzYSJ9fX0='
     target: ENEMIES
     radius: 16
     duration-minutes: 30
