@@ -29,7 +29,7 @@ cube:
   outsider-place: false
   # Pika: các món Utility thường (không phải lõi / beacon) đặt được ở mọi cube, kể cả cube clan khác,
   # để leo lên chiếm các cube trên cao (cube 16x16x16 chồng lên nhau theo chiều cao).
-  place-anywhere: [LADDER, SCAFFOLDING, CHEST, HOPPER, OAK_SIGN, TORCH, IRON_TRAPDOOR]
+  place-anywhere: [LADDER, SCAFFOLDING, CHEST, HOPPER, OAK_SIGN]
 
 core:
   # Pika: lõi cube cách block thủ ít nhất bấy nhiêu block (và ngược lại: không đặt block thủ sát lõi). 0 = tắt
