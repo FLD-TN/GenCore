@@ -156,6 +156,13 @@ public final class BuildListener implements Listener {
             return;
         }
         UUID clan = clanOf(p);
+        // Pika: a core needs 2 blocks of space from any protection block
+        int gap = plugin.cfg().integer("core.protection-gap", 2);
+        if (gap > 0 && near(BlockPos.of(block), gap, q -> plugin.protections().at(q) != null)) {
+            event.setCancelled(true);
+            deny(p, "core-near-protection", "blocks", gap);
+            return;
+        }
         CubeService.ClaimResult r = plugin.cubeService().claim(p, block);
         switch (r) {
             case OK -> {
@@ -172,6 +179,18 @@ public final class BuildListener implements Listener {
                     "balance", Numbers.money(plugin.money().balance(p)));
         }
         if (r != CubeService.ClaimResult.OK) event.setCancelled(true);
+    }
+
+    /** Whether a block within {@code r} blocks (a cube of side 2r+1, itself excluded) matches. */
+    private static boolean near(BlockPos c, int r, java.util.function.Predicate<BlockPos> test) {
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dy = -r; dy <= r; dy++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if ((dx != 0 || dy != 0 || dz != 0) && test.test(c.offset(dx, dy, dz))) return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void placeGenerator(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
@@ -218,6 +237,12 @@ public final class BuildListener implements Listener {
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
             deny(p, "protection-need-own-cube");
+            return;
+        }
+        int gap = plugin.cfg().integer("core.protection-gap", 2);
+        if (gap > 0 && near(pos, gap, q -> plugin.cubes().coreAt(q) != null)) {
+            event.setCancelled(true);
+            deny(p, "protection-near-core", "blocks", gap);
             return;
         }
         plugin.protections().add(pos, type.id(), type.hits(), clanOf(p));

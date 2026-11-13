@@ -29,6 +29,8 @@ cube:
   outsider-place: false
 
 core:
+  # Pika: lõi cube cách block thủ ít nhất bấy nhiêu block (và ngược lại: không đặt block thủ sát lõi). 0 = tắt
+  protection-gap: 2
   material: SEA_LANTERN
   # price = giá lõi bán trong shop. Clan đặt lõi thứ N tốn thêm lúc đặt: price x multiplier^(N-1) - price
   # (mặc định: lõi 1 không thêm, lõi 2 thêm 100, lõi 3 thêm 300, lõi 4 thêm 700...)

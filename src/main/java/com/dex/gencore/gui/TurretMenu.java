@@ -57,10 +57,18 @@ public final class TurretMenu extends Gui {
                     "delay", Numbers.format(type.delayTicks() / 20.0), "next_delay", Numbers.format(next.delayTicks() / 20.0),
                     "targets", type.targets(), "next_targets", next.targets(),
                     "range", Numbers.format(type.range()), "next_range", Numbers.format(next.range())),
-                    click -> ConfirmMenu.ask(plugin, viewer, "upgrade", next.name(), Numbers.money(cost),
-                            () -> upgrade(type, next, cost), () -> new TurretMenu(plugin, viewer, turret).open(), null));
+                    click -> {
+                        if (!afford) {
+                            plugin.messages().send(viewer, "not-enough-money", "price", Numbers.money(cost),
+                                    "balance", Numbers.money(plugin.money().balance(viewer)));
+                            plugin.sounds().error(viewer);
+                            return;
+                        }
+                        ConfirmMenu.ask(plugin, viewer, "upgrade", next.name(), Numbers.money(cost),
+                                () -> upgrade(type, next, cost), () -> new TurretMenu(plugin, viewer, turret).open(), null);
+                    });
         }
-        set(5, Icons.of(gui(), "turret-menu.pickup", Material.PINK_DYE, "health", Numbers.grouped(turret.health()),
+        set(5, Icons.of(gui(), "turret-menu.pickup", Material.FIRE_CORAL, "health", Numbers.grouped(turret.health()),
                 "max", Numbers.grouped(type.health())), click -> ConfirmMenu.ask(plugin, viewer, "pickup", type.name(),
                 "-", () -> pickUp(type), null, null));
     }

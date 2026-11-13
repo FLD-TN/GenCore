@@ -251,3 +251,5 @@ sell-wand-denied: '&#FF6B6B✘ Chỉ dùng được với rương trong cube c�
 sell-wand-broken: '&#FFD166Sell Wand đã hết lượt dùng'
 shop-bought-qty: '&#FFD166(!) Đã mua &f%item% &7(%amount%x) &#FFD166với giá &a%price%'
 shop-cannot-afford: '&#FF6B6B(!) Bạn không đủ tiền mua món này'
+core-near-protection: '&#FF6B6B✘ Phải đặt cách mọi block thủ ít nhất &e%blocks% block'
+protection-near-core: '&#FF6B6B✘ Phải đặt block thủ cách lõi cube ít nhất &e%blocks% block'

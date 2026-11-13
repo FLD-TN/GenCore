@@ -32,9 +32,9 @@ categories:
       beacon-clan: { kind: BEACON_CLAN, accent: '&#3DDC84' }
       hopper: { kind: ITEM, material: HOPPER, amount: 1, price: 500 }
       chest: { kind: ITEM, material: CHEST, amount: 1, price: 100 }
-      ladder: { kind: ITEM, material: LADDER, amount: 16, price: 50 }
-      scaffolding: { kind: ITEM, material: SCAFFOLDING, amount: 16, price: 100 }
-      sign: { kind: ITEM, material: OAK_SIGN, amount: 4, price: 40 }
+      ladder: { kind: ITEM, material: LADDER, amount: 1, price: 3 }
+      scaffolding: { kind: ITEM, material: SCAFFOLDING, amount: 1, price: 6 }
+      sign: { kind: ITEM, material: OAK_SIGN, amount: 1, price: 10 }
       torch: { kind: ITEM, material: TORCH, amount: 16, price: 20 }
       trapdoor: { kind: ITEM, material: IRON_TRAPDOOR, amount: 4, price: 400 }
   protection:

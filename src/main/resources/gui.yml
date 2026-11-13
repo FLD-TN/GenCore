@@ -702,53 +702,53 @@ classes:
     - '&e▸ Click to get the class'
 
 turret-menu:
-  title: 'Quản lý turret'
+  title: 'Manage Turret'
   # %from% %to% %cost% %health% %next_health% %delay% %next_delay% %targets% %next_targets% %range% %next_range%
   upgrade:
     material: SLIME_BALL
-    name: '&#7CFC9ANâng cấp turret'
+    name: '&a&lUpgrade Turret'
     lore:
-      - '&#FFD166Thông tin:'
-      - '&7⬩ Nâng: %from% &7> %to%'
-      - '&7⬩ Giá: &a%cost%'
       - ''
-      - '&#FFD166Chỉ số:'
-      - '&7⬩ Máu: &c%health% &7> &c%next_health%'
-      - '&7⬩ Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
-      - '&7⬩ Mục tiêu: &f%targets% &7> &f%next_targets%'
-      - '&7⬩ Tầm: &f%range% &7> &f%next_range%'
+      - '&a⬩ &fUpgrade: %from% &7➡ %to%'
+      - '&a⬩ &fCost: &a%cost%'
       - ''
-      - '&8[&#7CFC9AChuột trái để nâng&8]'
+      - '&aUpgrade Stats'
+      - '&a⬩ &fDurability: &c%health% &7➡ &c%next_health%'
+      - '&a⬩ &fShoot Delay: &b%delay%s &7➡ &b%next_delay%s'
+      - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
+      - ''
+      - '&e▸ Click to upgrade!'
   upgrade-poor:
     material: SLIME_BALL
-    name: '&#7CFC9ANâng cấp turret'
+    name: '&a&lUpgrade Turret'
     lore:
-      - '&#FFD166Thông tin:'
-      - '&7⬩ Nâng: %from% &7> %to%'
-      - '&7⬩ Giá: &a%cost%'
       - ''
-      - '&#FFD166Chỉ số:'
-      - '&7⬩ Máu: &c%health% &7> &c%next_health%'
-      - '&7⬩ Bắn mỗi: &f%delay%s &7> &f%next_delay%s'
-      - '&7⬩ Mục tiêu: &f%targets% &7> &f%next_targets%'
-      - '&7⬩ Tầm: &f%range% &7> &f%next_range%'
+      - '&a⬩ &fUpgrade: %from% &7➡ %to%'
+      - '&a⬩ &fCost: &a%cost%'
       - ''
-      - '&#FF6B6B✘ Không đủ tiền'
+      - '&aUpgrade Stats'
+      - '&a⬩ &fDurability: &c%health% &7➡ &c%next_health%'
+      - '&a⬩ &fShoot Delay: &b%delay%s &7➡ &b%next_delay%s'
+      - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
+      - ''
+      - '&c▸ You cannot afford this!'
   max:
     material: NETHER_STAR
-    name: '&#7CFC9ABậc cao nhất'
+    name: '&a&lMax Level'
     lore:
-      - '&7⬩ %name%'
+      - ''
+      - '&fThis turret is already'
+      - '&fat the highest tier: %name%'
   # %health% %max%
   pickup:
-    material: PINK_DYE
-    name: '&#FF8A8ANhấc lên'
+    material: FIRE_CORAL
+    name: '&c&lPick Up'
     lore:
-      - '&#BFC7D5Nhấc turret để đặt chỗ khác'
       - ''
-      - '&7⬩ Máu: &c%health%&7/&c%max%'
+      - '&fPick up the turret allowing'
+      - '&fyou to move it to a new location.'
       - ''
-      - '&8[&#7CFC9AChuột trái để nhấc&8]'
+      - '&e▸ Click to pickup!'
 
 # ------------------------------------------------------------------ 0.3.0: tab mới kiểu Pika (chữ tạm tiếng Anh)
 soul-shop:
