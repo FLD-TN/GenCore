@@ -40,7 +40,20 @@ public final class Season {
         return WeekClock.WEEK_MS - clock.untilNextWeek();
     }
 
+    /** Admin override (/genadmin phase), {@code null} = by the clock. Kept across reloads. */
+    private static volatile Phase forced;
+
+    public static void force(Phase p) {
+        forced = p;
+    }
+
+    public static Phase forced() {
+        return forced;
+    }
+
     public Phase phase() {
+        Phase f = forced;
+        if (f != null) return f;
         if (clock.week() > weeks) return Phase.ENDED;
         if (!clock.started()) return Phase.PEACE;
         long into = intoWeek();

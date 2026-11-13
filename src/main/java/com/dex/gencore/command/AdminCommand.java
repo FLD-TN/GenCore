@@ -23,7 +23,8 @@ import java.util.Locale;
  */
 public final class AdminCommand implements TabExecutor {
 
-    private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help");
+    private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help",
+            "phase", "stat", "souls", "playtime");
     private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "totem",
             "tactical", "offlinetoken");
 
@@ -49,6 +50,10 @@ public final class AdminCommand implements TabExecutor {
             case "cube" -> cube(sender, args);
             case "week" -> week(sender, args);
             case "shield" -> shield(sender, args);
+            case "phase" -> phase(sender, args);
+            case "stat" -> stat(sender, args);
+            case "souls" -> souls(sender, args);
+            case "playtime" -> playtime(sender, args);
             case "reset" -> {
                 if (args.length < 2 || !args[1].equalsIgnoreCase("confirm")) {
                     say(sender, "&#FFD166(!) Reset map ngay: máy về kho, xoá base, khôi phục world, restart. "
@@ -97,7 +102,150 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " shield <người trong clan> <giờ|off> &7- bật / tắt shield của clan");
         say(s, "&e/" + label + " reset confirm &7- reset map ngay");
         say(s, "&e/" + label + " season end confirm &7- kết thúc mùa");
+        say(s, "&e/" + label + " phase <peace|pvp|eotw|ended|auto> &7- ép pha của tuần (test)");
+        say(s, "&e/" + label + " stat <người> [key] [set|give|take] [số] &7- thống kê (kills, deaths...)");
+        say(s, "&e/" + label + " souls <người> [set|give|take] [số]");
+        say(s, "&e/" + label + " playtime <người> [set|give|take] [phút] &7- giờ chơi mùa này (Playtime Rewards)");
         say(s, "&e/" + label + " reload");
+    }
+
+    // ------------------------------------------------------------------ test / admin values
+
+    private void phase(CommandSender s, String[] a) {
+        com.dex.gencore.season.Season se = plugin.season();
+        if (a.length >= 2) {
+            String v = a[1].toUpperCase(Locale.ROOT);
+            if (v.equals("AUTO")) {
+                com.dex.gencore.season.Season.force(null);
+                plugin.db().saveKv("phase-override", "");
+            } else {
+                try {
+                    com.dex.gencore.season.Season.Phase p = com.dex.gencore.season.Season.Phase.valueOf(v);
+                    com.dex.gencore.season.Season.force(p);
+                    plugin.db().saveKv("phase-override", p.name());
+                } catch (IllegalArgumentException ex) {
+                    say(s, "&#FF6B6B✘ /genadmin phase <peace|pvp|eotw|ended|auto>");
+                    return;
+                }
+            }
+        }
+        com.dex.gencore.season.Season.Phase forced = com.dex.gencore.season.Season.forced();
+        say(s, "&#FFD166Pha hiện tại: &f" + se.phase() + (forced != null ? " &7(ép tay - /genadmin phase auto để trả lại)" : ""));
+        say(s, "&7⬩ PvP: &f" + se.pvp() + " &7⬩ Raid: &f" + se.raids() + " &7⬩ Block thủ / shield / turret bảo vệ: &f"
+                + se.defenses());
+        if (forced == null) say(s, "&7⬩ Đổi pha sau: &f" + WeekClock.duration(se.untilNextPhase()));
+    }
+
+    /** {@code set|give|take} on a number; {@code null} = invalid. */
+    private static Double change(String op, double cur, double n) {
+        return switch (op.toLowerCase(Locale.ROOT)) {
+            case "set" -> n;
+            case "give", "add" -> cur + n;
+            case "take", "remove" -> Math.max(0, cur - n);
+            default -> null;
+        };
+    }
+
+    private org.bukkit.OfflinePlayer target(CommandSender s, String name) {
+        org.bukkit.OfflinePlayer p = Bukkit.getPlayerExact(name);
+        if (p == null) p = Bukkit.getOfflinePlayerIfCached(name);
+        if (p == null) say(s, "&#FF6B6B✘ Không tìm thấy người chơi: &f" + name);
+        return p;
+    }
+
+    private static double num(String v) {
+        try {
+            return Double.parseDouble(v.replace(",", "."));
+        } catch (NumberFormatException ex) {
+            return Double.NaN;
+        }
+    }
+
+    private void stat(CommandSender s, String[] a) {
+        if (a.length < 2) {
+            say(s, "&#FF6B6B✘ /genadmin stat <người> [key] [set|give|take] [số]");
+            return;
+        }
+        org.bukkit.OfflinePlayer t = target(s, a[1]);
+        if (t == null) return;
+        java.util.UUID u = t.getUniqueId();
+        if (a.length == 2) {
+            say(s, "&#FFD166Thống kê của &f" + t.getName() + "&#FFD166:");
+            for (String k : List.of("kills", "deaths", "highest-killstreak", "playtime", "money-earned", "drops-sold",
+                    "souls-earned", "koth-joined", "koth-won", "stronghold-joined", "stronghold-won", "outpost-seconds",
+                    "duels-fought", "duels-won", "daily-completed", "highest-daily-streak", "bounty-kills",
+                    "bounty-collected", "flips-played", "flips-won", "bombs-thrown", "tactical-used", "votes")) {
+                say(s, "&7⬩ " + k + ": &f" + com.dex.gencore.util.Numbers.format(plugin.stats().get(u, k)));
+            }
+            double k = plugin.stats().get(u, "kills");
+            double d = plugin.stats().get(u, "deaths");
+            say(s, "&7⬩ KDR: &f" + com.dex.gencore.util.Numbers.format(d <= 0 ? k : Math.round(k / d * 100) / 100.0)
+                    + " &7(= kills / deaths, chỉnh kills / deaths để đổi)");
+            return;
+        }
+        String key = a[2];
+        if (a.length < 5) {
+            say(s, "&7⬩ " + key + " của &f" + t.getName() + "&7: &f"
+                    + com.dex.gencore.util.Numbers.format(plugin.stats().get(u, key)));
+            return;
+        }
+        double n = num(a[4]);
+        Double v = Double.isNaN(n) ? null : change(a[3], plugin.stats().get(u, key), n);
+        if (v == null) {
+            say(s, "&#FF6B6B✘ /genadmin stat <người> <key> <set|give|take> <số>");
+            return;
+        }
+        plugin.stats().set(u, key, v);
+        say(s, "&#7CFC9A✔ " + key + " của &f" + t.getName() + " &#7CFC9A= &f" + com.dex.gencore.util.Numbers.format(v));
+    }
+
+    private void souls(CommandSender s, String[] a) {
+        if (a.length < 2) {
+            say(s, "&#FF6B6B✘ /genadmin souls <người> [set|give|take] [số]");
+            return;
+        }
+        org.bukkit.OfflinePlayer t = target(s, a[1]);
+        if (t == null) return;
+        java.util.UUID u = t.getUniqueId();
+        long cur = plugin.soulShop().souls(u);
+        if (a.length >= 4) {
+            double n = num(a[3]);
+            Double v = Double.isNaN(n) ? null : change(a[2], cur, n);
+            if (v == null) {
+                say(s, "&#FF6B6B✘ /genadmin souls <người> <set|give|take> <số>");
+                return;
+            }
+            plugin.playerData().set(u, com.dex.gencore.feature.SoulShop.SOULS, Math.round(v));
+            cur = Math.round(v);
+        }
+        say(s, "&#7CFC9ASouls của &f" + t.getName() + "&#7CFC9A: &f" + cur);
+    }
+
+    private void playtime(CommandSender s, String[] a) {
+        if (a.length < 2) {
+            say(s, "&#FF6B6B✘ /genadmin playtime <người> [set|give|take] [phút]");
+            return;
+        }
+        org.bukkit.OfflinePlayer t = target(s, a[1]);
+        if (t == null) return;
+        java.util.UUID u = t.getUniqueId();
+        String key = com.dex.gencore.feature.Playtime.SECONDS;
+        long cur = plugin.playerData().getLong(u, key, 0);
+        if (a.length >= 4) {
+            double n = num(a[3]);
+            Double v = Double.isNaN(n) ? null : change(a[2], cur, n * 60);
+            if (v == null) {
+                say(s, "&#FF6B6B✘ /genadmin playtime <người> <set|give|take> <phút>");
+                return;
+            }
+            cur = Math.round(v);
+            plugin.playerData().set(u, key, cur);
+            if (a[2].equalsIgnoreCase("set") && n == 0) {
+                plugin.playerData().set(u, com.dex.gencore.feature.Playtime.CLAIMED, 0);
+            }
+        }
+        say(s, "&#7CFC9AGiờ chơi mùa này của &f" + t.getName() + "&#7CFC9A: &f" + WeekClock.duration(cur * 1000)
+                + " &7(set 0 = nhận lại thưởng từ đầu)");
     }
 
     private void give(CommandSender s, String[] a) {
@@ -273,6 +421,21 @@ public final class AdminCommand implements TabExecutor {
         }
         if (sub.equals("cube") && a.length == 2) return filter(List.of("info", "unclaim"), a[1]);
         if (sub.equals("week") && a.length == 2) return filter(List.of("set", "auto"), a[1]);
+        if (sub.equals("phase") && a.length == 2) return filter(List.of("peace", "pvp", "eotw", "ended", "auto"), a[1]);
+        if (List.of("stat", "souls", "playtime").contains(sub)) {
+            if (a.length == 2) {
+                List<String> names = new ArrayList<>();
+                for (Player p : Bukkit.getOnlinePlayers()) names.add(p.getName());
+                return filter(names, a[1]);
+            }
+            if (sub.equals("stat") && a.length == 3) {
+                return filter(List.of("kills", "deaths", "highest-killstreak", "playtime", "money-earned", "drops-sold",
+                        "koth-won", "stronghold-won", "outpost-seconds", "duels-won", "bounty-kills", "votes"), a[2]);
+            }
+            if ((sub.equals("stat") && a.length == 4) || (!sub.equals("stat") && a.length == 3)) {
+                return filter(List.of("set", "give", "take"), a[a.length - 1]);
+            }
+        }
         return List.of();
     }
 

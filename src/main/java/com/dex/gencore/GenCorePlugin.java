@@ -173,6 +173,13 @@ public final class GenCorePlugin extends JavaPlugin {
             }
             try {
                 week.override(Integer.parseInt(loadedKv.getOrDefault("week-override", "0")));
+                String ph = loadedKv.getOrDefault("phase-override", "");
+                try {
+                    com.dex.gencore.season.Season.force(ph.isBlank() ? null
+                            : com.dex.gencore.season.Season.Phase.valueOf(ph));
+                } catch (IllegalArgumentException ignored) {
+                    com.dex.gencore.season.Season.force(null);
+                }
             } catch (NumberFormatException ignored) {
                 // automatic week
             }
