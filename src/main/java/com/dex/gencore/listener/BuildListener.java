@@ -129,7 +129,10 @@ public final class BuildListener implements Listener {
             return;
         }
         Rules.Relation rel = plugin.rules().relation(p.getUniqueId(), pos);
-        if (rel == Rules.Relation.ALLY || (rel == Rules.Relation.OUTSIDER && !s().outsiderPlace())) {
+        // Pika: utility items (ladder, scaffolding, chest...) can be placed in any cube, so players can build
+        // up through other teams' cubes to claim the empty cubes above
+        boolean utility = kind == null && plugin.cfg().list("cube.place-anywhere").contains(hand.getType().name());
+        if (!utility && (rel == Rules.Relation.ALLY || (rel == Rules.Relation.OUTSIDER && !s().outsiderPlace()))) {
             if (!bypass(p)) {
                 event.setCancelled(true);
                 deny(p, rel == Rules.Relation.ALLY ? "ally-cube" : "cube-not-yours",
