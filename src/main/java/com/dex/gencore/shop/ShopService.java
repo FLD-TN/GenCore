@@ -219,6 +219,23 @@ public final class ShopService {
         return Result.OK;
     }
 
+    /** Buys {@code qty} of an offer at once (quantity menu): stacks of up to maxStack, or one by one. */
+    public Result buyMany(Player p, ShopConfig.Category c, Offer o, int qty) {
+        if (o.unlockWeek() > plugin.week().week()) return Result.LOCKED;
+        int n = Math.max(1, qty);
+        double cost = price(c, o) * n;
+        List<ItemStack> items = new ArrayList<>();
+        if (o.maxStack() > 1) {
+            for (int left = n; left > 0; left -= o.maxStack()) items.add(o.make().apply(Math.min(left, o.maxStack())));
+        } else {
+            for (int i = 0; i < n; i++) items.add(o.make().apply(1));
+        }
+        if (!fits(p, items)) return Result.NO_ROOM;
+        if (!plugin.money().take(p, cost)) return Result.NO_MONEY;
+        for (ItemStack it : items) p.getInventory().addItem(it);
+        return Result.OK;
+    }
+
     /** Whether every item fits in the storage slots. */
     static boolean fits(Player p, List<ItemStack> items) {
         ItemStack[] copy = p.getInventory().getStorageContents().clone();

@@ -183,6 +183,28 @@ shop:
     - ''
     - '&7Only accessible to yourself'
     - '&7and your Team members.'
+  # Menu chọn số lượng khi mua (Pika "Buying: ..."), các tab ở menu.yml quantity-tabs
+  quantity:
+    title: 'Buying: %item%'
+    # %total%
+    total-line: '&e▸ Total Price: %total%'
+    plus-1: '&a&l+1'
+    plus-10: '&a&l+10'
+    set-64: '&a&lSet to 64'
+    minus-1: '&c&l-1'
+    minus-10: '&c&l-10'
+    set-1: '&c&lSet to 1'
+    cancel:
+      material: RED_CONCRETE
+      name: '&c&lCancel'
+      lore: []
+    # %total%
+    confirm:
+      material: LIME_CONCRETE
+      name: '&a&lConfirm'
+      lore:
+        - ''
+        - '&fPrice: %total%'
   # Sell Wand. %uses% %multiplier%
   sell-wand-info:
     - '&fRight click a chest, barrel or'

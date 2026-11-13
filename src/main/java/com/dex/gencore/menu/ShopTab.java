@@ -175,6 +175,11 @@ final class ShopTab implements MenuTab {
     }
 
     private ItemStack item(ShopConfig.Category category, ShopService.Offer o, int week) {
+        return item(category, o, week, 0);
+    }
+
+    /** {@code qty > 0}: the quantity menu look (no click lines, a "Total Price" line). */
+    private ItemStack item(ShopConfig.Category category, ShopService.Offer o, int week, int qty) {
         String color = accent(category, o);
         double price = plugin.shopService().price(category, o);
         boolean discounted = price < o.basePrice() - 1e-9;
@@ -210,7 +215,10 @@ final class ShopTab implements MenuTab {
             lore.addAll(Text.fill(req, "week", o.unlockWeek(), "color", color));
         }
         lore.add("");
-        if (locked) {
+        if (qty > 0) {
+            lore.add(Text.fill(gui().str("shop.quantity.total-line", "&e▸ Total Price: %total%"),
+                    "total", Numbers.money(price * qty), "color", color));
+        } else if (locked) {
             lore.add(Text.fill(gui().str("shop.locked", "&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)"),
                     "week", o.unlockWeek()));
         } else {
@@ -222,12 +230,23 @@ final class ShopTab implements MenuTab {
         String name = o.name() != null ? o.name()
                 : color + com.dex.gencore.util.Tiers.pretty(o.icon());
         ItemStack base = o.make().apply(1).clone();
-        base.setAmount(Math.min(base.getMaxStackSize(), Math.max(1, o.amount())));
+        base.setAmount(Math.min(base.getMaxStackSize(), Math.max(1, qty > 0 ? qty : o.amount())));
         return Icons.withLore(base, name, lore);
+    }
+
+    /** Tabs with the Pika quantity menu (menu.yml quantity-tabs). */
+    private boolean quantityTab() {
+        List<String> tabs = plugin.menuCfg().list("quantity-tabs");
+        if (tabs.isEmpty()) tabs = List.of("shop-generators", "shop-utility-turrets", "shop-protection");
+        return tabs.contains(MenuFrame.key(id()));
     }
 
     private void buy(Player p, ShopConfig.Category category, ShopService.Offer o, ClickType click, Pane pane) {
         if (click != ClickType.LEFT && click != ClickType.SHIFT_LEFT) return;
+        if (quantityTab()) {
+            new QuantityMenu(p, category, o, 1).open();
+            return;
+        }
         int n = click == ClickType.SHIFT_LEFT ? o.maxStack() : 1;
         double total = plugin.shopService().price(category, o) * Math.max(1, Math.min(n, o.maxStack()));
         String shown = o.name() != null ? o.name()
@@ -259,6 +278,93 @@ final class ShopTab implements MenuTab {
             case NO_ROOM -> {
                 plugin.messages().send(p, "inventory-full");
                 plugin.sounds().error(p);
+            }
+        }
+    }
+
+    /**
+     * Pika "Buying: <item>": 13 = the item (amount = quantity), 9 Set to 1 / 10 -10 / 11 -1 (red, shown when they
+     * can lower it), 15 +1 / 16 +10 / 17 Set to 64 (lime, shown when they can raise it), 30 Cancel, 32 Confirm.
+     * Confirm buys and stays; Cancel goes back to the shop tab.
+     */
+    private final class QuantityMenu extends Gui {
+        private static final int MAX = 64;
+        private final ShopConfig.Category cat;
+        private final ShopService.Offer offer;
+        private int qty;
+
+        QuantityMenu(Player viewer, ShopConfig.Category cat, ShopService.Offer offer, int qty) {
+            super(viewer);
+            this.cat = cat;
+            this.offer = offer;
+            this.qty = Math.max(1, Math.min(MAX, qty));
+        }
+
+        @Override
+        protected int rows() {
+            return 4;
+        }
+
+        @Override
+        protected String title() {
+            String name = offer.name() != null ? offer.name() : com.dex.gencore.util.Tiers.pretty(offer.icon());
+            return Text.fill(gui().str("shop.quantity.title", "Buying: %item%"), "item", Text.plain(name));
+        }
+
+        private ItemStack pane(String key, Material m, int amount) {
+            ItemStack it = Icons.of(m, gui().str("shop.quantity." + key, key), List.of());
+            it.setAmount(Math.max(1, Math.min(64, amount)));
+            return it;
+        }
+
+        private void change(int to) {
+            qty = Math.max(1, Math.min(MAX, to));
+            plugin.sounds().click(viewer);
+            refresh();
+        }
+
+        @Override
+        protected void draw() {
+            int week = plugin.week().week();
+            set(13, item(cat, offer, week, qty), null);
+            if (qty > 1) set(9, pane("set-1", Material.RED_STAINED_GLASS_PANE, 1), click -> change(1));
+            if (qty > 10) set(10, pane("minus-10", Material.RED_STAINED_GLASS_PANE, 10), click -> change(qty - 10));
+            if (qty > 1) set(11, pane("minus-1", Material.RED_STAINED_GLASS_PANE, 1), click -> change(qty - 1));
+            if (qty < MAX) set(15, pane("plus-1", Material.LIME_STAINED_GLASS_PANE, 1), click -> change(qty + 1));
+            if (qty + 10 <= MAX) set(16, pane("plus-10", Material.LIME_STAINED_GLASS_PANE, 10), click -> change(qty + 10));
+            if (qty < MAX) set(17, pane("set-64", Material.LIME_STAINED_GLASS_PANE, 64), click -> change(MAX));
+            double total = plugin.shopService().price(cat, offer) * qty;
+            set(30, Icons.of(gui(), "shop.quantity.cancel", Material.RED_CONCRETE), click -> {
+                plugin.sounds().click(viewer);
+                plugin.menus().openTab(viewer, id());
+            });
+            set(32, Icons.of(gui(), "shop.quantity.confirm", Material.LIME_CONCRETE,
+                    "total", Numbers.money(total)), click -> confirm());
+        }
+
+        private void confirm() {
+            ShopService.Result r = plugin.shopService().buyMany(viewer, cat, offer, qty);
+            double price = plugin.shopService().price(cat, offer) * qty;
+            String name = offer.name() == null ? com.dex.gencore.util.Tiers.pretty(offer.icon()) : offer.name();
+            switch (r) {
+                case OK -> {
+                    plugin.messages().send(viewer, "shop-bought-qty", "item", name, "amount", qty * offer.amount(),
+                            "price", Numbers.money(price));
+                    plugin.sounds().success(viewer);
+                    refresh();
+                }
+                case LOCKED -> {
+                    plugin.messages().send(viewer, "shop-locked", "week", offer.unlockWeek());
+                    plugin.sounds().error(viewer);
+                }
+                case NO_MONEY -> {
+                    plugin.messages().send(viewer, "shop-cannot-afford");
+                    plugin.sounds().error(viewer);
+                }
+                case NO_ROOM -> {
+                    plugin.messages().send(viewer, "inventory-full");
+                    plugin.sounds().error(viewer);
+                }
             }
         }
     }

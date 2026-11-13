@@ -358,6 +358,9 @@ shop-layouts:
         15: dark_oak_fence_gate
         16: bamboo_fence_gate
 
+# Tab shop mở menu chọn số lượng (1-64) khi bấm mua, như Pika. Tab khác mua thẳng (có hộp xác nhận).
+quantity-tabs: [shop-generators, shop-utility-turrets, shop-protection]
+
 # Ô thông tin ở chân tab. footer: 0 = ô 47, 1 = ô 48, 2 = ô 50 (mặc định), 3 = ô 52
 tab-info:
   classes:
