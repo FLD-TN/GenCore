@@ -627,9 +627,10 @@ public final class BuildListener implements Listener {
             deny(p, "gen-max-tier");
             return;
         }
+        double cost = plugin.genService().upgradeCost(from, next);
         switch (plugin.genService().upgrade(p, g, next)) {
             case OK -> {
-                plugin.messages().send(p, "gen-upgraded", "name", next.name());
+                plugin.messages().send(p, "gen-upgraded", "name", next.name(), "cost", Numbers.money(cost));
                 plugin.sounds().success(p);
             }
             case LOCKED -> deny(p, "shop-locked", "week", next.unlockWeek());

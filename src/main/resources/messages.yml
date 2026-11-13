@@ -76,7 +76,7 @@ gen-shattered: '&#FFD166(!) %name% &#FFD166hết độ bền, vỡ mất'
 # %name% %player% %x% %y% %z%
 gen-stolen-notify: '&#FF6B6B(!) %name% &#FF6B6Btại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bcướp'
 # %name%
-gen-upgraded: '&#7CFC9A✔ Đã nâng lên %name%'
+gen-upgraded: '&#7CFC9A✔ Đã nâng lên %name% &7(&a%cost%&7)'
 gen-max-tier: '&#FF6B6B✘ Máy đã ở bậc cao nhất'
 # %count% %cost%
 repaired: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9Amáy &7(&a%cost%&7)'
@@ -137,7 +137,7 @@ turret-pickup-hint: '&#BFC7D5Chuột phải để nâng cấp hoặc nhấc turr
 # %clan%
 turret-of: '&#BFC7D5Turret của %clan%'
 # %name%
-turret-upgraded: '&#7CFC9A✔ Đã nâng lên %name%'
+turret-upgraded: '&#7CFC9A✔ Đã nâng lên %name% &7(&a%cost%&7)'
 turret-picked-up: '&#7CFC9A✔ Đã nhấc %name%&#7CFC9A, đặt lại ở chỗ mới'
 # %max%
 turret-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bturret'

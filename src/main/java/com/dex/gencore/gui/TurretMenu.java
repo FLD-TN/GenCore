@@ -93,7 +93,7 @@ public final class TurretMenu extends Gui {
         // lost health stays lost: the new tier starts with its max minus the damage taken
         int lost = Math.max(0, type.health() - turret.health());
         plugin.turretService().upgrade(turret, next, Math.max(1, next.health() - lost));
-        plugin.messages().send(viewer, "turret-upgraded", "name", next.name());
+        plugin.messages().send(viewer, "turret-upgraded", "name", next.name(), "cost", Numbers.money(cost));
         plugin.sounds().success(viewer);
         refresh();
     }

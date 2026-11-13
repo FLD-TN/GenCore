@@ -98,10 +98,12 @@ public final class GenMenu extends Gui {
     }
 
     private void upgrade(Types.Generator to) {
+        Types.Generator from0 = plugin.types().generator(gen.type());
+        double cost0 = from0 == null ? 0 : plugin.genService().upgradeCost(from0, to);
         GenService.UpgradeResult r = plugin.genService().upgrade(viewer, gen, to);
         switch (r) {
             case OK -> {
-                plugin.messages().send(viewer, "gen-upgraded", "name", to.name());
+                plugin.messages().send(viewer, "gen-upgraded", "name", to.name(), "cost", Numbers.money(cost0));
                 plugin.sounds().success(viewer);
                 refresh();
             }
