@@ -90,6 +90,7 @@ public final class XuShopTab implements MenuTab {
         }
         double xu = plugin.offline().gold(viewer);
         if (c.has("info.name")) pane.slot(c.integer("info.slot", 49), Icons.of(c, "info", Material.NETHER_STAR), null);
+        if (c.has("help.name")) pane.slot(c.integer("help.slot", 50), Icons.of(c, "help", Material.BOOK), null);
         int balanceSlot = c.integer("balance-slot", 48);
         if (balanceSlot >= 0) pane.slot(balanceSlot, Icons.of(gui(), "xushop.balance", Material.SUNFLOWER,
                 "xu", xu < 0 ? "?" : Numbers.grouped((long) xu)), null);
@@ -160,6 +161,12 @@ public final class XuShopTab implements MenuTab {
      * {@code %off%}; a discount shows {@code price-discount-lines}, else {@code price-lines}; then the owned / click
      * lines of the entry.
      */
+    /** gui.yml section with the price / click / owned lines of this category ({@code lines} in xushop.yml). */
+    private String linesPath() {
+        Cfg c = cat();
+        return c == null ? "xushop.rank" : c.str("lines", "xushop.rank");
+    }
+
     private ItemStack fullItem(Player p, Cfg e) {
         long price = price(e);
         long base = Math.round(e.num("price", 0));
@@ -168,13 +175,14 @@ public final class XuShopTab implements MenuTab {
         List<String> lore = new ArrayList<>();
         for (String line : e.list("lore")) {
             if (line.trim().equals("%price-lines%")) {
-                lore.addAll(Text.fill(gui().list(price < base ? "xushop.rank.price-discount-lines"
-                        : "xushop.rank.price-lines"), ph));
+                lore.addAll(Text.fill(gui().list(price < base ? linesPath() + ".price-discount-lines"
+                        : linesPath() + ".price-lines"), ph));
             } else {
                 lore.add(Text.fill(line, ph));
             }
         }
-        lore.addAll(Text.fill(gui().list(owned(p, e) ? "xushop.rank.owned-lines" : "xushop.rank.click-lines"), ph));
+        String lp = linesPath();
+        lore.addAll(Text.fill(gui().list(owned(p, e) ? lp + ".owned-lines" : lp + ".click-lines"), ph));
         return Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore);
     }
 

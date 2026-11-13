@@ -49,8 +49,10 @@ public final class MenuRegistry {
 
     private static final List<String> OLD_GOLDSHOP = List.of("xushop:ranks", "xushop:classes", "xushop:items");
     /** Pika Goldshop: Ranks, Classes, Cosmetics (+ our items). */
-    private static final List<String> GOLDSHOP = List.of("xushop:ranks", "xushop:classes", "cosmetic-shop",
+    private static final List<String> GOLDSHOP_064 = List.of("xushop:ranks", "xushop:classes", "cosmetic-shop",
             "xushop:items");
+    private static final List<String> GOLDSHOP = List.of("xushop:ranks", "cosmetic-shop", "xushop:passes",
+            "xushop:classes", "xushop:items");
 
     private final GenCorePlugin plugin;
     /** tab id -> factory (tabs are rebuilt on reload). */
@@ -108,7 +110,7 @@ public final class MenuRegistry {
             if (gid.equals("team") && order.equals(OLD_TEAM_ORDER)) order = TEAM_ORDER;
             if (gid.equals("progression") && order.equals(OLD_PROGRESSION)) order = PROGRESSION;
             List<String> tabIds = g.list("tabs");
-            if (gid.equals("goldshop") && tabIds.equals(OLD_GOLDSHOP)) tabIds = GOLDSHOP;
+            if (gid.equals("goldshop") && (tabIds.equals(OLD_GOLDSHOP) || tabIds.equals(GOLDSHOP_064))) tabIds = GOLDSHOP;
             if (gid.equals("loadout") && (tabIds.equals(OLD_LOADOUT) || tabIds.equals(LOADOUT_030))) tabIds = LOADOUT;
             for (String tid : tabIds) {
                 MenuTab t = make(tid);

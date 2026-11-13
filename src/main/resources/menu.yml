@@ -48,7 +48,8 @@ groups:
   goldshop:
     name: 'Goldshop'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
-    tabs: [xushop:ranks, xushop:classes, cosmetic-shop, xushop:items]
+    # Pika: 18 Passes, 27 Classes; ô 0 / 9 / 36 đoán là Ranks / Cosmetics / Items
+    tabs: [xushop:ranks, cosmetic-shop, xushop:passes, xushop:classes, xushop:items]
 
 # Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
 # base->shop, other->loadout
@@ -212,14 +213,38 @@ tab-icons:
       - ''
       - '&eClick to open'
   xushop-classes:
-    title: 'Goldshop - Classes'
-    material: BLAZE_ROD
-    name: '&#FFD24CClasses'
+    title: 'Classes'
+    material: CHEST_MINECART
+    name: '&a&lClasses'
     lore:
-      - '&fUnlock classes with special'
-      - '&fstarting gear.'
       - ''
-      - '&eClick to open'
+      - '&fUnlock powerful combat Classes'
+      - '&fwith unique abilities and boosts.'
+      - ''
+      - '&e&lAvailable Classes:'
+      - ' &7⬩ &aPvP Classes'
+      - ' &7⬩ &aUtility Classes'
+      - ' &7⬩ &cSpecial Classes'
+      - ''
+      - '&e▸ Click to browse Classes!'
+  xushop-passes:
+    title: 'Passes'
+    material: PAPER
+    name: '&b&lPasses'
+    lore:
+      - ''
+      - '&fUnlock season-long reward tracks and'
+      - '&fbonus challenges to boost progression.'
+      - ''
+      - '&b&lIncludes:'
+      - ' &7⬩ &ePremium Milestone Pass'
+      - ' &7⬩ &aSeason Pass Tracks'
+      - ' &7⬩ &dBonus Challenges & Tiers'
+      - ''
+      - '&c⌛ &fPass progress is seasonal; some rewards'
+      - '&fmay not carry over between resets.'
+      - ''
+      - '&e▸ Click to browse all Passes!'
   xushop-items:
     title: 'Goldshop - Items'
     material: CHEST

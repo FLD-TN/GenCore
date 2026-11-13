@@ -208,197 +208,333 @@ categories:
         commands:
           - 'lp user %player% parent add overlord'
   classes:
-    name: '&#FFD24CClasses'
-    icon: GRINDSTONE
+    name: '&a&lClasses'
+    icon: CHEST_MINECART
     description:
-      - '&#BFC7D5Class: kit nhận mỗi ngày ở Loadout > Classes'
-    # Bố cục giống tab Classes (ô 12-16, 21-25, 30-33). Giá ước lượng (Pika không công bố).
-    balance-slot: 48
+      - '&#BFC7D5GKit nhận mỗi 7 ngày ở Loadout > Classes'
+    # Pika: voucher ở ô 12-16, 21-25, 30-33; giá = giá Pika Gold / 7, giảm 40%%
+    lines: xushop.voucher
+    balance-slot: 49
+    help:
+      slot: 50
+      material: BOOK
+      name: '&e&lWhat is this?'
+      lore:
+        - ''
+        - '&fBrowse categories for ranks, cosmetics,'
+        - '&fboosters and more. No Xu? Ask the staff'
+        - '&for check the server store.'
+        - ''
+        - '&7All ranks and perks are permanent.'
+        - ''
+        - '&e▸ Click any category to begin!'
     entries:
       generator:
-        name: '&e&lGenerator &fClass'
-        material: FURNACE
+        name: '&6&lGenerator GKit Voucher'
+        material: BOOK
         slot: 12
-        price: 215
+        price: 355
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.generator'
         lore:
-          - '&7Generators to start your base.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Generator &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.generator true'
       netherite:
-        name: '&e&lNetherite &fClass'
-        material: NETHERITE_CHESTPLATE
+        name: '&6&lNetherite GKit Voucher'
+        material: BOOK
         slot: 13
-        price: 715
+        price: 215
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.netherite'
         lore:
-          - '&7Full Netherite armor.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Netherite &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.netherite true'
       archer:
-        name: '&e&lArcher &fClass'
-        material: BOW
+        name: '&6&lArcher GKit Voucher'
+        material: BOOK
         slot: 14
         price: 215
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.archer'
         lore:
-          - '&7Bow, crossbow and arrows.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Archer &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.archer true'
       protection:
-        name: '&e&lProtection &fClass'
-        material: OBSIDIAN
+        name: '&6&lProtection GKit Voucher'
+        material: BOOK
         slot: 15
-        price: 285
+        price: 715
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.protection'
         lore:
-          - '&7Protection blocks for your base.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Protection &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.protection true'
       swordsman:
-        name: '&e&lSwordsman &fClass'
-        material: DIAMOND_SWORD
+        name: '&6&lSwordsman GKit Voucher'
+        material: BOOK
         slot: 16
-        price: 215
+        price: 430
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.swordsman'
         lore:
-          - '&7A strong sword and golden apples.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Swordsman &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.swordsman true'
       axeman:
-        name: '&e&lAxeman &fClass'
-        material: DIAMOND_AXE
+        name: '&6&lAxeman GKit Voucher'
+        material: BOOK
         slot: 21
-        price: 215
+        price: 430
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.axeman'
         lore:
-          - '&7A heavy axe and golden apples.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Axeman &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.axeman true'
       fighter:
-        name: '&e&lFighter &fClass'
-        material: DIAMOND_CHESTPLATE
+        name: '&6&lFighter GKit Voucher'
+        material: BOOK
         slot: 22
-        price: 285
+        price: 715
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.fighter'
         lore:
-          - '&7Full Diamond armor.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Fighter &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.fighter true'
       boss:
-        name: '&e&lBoss &fClass'
-        material: WITHER_SKELETON_SKULL
+        name: '&6&lBoss GKit Voucher'
+        material: BOOK
         slot: 23
-        price: 430
+        price: 355
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.boss'
         lore:
-          - '&7Supplies for boss fights.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Boss &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.boss true'
       base:
-        name: '&e&lBase &fClass'
-        material: CHEST
+        name: '&6&lBase GKit Voucher'
+        material: BOOK
         slot: 24
         price: 145
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.base'
         lore:
-          - '&7Utility blocks to build a base.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Base &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.base true'
       bombs:
-        name: '&e&lBombs &fClass'
-        material: TNT
+        name: '&6&lBombs GKit Voucher'
+        material: BOOK
         slot: 25
         price: 430
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.bombs'
         lore:
-          - '&7Bombs to raid other bases.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Bombs &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.bombs true'
       totems:
-        name: '&e&lTotems &fClass'
-        material: TOTEM_OF_UNDYING
+        name: '&6&lTotems GKit Voucher'
+        material: BOOK
         slot: 30
         price: 430
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.totems'
         lore:
-          - '&7A Money and a Mining Totem.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Totems &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.totems true'
       pets:
-        name: '&e&lPets &fClass'
-        material: BONE
+        name: '&6&lPets GKit Voucher'
+        material: BOOK
         slot: 31
         price: 145
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.pets'
         lore:
-          - '&7A pet for your adventures.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Pets &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.pets true'
       upgrader:
-        name: '&e&lUpgrader &fClass'
-        material: ANVIL
+        name: '&6&lUpgrader GKit Voucher'
+        material: BOOK
         slot: 32
-        price: 285
+        price: 1070
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.upgrader'
         lore:
-          - '&7Money to upgrade'
-          - '&7your generators.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Upgrader &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.upgrader true'
       generatorplus:
-        name: '&e&lGeneratorPlus &fClass'
-        material: BLAST_FURNACE
+        name: '&6&lGeneratorPlus GKit Voucher'
+        material: BOOK
         slot: 33
-        price: 715
+        price: 570
+        discount: 40
+        full-lore: true
         owned-permission: 'gencore.class.generatorplus'
         lore:
-          - '&7Stronger generators'
-          - '&7for your base.'
           - ''
-          - '&7Claim it once a day in'
-          - '&7Loadout > Classes.'
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6GeneratorPlus &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.generatorplus true'
+  passes:
+    name: '&b&lPasses'
+    icon: PAPER
+    description:
+      - '&#BFC7D5Premium Level Pass (GenPvP Levels)'
+    lines: xushop.voucher
+    balance-slot: 49
+    help:
+      slot: 50
+      material: BOOK
+      name: '&e&lWhat is this?'
+      lore:
+        - ''
+        - '&fBrowse categories for ranks, cosmetics,'
+        - '&fboosters and more. No Xu? Ask the staff'
+        - '&for check the server store.'
+        - ''
+        - '&7All ranks and perks are permanent.'
+        - ''
+        - '&e▸ Click any category to begin!'
+    entries:
+      premium-level:
+        name: '&b&lPremium Level Pass'
+        material: PAPER
+        slot: 14
+        price: 355
+        full-lore: true
+        owned-permission: 'genlevel.premium'
+        lore:
+          - ''
+          - '&fAscend beyond limits with your'
+          - '&9Premium Pass &freach new levels'
+          - '&fof rewards, bonuses, and prestige.'
+          - ''
+          - '&fEach upgrade grants stronger reward'
+          - '&fand exclusive premium advantages.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set genlevel.premium true'
   items:
     name: '&#7CFC9AVật phẩm'
     icon: CHEST
