@@ -29,8 +29,11 @@ public final class MenuRegistry {
     /** Team order of menu.yml 0.3.0 (team-shop was merged into team-manage, team-cosmetics is new). */
     private static final List<String> OLD_TEAM_ORDER = List.of("team-members", "team-shop", "team-manage",
             "team-logs", "team-top", "team-payouts");
-    private static final List<String> TEAM_ORDER = List.of("team-members", "team-manage", "team-logs",
+    private static final List<String> TEAM_ORDER_065 = List.of("team-members", "team-manage", "team-logs",
             "team-cosmetics", "team-top", "team-payouts");
+    /** Team Cosmetics removed (B69). */
+    private static final List<String> TEAM_ORDER = List.of("team-members", "team-manage", "team-logs",
+            "team-top", "team-payouts");
 
     /** Loadout of menu.yml 0.3.0; Pika: Kits, Classes, Playtime Rewards, (Mail - removed), Player Vaults. */
     private static final List<String> OLD_LOADOUT = List.of("kits", "playtime", "mail", "vaults", "gen-storage",
@@ -107,7 +110,7 @@ public final class MenuRegistry {
             if (g == null) continue;
             List<MenuTab> tabs = new ArrayList<>();
             List<String> order = g.list("order");
-            if (gid.equals("team") && order.equals(OLD_TEAM_ORDER)) order = TEAM_ORDER;
+            if (gid.equals("team") && (order.equals(OLD_TEAM_ORDER) || order.equals(TEAM_ORDER_065))) order = TEAM_ORDER;
             if (gid.equals("progression") && order.equals(OLD_PROGRESSION)) order = PROGRESSION;
             List<String> tabIds = g.list("tabs");
             if (gid.equals("goldshop") && (tabIds.equals(OLD_GOLDSHOP) || tabIds.equals(GOLDSHOP_064))) tabIds = GOLDSHOP;

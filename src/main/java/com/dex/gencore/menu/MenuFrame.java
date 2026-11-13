@@ -236,8 +236,9 @@ public final class MenuFrame extends Gui {
                 // content columns 2-8 of rows 0-4 and the footer only
                 int col = slot % 9;
                 boolean content = slot >= 0 && slot < 45 && col >= 2;
-                // 47-52: footer; 49 / 51 are taken back by the page arrows when the tab has several pages
-                boolean footer = slot >= 47 && slot <= 52;
+                // 46-52: footer (46 = Pika's previous-page arrow of Team Permissions); 49 / 51 are taken back by
+                // the page arrows when the tab has several pages
+                boolean footer = slot >= 46 && slot <= 52;
                 if (content || footer) set(slot, item, handler);
             }
 

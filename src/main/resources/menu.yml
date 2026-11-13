@@ -5,7 +5,7 @@
 #   cmd:<id trong command-tabs>
 # Tab của plugin khác (tự thêm qua API):
 #   GenLevel: level, killstreak, flips, daily-kill, bounty, profile (nhóm progression)
-#   GenClans: team-members, team-manage, team-logs, team-cosmetics (nhóm team)
+#   GenClans: team-members, team-manage, team-logs (nhóm team)
 #   GenEvents: events, duels (nhóm combat), team-top, team-payouts (nhóm team)
 # order = thứ tự tab (kể cả tab của plugin khác); tab không ghi thì xếp sau.
 # Ô của menu đánh số 0-53 (hàng 1: 0-8 ... hàng 6: 45-53). Cột 0 = tab, cột 1 = vạch ngăn,
@@ -21,8 +21,8 @@ groups:
   team:
     name: 'Team Menu'
     tabs: []
-    # Bố cục Pika: 0 Team Members, 9 Upgrades & Management, 18 Logs, 27 Cosmetics, 36 Team Top, 45 Payouts
-    order: [team-members, team-manage, team-logs, team-cosmetics, team-top, team-payouts]
+    # Bố cục Pika: 0 Team Members, 9 Upgrades & Management, 18 Logs, (Cosmetics bỏ), Team Top, Payouts
+    order: [team-members, team-manage, team-logs, team-top, team-payouts]
   shop:
     name: 'Shop Menu'
     tabs: [shop:generators, shop:utility+turrets, shop:protection]
