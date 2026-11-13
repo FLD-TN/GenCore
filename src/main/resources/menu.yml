@@ -40,11 +40,11 @@ groups:
     name: 'My Generators'
     hidden: true
     tabs: [my-gens, gen-storage]
-  # GenCosmetic: tags, rank-color, kill-messages, glow, join-messages; GenColor: colors
+  # GenCosmetic: tags, kill-messages, glow, join-messages; GenColor: colors (Rank Color đã bỏ)
   cosmetics:
     name: 'Cosmetics Menu'
     tabs: []
-    order: [tags, rank-color, colors, kill-messages, glow, join-messages]
+    order: [tags, colors, kill-messages, glow, join-messages]
   goldshop:
     name: 'Goldshop'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
