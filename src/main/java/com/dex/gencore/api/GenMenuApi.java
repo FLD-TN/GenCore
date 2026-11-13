@@ -34,6 +34,15 @@ public final class GenMenuApi {
      * Goldshop &gt; Cosmetics: items of a category ({@code tags}, {@code chat-color}, {@code nick-color}, {@code glow},
      * {@code kill-messages}, {@code join-messages}); {@code null} removes it. Layout / names in gui.yml cosmetic-shop.
      */
+    /**
+     * Item of a Goldshop &gt; Cosmetics category button (the same item as the plugin's own cosmetics menu); its
+     * material / head / dye and name are used, the lore stays gui.yml's. {@code null} removes.
+     */
+    public static void registerShopCategoryIcon(String category,
+                                                java.util.function.Function<Player, org.bukkit.inventory.ItemStack> icon) {
+        com.dex.gencore.menu.CosmeticShopTab.registerIcon(category, icon);
+    }
+
     public static void registerShopCategory(String category,
                                             java.util.function.Function<Player, java.util.List<ShopEntry>> source) {
         com.dex.gencore.menu.CosmeticShopTab.register(category, source);

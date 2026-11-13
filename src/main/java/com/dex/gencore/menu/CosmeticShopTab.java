@@ -30,6 +30,9 @@ public final class CosmeticShopTab implements MenuTab {
     /** category id -> entries for a player. */
     private static final Map<String, Function<Player, List<ShopEntry>>> SOURCES = new LinkedHashMap<>();
 
+    /** category id -> button item given by the plugin (same as its cosmetics menu tab). */
+    private static final Map<String, Function<Player, ItemStack>> ICONS = new LinkedHashMap<>();
+
     private final GenCorePlugin plugin;
     private final Map<UUID, String> category = new HashMap<>();
     private final Map<UUID, Integer> pages = new HashMap<>();
@@ -41,6 +44,45 @@ public final class CosmeticShopTab implements MenuTab {
     public static void register(String id, Function<Player, List<ShopEntry>> source) {
         if (source == null) SOURCES.remove(id);
         else SOURCES.put(id, source);
+    }
+
+    public static void registerIcon(String id, Function<Player, ItemStack> icon) {
+        if (icon == null) ICONS.remove(id);
+        else ICONS.put(id, icon);
+    }
+
+    /** The plugin's item for a category, {@code null} when it gave none. */
+    private static ItemStack pluginIcon(String c, Player p) {
+        Function<Player, ItemStack> f = ICONS.get(c);
+        if (f == null) return null;
+        try {
+            return f.apply(p);
+        } catch (RuntimeException ex) {
+            return null;
+        }
+    }
+
+    /** Category button: the plugin's item (material, head, dye, name) with gui.yml's lore. */
+    private ItemStack categoryIcon(Cfg cats, String c, Player p) {
+        ItemStack fromCfg = Icons.of(cats, c, Material.PAPER);
+        ItemStack own = pluginIcon(c, p);
+        if (own == null) return fromCfg;
+        ItemStack copy = own.clone();
+        org.bukkit.inventory.meta.ItemMeta meta = copy.getItemMeta();
+        if (meta == null) return fromCfg;
+        meta.lore(fromCfg.getItemMeta() == null ? null : fromCfg.getItemMeta().lore());
+        copy.setItemMeta(meta);
+        return copy;
+    }
+
+    /** Category name in the title: the plugin item's name without colours, else gui.yml's title. */
+    private String categoryTitle(String c, Player p) {
+        ItemStack own = pluginIcon(c, p);
+        if (own != null && own.getItemMeta() != null && own.getItemMeta().hasDisplayName()) {
+            return net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                    .serialize(own.getItemMeta().displayName());
+        }
+        return gui().str("cosmetic-shop.categories." + c + ".title", c);
     }
 
     private Cfg gui() {
@@ -74,7 +116,8 @@ public final class CosmeticShopTab implements MenuTab {
         if (c == null) return List.of();
         try {
             List<ShopEntry> all = new ArrayList<>();
-            for (ShopEntry e : SOURCES.get(c).apply(p)) if (e.price() > 0) all.add(e);
+            // price <= 0 = shown as "Currently not for sale"
+            all.addAll(SOURCES.get(c).apply(p));
             return all;
         } catch (RuntimeException ex) {
             return List.of();
@@ -87,7 +130,7 @@ public final class CosmeticShopTab implements MenuTab {
         int pc = Math.max(1, (entries(viewer).size() + SLOTS.length - 1) / SLOTS.length);
         int page = Math.min(pages.getOrDefault(viewer.getUniqueId(), 0), pc - 1) + 1;
         return Text.fill(gui().str("cosmetic-shop.title", "Cosmetics | %category% (%page%/%pages%)"),
-                "category", c == null ? "" : gui().str("cosmetic-shop.categories." + c + ".title", c),
+                "category", c == null ? "" : categoryTitle(c, viewer),
                 "page", page, "pages", pc);
     }
 
@@ -113,7 +156,7 @@ public final class CosmeticShopTab implements MenuTab {
             for (String c : categories()) {
                 int slot = cats.integer(c + ".slot", 2);
                 if (c.equals(cur)) pane.slot(slot + 9, Icons.filler(Material.LIME_STAINED_GLASS_PANE), null);
-                pane.slot(slot, Icons.of(cats, c, Material.PAPER), click -> {
+                pane.slot(slot, categoryIcon(cats, c, viewer), click -> {
                     category.put(u, c);
                     pages.put(u, 0);
                     pane.redraw();
@@ -123,7 +166,8 @@ public final class CosmeticShopTab implements MenuTab {
         List<ShopEntry> all = entries(viewer);
         int pc = Math.max(1, (all.size() + SLOTS.length - 1) / SLOTS.length);
         int page = Math.max(0, Math.min(pages.getOrDefault(u, 0), pc - 1));
-        double off = Math.max(0, Math.min(99, gui().num("cosmetic-shop.discount", 40)));
+        double off = com.dex.gencore.shop.ShopConfig.discounts
+                ? Math.max(0, Math.min(99, gui().num("cosmetic-shop.discount", 0))) : 0;
         for (int i = 0; i < SLOTS.length; i++) {
             int index = page * SLOTS.length + i;
             if (index >= all.size()) break;
@@ -132,11 +176,27 @@ public final class CosmeticShopTab implements MenuTab {
             long base = off > 0 ? Math.round(e.price() * 100.0 / (100 - off) / 5.0) * 5 : e.price();
             Object[] ph = {"price", Numbers.grouped(e.price()), "base", Numbers.grouped(base), "off", Numbers.format(off)};
             List<String> lore = new ArrayList<>(e.lore());
-            lore.addAll(Text.fill(gui().list(base > e.price() ? "cosmetic-shop.price-discount-lines"
-                    : "cosmetic-shop.price-lines"), ph));
-            lore.addAll(gui().list(owned ? "cosmetic-shop.owned-lines" : "cosmetic-shop.click-lines"));
-            pane.slot(SLOTS[i], Icons.of(e.icon(), e.name(), lore), click -> {
-                if (click != ClickType.LEFT) return;
+            boolean forSale = e.price() > 0;
+            if (forSale) {
+                lore.addAll(Text.fill(gui().list(base > e.price() ? "cosmetic-shop.price-discount-lines"
+                        : "cosmetic-shop.price-lines"), ph));
+            }
+            lore.addAll(gui().list(owned ? "cosmetic-shop.owned-lines" : forSale ? "cosmetic-shop.click-lines"
+                    : "cosmetic-shop.not-for-sale-lines"));
+            ItemStack shown = Icons.of(e.icon(), e.name(), lore);
+            if (e.item() != null) {
+                ItemStack copy = e.item().clone();
+                org.bukkit.inventory.meta.ItemMeta meta = copy.getItemMeta();
+                org.bukkit.inventory.meta.ItemMeta built = shown.getItemMeta();
+                if (meta != null && built != null) {
+                    meta.displayName(built.displayName());
+                    meta.lore(built.lore());
+                    copy.setItemMeta(meta);
+                    shown = copy;
+                }
+            }
+            pane.slot(SLOTS[i], shown, click -> {
+                if (click != ClickType.LEFT || !forSale) return;
                 if (e.owned().test(viewer)) {
                     plugin.messages().send(viewer, "cosmetic-shop-owned");
                     plugin.sounds().error(viewer);

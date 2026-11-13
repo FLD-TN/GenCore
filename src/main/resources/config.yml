@@ -180,8 +180,8 @@ enchant:
   # Enchant không có trong prices dùng default-prices.
   default-prices: [500, 25000, 500000, 5000000, 50000000, 500000000]
   prices: {}
-  # Giảm giá enchant theo tuần (tuần: %). Pika đang giảm 50%.
-  discount: { 1: 50 }
+  # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
+  discount: {}
   # Nút Remove Enchantments: hạ 1 level (không dưới I), hoàn % giá của level đó
   remove-refund-percent: 10
   # Nút Repair Item: giá mỗi điểm độ bền bị mất
@@ -214,3 +214,9 @@ item-cooldowns:
   firework_rocket: 30
   enchanted_golden_apple: 180
   wind_charge: 5
+
+# Giảm giá (B71): false = mọi menu bán đúng giá gốc, không gạch giá, không "% OFF" (shop tiền theo tuần, enchant,
+# Goldshop ranks / classes / passes / items, Goldshop cosmetics). true = dùng lại các mục discount trong shop.yml,
+# xushop.yml, config.yml enchant.discount và gui.yml cosmetic-shop.discount. Giá gốc chỉnh tự do ở từng file.
+discounts:
+  enabled: false

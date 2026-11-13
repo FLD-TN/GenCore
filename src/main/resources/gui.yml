@@ -636,7 +636,8 @@ tabs-extra: {}
 # giá gạch = giá chia (100 - discount)% (Pika: 350 > 210, giảm 40%). Món đã sở hữu không mua lại được.
 cosmetic-shop:
   title: 'Cosmetics | %category% (%page%/%pages%)'
-  discount: 40
+  # % giảm (chỉ khi config.yml discounts.enabled: true)
+  discount: 0
   tab:
     material: NAME_TAG
     name: '&d&lCosmetics'
@@ -652,44 +653,49 @@ cosmetic-shop:
       - ' &7⬩ &cKill & Join Messages'
       - ''
       - '&e▸ Click to browse Cosmetics!'
-  # danh mục hàng đầu (ô 2-8), kính xanh dưới danh mục đang mở
+  # danh mục hàng đầu (ô 2-8), kính xanh dưới danh mục đang mở. Item + tên lấy từ menu Cosmetics của plugin
+  # (GenCosmetic tabs.<x>.icon, GenColor buttons-chat), ở đây chỉ dùng lore và ô; material / name dưới đây là dự phòng.
   categories:
     tags:
       slot: 2
       title: 'Tags'
       material: NAME_TAG
-      name: '&e&lTags'
+      name: '&#FFAA00Tags'
       lore: ['', '&e▸ Click to view']
     chat-color:
       slot: 3
-      title: 'Chat Color'
-      material: PAPER
-      name: '&a&lChat Colors'
+      title: 'Chat Colors'
+      material: BLUE_DYE
+      name: '&#55FFFFChat Colors'
       lore: ['', '&e▸ Click to view']
     nick-color:
       slot: 4
-      title: 'Nick Color'
-      material: NAME_TAG
-      name: '&b&lNick Colors'
+      title: 'Nickname Colors'
+      material: PINK_DYE
+      name: '&#7CFC9ANickname Colors'
       lore: ['', '&e▸ Click to view']
     glow:
       slot: 6
       title: 'Glow Color'
-      material: GLOWSTONE_DUST
-      name: '&6&lGlow Colors'
+      material: ENDER_EYE
+      name: '&#FFD24CGlow Color'
       lore: ['', '&e▸ Click to view']
     kill-messages:
       slot: 7
       title: 'Kill Messages'
-      material: IRON_SWORD
-      name: '&c&lKill Messages'
+      material: RED_DYE
+      name: '&#FF5555Kill Messages'
       lore: ['', '&e▸ Click to view']
     join-messages:
       slot: 8
       title: 'Join Messages'
-      material: OAK_SIGN
-      name: '&d&lJoin Messages'
+      material: PAPER
+      name: '&#FF5555Join Messages'
       lore: ['', '&e▸ Click to view']
+  # món không bán (giá 0, vd hiệu ứng tên động)
+  not-for-sale-lines:
+    - ''
+    - '&cCurrently not for sale.'
   # %price% %base% %off%
   price-lines:
     - ''

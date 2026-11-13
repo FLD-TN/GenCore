@@ -376,6 +376,7 @@ public final class GenCorePlugin extends JavaPlugin {
             Cfg newSoul = Cfg.load(this, "soulshop.yml");
             Cfg newPlaytime = Cfg.load(this, "playtime.yml");
             Cfg newLoadout = Cfg.load(this, "loadout.yml");
+            ShopConfig.discounts = config.bool("discounts.enabled", false);
             ShopConfig newShop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
             Cfg season = Cfg.load(this, "season.yml");
             WeekClock newWeek = WeekClock.from(season, System::currentTimeMillis, getLogger());

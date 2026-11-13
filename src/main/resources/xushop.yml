@@ -3,7 +3,7 @@
 # Mỗi món: name, material, lore, price (Xu), discount (% giảm, tuỳ chọn),
 #   owned-permission: có quyền này = hiện "Đã sở hữu" và không mua lại, commands: chạy khi mua (%player%)
 # Rank: tên và prefix của BoxPvP, quyền lợi theo Pika (hero = Thug ... overlord = Kingpin).
-# Giá tạm: Pika chỉ công bố Thug 1.000 (giảm 40%), các rank khác là ước lượng.
+# Giá tạm: Pika chỉ công bố Thug 1.000 (giá gốc, không giảm), các rank khác là ước lượng.
 categories:
   ranks:
     name: '&#FFD166Ranks'
@@ -30,7 +30,6 @@ categories:
         slot: 12
         material: SLIME_BLOCK
         price: 145
-        discount: 40
         owned-permission: 'group.hero'
         full-lore: true
         preview-kits: [hero, hero-once]
@@ -58,7 +57,6 @@ categories:
         slot: 14
         material: LIGHT_BLUE_SHULKER_BOX
         price: 355
-        discount: 40
         owned-permission: 'group.master'
         full-lore: true
         preview-kits: [master, master-once]
@@ -85,7 +83,6 @@ categories:
         slot: 16
         material: ORANGE_SHULKER_BOX
         price: 715
-        discount: 40
         owned-permission: 'group.legend'
         full-lore: true
         preview-kits: [legend, legend-once]
@@ -110,7 +107,6 @@ categories:
         slot: 21
         material: LIME_SHULKER_BOX
         price: 1145
-        discount: 40
         owned-permission: 'group.champion'
         full-lore: true
         preview-kits: [champion, champion-once]
@@ -135,7 +131,6 @@ categories:
         slot: 23
         material: YELLOW_SHULKER_BOX
         price: 1715
-        discount: 40
         owned-permission: 'group.zeus'
         full-lore: true
         preview-kits: [zeus, zeus-once]
@@ -161,7 +156,6 @@ categories:
         slot: 25
         material: PINK_SHULKER_BOX
         price: 2855
-        discount: 40
         owned-permission: 'group.ultimate'
         full-lore: true
         preview-kits: [ultimate, ultimate-once]
@@ -187,7 +181,6 @@ categories:
         slot: 32
         material: PURPLE_SHULKER_BOX
         price: 4285
-        discount: 40
         owned-permission: 'group.overlord'
         full-lore: true
         preview-kits: [overlord, overlord-once]
@@ -212,7 +205,7 @@ categories:
     icon: CHEST_MINECART
     description:
       - '&#BFC7D5GKit nhận mỗi 7 ngày ở Loadout > Classes'
-    # Pika: voucher ở ô 12-16, 21-25, 30-33; giá = giá Pika Gold / 7, giảm 40%%
+    # Pika: voucher ở ô 12-16, 21-25, 30-33; giá = giá Pika Gold / 7, giá gốc, không giảm%
     lines: xushop.voucher
     balance-slot: 49
     help:
@@ -234,7 +227,6 @@ categories:
         material: BOOK
         slot: 12
         price: 355
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.generator'
         lore:
@@ -253,7 +245,6 @@ categories:
         material: BOOK
         slot: 13
         price: 215
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.netherite'
         lore:
@@ -272,7 +263,6 @@ categories:
         material: BOOK
         slot: 14
         price: 215
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.archer'
         lore:
@@ -291,7 +281,6 @@ categories:
         material: BOOK
         slot: 15
         price: 715
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.protection'
         lore:
@@ -310,7 +299,6 @@ categories:
         material: BOOK
         slot: 16
         price: 430
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.swordsman'
         lore:
@@ -329,7 +317,6 @@ categories:
         material: BOOK
         slot: 21
         price: 430
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.axeman'
         lore:
@@ -348,7 +335,6 @@ categories:
         material: BOOK
         slot: 22
         price: 715
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.fighter'
         lore:
@@ -367,7 +353,6 @@ categories:
         material: BOOK
         slot: 23
         price: 355
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.boss'
         lore:
@@ -386,7 +371,6 @@ categories:
         material: BOOK
         slot: 24
         price: 145
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.base'
         lore:
@@ -405,7 +389,6 @@ categories:
         material: BOOK
         slot: 25
         price: 430
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.bombs'
         lore:
@@ -424,7 +407,6 @@ categories:
         material: BOOK
         slot: 30
         price: 430
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.totems'
         lore:
@@ -443,7 +425,6 @@ categories:
         material: BOOK
         slot: 31
         price: 145
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.pets'
         lore:
@@ -462,7 +443,6 @@ categories:
         material: BOOK
         slot: 32
         price: 1070
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.upgrader'
         lore:
@@ -481,7 +461,6 @@ categories:
         material: BOOK
         slot: 33
         price: 570
-        discount: 40
         full-lore: true
         owned-permission: 'gencore.class.generatorplus'
         lore:

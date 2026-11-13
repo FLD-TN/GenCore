@@ -35,8 +35,9 @@ public final class ShopConfig {
     public record Category(String id, CategoryType type, String name, Material icon, List<String> description,
                            TreeMap<Integer, Double> discount, List<Entry> entries) {
 
-        /** Percent off in a week (the highest table key not above it). */
+        /** Percent off in a week (the highest table key not above it); 0 while discounts are off. */
         public double discount(int week) {
+            if (!discounts) return 0;
             Map.Entry<Integer, Double> e = discount.floorEntry(week);
             return e == null ? 0 : Math.max(0, Math.min(100, e.getValue()));
         }
@@ -51,6 +52,9 @@ public final class ShopConfig {
     private ShopConfig(Map<String, Category> categories) {
         this.categories = Collections.unmodifiableMap(categories);
     }
+
+    /** {@code discounts.enabled} of config.yml: off = every shop sells at the base price (B71). */
+    public static volatile boolean discounts;
 
     public static ShopConfig from(Cfg cfg, Logger log) {
         Map<String, Category> out = new LinkedHashMap<>();

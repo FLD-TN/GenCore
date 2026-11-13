@@ -103,8 +103,13 @@ public final class XuShopTab implements MenuTab {
 
     private long price(Cfg e) {
         double base = e.num("price", 0);
-        double off = Math.max(0, Math.min(100, e.num("discount", 0)));
+        double off = Math.max(0, Math.min(100, off(e)));
         return Math.round(base * (100 - off) / 100.0);
+    }
+
+    /** {@code discount} of the entry, 0 while discounts are off (config.yml discounts.enabled). */
+    private static double off(Cfg e) {
+        return com.dex.gencore.shop.ShopConfig.discounts ? e.num("discount", 0) : 0;
     }
 
     private ItemStack item(Player p, Cfg e) {
@@ -116,7 +121,7 @@ public final class XuShopTab implements MenuTab {
         if (price < base) {
             lore.add(Text.fill(gui().str("xushop.price-discount", "&7⬩ Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)"),
                     "base", Numbers.grouped(base), "price", Numbers.grouped(price),
-                    "off", Numbers.format(e.num("discount", 0))));
+                    "off", Numbers.format(off(e))));
         } else {
             lore.add(Text.fill(gui().str("xushop.price", "&7⬩ Giá: &e%price% Xu"), "price", Numbers.grouped(price)));
         }
@@ -171,7 +176,7 @@ public final class XuShopTab implements MenuTab {
         long price = price(e);
         long base = Math.round(e.num("price", 0));
         Object[] ph = {"price", Numbers.grouped(price), "base", Numbers.grouped(base),
-                "off", Numbers.format(e.num("discount", 0))};
+                "off", Numbers.format(off(e))};
         List<String> lore = new ArrayList<>();
         for (String line : e.list("lore")) {
             if (line.trim().equals("%price-lines%")) {

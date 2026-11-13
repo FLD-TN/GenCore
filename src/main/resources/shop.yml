@@ -16,7 +16,7 @@ categories:
     description:
       - '&#BFC7D5Máy tạo tiền, đặt trong cube'
       - '&#BFC7D5của clan mình'
-    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    discount: {}
   utility:
     type: ITEMS
     name: '&#7FDBFFTiện ích'
@@ -24,7 +24,7 @@ categories:
     description:
       - '&#BFC7D5Lõi cube, beacon hồi sinh,'
       - '&#BFC7D5hopper và đồ xây dựng'
-    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    discount: {}
     entries:
       core: { kind: CORE, accent: '&#E02A2A' }
       sell-wand: { kind: SELL_WAND, price: 250000, accent: '&#FFD166' }
@@ -44,14 +44,14 @@ categories:
     description:
       - '&#BFC7D5Người ngoài phải đào nhiều lần'
       - '&#BFC7D5mới phá được'
-    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    discount: {}
   turrets:
     type: TURRETS
     name: '&#FF8A8ATurret'
     icon: DISPENSER
     description:
       - '&#BFC7D5Tự bắn kẻ xâm nhập'
-    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    discount: {}
   tools:
     type: PICKAXES
     name: '&#FFD166Cúp'
@@ -59,7 +59,7 @@ categories:
     description:
       - '&#BFC7D5Cúp càng tốt phá được'
       - '&#BFC7D5máy càng cao'
-    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    discount: {}
   # Combat & Tools (Pika). Giá giáp: mọi món cùng tier cùng giá (theo mũ Pika); kiếm / rìu / giáo = giá cúp cùng tier.
   # Bố cục ô ở menu.yml shop-layouts.shop-tools-combat. Copper cần 1.21.9+, spear 1.21.11.
   combat:
@@ -69,7 +69,7 @@ categories:
     description:
       - '&fArmor, weapons and supplies'
     # Pika giảm giá cả đồ chiến đấu (Bow 7.500 > 5.250 = -30%)
-    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    discount: {}
     entries:
       leather-helmet: { kind: ITEM, material: LEATHER_HELMET, amount: 1, price: 100, label: 'Armor' }
       chainmail-helmet: { kind: ITEM, material: CHAINMAIL_HELMET, amount: 1, price: 1000, label: 'Armor' }
@@ -142,7 +142,7 @@ categories:
     description:
       - '&fStock up on potions to gain an edge'
       - '&fin combat and survival.'
-    discount: { 1: 0, 2: 10, 3: 20, 4: 30 }
+    discount: {}
     # Bố cục: menu.yml shop-layouts.shop-potions (theo thứ tự dưới đây).
     # effects: 'HIỆU_ỨNG:level:giây' (thuốc Pika chỉ 15-60 giây), color = màu chai.
     # Jump Boost I và tên Slowness / Poison / Spectral chưa có tooltip Pika: giá tạm.
