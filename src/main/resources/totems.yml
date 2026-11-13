@@ -1,53 +1,80 @@
-# GenCore - totems.yml: totem buff / debuff (phát qua crate, lootbox, kit: /genadmin give <người> totem <id> [số]).
-# Chuột phải để dùng. target: SELF (bản thân), CLAN (clan + đồng minh trong radius), ENEMIES (địch trong radius)
-# effects: "<hiệu ứng> <cấp> <giây>" (minecraft:haste, minecraft:regeneration, minecraft:strength, minecraft:weakness...)
-# money-multiplier + money-seconds: nhân tiền bán đồ máy (cộng dồn với buff Outpost)
+# GenCore - totems.yml: totem kiểu Pika - đặt xuống (chuột phải vào block), đầu totem lơ lửng 1 block kèm tên +
+# thời gian còn lại; trong duration-minutes phút cho hiệu ứng trong vùng vuông (radius = nửa cạnh: 16 = 32x32).
+# target: SELF (chỉ người đặt - "Personal Totem"), CLAN (clan + đồng minh), ENEMIES (người không cùng clan / đồng minh)
+# effects: "<hiệu ứng> <cấp>"; money-multiplier: nhân đồ máy rơi trong cube đặt totem ("Chunk Cube").
+# Mỗi người 1 totem mỗi loại cùng lúc. Chỉ đặt trong cube của clan mình hoặc chỗ chưa ai chiếm.
+# texture: base64 Value đầu totem (Pika dùng đầu riêng) - trống = dùng material.
 totems:
   money:
-    name: '&#7CFC9AMoney Totem'
-    material: EMERALD
+    name: '&aMoney &fTotem'
+    material: LIME_GLAZED_TERRACOTTA
+    texture: ''
     target: SELF
-    money-multiplier: 2
-    money-seconds: 300
-    cooldown: 300
+    money-multiplier: 3
+    duration-minutes: 30
     lore:
-      - '&#BFC7D5Tiền bán đồ máy x2 trong 5 phút'
-  regen:
-    name: '&#FF8A8ARegen Totem'
-    material: GLISTERING_MELON_SLICE
-    target: CLAN
-    radius: 16
-    effects:
-      - "minecraft:regeneration 2 15"
-    cooldown: 90
-    lore:
-      - '&#BFC7D5Hồi máu II 15 giây cho clan quanh bạn'
-  strength:
-    name: '&#FFB86BStrength Totem'
-    material: BLAZE_POWDER
-    target: CLAN
-    radius: 16
-    effects:
-      - "minecraft:strength 1 30"
-    cooldown: 120
-    lore:
-      - '&#BFC7D5Sức mạnh I 30 giây cho clan quanh bạn'
-  weakness:
-    name: '&#C3A6FFWeakness Totem'
-    material: FERMENTED_SPIDER_EYE
-    target: ENEMIES
-    radius: 10
-    effects:
-      - "minecraft:weakness 1 15"
-    cooldown: 120
-    lore:
-      - '&#BFC7D5Yếu đi I 15 giây cho địch quanh bạn'
+      - ''
+      - '&a⬩ &fEffect: x3 Generator Drops'
+      - '&a⬩ &fRadius: Chunk Cube'
+      - '&a⬩ &fDuration: 30m'
+      - '&a⬩ &fTarget: Personal Totem'
   mining:
-    name: '&#FFD166Mining Totem'
-    material: GOLDEN_PICKAXE
+    name: '&6Mining &fTotem'
+    material: LIGHT_BLUE_GLAZED_TERRACOTTA
+    texture: ''
     target: SELF
+    radius: 8
+    duration-minutes: 30
     effects:
-      - "minecraft:haste 3 300"
-    cooldown: 300
+      - "minecraft:haste 3"
     lore:
-      - '&#BFC7D5Đào nhanh III trong 5 phút'
+      - ''
+      - '&6⬩ &fEffect: Haste III'
+      - '&6⬩ &fRadius: 16x16 blocks'
+      - '&6⬩ &fDuration: 30m'
+      - '&6⬩ &fTarget: Personal Totem'
+  strength:
+    name: '&cStrength &fTotem'
+    material: ORANGE_GLAZED_TERRACOTTA
+    texture: ''
+    target: SELF
+    radius: 16
+    duration-minutes: 30
+    effects:
+      - "minecraft:strength 1"
+    lore:
+      - ''
+      - '&c⬩ &fEffect: Strength I'
+      - '&c⬩ &fRadius: 32x32 blocks'
+      - '&c⬩ &fDuration: 30m'
+      - '&c⬩ &fTarget: Personal Totem'
+  regen:
+    name: '&dRegeneration &fTotem'
+    material: MAGENTA_GLAZED_TERRACOTTA
+    texture: ''
+    target: SELF
+    radius: 16
+    duration-minutes: 30
+    effects:
+      - "minecraft:regeneration 1"
+    lore:
+      - ''
+      - '&d⬩ &fEffect: Regeneration I'
+      - '&d⬩ &fRadius: 32x32 blocks'
+      - '&d⬩ &fDuration: 30m'
+      - '&d⬩ &fTarget: Personal Totem'
+  weakness:
+    name: '&#9AB8E0Weakness &fTotem'
+    material: LIGHT_GRAY_GLAZED_TERRACOTTA
+    texture: ''
+    target: ENEMIES
+    radius: 16
+    duration-minutes: 30
+    effects:
+      - "minecraft:weakness 1"
+    lore:
+      - ''
+      - '&#9AB8E0⬩ &fEffect: Weakness I'
+      - '&#9AB8E0⬩ &fRadius: 32x32 blocks'
+      - '&#9AB8E0⬩ &fDuration: 30m'
+      - '&#9AB8E0⬩ &fTarget: Personal Totem'

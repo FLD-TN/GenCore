@@ -10,7 +10,7 @@
 # Pika công bố: TNT 10 / 5x5x5 / 15s, C4 500 / 15s, RPG 250 turret / 15s, Grenade tối đa 10 / bán kính 10 / 15s.
 bombs:
   tnt:
-    name: '&#FF8A8ATNT'
+    name: '&6&lTNT'
     material: TNT
     type: TNT
     damage: 10
@@ -18,52 +18,91 @@ bombs:
     fuse-seconds: 3
     cooldown: 15
     lore:
-      - '&8[&#7CFC9AĐặt xuống để kích nổ&8]'
+      - '&7Explosive'
+      - ''
+      - '&6⬩ &fType: Placement'
+      - '&6⬩ &fDamage: &a10 &fto blocks'
+      - '&6⬩ &fArea: 5x5x5 (radius 5)'
+      - '&6⬩ &fCooldown: 15s'
+      - ''
+      - '&e▸ Place to detonate'
   c4:
-    name: '&#FF6B6BC4'
-    material: TNT_MINECART
+    name: '&c&lC4'
+    material: TNT
     type: C4
     damage: 500
     radius: 1
     fuse-seconds: 3
     cooldown: 15
     lore:
-      - '&8[&#7CFC9AChuột phải vào block thủ để gắn&8]'
+      - '&7Explosive'
+      - ''
+      - '&c⬩ &fType: Placement'
+      - '&c⬩ &fDamage: &a500 &fto touched blocks'
+      - '&c⬩ &fArea: Contact (radius 1)'
+      - '&c⬩ &fCooldown: 15s'
+      - ''
+      - '&e▸ Place on a protected block to detonate'
   rpg:
-    name: '&#7FDBFFRPG'
-    material: FIREWORK_STAR
+    name: '&9&lRPG'
+    material: TNT
     type: RPG
     damage: 250
-    radius: 1.5
+    radius: 1
     cooldown: 15
     lore:
-      - '&8[&#7CFC9AChuột phải để bắn vào turret&8]'
+      - '&7Explosive'
+      - ''
+      - '&9⬩ &fType: Throwable'
+      - '&9⬩ &fDamage: &a250 &fto turrets'
+      - '&9⬩ &fArea: Single-target (radius 1)'
+      - '&9⬩ &fCooldown: 15s'
+      - ''
+      - '&e▸ Throw to fire at a turret'
   grenade:
-    name: '&#FFB86BGrenade'
-    material: FIRE_CHARGE
+    name: '&6&lGrenade'
+    material: TNT
     type: GRENADE
     damage: 10
     radius: 10
     cooldown: 15
     lore:
-      - '&8[&#7CFC9AChuột phải để ném&8]'
+      - '&7Explosive'
+      - ''
+      - '&6⬩ &fType: Throwable'
+      - '&6⬩ &fDamage: &aUp to 10 &f(closer = more)'
+      - '&6⬩ &fArea: Radius 10 (players)'
+      - '&6⬩ &fCooldown: 15s'
+      - ''
+      - '&e▸ Throw to damage nearby non-teammates'
   nuke:
-    name: '&#E056FDNuke'
-    material: RESPAWN_ANCHOR
+    name: '&c&lNuke'
+    material: TNT
     type: NUKE
-    damage: 1000
-    radius: 7
+    damage: 500
+    radius: 2.5
     fuse-seconds: 10
-    cooldown: 120
+    cooldown: 15
     lore:
-      - '&8[&#7CFC9AĐặt xuống để kích nổ&8]'
+      - '&7Explosive'
+      - ''
+      - '&c⬩ &fType: Placement'
+      - '&c⬩ &fDamage: &a500 &fto blocks'
+      - '&c⬩ &fArea: 5x5x5 (radius 5)'
+      - '&c⬩ &fCooldown: 15s'
+      - ''
+      - '&e▸ Place to unleash a massive blast'
   instant-breaker:
-    name: '&#C3A6FFInstant Block Breaker'
+    name: '&fInstant &c&lBlock Breaker'
     material: ECHO_SHARD
     type: INSTANT_BREAKER
     cooldown: 5
     lore:
-      - '&8[&#7CFC9AChuột phải vào block thủ để phá ngay&8]'
+      - ''
+      - '&fInstantly break &c1 protection'
+      - '&cblock &fplaced by an enemy!'
+      - ''
+      - '&e▸ Click a block to use!'
   mortar:
     name: '&#A8E063Mortar'
     material: DECORATED_POT

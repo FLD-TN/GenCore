@@ -210,7 +210,11 @@ public final class GenItems {
     public ItemStack totem(com.dex.gencore.config.Extras.Totem t, int amount) {
         List<String> lore = new ArrayList<>(t.lore());
         lore.addAll(Text.fill(cfg.list("totem.lore-bottom"), "cooldown", t.cooldownSeconds()));
-        return build(t.material(), amount, Kind.TOTEM, t.id(), t.name(), lore);
+        // Pika: a player head (texture in totems.yml), else the material
+        ItemStack head = com.dex.gencore.util.Heads.head(t.texture(), t.material());
+        ItemStack item = build(head.getType(), amount, Kind.TOTEM, t.id(), t.name(), lore);
+        com.dex.gencore.util.Heads.copyTexture(head, item);
+        return item;
     }
 
     public ItemStack tactical(com.dex.gencore.config.Extras.Tactical t, int amount) {

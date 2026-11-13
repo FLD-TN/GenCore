@@ -118,6 +118,10 @@ public final class CombatItems implements Listener {
         plugin.messages().send(p, "totem-used", "name", t.name(), "count", targets.size());
     }
 
+    public static PotionEffectType effectOf(String key) {
+        return effect(key);
+    }
+
     static PotionEffectType effect(String key) {
         NamespacedKey k = NamespacedKey.fromString(key.toLowerCase());
         return k == null ? null : Registry.EFFECT.get(k);
@@ -298,7 +302,11 @@ public final class CombatItems implements Listener {
         if (kind == GenItems.Kind.TOTEM) {
             event.setCancelled(true);
             Extras.Totem t = plugin.items().extras().totem(plugin.items().id(item));
-            if (t != null) useTotem(event.getPlayer(), t);
+            // Pika: totems are placed (floating head + timer); right click in the air does nothing
+            if (t != null && plugin.placedTotems() != null
+                    && plugin.placedTotems().place(event.getPlayer(), t, event.getClickedBlock(), event.getBlockFace())) {
+                consume(event.getPlayer());
+            }
         } else if (kind == GenItems.Kind.TACTICAL) {
             event.setCancelled(true);
             Extras.Tactical t = plugin.items().extras().tactical(plugin.items().id(item));

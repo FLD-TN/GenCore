@@ -104,21 +104,14 @@ turret:
     - '&7⬩ Đặt trong cube của clan'
 
 bomb:
-  # %damage% %radius% %cooldown% (lore riêng của từng bom thêm vào sau)
-  lore-top:
-    - '&#BFC7D5Đồ raid'
-    - ''
-    - '&#FFD166Thông tin:'
-    - '&7⬩ Hồi chiêu: &f%cooldown% giây'
-    - ''
+  # %damage% %radius% %cooldown% (lore riêng của từng bom ở bombs.yml thêm vào sau)
+  lore-top: []
 
 totem:
   # %cooldown%
   lore-bottom:
     - ''
-    - '&7⬩ Hồi chiêu: &f%cooldown% giây'
-    - ''
-    - '&8[&#7CFC9AChuột phải để dùng&8]'
+    - '&e▸ Place to activate!'
 
 tactical:
   # %seconds% %cooldown%

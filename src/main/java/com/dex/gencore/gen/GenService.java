@@ -68,7 +68,10 @@ public final class GenService {
             if (s.dropOnlyWhenOnline()
                     && !online.computeIfAbsent(g.clan(), c -> plugin.clans().anyOnline(c))) continue;
             Piles.Key key = new Piles.Key(g.cube(), g.type());
-            if (plugin.piles().add(key, s.dropAmount(), s.pileCap()) > 0) changed.put(key, true);
+            // Money Totem in this cube: x3 drops (Pika)
+            double mult = plugin.placedTotems() == null ? 1 : plugin.placedTotems().dropMultiplier(g.cube());
+            long amount = Math.round(s.dropAmount() * mult);
+            if (plugin.piles().add(key, (int) amount, s.pileCap()) > 0) changed.put(key, true);
         }
         for (Piles.Key k : changed.keySet()) {
             Piles.Pile pile = plugin.piles().get(k);

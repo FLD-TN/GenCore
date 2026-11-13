@@ -1477,3 +1477,6 @@ settings:
       - '&7Open the menu with &f/menu&7.'
       - ''
       - '&#FFD24C▸ &eClick to turn on'
+
+# Chữ nổi trên totem đã đặt. %name% %time%
+totem-label: '%name%\n&f%time%'

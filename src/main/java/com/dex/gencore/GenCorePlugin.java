@@ -100,6 +100,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Mailbox mailbox;
     private com.dex.gencore.feature.PlayerVaults vaults;
     private com.dex.gencore.feature.Selling selling;
+    private com.dex.gencore.feature.PlacedTotems placedTotems;
     private com.dex.gencore.feature.ItemStyle itemStyle;
     private Rules rules;
     private GenService genService;
@@ -246,6 +247,8 @@ public final class GenCorePlugin extends JavaPlugin {
         command("mail", new com.dex.gencore.feature.MailCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
         command("playervault", vaults);
+        placedTotems = new com.dex.gencore.feature.PlacedTotems(this);
+        placedTotems.start();
         selling = new com.dex.gencore.feature.Selling(this);
         getServer().getPluginManager().registerEvents(selling, this);
         command("sell", selling);
@@ -327,6 +330,7 @@ public final class GenCorePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (placedTotems != null) placedTotems.stop();
         for (BukkitTask t : tasks) t.cancel();
         tasks.clear();
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -671,6 +675,10 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public Rules rules() {
         return rules;
+    }
+
+    public com.dex.gencore.feature.PlacedTotems placedTotems() {
+        return placedTotems;
     }
 
     public com.dex.gencore.feature.Selling selling() {

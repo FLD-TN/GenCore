@@ -42,7 +42,7 @@ public final class Extras {
 
     public record Totem(String id, String name, Material material, TotemTarget target, double radius,
                         List<Effect> effects, double moneyMultiplier, int moneySeconds, int cooldownSeconds,
-                        List<String> lore) {
+                        List<String> lore, int durationSeconds, String texture) {
     }
 
     public enum TacticalKind { ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON }
@@ -125,7 +125,8 @@ public final class Extras {
                     Types.material(s.str("material", "TOTEM_OF_UNDYING"), Material.TOTEM_OF_UNDYING, log, "totems.yml " + id),
                     parse(TotemTarget.class, s.str("target", "SELF"), TotemTarget.SELF, log, "totems.yml " + id),
                     Math.max(0, s.num("radius", 16)), effects, Math.max(0, s.num("money-multiplier", 0)),
-                    Math.max(0, s.integer("money-seconds", 0)), Math.max(0, s.integer("cooldown", 60)), s.list("lore")));
+                    Math.max(0, s.integer("money-seconds", 0)), Math.max(0, s.integer("cooldown", 60)), s.list("lore"),
+                    Math.max(10, (int) Math.round(s.num("duration-minutes", 30) * 60)), s.str("texture", "")));
         }
         List<Tactical> tactical = new ArrayList<>();
         for (String id : tacticalYml.keys("items")) {
