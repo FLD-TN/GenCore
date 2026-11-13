@@ -200,6 +200,7 @@ public final class GenCorePlugin extends JavaPlugin {
 
         menus = new MenuRegistry(this);
         menus.builtin("my-gens", MyGensTab::new);
+        menus.builtin("cosmetic-shop", com.dex.gencore.menu.CosmeticShopTab::new);
         menus.builtin("repair", RepairTab::new);
         menus.builtin("clan", ClanTab::new);
         menus.builtin("gen-storage", com.dex.gencore.menu.StorageTab::new);

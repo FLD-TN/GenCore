@@ -47,7 +47,8 @@ groups:
     order: [tags, rank-color, colors, kill-messages, glow, join-messages]
   goldshop:
     name: 'Goldshop'
-    tabs: [xushop:ranks, xushop:classes, xushop:items]
+    # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
+    tabs: [xushop:ranks, xushop:classes, cosmetic-shop, xushop:items]
 
 # Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
 # base->shop, other->loadout

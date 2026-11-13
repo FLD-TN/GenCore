@@ -253,3 +253,5 @@ shop-bought-qty: '&#FFD166(!) Đã mua &f%item% &7(%amount%x) &#FFD166với giá
 shop-cannot-afford: '&#FF6B6B(!) Bạn không đủ tiền mua món này'
 core-near-protection: '&#FF6B6B✘ Phải đặt cách mọi block thủ ít nhất &e%blocks% block'
 protection-near-core: '&#FF6B6B✘ Phải đặt block thủ cách lõi cube ít nhất &e%blocks% block'
+cosmetic-shop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này rồi'
+cosmetic-shop-bought: '&#7CFC9A✔ Đã mua %item% &7với giá &e%price% Xu &7- dùng trong menu Cosmetics'

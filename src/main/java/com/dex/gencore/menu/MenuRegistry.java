@@ -47,6 +47,11 @@ public final class MenuRegistry {
     private static final List<String> PROGRESSION = List.of("level", "killstreak", "daily-kill", "flips", "bounty",
             "profile");
 
+    private static final List<String> OLD_GOLDSHOP = List.of("xushop:ranks", "xushop:classes", "xushop:items");
+    /** Pika Goldshop: Ranks, Classes, Cosmetics (+ our items). */
+    private static final List<String> GOLDSHOP = List.of("xushop:ranks", "xushop:classes", "cosmetic-shop",
+            "xushop:items");
+
     private final GenCorePlugin plugin;
     /** tab id -> factory (tabs are rebuilt on reload). */
     private final Map<String, Function<GenCorePlugin, MenuTab>> builtins = new LinkedHashMap<>();
@@ -103,6 +108,7 @@ public final class MenuRegistry {
             if (gid.equals("team") && order.equals(OLD_TEAM_ORDER)) order = TEAM_ORDER;
             if (gid.equals("progression") && order.equals(OLD_PROGRESSION)) order = PROGRESSION;
             List<String> tabIds = g.list("tabs");
+            if (gid.equals("goldshop") && tabIds.equals(OLD_GOLDSHOP)) tabIds = GOLDSHOP;
             if (gid.equals("loadout") && (tabIds.equals(OLD_LOADOUT) || tabIds.equals(LOADOUT_030))) tabIds = LOADOUT;
             for (String tid : tabIds) {
                 MenuTab t = make(tid);

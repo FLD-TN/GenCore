@@ -30,6 +30,15 @@ public final class GenMenuApi {
         plugin().menus().register(group, tab);
     }
 
+    /**
+     * Goldshop &gt; Cosmetics: items of a category ({@code tags}, {@code chat-color}, {@code nick-color}, {@code glow},
+     * {@code kill-messages}, {@code join-messages}); {@code null} removes it. Layout / names in gui.yml cosmetic-shop.
+     */
+    public static void registerShopCategory(String category,
+                                            java.util.function.Function<Player, java.util.List<ShopEntry>> source) {
+        com.dex.gencore.menu.CosmeticShopTab.register(category, source);
+    }
+
     public static void unregisterTab(String tabId) {
         plugin().menus().unregister(tabId);
     }

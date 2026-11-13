@@ -632,6 +632,95 @@ phase-names:
   ended: "Kết thúc mùa"
 
 tabs-extra: {}
+# Goldshop > Cosmetics (Pika). Món do GenCosmetic / GenColor đưa vào; giá trả = giá trong plugin đó,
+# giá gạch = giá chia (100 - discount)% (Pika: 350 > 210, giảm 40%). Món đã sở hữu không mua lại được.
+cosmetic-shop:
+  title: 'Cosmetics | %category% (%page%/%pages%)'
+  discount: 40
+  tab:
+    material: NAME_TAG
+    name: '&d&lCosmetics'
+    lore:
+      - ''
+      - '&fPersonalize your look with tags,'
+      - '&fchat colors, glows and more.'
+      - ''
+      - '&dAvailable Cosmetics:'
+      - ' &7⬩ &eTags'
+      - ' &7⬩ &aChat & Nick Colors'
+      - ' &7⬩ &bGlow Colors'
+      - ' &7⬩ &cKill & Join Messages'
+      - ''
+      - '&e▸ Click to browse Cosmetics!'
+  # danh mục hàng đầu (ô 2-8), kính xanh dưới danh mục đang mở
+  categories:
+    tags:
+      slot: 2
+      title: 'Tags'
+      material: NAME_TAG
+      name: '&e&lTags'
+      lore: ['', '&e▸ Click to view']
+    chat-color:
+      slot: 3
+      title: 'Chat Color'
+      material: PAPER
+      name: '&a&lChat Colors'
+      lore: ['', '&e▸ Click to view']
+    nick-color:
+      slot: 4
+      title: 'Nick Color'
+      material: NAME_TAG
+      name: '&b&lNick Colors'
+      lore: ['', '&e▸ Click to view']
+    glow:
+      slot: 6
+      title: 'Glow Color'
+      material: GLOWSTONE_DUST
+      name: '&6&lGlow Colors'
+      lore: ['', '&e▸ Click to view']
+    kill-messages:
+      slot: 7
+      title: 'Kill Messages'
+      material: IRON_SWORD
+      name: '&c&lKill Messages'
+      lore: ['', '&e▸ Click to view']
+    join-messages:
+      slot: 8
+      title: 'Join Messages'
+      material: OAK_SIGN
+      name: '&d&lJoin Messages'
+      lore: ['', '&e▸ Click to view']
+  # %price% %base% %off%
+  price-lines:
+    - ''
+    - '&7▪ &fPrice: &e%price% Xu'
+    - ''
+  price-discount-lines:
+    - ''
+    - '&7▪ &fPrice: &c&m%base% Xu&r &e%price% Xu'
+    - '&7%off%% OFF'
+    - ''
+  click-lines:
+    - '&e▸ Click to purchase this item.'
+  owned-lines:
+    - '&a✔ You already own this!'
+  prev:
+    material: ARROW
+    name: '&a&lPrevious Page &f<-'
+    lore: []
+  next:
+    material: ARROW
+    name: '&a&lNext Page &f->'
+    lore: []
+  info:
+    material: BOOK
+    name: '&e&lInformation'
+    lore:
+      - ''
+      - '&fEverything bought here is yours'
+      - '&fforever. Equip it in the'
+      - '&dCosmetics Menu&f.'
+
 xushop:
   # %xu%
   balance:
