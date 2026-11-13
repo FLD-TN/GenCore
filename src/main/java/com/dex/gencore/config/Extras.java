@@ -48,7 +48,8 @@ public final class Extras {
     public enum TacticalKind { ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON }
 
     public record Tactical(String id, String name, Material material, TacticalKind kind, int seconds,
-                           int cooldownSeconds, Material blockMaterial, int size, List<String> lore) {
+                           int cooldownSeconds, Material blockMaterial, int size, List<String> lore,
+                           boolean fullLore) {
     }
 
     /** Vanilla item cooldowns: material -> seconds (fireworks, potions, golden apples, wind charges...). */
@@ -138,7 +139,7 @@ public final class Extras {
                             "tactical.yml " + id),
                     Math.max(1, s.integer("seconds", 15)), Math.max(0, s.integer("cooldown", 30)),
                     Types.material(s.str("block", "COBBLESTONE"), Material.COBBLESTONE, log, "tactical.yml " + id),
-                    Math.max(1, s.integer("size", 3)), s.list("lore")));
+                    Math.max(1, s.integer("size", 3)), s.list("lore"), s.bool("full-lore", false)));
         }
         Map<Material, Integer> cd = new LinkedHashMap<>();
         Cfg c = config.section("item-cooldowns");

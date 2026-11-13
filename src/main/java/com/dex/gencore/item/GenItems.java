@@ -218,8 +218,12 @@ public final class GenItems {
     }
 
     public ItemStack tactical(com.dex.gencore.config.Extras.Tactical t, int amount) {
-        List<String> lore = new ArrayList<>(t.lore());
-        lore.addAll(Text.fill(cfg.list("tactical.lore-bottom"), "seconds", t.seconds(), "cooldown", t.cooldownSeconds()));
+        // full-lore (Pika lore): the item lore already says how long / cooldown / how to use
+        List<String> lore = new ArrayList<>(Text.fill(t.lore(), "seconds", t.seconds(), "cooldown", t.cooldownSeconds()));
+        if (!t.fullLore()) {
+            lore.addAll(Text.fill(cfg.list("tactical.lore-bottom"), "seconds", t.seconds(), "cooldown",
+                    t.cooldownSeconds()));
+        }
         return build(t.material(), amount, Kind.TACTICAL, t.id(), t.name(), lore);
     }
 

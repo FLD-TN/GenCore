@@ -211,17 +211,22 @@ public final class CombatItems implements Listener {
         build(blocks, t);
     }
 
-    /** Two walls in an L around the player: in front and on the left. */
+    /**
+     * Pika: a {@code size}x{@code size} L-shaped wall behind the player - one wall two blocks behind, one two blocks
+     * to the left, meeting at the back-left corner, 3 high.
+     */
     private void bunker(Player p, Extras.Tactical t) {
         BlockFace front = facing(p);
-        BlockFace left = sideOf(front).getOppositeFace();
-        Block origin = p.getLocation().getBlock();
+        BlockFace back = front.getOppositeFace();
+        BlockFace right = sideOf(front);
+        BlockFace left = right.getOppositeFace();
+        Block corner = p.getLocation().getBlock().getRelative(back, 2).getRelative(left, 2);
         int len = Math.max(2, t.size());
         List<Block> blocks = new ArrayList<>();
-        for (int i = -1; i < len; i++) {
+        for (int i = 0; i < len; i++) {
             for (int y = 0; y < 3; y++) {
-                blocks.add(origin.getRelative(front, 2).getRelative(left, -i + 1).getRelative(BlockFace.UP, y));
-                blocks.add(origin.getRelative(left, 2).getRelative(front, -i + 1).getRelative(BlockFace.UP, y));
+                blocks.add(corner.getRelative(right, i).getRelative(BlockFace.UP, y));
+                if (i > 0) blocks.add(corner.getRelative(front, i).getRelative(BlockFace.UP, y));
             }
         }
         build(blocks, t);

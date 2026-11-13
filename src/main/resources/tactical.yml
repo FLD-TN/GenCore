@@ -1,39 +1,74 @@
 # GenCore - tactical.yml: vật phẩm chiến thuật (phát qua crate / kit: /genadmin give <người> tactical <id> [số]).
 # type: ESCAPE_TOWER (tháp 3x3 cao size block, đưa bạn lên đỉnh), DEFENCE_WALL (tường rộng size, cao 4, sau lưng),
-#       CORNER_BUNKER (2 tường chữ L dài size), SMOKE_BOMB (khói rộng size, người trong khói tàng hình),
+#       CORNER_BUNKER (tường chữ L size x size sau lưng), SMOKE_BOMB (khói rộng size, người trong khói tàng hình),
 #       RECALL_BEACON (dùng lần 1 đánh dấu, dùng lần 2 trong seconds giây là quay về)
 # seconds = thời gian tồn tại, block = block dựng tạm (chỉ đặt vào ô trống, tự biến mất)
 items:
+  # Escape Tower / Defense Wall / Corner Bunker: lore + số liệu theo Pika (full-lore = không thêm lore-bottom
+  # của items.yml). Icon Pika đoán theo ảnh (obsidian / gạch / gạch đá).
   escape-tower:
-    name: '&#7FDBFFEscape Tower'
-    material: LADDER
+    name: '&#A64DFFEscape &fTower'
+    material: OBSIDIAN
     type: ESCAPE_TOWER
     seconds: 20
-    cooldown: 60
-    size: 10
-    block: COBBLESTONE
+    cooldown: 40
+    size: 5
+    block: OBSIDIAN
+    full-lore: true
     lore:
-      - '&#BFC7D5Dựng tháp 3x3, đưa bạn lên đỉnh'
+      - ''
+      - '&fA tactical relic of escape.'
+      - '&fOpen for instant elevation.'
+      - ''
+      - '&fCreates a &#A64DFF3x3x5 &fobsidian'
+      - '&ftower to evade nearby enemies,'
+      - '&flasting &#A64DFF%seconds% seconds&f!'
+      - ''
+      - '&fCooldown: &c%cooldown% seconds'
+      - ''
+      - '&e▸ Right Click to use!'
   defence-wall:
-    name: '&#A8A8A8Defence Wall'
-    material: STONE_BRICK_WALL
+    name: '&cDefense &fWall'
+    material: BRICKS
     type: DEFENCE_WALL
     seconds: 15
-    cooldown: 45
+    cooldown: 40
     size: 7
-    block: STONE_BRICKS
+    block: BRICKS
+    full-lore: true
     lore:
-      - '&#BFC7D5Dựng tường 7x4 sau lưng'
+      - ''
+      - '&fA sturdy relic of protection.'
+      - '&fOpen for instant cover.'
+      - ''
+      - '&fCreates a &c7-block &fwide'
+      - '&fbrick wall behind you, protecting'
+      - '&fyou for &c%seconds% seconds&f!'
+      - ''
+      - '&fCooldown: &c%cooldown% seconds'
+      - ''
+      - '&e▸ Right Click to use!'
   corner-bunker:
-    name: '&#C8A27ACorner Bunker'
-    material: OAK_FENCE
+    name: '&cCorner &fBunker'
+    material: STONE_BRICKS
     type: CORNER_BUNKER
     seconds: 15
-    cooldown: 45
-    size: 4
-    block: OAK_PLANKS
+    cooldown: 40
+    size: 7
+    block: STONE_BRICKS
+    full-lore: true
     lore:
-      - '&#BFC7D5Dựng tường chữ L quanh bạn'
+      - ''
+      - '&fA reinforced relic of defense.'
+      - '&fOpen for instant shelter.'
+      - ''
+      - '&fCreates a &c7x7 &fL-shaped'
+      - '&fwall behind you to block enemies,'
+      - '&flasting &c%seconds% seconds&f!'
+      - ''
+      - '&fCooldown: &c%cooldown% seconds'
+      - ''
+      - '&e▸ Right Click to use!'
   smoke-bomb:
     name: '&#BFC7D5Smoke Bomb'
     material: GUNPOWDER
