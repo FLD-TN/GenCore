@@ -99,6 +99,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Playtime playtime;
     private com.dex.gencore.feature.Mailbox mailbox;
     private com.dex.gencore.feature.PlayerVaults vaults;
+    private com.dex.gencore.feature.Selling selling;
     private com.dex.gencore.feature.ItemStyle itemStyle;
     private Rules rules;
     private GenService genService;
@@ -237,6 +238,9 @@ public final class GenCorePlugin extends JavaPlugin {
         command("mail", new com.dex.gencore.feature.MailCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
         command("playervault", vaults);
+        selling = new com.dex.gencore.feature.Selling(this);
+        getServer().getPluginManager().registerEvents(selling, this);
+        command("sell", selling);
 
         startTasks();
         if (pm.isPluginEnabled("PlaceholderAPI")) hookPapi();
@@ -659,6 +663,10 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public Rules rules() {
         return rules;
+    }
+
+    public com.dex.gencore.feature.Selling selling() {
+        return selling;
     }
 
     public GenService genService() {

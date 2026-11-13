@@ -24,7 +24,7 @@ public final class ShopConfig {
 
     public enum CategoryType { GENERATORS, PICKAXES, PROTECTION, TURRETS, ITEMS }
 
-    public enum Kind { CORE, BEACON_PERSONAL, BEACON_CLAN, ITEM, GENERATOR, PICKAXE, PROTECTION, OFFLINE_TOKEN }
+    public enum Kind { CORE, BEACON_PERSONAL, BEACON_CLAN, ITEM, GENERATOR, PICKAXE, PROTECTION, OFFLINE_TOKEN, SELL_WAND }
 
     /** A vanilla item (or a special one: core, beacons). {@code enchants} keys are enchantment keys. */
     public record Entry(String id, Kind kind, Material material, int amount, double price, String name,

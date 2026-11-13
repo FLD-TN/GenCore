@@ -136,3 +136,13 @@ offline-token:
     - '&#BFC7D5Tăng % thu nhập offline miễn phí'
     - ''
     - '&8[&#7CFC9AChuột phải để dùng&8]'
+
+# Sell Wand. %uses%
+sell-wand:
+  material: BLAZE_ROD
+  name: '&#FFD166Sell Wand'
+  lore:
+    - '&fRight click a chest of your team'
+    - '&fto sell every generator drop in it.'
+    - ''
+    - '&#FFD166⬩ &fUses Left: &e%uses%'

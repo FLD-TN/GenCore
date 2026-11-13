@@ -267,6 +267,43 @@ public final class GenService {
         return new Sale(count, money);
     }
 
+    /** Sells every drop of a container (Sell Wand), times {@code extra}. */
+    public Sale sellInventory(Player p, org.bukkit.inventory.Inventory inv, double extra) {
+        int count = 0;
+        double money = 0;
+        double mult = multiplier(p) * extra;
+        ItemStack[] contents = inv.getStorageContents();
+        for (int i = 0; i < contents.length; i++) {
+            double value = value(contents[i]);
+            if (value < 0) continue;
+            count += contents[i].getAmount();
+            money += value * contents[i].getAmount() * mult;
+            contents[i] = null;
+        }
+        inv.setStorageContents(contents);
+        return paid(p, count, money);
+    }
+
+    /** Auto-sell: a whole pile picked up is sold instead of going into the inventory. */
+    public Sale sellPile(Player p, Piles.Pile pile) {
+        Types.Generator type = plugin.types().generator(pile.key().type());
+        if (type == null || pile.count() <= 0) return new Sale(0, 0);
+        int n = (int) Math.min(Integer.MAX_VALUE, pile.count());
+        double money = plugin.items().dropValue(type) * n * multiplier(p);
+        plugin.piles().take(pile, n);
+        afterTake(pile);
+        return paid(p, n, money);
+    }
+
+    private Sale paid(Player p, int count, double money) {
+        if (count > 0) {
+            plugin.money().give(p, money);
+            plugin.stats().add(p.getUniqueId(), com.dex.gencore.profile.Stats.MONEY_EARNED, money);
+            plugin.stats().add(p.getUniqueId(), com.dex.gencore.profile.Stats.DROPS_SOLD, count);
+        }
+        return new Sale(count, money);
+    }
+
     /** Value of one drop item, {@code -1} when the item is not a drop. */
     public double value(ItemStack item) {
         if (!plugin.items().is(item, GenItems.Kind.DROP)) return -1;

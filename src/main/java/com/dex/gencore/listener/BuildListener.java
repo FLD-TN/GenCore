@@ -143,7 +143,7 @@ public final class BuildListener implements Listener {
             case PROTECTION -> placeProtection(event, p, pos, hand, rel);
             case BEACON_PERSONAL, BEACON_CLAN -> placeBeacon(event, p, pos, kind, rel);
             case TURRET -> event.setCancelled(true);
-            case TOTEM, TACTICAL, OFFLINE_TOKEN -> event.setCancelled(true);
+            case TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND -> event.setCancelled(true);
             default -> {
             }
         }

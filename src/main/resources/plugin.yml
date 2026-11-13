@@ -34,6 +34,10 @@ commands:
     description: Player vaults
     usage: /pv [number]
     aliases: [pv]
+  sell:
+    description: Bán đồ máy trong túi / bật tự bán
+    usage: /sell [all|auto]
+    aliases: [sellall]
   genadmin:
     description: Quản trị GenCore
     usage: /genadmin help

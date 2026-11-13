@@ -40,7 +40,7 @@ public record Settings(
                 Math.max(1, c.integer("drops.interval-seconds", 5)), Math.max(1, c.integer("drops.amount", 4)),
                 Math.max(1, c.longValue("drops.pile-cap", 10_000)), c.bool("drops.only-when-clan-online", true),
                 c.str("drops.pile-name", "%name% &7x&e%amount%"),
-                c.bool("sell.sneak-sells-all", true), c.str("sell.combat-placeholder", ""),
+                c.bool("sell.sneak-sells-all", false), c.str("sell.combat-placeholder", ""),
                 c.str("sell.combat-value", "true"),
                 c.bool("protection.return-damaged", false),
                 c.str("protection.actionbar", "&f%name% &7- &e%hits%&7/&e%max%"),
