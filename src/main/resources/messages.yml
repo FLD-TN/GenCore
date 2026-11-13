@@ -87,6 +87,9 @@ repair-all-confirm: '&#FFD166(!) Sửa tất cả tốn &a%cost%&#FFD166. Bấm 
 sell-in-combat: '&#FF6B6B✘ Không bán được khi đang combat'
 # %amount% %money%
 sold-actionbar: '&#7CFC9A+%money% &7(bán %amount% món)'
+# Bán đồ máy: luôn hiện trong chat (làm bằng chứng)
+sold-chat: '&#7CFC9A✔ Đã bán &f%amount% &#7CFC9Amón đồ máy, nhận &a%money%'
+sold-auto-chat: '&#7CFC9A✔ Tự bán &f%amount% &#7CFC9Amón đồ máy, nhận &a%money%'
 sold:
   title: ''
   subtitle: ''

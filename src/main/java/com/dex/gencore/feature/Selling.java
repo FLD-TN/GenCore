@@ -47,11 +47,31 @@ public final class Selling implements TabExecutor, Listener {
         return p.hasPermission(PERM_AUTO) && plugin.profiles().has(p.getUniqueId(), AUTO);
     }
 
-    private void announce(Player p, GenService.Sale sale) {
-        plugin.messages().actionbar(p, "sold-actionbar", "amount", Numbers.grouped(sale.items()),
+    /** Sales go to chat (with the prefix) so players keep a record of them. */
+    public void announce(Player p, GenService.Sale sale) {
+        plugin.messages().send(p, "sold-chat", "amount", Numbers.grouped(sale.items()),
                 "money", Numbers.money(sale.money()));
-        plugin.messages().title(p, "sold", "amount", Numbers.grouped(sale.items()), "money", Numbers.money(sale.money()));
         plugin.sounds().sell(p);
+    }
+
+    /** Auto-sell: sales of a few seconds are added up into one chat line (no spam on every pickup). */
+    private final java.util.Map<java.util.UUID, double[]> pending = new java.util.HashMap<>();
+
+    public void autoSold(Player p, GenService.Sale sale) {
+        plugin.sounds().sell(p);
+        double[] sum = pending.get(p.getUniqueId());
+        if (sum != null) {
+            sum[0] += sale.items();
+            sum[1] += sale.money();
+            return;
+        }
+        pending.put(p.getUniqueId(), new double[]{sale.items(), sale.money()});
+        org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            double[] s = pending.remove(p.getUniqueId());
+            if (s == null || !p.isOnline()) return;
+            plugin.messages().send(p, "sold-auto-chat", "amount", Numbers.grouped((long) s[0]),
+                    "money", Numbers.money(s[1]));
+        }, Math.max(20L, plugin.cfg().integer("sell.auto-summary-seconds", 5) * 20L));
     }
 
     // ------------------------------------------------------------------ /sell

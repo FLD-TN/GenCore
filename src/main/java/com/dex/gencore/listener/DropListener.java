@@ -48,11 +48,7 @@ public final class DropListener implements Listener {
         // /sell auto: the pile is sold instead of picked up (not while in combat)
         if (plugin.selling() != null && plugin.selling().auto(p) && !plugin.inCombat(p)) {
             com.dex.gencore.gen.GenService.Sale sale = plugin.genService().sellPile(p, pile);
-            if (sale.items() > 0) {
-                plugin.messages().actionbar(p, "sold-actionbar", "amount", Numbers.grouped(sale.items()),
-                        "money", Numbers.money(sale.money()));
-                plugin.sounds().sell(p);
-            }
+            if (sale.items() > 0) plugin.selling().autoSold(p, sale);
             return;
         }
         if (plugin.genService().pickUp(p, pile) > 0) plugin.sounds().pickup(p);
@@ -114,10 +110,7 @@ public final class DropListener implements Listener {
         boolean all = p.isSneaking() && plugin.settings().sellAllOnSneak();
         GenService.Sale sale = plugin.genService().sell(p, all);
         if (sale.items() <= 0) return;
-        plugin.messages().actionbar(p, "sold-actionbar", "amount", Numbers.grouped(sale.items()),
-                "money", Numbers.money(sale.money()));
-        plugin.messages().title(p, "sold", "amount", Numbers.grouped(sale.items()), "money", Numbers.money(sale.money()));
-        plugin.sounds().sell(p);
+        plugin.selling().announce(p, sale);
     }
 
     @EventHandler(priority = EventPriority.HIGH)
