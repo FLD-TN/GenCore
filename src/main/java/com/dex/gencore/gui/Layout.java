@@ -94,4 +94,20 @@ public final class Layout {
     public int width() {
         return width;
     }
+
+    /**
+     * Content index 0-34 of a tab as a slot number of the default frame (what {@code Pane.slot} takes; the frame
+     * moves it where it is configured). -1 stays -1.
+     */
+    public static int virtual(int contentIndex) {
+        return contentIndex < 0 || contentIndex > 34 ? -1 : (contentIndex / 7) * 9 + 2 + contentIndex % 7;
+    }
+
+    /** {@link #virtual} of every position of a letter. */
+    public int[] virtualAll(char c) {
+        int[] p = all(c);
+        int[] out = new int[p.length];
+        for (int i = 0; i < p.length; i++) out[i] = virtual(p[i]);
+        return out;
+    }
 }
