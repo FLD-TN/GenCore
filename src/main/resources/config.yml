@@ -214,6 +214,21 @@ respawn-kit:
     sword: { material: STONE_SWORD }
     food: { material: COOKED_PORKCHOP, amount: 6 }
 
+# Lửa của Fire Aspect / Flame: thời gian cháy không quá max-seconds (vanilla: Fire Aspect II = 8 giây, Flame = 5 giây),
+# cấp cao hơn chỉ làm mỗi giây cháy đau hơn: damage = nhân theo cấp (I, II, III, IV, V)
+enchant-fire:
+  enabled: true
+  fire-aspect:
+    max-seconds: 8
+    damage: [1.0, 1.0, 1.25, 1.5, 2.0]
+  flame:
+    max-seconds: 5
+    damage: [1.0, 1.25, 1.5, 1.75, 2.0]
+
+# Item Library (/items): tab trong nhóm menu này
+library:
+  group: shop
+
 # Tên item tối đa bao nhiêu ký tự (đổi tên ở đe dài hơn thì không cho): chống tên siêu dài gây lag (Pika)
 items:
   max-name-length: 32

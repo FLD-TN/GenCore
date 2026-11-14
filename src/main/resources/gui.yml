@@ -1346,6 +1346,173 @@ enchant-menu:
     # riêng GenPvP (cúp): mỗi level +1 hit vào block thủ
     strength: { name: 'Strength', color: '&#FF5555', description: ['&fDeal 1 more damage to protected blocks per break.'] }
 
+# Item Library (/items, Pika): hàng trên ô 2-8 là các mục, đồ ở 21-25 / 30-34 / 39-43, mũi tên 29 / 35.
+# Giá máy dạng rút gọn (10B). %income% %durability% %cost% %week% / %hits% / %health% %speed% %damage% %targets%
+library:
+  title: 'Item Library'
+  page-suffix: ' (Page %page%/%pages%)'
+  potion-category: potions
+  tab:
+    material: ENDER_CHEST
+    name: '&#55FFFFItem Library'
+    lore:
+      - '&fBrowse every generator, protection'
+      - '&fblock, turret, bomb, totem, pet and'
+      - '&fconsumable of GenPvP.'
+      - ''
+      - '&e▸ Click to open'
+  categories:
+    protection:
+      material: OBSIDIAN
+      name: '&a&lProtection Blocks'
+      lore:
+        - '&7Item Category'
+        - ''
+        - '&fProtection Blocks are used to create'
+        - '&fbases which enemies can raid. Use higher'
+        - '&ftier blocks to have increased protection'
+        - '&ffrom enemies.'
+        - ''
+        - '&7Purchase in /genshop'
+        - ''
+        - '&e▸ Click to view protection blocks'
+    generators:
+      material: DIAMOND_BLOCK
+      name: '&a&lGenerators'
+      lore:
+        - '&7Item Category'
+        - ''
+        - '&fGenerators drop items every second'
+        - '&fwhich can be sold for money. Use the'
+        - '&fmoney generated to upgrade your base,'
+        - '&for invest in more combat gear.'
+        - ''
+        - '&7Purchase in /genshop'
+        - ''
+        - '&e▸ Click to view generators'
+    turrets:
+      material: ARROW
+      name: '&a&lTurrets'
+      lore:
+        - '&7Item Category'
+        - ''
+        - '&fTurrets shoot nearby enemies,'
+        - '&ftemporarily delaying incoming raids.'
+        - '&fUse higher tiered turrets to shoot'
+        - '&fmore targets.'
+        - ''
+        - '&7Purchase in /genshop'
+        - ''
+        - '&e▸ Click to view turrets'
+    bombs:
+      material: TNT
+      name: '&a&lBombs'
+      lore:
+        - '&7Item Category'
+        - ''
+        - '&fBombs have a range of uses, from'
+        - '&fdamaging protection blocks, turrets'
+        - '&fand even enemies! Bigger bombs make'
+        - '&fa bigger blast!'
+        - ''
+        - '&7Obtain from Crates and Boxes.'
+        - ''
+        - '&e▸ Click to view bombs'
+    totems:
+      material: TOTEM_OF_UNDYING
+      name: '&a&lTotems'
+      title: 'Radius Totems'
+      lore:
+        - '&7Item Category'
+        - ''
+        - '&fTotems give area-based effects'
+        - '&fto either your team mates, or'
+        - '&fnegative effects to enemies.'
+        - ''
+        - '&7Obtain from Crates and Boxes.'
+        - ''
+        - '&e▸ Click to view totems'
+    pets:
+      material: EGG
+      name: '&a&lInventory Pets'
+      title: 'Pets'
+      lore:
+        - '&7Item Category'
+        - ''
+        - '&fInventory Pets are used from'
+        - '&fyour inventory and can give'
+        - '&fyou passive or active boosts.'
+        - ''
+        - '&7Obtain from Pet Boxes.'
+        - ''
+        - '&e▸ Click to view inventory pets'
+    consumables:
+      material: GOLDEN_APPLE
+      name: '&a&lConsumables'
+      lore:
+        - '&7Item Category'
+        - ''
+        - '&fConsumables have a range of special'
+        - '&fabilities and effects which can be'
+        - '&fapplied! Just right-click to use them!'
+        - ''
+        - '&7Obtain from Crates and Boxes.'
+        - ''
+        - '&e▸ Click to view consumables'
+  protection-lore:
+    - '&7Protection Block'
+    - ''
+    - '&f⬩ Durability: &c%hits%/%hits%'
+    - '&f⬩ Cost: &a%cost%'
+  protection-lore-no-durability:
+    - '&7Protection Block'
+    - ''
+    - '&f⬩ Cost: &a%cost%'
+  generator-lore:
+    - '&7Generator'
+    - ''
+    - '&d⬩ &fGenerates: &a%income% / sec'
+    - '&d⬩ &fDurability: &6%durability%/%durability%'
+    - '&d⬩ &fCost: &a%cost%'
+  generator-week:
+    - '&d⬩ &fRequired Week: &dWeek %week%'
+  turret-lore:
+    - '&7Turret Information'
+    - ''
+    - '&e⬩ &fHealth: &c%health% ❤'
+    - '&e⬩ &fSpeed: &b%speed%s'
+    - '&e⬩ &fDamage: &c%damage% ❤'
+    - '&e⬩ &fTargets: &d%targets% %enemies%'
+  empty:
+    material: BARRIER
+    name: '&cComing soon'
+    lore:
+      - '&7Nothing here yet.'
+  prev:
+    material: ARROW
+    name: '&a◀ Previous Page'
+  next:
+    material: ARROW
+    name: '&aNext Page ▶'
+
+# Instant Enchantment Rune: bấm 1 món đồ trong túi, rồi 1 enchant (+1 level). %name% %color% %from% %to%
+rune:
+  title-pick: 'Select an item...'
+  title-choose: 'Select an enchantment...'
+  info:
+    material: ENCHANTED_BOOK
+    name: '&#B57BFFInstant Enchantment Rune'
+    lore:
+      - '&fClick an enchanted item in your'
+      - '&finventory to upgrade one of its'
+      - '&fenchantments by +1 level.'
+  entry:
+    material: ENCHANTED_BOOK
+    name: '%color%%name% &f%from% &7-> &a%to%'
+    lore:
+      - ''
+      - '&e▸ Click to upgrade'
+
 # Pika "Remove an enchantment..." (4 hàng: ô 4 món đồ, sách từ ô 10) và "Confirm removal..." (3 hàng: 11 xác nhận,
 # 15 huỷ). %name% %color% %level% %refund%
 enchant-remove:

@@ -705,6 +705,13 @@ public final class BuildListener implements Listener {
                 applyOffline(p, g, hand);
                 return;
             }
+            if (plugin.items().is(hand, GenItems.Kind.TACTICAL)) {
+                var t = plugin.items().extras().tactical(plugin.items().id(hand));
+                if (t != null && t.kind() == com.dex.gencore.config.Extras.TacticalKind.GENERATOR_UPGRADE) {
+                    plugin.consumables().upgradeGenerator(p, g, hand);
+                    return;
+                }
+            }
             if (p.isSneaking()) quickUpgrade(p, g);
             else new GenMenu(plugin, p, g).open();
             return;

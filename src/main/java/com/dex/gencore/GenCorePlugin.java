@@ -104,6 +104,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.PlacedTotems placedTotems;
     private com.dex.gencore.feature.ItemStyle itemStyle;
     private com.dex.gencore.feature.CombatTag combatTag;
+    private final com.dex.gencore.feature.Consumables consumables = new com.dex.gencore.feature.Consumables(this);
     private Rules rules;
     private GenService genService;
     private CubeService cubeService;
@@ -248,9 +249,12 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(combatTag, this);
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
         pm.registerEvents(new com.dex.gencore.feature.StarterKits(this), this);
+        pm.registerEvents(new com.dex.gencore.feature.EnchantFire(this), this);
+        // Pika item browser (/items), a tab of the shop group
+        menus.register(cfg().str("library.group", "shop"), new com.dex.gencore.menu.LibraryTab(this));
 
         PlayerCommands player = new PlayerCommands(this);
-        for (String c : List.of("menu", "gens", "genshop", "cube", "offline")) command(c, player);
+        for (String c : List.of("menu", "gens", "genshop", "cube", "offline", "items")) command(c, player);
         command("genadmin", new AdminCommand(this));
         command("mail", new com.dex.gencore.feature.MailCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
@@ -548,6 +552,10 @@ public final class GenCorePlugin extends JavaPlugin {
         messages.send(p, "combat-blocked", "seconds", combatTag == null ? 0 : combatTag.secondsLeft(p));
         sounds.error(p);
         return true;
+    }
+
+    public com.dex.gencore.feature.Consumables consumables() {
+        return consumables;
     }
 
     public com.dex.gencore.feature.CombatTag combatTag() {

@@ -4,6 +4,90 @@
 #       RECALL_BEACON (dùng lần 1 đánh dấu, dùng lần 2 trong seconds giây là quay về)
 # seconds = thời gian tồn tại, block = block dựng tạm (chỉ đặt vào ô trống, tự biến mất)
 items:
+  # Pika Christmas Cookie: dùng ngay (chuột phải), hiệu ứng "tên level giây"
+  christmas-cookie:
+    name: '&#FF5555Christmas &#FFAA00Cookie'
+    material: COOKIE
+    type: CONSUMABLE
+    cooldown: 60
+    effects: ['resistance 2 5', 'regeneration 2 5', 'speed 4 5']
+    full-lore: true
+    lore:
+      - '&7Consumable Item'
+      - ''
+      - '&fChristmasy baked goods, really'
+      - '&fgood to get away from most trouble'
+      - ''
+      - '&fConsuming this item will give'
+      - '&fyou the following effects:'
+      - ''
+      - '&e⬩ &fResistance II &e(5s)'
+      - '&d⬩ &fRegeneration II &e(5s)'
+      - '&c⬩ &fSpeed IV &e(5s)'
+      - ''
+      - '&fCooldown: &a1 minute'
+      - ''
+      - '&e▸ Click to consume'
+  # Pika Block Strength Bomb: mọi block thủ (khối đặc) của clan trong cube đang đứng lên 1 tier
+  block-strength-bomb:
+    name: '&#5555FFBlock Strength &fBomb'
+    material: AMETHYST_SHARD
+    type: BLOCK_STRENGTH
+    cooldown: 30
+    full-lore: true
+    lore:
+      - ''
+      - '&fA powerful relic of strength.'
+      - '&fOpen for instant protection.'
+      - ''
+      - '&fIncreases the level of all'
+      - '&fprotection blocks inside the'
+      - '&fchunk cube by &#5555FF+1 tier&f!'
+      - ''
+      - '&e▸ Right Click to use!'
+  # Pika Generator Upgrade Token: chuột phải vào 1 máy của clan = lên 1 tier (miễn phí, vẫn theo tuần mở khoá)
+  generator-upgrade-token:
+    name: '&#55FF55Generator Upgrade &fToken'
+    material: PRISMARINE_SHARD
+    type: GENERATOR_UPGRADE
+    cooldown: 0
+    full-lore: true
+    lore:
+      - ''
+      - '&fIncreases the level of'
+      - '&fa generator by &a+1 Tier&f!'
+      - ''
+      - '&e▸ Right Click a generator to use!'
+  # Pika Instant Enchantment Rune: chọn 1 món đồ rồi 1 enchant, +1 level (tối đa theo enchant.items)
+  instant-enchantment-rune:
+    name: '&fInstant &#B57BFFEnchantment Rune'
+    material: ECHO_SHARD
+    type: ENCHANT_RUNE
+    cooldown: 0
+    full-lore: true
+    lore:
+      - ''
+      - '&fA powerful relic of magic.'
+      - '&fOpen for an instant upgrade.'
+      - ''
+      - '&fIncreases the level of any'
+      - '&fenchantment by &#B57BFF+1 level&f!'
+      - ''
+      - '&e▸ Right Click to use!'
+  # Pika Repair All: shift + chuột phải = sửa mọi món đồ trong túi (miễn phí, mất item)
+  repair-all:
+    name: '&#FFAA00Repair &fAll'
+    material: IRON_INGOT
+    type: REPAIR_ALL
+    cooldown: 0
+    full-lore: true
+    lore:
+      - ''
+      - '&fRepairs all items in your'
+      - '&finventory based on their value'
+      - '&fand enchantment levels.'
+      - ''
+      - '&e▸ Shift Right Click to use!'
   # Escape Tower / Defense Wall / Corner Bunker: lore + số liệu theo Pika (full-lore = không thêm lore-bottom
   # của items.yml). Icon Pika đoán theo ảnh (obsidian / gạch / gạch đá).
   escape-tower:

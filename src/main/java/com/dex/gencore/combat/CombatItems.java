@@ -79,6 +79,22 @@ public final class CombatItems implements Listener {
         return false;
     }
 
+    /** Cooldown running (message), without starting one. */
+    private boolean onCooldownCheck(Player p, Extras.Tactical t) {
+        Long until = cooldowns.get(p.getUniqueId() + ":tactical:" + t.id());
+        long now = System.currentTimeMillis();
+        if (until != null && until > now) {
+            plugin.messages().send(p, "cooldown", "seconds", (until - now + 999) / 1000);
+            plugin.sounds().error(p);
+            return true;
+        }
+        return false;
+    }
+
+    private void startCooldown(Player p, Extras.Tactical t) {
+        cooldowns.put(p.getUniqueId() + ":tactical:" + t.id(), System.currentTimeMillis() + t.cooldownSeconds() * 1000L);
+    }
+
     private static void consume(Player p) {
         ItemStack hand = p.getInventory().getItemInMainHand();
         hand.setAmount(hand.getAmount() - 1);
@@ -136,13 +152,60 @@ public final class CombatItems implements Listener {
     }
 
     public void useTactical(Player p, Extras.Tactical t) {
-        if (plugin.rules().inSpawn(BlockPos.of(p.getLocation()))) {
+        boolean builds = switch (t.kind()) {
+            case ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON, BLOCK_STRENGTH -> true;
+            default -> false;
+        };
+        if (builds && plugin.rules().inSpawn(BlockPos.of(p.getLocation()))) {
             plugin.messages().send(p, "spawn-protected");
             return;
         }
         if (t.kind() == Extras.TacticalKind.RECALL_BEACON) {
             recallBeacon(p, t);
             return;
+        }
+        switch (t.kind()) {
+            case GENERATOR_UPGRADE -> {
+                // used by right clicking a generator (BuildListener)
+                plugin.messages().send(p, "gen-token-hint");
+                return;
+            }
+            case ENCHANT_RUNE -> {
+                plugin.consumables().openRune(p, t);
+                return;
+            }
+            case REPAIR_ALL -> {
+                if (!p.isSneaking()) {
+                    plugin.messages().send(p, "repair-all-hint");
+                    return;
+                }
+                if (plugin.denyInCombat(p)) return;
+                if (plugin.consumables().repairAll(p)) consume(p);
+                return;
+            }
+            case BLOCK_STRENGTH -> {
+                if (onCooldownCheck(p, t)) return;
+                if (plugin.consumables().blockStrength(p)) {
+                    startCooldown(p, t);
+                    consume(p);
+                    tacticalUsed(p, t);
+                }
+                return;
+            }
+            case CONSUMABLE -> {
+                if (onCooldown(p, "tactical:" + t.id(), t.cooldownSeconds())) return;
+                consume(p);
+                tacticalUsed(p, t);
+                for (Extras.Effect e : t.effects()) {
+                    PotionEffectType type = effect(e.key());
+                    if (type != null) p.addPotionEffect(new PotionEffect(type, e.seconds() * 20, Math.max(0, e.level() - 1)));
+                }
+                p.getWorld().playSound(p.getLocation(), Sound.ENTITY_PLAYER_BURP, 1f, 1.2f);
+                plugin.messages().send(p, "consumable-used", "name", t.name());
+                return;
+            }
+            default -> {
+            }
         }
         int tower = 0;
         if (t.kind() == Extras.TacticalKind.ESCAPE_TOWER) {
@@ -374,6 +437,9 @@ public final class CombatItems implements Listener {
         } else if (kind == GenItems.Kind.TACTICAL) {
             event.setCancelled(true);
             Extras.Tactical t = plugin.items().extras().tactical(plugin.items().id(item));
+            // a Generator Upgrade Token on a generator is handled by the build listener
+            if (t != null && t.kind() == Extras.TacticalKind.GENERATOR_UPGRADE && event.getClickedBlock() != null
+                    && plugin.gens().at(BlockPos.of(event.getClickedBlock())) != null) return;
             if (t != null) useTactical(event.getPlayer(), t);
         } else if (kind == GenItems.Kind.OFFLINE_TOKEN) {
             event.setCancelled(true);

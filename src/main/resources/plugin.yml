@@ -21,6 +21,10 @@ commands:
   cube:
     description: Thông tin cube bạn đang đứng
     usage: /cube
+  items:
+    description: Thư viện vật phẩm (Item Library)
+    usage: /items
+    aliases: [library]
   offline:
     description: Nhận thu nhập offline
     usage: /offline

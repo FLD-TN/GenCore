@@ -239,6 +239,22 @@ enchant-removed-all:
 # %name%
 offline-upgrade-applied: '&#7CFC9A✔ %name% &#7CFC9Ađã có thu nhập offline'
 offline-upgrade-already: '&#FF6B6B✘ %name% &#FF6B6Bđã có Offline Generator Upgrade rồi'
+# %name%
+consumable-used: '&#7CFC9A✔ Đã dùng %name%'
+gen-token-hint: '&#FFD166Chuột phải vào 1 máy của clan để nâng máy lên 1 tier'
+# %name%
+gen-token-used: '&#7CFC9A✔ Máy đã lên &f%name%'
+repair-all-hint: '&#FFD166Shift + chuột phải để sửa mọi món đồ trong túi'
+repair-all-nothing: '&#FF6B6B✘ Không có món đồ nào cần sửa'
+# %count%
+repair-all-used: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9Amón đồ'
+block-strength-own-cube: '&#FF6B6B✘ Phải đứng trong cube của clan mình'
+block-strength-none: '&#FF6B6B✘ Cube này không có block thủ nào lên tier được'
+# %count%
+block-strength-used: '&#7CFC9A✔ &f%count% &#7CFC9Ablock thủ đã lên 1 tier'
+rune-nothing: '&#FF6B6B✘ Món đồ này không có enchant nào nâng được nữa'
+# %enchant% %level%
+rune-used: '&#7CFC9A✔ %enchant% &#7CFC9Alên cấp &f%level%'
 starter-kit-given: '&#7CFC9A✔ Đã nhận kit khởi đầu: giáp đồng, kiếm, cúp, cung, đồ ăn và 1 máy than'
 enchant-none-to-remove: '&#FF6B6B✘ Món đồ này không còn enchant nào để xoá'
 # %enchant% %level% %refund%

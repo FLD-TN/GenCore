@@ -45,11 +45,17 @@ public final class Extras {
                         List<String> lore, int durationSeconds, String texture) {
     }
 
-    public enum TacticalKind { ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON }
+    /**
+     * Consumables of Pika: towers / walls / smoke / recall, and CONSUMABLE (potion effects, Christmas Cookie),
+     * BLOCK_STRENGTH (+1 tier to the protection blocks of the cube), GENERATOR_UPGRADE (+1 tier to a generator),
+     * ENCHANT_RUNE (+1 level to an enchantment), REPAIR_ALL (repairs every item of the inventory).
+     */
+    public enum TacticalKind { ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON, CONSUMABLE,
+        BLOCK_STRENGTH, GENERATOR_UPGRADE, ENCHANT_RUNE, REPAIR_ALL }
 
     public record Tactical(String id, String name, Material material, TacticalKind kind, int seconds,
                            int cooldownSeconds, Material blockMaterial, int size, List<String> lore,
-                           boolean fullLore) {
+                           boolean fullLore, List<Effect> effects) {
     }
 
     /** Vanilla item cooldowns: material -> seconds (fireworks, potions, golden apples, wind charges...). */
@@ -111,6 +117,7 @@ public final class Extras {
                     Math.max(1, s.integer("steps", 1)), s.list("lore")));
         }
         List<Totem> totems = new ArrayList<>();
+        // (effects of totems / consumables: "key level seconds")
         for (String id : totemsYml.keys("totems")) {
             Cfg s = totemsYml.section("totems." + id);
             if (s == null) continue;
@@ -139,7 +146,7 @@ public final class Extras {
                             "tactical.yml " + id),
                     Math.max(1, s.integer("seconds", 15)), Math.max(0, s.integer("cooldown", 30)),
                     Types.material(s.str("block", "COBBLESTONE"), Material.COBBLESTONE, log, "tactical.yml " + id),
-                    Math.max(1, s.integer("size", 3)), s.list("lore"), s.bool("full-lore", false)));
+                    Math.max(1, s.integer("size", 3)), s.list("lore"), s.bool("full-lore", false), effects(s)));
         }
         Map<Material, Integer> cd = new LinkedHashMap<>();
         Cfg c = config.section("item-cooldowns");
@@ -196,6 +203,16 @@ public final class Extras {
 
     public Totem totem(String id) {
         return id == null ? null : totems.get(id);
+    }
+
+    private static List<Effect> effects(Cfg s) {
+        List<Effect> out = new ArrayList<>();
+        for (String line : s.list("effects")) {
+            String[] p = line.trim().split("\\s+");
+            if (p.length == 0 || p[0].isEmpty()) continue;
+            out.add(new Effect(p[0], p.length > 1 ? parseInt(p[1], 1) : 1, p.length > 2 ? parseInt(p[2], 10) : 10));
+        }
+        return out;
     }
 
     public java.util.Collection<Tactical> tacticals() {

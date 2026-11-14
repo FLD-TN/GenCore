@@ -28,6 +28,9 @@ public final class PlayerCommands implements TabExecutor {
         }
         switch (command.getName().toLowerCase()) {
             case "menu" -> plugin.menus().open(p);
+            case "items" -> {
+                if (!plugin.menus().openTab(p, "library")) plugin.menus().open(p);
+            }
             case "gens" -> {
                 if (!plugin.menus().openTab(p, "my-gens")) plugin.menus().open(p);
             }

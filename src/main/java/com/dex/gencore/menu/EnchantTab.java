@@ -237,7 +237,7 @@ public final class EnchantTab implements MenuTab {
     }
 
     /** Type of an item for {@code enchant.items}: helmet, sword, bow... */
-    static String type(Material m) {
+    public static String type(Material m) {
         String n = m.name();
         for (String t : new String[]{"HELMET", "CHESTPLATE", "LEGGINGS", "BOOTS", "SWORD", "PICKAXE", "AXE", "SHOVEL",
                 "HOE", "SPEAR"}) {
