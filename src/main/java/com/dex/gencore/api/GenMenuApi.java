@@ -113,6 +113,25 @@ public final class GenMenuApi {
         return k == null ? null : k.apply(kitId);
     }
 
+    /** Enchant rules of GenEnchant (Instant Enchantment Rune), null when GenEnchant is missing. */
+    public interface EnchantRules {
+        /** Highest level of an enchantment (vanilla key or "strength") on this item, 0 = not offered. */
+        int maxLevel(org.bukkit.inventory.ItemStack item, String key);
+
+        /** Coloured display name of an enchantment. */
+        String displayName(String key);
+    }
+
+    private static volatile EnchantRules enchantRules;
+
+    public static void setEnchantRules(EnchantRules rules) {
+        enchantRules = rules;
+    }
+
+    public static EnchantRules enchantRules() {
+        return enchantRules;
+    }
+
     /** The combat plugin (GenCombat) registers itself here; null when it is disabled. */
     public static void setCombatProvider(CombatProvider provider) {
         combatProvider = provider;

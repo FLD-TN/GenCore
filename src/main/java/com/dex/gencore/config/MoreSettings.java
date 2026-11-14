@@ -13,8 +13,7 @@ public record MoreSettings(
         boolean offlineEnabled, double offlineMaxHours, double offlineFreePercent, double offlineGoldPerHour,
         String goldPlaceholder, String goldTakeCommand, double offlineTokenStep, double offlineTokenMax,
         boolean resetEnabled, List<Integer> resetWarnMinutes, String resetTemplate, String resetRestartCommand,
-        String resetKickMessage, List<String> seasonEndCommands,
-        TreeMap<Integer, Integer> enchantTierMaxLevel, double enchantPricePerLevel, Map<String, Double> enchantPrices) {
+        String resetKickMessage, List<String> seasonEndCommands) {
 
     public static MoreSettings from(Cfg c) {
         Map<Integer, Double> shields = new LinkedHashMap<>();
@@ -43,24 +42,6 @@ public record MoreSettings(
             }
         }
         if (warn.isEmpty()) warn.addAll(List.of(10, 5, 1));
-        TreeMap<Integer, Integer> tiers = new TreeMap<>();
-        Cfg t = c.section("enchant.tier-max-level");
-        if (t != null) for (String k : t.keys()) {
-            try {
-                tiers.put(Integer.parseInt(k.trim()), t.integer(k, 1));
-            } catch (NumberFormatException ignored) {
-                // skip
-            }
-        }
-        if (tiers.isEmpty()) {
-            tiers.put(0, 2);
-            tiers.put(1, 3);
-            tiers.put(3, 4);
-            tiers.put(5, 5);
-        }
-        Map<String, Double> prices = new LinkedHashMap<>();
-        Cfg p = c.section("enchant.price-per-level");
-        if (p != null) for (String k : p.keys()) prices.put(k.toLowerCase(), p.num(k, 0));
         return new MoreSettings(
                 c.bool("raid.bombs-break-wild-blocks", true),
                 Math.max(0, c.integer("turrets.per-cube", 4)), Math.max(1, c.integer("turrets.hit-damage", 10)),
@@ -73,18 +54,6 @@ public record MoreSettings(
                 c.bool("weekly-reset.enabled", false), warn, c.str("weekly-reset.template", "template"),
                 c.str("weekly-reset.restart-command", "restart"),
                 c.str("weekly-reset.kick-message", "&#FFD166Map base đang được làm mới, vào lại sau ít phút"),
-                c.list("season-end-commands"),
-                tiers, Math.max(0, c.num("enchant.default-price-per-level", 5000)), prices);
-    }
-
-    /** Highest enchant level a rank tier may buy. */
-    public int maxEnchantLevel(int tier) {
-        Map.Entry<Integer, Integer> e = enchantTierMaxLevel.floorEntry(Math.max(0, tier));
-        return e == null ? 1 : e.getValue();
-    }
-
-    public double enchantPrice(String key, int level) {
-        double per = enchantPrices.getOrDefault(key.toLowerCase(), enchantPricePerLevel);
-        return per * level * level;
+                c.list("season-end-commands"));
     }
 }

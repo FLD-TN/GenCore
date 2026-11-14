@@ -8,7 +8,6 @@ import com.dex.gencore.gui.Gui;
 import com.dex.gencore.gui.Icons;
 import com.dex.gencore.item.CustomEnchants;
 import com.dex.gencore.item.GenItems;
-import com.dex.gencore.menu.EnchantTab;
 import com.dex.gencore.util.BlockPos;
 import com.dex.gencore.util.CubePos;
 import com.dex.gencore.util.Text;
@@ -150,10 +149,10 @@ public final class Consumables {
         return plugin.cfg();
     }
 
-    /** Highest level of an enchantment on this item type ({@code enchant.items}), 0 when not offered. */
+    /** Highest level of an enchantment on this item (GenEnchant's rules), 0 when not offered / no GenEnchant. */
     private int max(ItemStack item, String key) {
-        Cfg list = cfg().section("enchant.items." + EnchantTab.type(item.getType()));
-        return list == null ? 0 : list.integer(key, 0);
+        var rules = com.dex.gencore.api.GenMenuApi.enchantRules();
+        return rules == null ? 0 : rules.maxLevel(item, key);
     }
 
     private static Enchantment vanilla(String key) {
@@ -182,12 +181,10 @@ public final class Consumables {
         return e == null ? 0 : item.getEnchantmentLevel(e);
     }
 
-    private String name(String key) {
-        return plugin.gui().str("enchant-menu.enchants." + key + ".name", key);
-    }
-
-    private String color(String key) {
-        return plugin.gui().str("enchant-menu.enchants." + key + ".color", "&b");
+    /** Coloured name of an enchantment (GenEnchant), the key without it. */
+    private String display(String key) {
+        var rules = com.dex.gencore.api.GenMenuApi.enchantRules();
+        return rules == null ? key : rules.displayName(key);
     }
 
     /** Step 1: click an enchanted item of the inventory. */
@@ -257,8 +254,8 @@ public final class Consumables {
             for (String key : upgradable(item)) {
                 if (i >= slots.length) break;
                 int now = level(item, key);
-                set(slots[i++], Icons.of(plugin.gui(), "rune.entry", Material.ENCHANTED_BOOK, "name", name(key),
-                        "color", color(key), "from", now, "to", now + 1), click -> apply(key));
+                set(slots[i++], Icons.of(plugin.gui(), "rune.entry", Material.ENCHANTED_BOOK, "name", display(key),
+                        "color", "", "from", now, "to", now + 1), click -> apply(key));
             }
         }
 
@@ -280,7 +277,7 @@ public final class Consumables {
             }
             plugin.itemStyle().restyle(item);
             viewer.closeInventory();
-            plugin.messages().send(viewer, "rune-used", "enchant", color(key) + name(key), "level", to);
+            plugin.messages().send(viewer, "rune-used", "enchant", display(key), "level", to);
             plugin.sounds().success(viewer);
         }
 

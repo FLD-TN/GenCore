@@ -216,7 +216,6 @@ public final class GenCorePlugin extends JavaPlugin {
         menus.builtin("repair", RepairTab::new);
         menus.builtin("clan", ClanTab::new);
         menus.builtin("gen-storage", com.dex.gencore.menu.StorageTab::new);
-        menus.builtin("enchant", com.dex.gencore.menu.EnchantTab::new);
         soulShop = new com.dex.gencore.feature.SoulShop(this);
         playtime = new com.dex.gencore.feature.Playtime(this);
         vaults = new com.dex.gencore.feature.PlayerVaults(this);
@@ -243,7 +242,6 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
-        pm.registerEvents(new com.dex.gencore.feature.EnchantFire(this), this);
         pm.registerEvents(new com.dex.gencore.listener.ContainerReach(this), this);
         pm.registerEvents(menuCommands, this);
         // Pika item browser (/items): its own group in the menu switcher
