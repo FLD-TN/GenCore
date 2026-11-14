@@ -1,7 +1,6 @@
 package com.dex.gencore.feature;
 
 import com.dex.gencore.config.Cfg;
-import com.dex.gencore.shop.ShopConfig;
 import com.dex.gencore.util.Text;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -30,6 +29,12 @@ public final class ItemSpec {
     }
 
     /** {@code null} when the section is missing. */
+    /** An enchantment by its key ({@code sharpness}, {@code minecraft:sharpness}), null when unknown. */
+    public static Enchantment enchantment(String key) {
+        org.bukkit.NamespacedKey k = org.bukkit.NamespacedKey.fromString(key.toLowerCase(java.util.Locale.ROOT));
+        return k == null ? null : org.bukkit.Registry.ENCHANTMENT.get(k);
+    }
+
     public static ItemStack make(Cfg c) {
         if (c == null) return null;
         ItemStack item = new ItemStack(material(c.str("material", "STONE"), Material.STONE),
@@ -42,7 +47,7 @@ public final class ItemSpec {
         Cfg en = c.section("enchants");
         if (en != null) {
             for (String k : en.keys()) {
-                Enchantment e = ShopConfig.enchantment(k);
+                Enchantment e = enchantment(k);
                 if (e != null) meta.addEnchant(e, en.integer(k, 1), true);
             }
         }

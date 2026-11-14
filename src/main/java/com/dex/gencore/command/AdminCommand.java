@@ -207,7 +207,7 @@ public final class AdminCommand implements TabExecutor {
         org.bukkit.OfflinePlayer t = target(s, a[1]);
         if (t == null) return;
         java.util.UUID u = t.getUniqueId();
-        long cur = plugin.soulShop().souls(u);
+        long cur = plugin.souls().souls(u);
         if (a.length >= 4) {
             double n = num(a[3]);
             Double v = Double.isNaN(n) ? null : change(a[2], cur, n);
@@ -215,7 +215,7 @@ public final class AdminCommand implements TabExecutor {
                 say(s, "&#FF6B6B✘ /genadmin souls <người> <set|give|take> <số>");
                 return;
             }
-            plugin.playerData().set(u, com.dex.gencore.feature.SoulShop.SOULS, Math.round(v));
+            plugin.playerData().set(u, com.dex.gencore.feature.Souls.SOULS, Math.round(v));
             cur = Math.round(v);
         }
         say(s, "&#7CFC9ASouls của &f" + t.getName() + "&#7CFC9A: &f" + cur);

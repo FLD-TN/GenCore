@@ -22,8 +22,6 @@ import com.dex.gencore.menu.MenuRegistry;
 import com.dex.gencore.menu.MyGensTab;
 import com.dex.gencore.menu.RepairTab;
 import com.dex.gencore.season.WeekClock;
-import com.dex.gencore.shop.ShopConfig;
-import com.dex.gencore.shop.ShopService;
 import com.dex.gencore.storage.Database;
 import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Sounds;
@@ -60,14 +58,12 @@ public final class GenCorePlugin extends JavaPlugin {
     private volatile Messages messages;
     private volatile Cfg gui;
     private volatile Cfg menuCfg;
-    private volatile Cfg xuCfg;
-    private volatile Cfg soulCfg;
+    private volatile Cfg soulsCfg;
     private volatile Cfg playtimeCfg;
     private volatile Cfg loadoutCfg;
     private final com.dex.gencore.menu.MenuCommands menuCommands = new com.dex.gencore.menu.MenuCommands(this);
     /** config.yml as read last (for settings without a typed field). */
     private volatile Cfg rawConfig;
-    private volatile ShopConfig shop;
     private volatile WeekClock week;
     private volatile com.dex.gencore.season.Season season;
     private volatile com.dex.gencore.config.MoreSettings more;
@@ -96,7 +92,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.profile.Stats stats;
     private com.dex.gencore.profile.Profiles profiles;
     private final com.dex.gencore.profile.Xu xu = new com.dex.gencore.profile.Xu(this);
-    private com.dex.gencore.feature.SoulShop soulShop;
+    private com.dex.gencore.feature.Souls souls;
     private com.dex.gencore.feature.Playtime playtime;
     private com.dex.gencore.feature.Mailbox mailbox;
     private com.dex.gencore.feature.PlayerVaults vaults;
@@ -107,7 +103,6 @@ public final class GenCorePlugin extends JavaPlugin {
     private Rules rules;
     private GenService genService;
     private CubeService cubeService;
-    private ShopService shopService;
     private MenuRegistry menus;
     private PlayerListener playerListener;
     private Object papi;
@@ -207,20 +202,17 @@ public final class GenCorePlugin extends JavaPlugin {
         genService.addBoost(combatItems::moneyMultiplier);
         offline = new com.dex.gencore.gen.OfflineIncome(this);
         resetService = new com.dex.gencore.season.ResetService(this);
-        shopService = new ShopService(this);
         hookClans();
 
         menus = new MenuRegistry(this);
         menus.builtin("my-gens", MyGensTab::new);
-        menus.builtin("cosmetic-shop", com.dex.gencore.menu.CosmeticShopTab::new);
         menus.builtin("repair", RepairTab::new);
         menus.builtin("clan", ClanTab::new);
         menus.builtin("gen-storage", com.dex.gencore.menu.StorageTab::new);
-        soulShop = new com.dex.gencore.feature.SoulShop(this);
+        souls = new com.dex.gencore.feature.Souls(this);
         playtime = new com.dex.gencore.feature.Playtime(this);
         vaults = new com.dex.gencore.feature.PlayerVaults(this);
         itemStyle = new com.dex.gencore.feature.ItemStyle(this);
-        menus.builtin("soul-shop", p -> soulShop.tab());
         menus.builtin("playtime", p -> playtime.tab());
         menus.builtin("mail", p -> mailbox.tab());
         menus.builtin("vaults", p -> vaults.tab());
@@ -236,7 +228,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new com.dex.gencore.listener.TurretListener(this), this);
         pm.registerEvents(combatItems, this);
         pm.registerEvents(offline, this);
-        pm.registerEvents(soulShop, this);
+        pm.registerEvents(souls, this);
         pm.registerEvents(mailbox, this);
         pm.registerEvents(vaults, this);
         pm.registerEvents(itemStyle, this);
@@ -383,14 +375,11 @@ public final class GenCorePlugin extends JavaPlugin {
             Messages newMessages = new Messages(Cfg.load(this, "messages.yml"));
             Cfg newGui = Cfg.load(this, "gui.yml");
             Cfg newMenu = Cfg.load(this, "menu.yml");
-            Cfg newXu = Cfg.load(this, "xushop.yml");
-            Cfg newSoul = Cfg.load(this, "soulshop.yml");
+            Cfg newSouls = loadSouls();
             Cfg newPlaytime = Cfg.load(this, "playtime.yml");
             Cfg newLoadout = Cfg.load(this, "loadout.yml");
-            ShopConfig.discounts = config.bool("discounts.enabled", false);
             com.dex.gencore.profile.Stats.periods(config.bool("stats.periods", false));
             com.dex.gencore.profile.Stats.cacheSeconds(config.integer("stats.top-cache-seconds", 30));
-            ShopConfig newShop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
             Cfg season = Cfg.load(this, "season.yml");
             WeekClock newWeek = WeekClock.from(season, System::currentTimeMillis, getLogger());
             if (week != null) newWeek.override(week.override());
@@ -405,12 +394,10 @@ public final class GenCorePlugin extends JavaPlugin {
             messages = newMessages;
             gui = newGui;
             menuCfg = newMenu;
-            xuCfg = newXu;
-            soulCfg = newSoul;
+            soulsCfg = newSouls;
             playtimeCfg = newPlaytime;
             loadoutCfg = newLoadout;
             rawConfig = config;
-            shop = newShop;
             week = newWeek;
             items.configure(itemsCfg, newTypes, newSettings, newExtras);
             more = newMore;
@@ -690,8 +677,32 @@ public final class GenCorePlugin extends JavaPlugin {
 
     /** kits.yml */
 
-    public Cfg soulCfg() {
-        return soulCfg;
+    /**
+     * souls.yml; on the first start after the Soul Shop moved to GenShop, the earn part of the old soulshop.yml of
+     * this folder is taken over.
+     */
+    private Cfg loadSouls() {
+        java.io.File f = new java.io.File(getDataFolder(), "souls.yml");
+        java.io.File old = new java.io.File(getDataFolder(), "soulshop.yml");
+        if (!f.exists() && old.isFile()) {
+            var y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(old);
+            if (y.isConfigurationSection("earn")) {
+                var out = new org.bukkit.configuration.file.YamlConfiguration();
+                for (String k : y.getConfigurationSection("earn").getKeys(true)) {
+                    if (!y.isConfigurationSection("earn." + k)) out.set("earn." + k, y.get("earn." + k));
+                }
+                try {
+                    out.save(f);
+                } catch (java.io.IOException ex) {
+                    getLogger().warning("Cannot write souls.yml: " + ex.getMessage());
+                }
+            }
+        }
+        return Cfg.load(this, "souls.yml");
+    }
+
+    public Cfg soulsCfg() {
+        return soulsCfg;
     }
 
     public Cfg playtimeCfg() {
@@ -714,8 +725,8 @@ public final class GenCorePlugin extends JavaPlugin {
         return xu;
     }
 
-    public com.dex.gencore.feature.SoulShop soulShop() {
-        return soulShop;
+    public com.dex.gencore.feature.Souls souls() {
+        return souls;
     }
 
     public com.dex.gencore.feature.Playtime playtime() {
@@ -734,18 +745,11 @@ public final class GenCorePlugin extends JavaPlugin {
         return itemStyle;
     }
 
-    /** xushop.yml */
-    public Cfg xuCfg() {
-        return xuCfg;
-    }
 
     public Cfg menuCfg() {
         return menuCfg;
     }
 
-    public ShopConfig shop() {
-        return shop;
-    }
 
     public WeekClock week() {
         return week;
@@ -807,9 +811,6 @@ public final class GenCorePlugin extends JavaPlugin {
         return cubeService;
     }
 
-    public ShopService shopService() {
-        return shopService;
-    }
 
     public MenuRegistry menus() {
         return menus;

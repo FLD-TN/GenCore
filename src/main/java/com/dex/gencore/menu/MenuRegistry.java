@@ -107,7 +107,8 @@ public final class MenuRegistry {
 
     /** Ids of tabs that come from other plugins (no warning when they are not installed). */
     private static java.util.Set<String> pluginTabIds() {
-        return java.util.Set.of("kits", "classes", "enchant", "repair", "soul-shop", "playtime", "vaults");
+        return java.util.Set.of("kits", "classes", "enchant", "repair", "soul-shop", "playtime", "vaults",
+                "cosmetic-shop");
     }
 
     /** Reads menu.yml again. */
@@ -139,7 +140,7 @@ public final class MenuRegistry {
                 if (t != null) {
                     tabs.add(t);
                     placed.add(t.id());
-                } else if (!pluginTabIds().contains(tid)) {
+                } else if (!pluginTabIds().contains(tid) && !tid.startsWith("shop:") && !tid.startsWith("xushop:")) {
                     plugin.getLogger().warning("[menu.yml] group " + gid + ": unknown tab '" + tid + "'");
                 }
             }
@@ -193,18 +194,6 @@ public final class MenuRegistry {
     }
 
     private MenuTab make(String id) {
-        if (id.startsWith("shop:")) {
-            List<com.dex.gencore.shop.ShopConfig.Category> cats = new ArrayList<>();
-            for (String c : id.substring(5).split("\\+")) {
-                var cat = plugin.shop().category(c.trim());
-                if (cat != null) cats.add(cat);
-            }
-            return cats.isEmpty() ? null : new ShopTab(plugin, cats);
-        }
-        if (id.startsWith("xushop:")) {
-            return plugin.xuCfg().section("categories." + id.substring(7)) == null ? null
-                    : new XuShopTab(plugin, id.substring(7));
-        }
         if (id.startsWith("cmd:")) {
             Cfg c = plugin.menuCfg().section("command-tabs." + id.substring(4));
             return c == null ? null : new CommandTab(id, c);

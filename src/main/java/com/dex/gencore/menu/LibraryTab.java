@@ -149,7 +149,7 @@ public final class LibraryTab implements MenuTab {
                 for (Types.Generator g : plugin.types().generators()) {
                     List<String> lore = new ArrayList<>(Text.fill(gui().list("library.generator-lore"),
                             "income", Numbers.money(g.income()), "durability", g.durability(),
-                            "cost", Numbers.money(plugin.shopService().generatorPrice(g))));
+                            "cost", Numbers.money(plugin.genService().price(g))));
                     if (g.unlockWeek() > 1) {
                         lore.addAll(Text.fill(gui().list("library.generator-week"), "week", g.unlockWeek()));
                     }
@@ -161,7 +161,7 @@ public final class LibraryTab implements MenuTab {
                     List<String> lore = new ArrayList<>(Text.fill(gui().list("library.turret-lore"),
                             "health", Numbers.grouped(t.health()), "speed", Numbers.format(t.delayTicks() / 20.0),
                             "damage", Numbers.format(t.damage() / 2.0), "targets", t.targets(),
-                            "enemies", gui().str(t.targets() == 1 ? "shop.enemy" : "shop.enemies",
+                            "enemies", gui().str(t.targets() == 1 ? "library.enemy" : "library.enemies",
                                     t.targets() == 1 ? "Enemy" : "Enemies")));
                     ItemStack item = plugin.items().turret(t);
                     out.add(Icons.withLore(item, t.name(), lore));
@@ -176,13 +176,7 @@ public final class LibraryTab implements MenuTab {
                 for (Extras.Totem t : plugin.items().extras().totems()) out.add(plugin.items().totem(t, 1));
             }
             case "consumables" -> {
-                var potions = plugin.shop().category(gui().str("library.potion-category", "potions"));
-                if (potions != null) {
-                    for (var o : plugin.shopService().offers(potions)) {
-                        ItemStack it = o.make().apply(1);
-                        out.add(Icons.withLore(it, o.name() == null ? Text.plain(it.getType().name()) : o.name(), o.info()));
-                    }
-                }
+                // the shop's potions come from GenShop (LibraryTab.extra "consumables")
                 for (Extras.Tactical t : plugin.items().extras().tacticals()) out.add(plugin.items().tactical(t, 1));
                 out.add(plugin.items().offlineUpgrade(1));
                 for (Extras.Bomb b : plugin.items().extras().bombs()) {

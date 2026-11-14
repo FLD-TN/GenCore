@@ -338,7 +338,7 @@ public final class GenService {
 
     /** Shop price of a generator this week (discount of its shop category). */
     public double price(Types.Generator g) {
-        return plugin.shopService().generatorPrice(g);
+        return com.dex.gencore.api.GenMenuApi.generatorPrice(g);
     }
 
     /** Cost to go from {@code from} to {@code to}: the difference of this week's prices, never negative. */

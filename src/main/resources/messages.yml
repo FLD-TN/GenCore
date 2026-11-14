@@ -9,9 +9,6 @@ inventory-full: '&#FF6B6B✘ Túi đồ đã đầy'
 # %price% %balance%
 not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
 
-# ---------------------------------------------------------------- shop
-# %item% %amount% %price%
-shop-bought: '&#7CFC9A✔ Đã mua &fx%amount% %item% &7(&a%price%&7)'
 # %week%
 shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
 
@@ -179,21 +176,14 @@ offline-token-used: '&#7CFC9A✔ Thu nhập offline miễn phí giờ là &f%per
 offline-token-max: '&#FF6B6B✘ Đã tối đa &f%percent%% &#FF6B6Bmiễn phí'
 
 
-# ---------------------------------------------------------------- shop Xu
-xushop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này'
 # %item% %price%
 xushop-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %item% &#FFD166với &e%price% Xu'
-xushop-bought: '&#7CFC9A✔ Đã mua %item% &7(&e%price% Xu&7)'
 
 # ---- 0.3.0: menu kiểu Pika (souls, playtime, mail, vault, cosmetics)
 # %player%
 player-not-found: '&#FF6B6B✘ Không tìm thấy người chơi %player%'
 # %amount% %souls%
 souls-gained: '&#C3A6FF+%amount% Soul &7(%souls%)'
-# %price% %souls%
-souls-not-enough: '&#FF6B6B✘ Không đủ Soul: cần &#C3A6FF%price%&#FF6B6B, bạn có &#C3A6FF%souls%'
-# %item% %price%
-souls-bought: '&#7CFC9A✔ Đã mua %item% &7(&#C3A6FF%price% Soul&7)'
 playtime-claimed-already: '&#FF6B6B✘ Bạn đã nhận mốc này rồi'
 # %need%
 playtime-locked: '&#FF6B6B✘ Chưa đủ thời gian chơi (cần %need%)'
@@ -235,7 +225,6 @@ block-strength-used: '&#7CFC9A✔ &f%count% &#7CFC9Ablock thủ đã lên 1 tier
 rune-nothing: '&#FF6B6B✘ Món đồ này không có enchant nào nâng được nữa'
 # %enchant% %level%
 rune-used: '&#7CFC9A✔ %enchant% &#7CFC9Alên cấp &f%level%'
-souls-sold-out: '&#FF6B6B✘ Món này đã hết hàng hôm nay, thử lại sau 00:00'
 vault-rename-prompt: '&#FFD166Nhập tên mới cho kho #%n% vào chat &7(tối đa 24 ký tự, gõ &fcancel &7để huỷ)'
 vault-renamed: '&#7CFC9A✔ Đã đổi tên kho #%n% thành &f%name%'
 vault-name-long: '&#FF6B6B✘ Tên quá dài, tối đa 24 ký tự'
@@ -247,12 +236,8 @@ sell-auto-on: '&#7CFC9A✔ Đã bật tự bán: đồ máy nhặt lên được
 sell-auto-off: '&#FFD166Đã tắt tự bán'
 sell-nothing: '&7Không có đồ máy nào để bán'
 sell-wand-removed: '&#FFD166Sell Wand đã bị bỏ khỏi server. Bán đồ máy bằng /sell all hoặc /sell auto (theo rank)'
-shop-bought-qty: '&#FFD166(!) Đã mua &f%item% &7(%amount%x) &#FFD166với giá &a%price%'
-shop-cannot-afford: '&#FF6B6B(!) Bạn không đủ tiền mua món này'
 core-near-protection: '&#FF6B6B✘ Phải đặt cách mọi block thủ ít nhất &e%blocks% block'
 protection-near-core: '&#FF6B6B✘ Phải đặt block thủ cách lõi cube ít nhất &e%blocks% block'
-cosmetic-shop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này rồi'
-cosmetic-shop-bought: '&#7CFC9A✔ Đã mua %item% &7với giá &e%price% Xu &7- dùng trong menu Cosmetics'
 totem-place-block: '&#FF6B6B✘ Chuột phải vào 1 block để đặt totem'
 totem-no-space: '&#FF6B6B✘ Không còn chỗ trống để đặt totem'
 totem-not-here: '&#FF6B6B✘ Chỉ đặt totem trong cube của clan mình hoặc chỗ chưa ai chiếm'

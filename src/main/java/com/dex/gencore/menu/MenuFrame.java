@@ -175,7 +175,7 @@ public final class MenuFrame extends Gui {
     }
 
     /** Tab ids as yaml keys ("shop:generators" -> "shop-generators"). */
-    static String key(String tabId) {
+    public static String key(String tabId) {
         return tabId.replace(':', '-').replace('+', '-').replace('.', '-');
     }
 

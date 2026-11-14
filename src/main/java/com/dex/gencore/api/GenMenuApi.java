@@ -40,12 +40,59 @@ public final class GenMenuApi {
      */
     public static void registerShopCategoryIcon(String category,
                                                 java.util.function.Function<Player, org.bukkit.inventory.ItemStack> icon) {
-        com.dex.gencore.menu.CosmeticShopTab.registerIcon(category, icon);
+        if (icon == null) SHOP_ICONS.remove(category);
+        else SHOP_ICONS.put(category, icon);
     }
 
     public static void registerShopCategory(String category,
                                             java.util.function.Function<Player, java.util.List<ShopEntry>> source) {
-        com.dex.gencore.menu.CosmeticShopTab.register(category, source);
+        if (source == null) SHOP_SOURCES.remove(category);
+        else SHOP_SOURCES.put(category, source);
+    }
+
+    private static final java.util.Map<String, java.util.function.Function<Player, java.util.List<ShopEntry>>> SHOP_SOURCES =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<String, java.util.function.Function<Player, org.bukkit.inventory.ItemStack>> SHOP_ICONS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Goldshop &gt; Cosmetics entries of a category (GenShop reads them), null when no plugin gave it. */
+    public static java.util.function.Function<Player, java.util.List<ShopEntry>> shopCategory(String category) {
+        return SHOP_SOURCES.get(category);
+    }
+
+    public static java.util.function.Function<Player, org.bukkit.inventory.ItemStack> shopCategoryIcon(String category) {
+        return SHOP_ICONS.get(category);
+    }
+
+    /** {@code discounts.enabled} of config.yml: off = every shop sells at the base price. */
+    public static boolean discounts() {
+        return plugin().cfg().bool("discounts.enabled", false);
+    }
+
+    private static volatile java.util.function.ToDoubleFunction<com.dex.gencore.config.Types.Generator> generatorPrice;
+
+    /** GenShop: a generator's shop price this week (upgrade / repair costs follow it); null = the base price. */
+    public static void setGeneratorPrice(java.util.function.ToDoubleFunction<com.dex.gencore.config.Types.Generator> price) {
+        generatorPrice = price;
+    }
+
+    public static double generatorPrice(com.dex.gencore.config.Types.Generator g) {
+        var f = generatorPrice;
+        return f == null ? g.price() : f.applyAsDouble(g);
+    }
+
+    /** Tab ids menu.yml lists per group ("tabs" then "order"): GenShop builds its shop:/xushop: tabs from them. */
+    public static java.util.Map<String, java.util.List<String>> menuTabIds() {
+        var cfg = plugin().menuCfg();
+        java.util.Map<String, java.util.List<String>> out = new java.util.LinkedHashMap<>();
+        for (String gid : cfg.keys("groups")) {
+            var g = cfg.section("groups." + gid);
+            if (g == null) continue;
+            java.util.List<String> ids = new java.util.ArrayList<>(g.list("tabs"));
+            for (String o : g.list("order")) if (!ids.contains(o)) ids.add(o);
+            out.put(gid, ids);
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------ world (GenPets, MyGenMobs)
@@ -314,12 +361,12 @@ public final class GenMenuApi {
     }
 
     public static long souls(java.util.UUID player) {
-        return plugin().soulShop().souls(player);
+        return plugin().souls().souls(player);
     }
 
     /** Adds (or removes, negative) souls. */
     public static void addSouls(java.util.UUID player, long amount) {
-        plugin().soulShop().add(player, amount);
+        plugin().souls().add(player, amount);
     }
 
     /** Xu (PlayerPoints) balance, {@code -1} when unavailable. */

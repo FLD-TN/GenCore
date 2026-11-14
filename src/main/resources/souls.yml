@@ -1,0 +1,10 @@
+# GenCore - souls.yml: soul (tiền của Soul Shop trong GenShop) kiếm được khi giết mob. Soul tính theo mùa.
+
+earn:
+  # Giết mob ở các world này mới có soul (trống = mọi world)
+  worlds: [genpvp_events]
+  mobs:
+    default: 1
+  # Tên hiển thị của boss (chứa đoạn chữ này, không phân biệt hoa thường) -> soul
+  bosses:
+    'Dragon Boss': 25
