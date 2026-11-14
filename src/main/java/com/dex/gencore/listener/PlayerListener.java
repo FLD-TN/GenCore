@@ -166,24 +166,4 @@ public final class PlayerListener implements Listener {
         return at;
     }
 
-    // ------------------------------------------------------------------ spawn
-
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void onPvp(EntityDamageByEntityEvent event) {
-        if (!plugin.settings().spawnNoPvp() || !(event.getEntity() instanceof Player victim)) return;
-        // arrows, potions, lingering clouds, tamed pets, lit TNT: the player behind them
-        Player attacker = com.dex.gencore.util.Attackers.of(event.getDamager());
-        if (attacker == null || attacker.equals(victim)) return;
-        // no hitting from inside spawn either (safe zone camping)
-        if (plugin.rules().inSpawn(BlockPos.of(victim.getLocation()))
-                || plugin.rules().inSpawn(BlockPos.of(attacker.getLocation()))) {
-            event.setCancelled(true);
-            return;
-        }
-        // peace and after the season: no PvP in the base world
-        if (plugin.rules().isBaseWorld(victim.getWorld().getName()) && !plugin.season().pvp()) {
-            event.setCancelled(true);
-            plugin.messages().actionbar(attacker, "pvp-peace");
-        }
-    }
 }

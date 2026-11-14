@@ -12,13 +12,12 @@ world:
   border-margin-cubes: 1
 
 spawn:
-  # Hộp spawn: không xây / phá, không PvP
+  # Hộp spawn: không xây / phá (luật PvP ở spawn: GenCombat)
   world: genpvp_base
   min: { x: -48, y: -64, z: -48 }
   max: { x: 48, y: 320, z: 48 }
   # Vành đệm quanh spawn (block): không đặt lõi cube trong vùng này
   buffer: 32
-  no-pvp: true
 
 cube:
   # Phải có clan mới đặt được lõi (bỏ qua khi chưa cài GenClans)
@@ -180,18 +179,6 @@ weekly-reset:
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []
 
-# Combat tag (theo luật Pika): đánh / bị đánh bởi người chơi khác clan thì vào combat seconds giây.
-# Thoát game / bị kick khi đang combat = chết, rơi đồ (trừ lúc server tắt hoặc đang reset map).
-# Khi đang combat: không mua shop / Goldshop / Soul shop, không bán, không sửa đồ, không mở vault,
-# không dùng các lệnh blocked-commands, không teleport bằng lệnh, không bay elytra (no-elytra).
-# Quyền gencore.combat.bypass bỏ qua lệnh / teleport.
-combat:
-  enabled: true
-  seconds: 15
-  no-elytra: true
-  blocked-commands: [spawn, home, homes, tpa, tpaccept, tpahere, tpyes, warp, warps, back, pv, playervault, ec, enderchest,
-                     fix, repair, sell, sellall, shop, genshop, ah, auctionhouse, trade, kit, kits, rtp, wild, hub, lobby]
-
 # Kit lần đầu vào game (mỗi mùa 1 lần) và kit mỗi lần hồi sinh (Pika). Mỗi món: material, amount, enchants,
 # hoặc genpvp-pickaxe: <id pickaxes.yml> / genpvp-generator: <id generators.yml>. Giáp tự mặc vào ô còn trống.
 starter-kit:
@@ -300,12 +287,6 @@ enchant:
     trident: { loyalty: 3, impaling: 5, riptide: 3, unbreaking: 6, vanishing_curse: 1 }
     shield: { unbreaking: 6, vanishing_curse: 1 }
     elytra: { unbreaking: 6, vanishing_curse: 1 }
-
-# Thời gian hồi (giây) của đồ vanilla: chặn dùng liên tục khi PvP
-item-cooldowns:
-  firework_rocket: 30
-  enchanted_golden_apple: 180
-  wind_charge: 5
 
 # Giảm giá (B71): false = mọi menu bán đúng giá gốc, không gạch giá, không "% OFF" (shop tiền theo tuần, enchant,
 # Goldshop ranks / classes / passes / items, Goldshop cosmetics). true = dùng lại các mục discount trong shop.yml,

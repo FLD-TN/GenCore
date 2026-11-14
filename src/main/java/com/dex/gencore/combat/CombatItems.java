@@ -394,7 +394,7 @@ public final class CombatItems implements Listener {
                 plugin.messages().send(p, "recall-other-world");
                 return;
             }
-            if (plugin.combatTag() != null && plugin.combatTag().deny(p)) return;
+            if (plugin.denyInCombat(p)) return;
             recall.remove(p.getUniqueId());
             consume(p);
             tacticalUsed(p, t);
@@ -449,36 +449,9 @@ public final class CombatItems implements Listener {
         } else if (kind == GenItems.Kind.OFFLINE_TOKEN) {
             event.setCancelled(true);
             plugin.offline().useToken(event.getPlayer());
-        } else if (item != null && kind == null) {
-            vanillaCooldown(event, item);
         }
     }
 
-    /** Fireworks, wind charges, thrown potions: blocked while cooling down, cooldown started after use. */
-    private void vanillaCooldown(PlayerInteractEvent event, ItemStack item) {
-        Integer seconds = plugin.items().extras().cooldowns().items().get(item.getType());
-        if (seconds == null || seconds <= 0 || item.getType().isEdible() || item.getType() == Material.POTION) return;
-        Player p = event.getPlayer();
-        if (p.hasCooldown(item.getType())) {
-            event.setCancelled(true);
-            return;
-        }
-        Material m = item.getType();
-        Bukkit.getScheduler().runTask(plugin, () -> p.setCooldown(m, seconds * 20));
-    }
-
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void onConsume(PlayerItemConsumeEvent event) {
-        Material m = event.getItem().getType();
-        Integer seconds = plugin.items().extras().cooldowns().items().get(m);
-        if (seconds == null || seconds <= 0) return;
-        Player p = event.getPlayer();
-        if (p.hasCooldown(m)) {
-            event.setCancelled(true);
-            return;
-        }
-        p.setCooldown(m, seconds * 20);
-    }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {

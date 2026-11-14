@@ -65,33 +65,35 @@ public final class GenMenuApi {
         return com.dex.gencore.util.BlockPos.of(at).cube();
     }
 
-    /**
-     * PvP allowed between these two players by GenCore's rules (not in spawn; in the base world only while the season
-     * is in its PvP phase). Teams / allies are not checked here.
-     */
+    /** PvP allowed between these two players (GenCombat's rules). Teams / allies are not checked here. */
     public static boolean pvpAllowed(Player attacker, Player victim) {
-        GenCorePlugin c = plugin();
-        CombatProvider cp = com.dex.gencore.feature.CombatTag.provider();
-        if (cp != null && (cp.pvpProtected(attacker) || cp.pvpProtected(victim))) return false;
-        if (c.rules().inSpawn(com.dex.gencore.util.BlockPos.of(victim.getLocation()))
-                || c.rules().inSpawn(com.dex.gencore.util.BlockPos.of(attacker.getLocation()))) return false;
-        return !c.rules().isBaseWorld(victim.getWorld().getName()) || c.season().pvp();
+        // the PvP rules belong to GenCombat; without it nothing is blocked here
+        CombatProvider cp = combatProvider;
+        return cp == null || cp.pvpAllowed(attacker, victim);
     }
 
-    /** A combat plugin (GenCombat) takes over GenCore's combat tag; null gives it back. */
+    /** The season lets players fight in this world now (base world: only in the PvP phase). */
+    public static boolean seasonAllowsPvp(String world) {
+        GenCorePlugin c = plugin();
+        return !c.rules().isBaseWorld(world) || c.season().pvp();
+    }
+
+    private static volatile CombatProvider combatProvider;
+
+    /** The combat plugin (GenCombat), null when not installed. */
+    public static CombatProvider combatProvider() {
+        return combatProvider;
+    }
+
+    /** The combat plugin (GenCombat) registers itself here; null when it is disabled. */
     public static void setCombatProvider(CombatProvider provider) {
-        com.dex.gencore.feature.CombatTag.provider(provider);
+        combatProvider = provider;
     }
 
     /** A hit without a damage event (pet abilities): both players go into combat. */
     public static void combatHit(Player attacker, Player victim) {
-        CombatProvider cp = com.dex.gencore.feature.CombatTag.provider();
-        if (cp != null) {
-            cp.hit(attacker, victim);
-        } else if (plugin().combatTag() != null) {
-            plugin().combatTag().tag(attacker);
-            plugin().combatTag().tag(victim);
-        }
+        CombatProvider cp = combatProvider;
+        if (cp != null) cp.hit(attacker, victim);
     }
 
     /** The weekly map reset is running (players are kicked: no combat-log punishment). */

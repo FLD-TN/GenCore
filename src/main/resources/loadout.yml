@@ -8,6 +8,3 @@ player-vaults:
   # Số hàng mỗi kho (1-6)
   rows: 6
 
-potions:
-  # Pika: mọi loại thuốc hồi chiêu 2 phút sau khi dùng (uống / ném). 0 = tắt
-  cooldown-seconds: 120

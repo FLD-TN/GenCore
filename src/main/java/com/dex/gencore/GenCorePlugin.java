@@ -104,7 +104,6 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Selling selling;
     private com.dex.gencore.feature.PlacedTotems placedTotems;
     private com.dex.gencore.feature.ItemStyle itemStyle;
-    private com.dex.gencore.feature.CombatTag combatTag;
     private final com.dex.gencore.feature.Consumables consumables = new com.dex.gencore.feature.Consumables(this);
     private Rules rules;
     private GenService genService;
@@ -246,8 +245,6 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(vaults, this);
         pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
-        combatTag = new com.dex.gencore.feature.CombatTag(this);
-        pm.registerEvents(combatTag, this);
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
         pm.registerEvents(new com.dex.gencore.feature.StarterKits(this), this);
         pm.registerEvents(new com.dex.gencore.feature.EnchantFire(this), this);
@@ -331,7 +328,6 @@ public final class GenCorePlugin extends JavaPlugin {
         tasks.add(getServer().getScheduler().runTaskTimer(this, resetService::watch, 20L, 20L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, playtime::tick, 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, vaults::saveAll, 6000L, 6000L));
-        tasks.add(getServer().getScheduler().runTaskTimer(this, () -> combatTag.tick(), 20L, 20L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, this::validateBlocks, 1200L, 20L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, () -> db.warnBacklog(), 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, stats::flush, 100L, 100L));
@@ -551,10 +547,9 @@ public final class GenCorePlugin extends JavaPlugin {
 
     /** "Not while in combat" with the seconds left; true when the player is in combat. */
     public boolean denyInCombat(Player p) {
-        var provider = com.dex.gencore.feature.CombatTag.provider();
+        var provider = com.dex.gencore.api.GenMenuApi.combatProvider();
         if (provider != null ? !provider.blocksMenus(p) : !inCombat(p)) return false;
-        messages.send(p, "combat-blocked", "seconds", provider != null ? provider.secondsLeft(p)
-                : combatTag == null ? 0 : combatTag.secondsLeft(p));
+        messages.send(p, "combat-blocked", "seconds", provider != null ? provider.secondsLeft(p) : 0);
         sounds.error(p);
         return true;
     }
@@ -563,18 +558,13 @@ public final class GenCorePlugin extends JavaPlugin {
         return consumables;
     }
 
-    public com.dex.gencore.feature.CombatTag combatTag() {
-        return combatTag;
-    }
-
     /**
      * In combat: GenCore's own combat tag, or {@code sell.combat-placeholder} (e.g. %deluxecombat_in_combat%)
      * equal to {@code sell.combat-value} when another combat plugin is used.
      */
     public boolean inCombat(Player p) {
-        var provider = com.dex.gencore.feature.CombatTag.provider();
+        var provider = com.dex.gencore.api.GenMenuApi.combatProvider();
         if (provider != null) return provider.inCombat(p);
-        if (combatTag != null && combatTag.tagged(p)) return true;
         String ph = settings.combatPlaceholder();
         if (ph.isBlank() || papi == null) return false;
         try {

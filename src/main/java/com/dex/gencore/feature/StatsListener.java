@@ -12,10 +12,8 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 
-/** Kills and deaths (lifetime stats) and the potion cooldown (Pika: 2 minutes between potions). */
+/** Kills and deaths (lifetime stats). Potion cooldowns are GenCombat's. */
 public final class StatsListener implements Listener {
-
-    private static final Material[] POTIONS = {Material.POTION, Material.SPLASH_POTION, Material.LINGERING_POTION};
 
     private final GenCorePlugin plugin;
 
@@ -33,19 +31,4 @@ public final class StatsListener implements Listener {
         if (killer != null && !killer.equals(victim)) plugin.stats().add(killer.getUniqueId(), Stats.KILLS, 1);
     }
 
-    private void cooldown(Player p) {
-        int seconds = plugin.loadoutCfg().integer("potions.cooldown-seconds", 120);
-        if (seconds <= 0) return;
-        for (Material m : POTIONS) p.setCooldown(m, seconds * 20);
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onDrink(PlayerItemConsumeEvent event) {
-        if (event.getItem().getType() == Material.POTION) cooldown(event.getPlayer());
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onThrow(ProjectileLaunchEvent event) {
-        if (event.getEntity() instanceof ThrownPotion && event.getEntity().getShooter() instanceof Player p) cooldown(p);
-    }
 }
