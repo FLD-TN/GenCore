@@ -25,10 +25,26 @@ public final class Cfg {
 
     private final ConfigurationSection file;
     private final ConfigurationSection bundled;
+    /** Paths (relative to this section) of entries added by a jar update ({@link NewDefaults}). */
+    private Set<String> added = Set.of();
 
     public Cfg(ConfigurationSection file, ConfigurationSection bundled) {
         this.file = file;
         this.bundled = bundled;
+    }
+
+    /** Entries of {@link NewDefaults} the server file lacks, unless listed in its {@code removed-defaults}. */
+    void addNewDefaults(List<String> paths) {
+        if (paths.isEmpty() || bundled == null) return;
+        List<String> removed = file == null ? List.of() : file.getStringList("removed-defaults");
+        Set<String> out = new LinkedHashSet<>();
+        for (String p : paths) {
+            String id = p.substring(p.lastIndexOf('.') + 1);
+            if (removed.contains(id) || removed.contains(p)) continue;
+            if (file != null && file.contains(p, true)) continue;
+            if (bundled.contains(p, true)) out.add(p);
+        }
+        added = out;
     }
 
     /** Copies the bundled file when missing, then reads both. A broken server file falls back to the bundled one. */
@@ -37,6 +53,7 @@ public final class Cfg {
         if (!f.exists() && plugin.getResource(name) != null) plugin.saveResource(name, false);
         Cfg c = load(f, plugin.getResource(name), plugin.getLogger());
         c.dropOldDefaults(OldDefaults.of(name));
+        c.addNewDefaults(NewDefaults.of(name));
         return c;
     }
 
@@ -156,7 +173,13 @@ public final class Cfg {
         ConfigurationSection b = bundled == null ? null : bundled.getConfigurationSection(path);
         if (!inFile && b == null) return null;
         // missing fields of an entry still come from the bundled copy
-        return new Cfg(inFile ? f : null, b);
+        Cfg out = new Cfg(inFile ? f : null, b);
+        if (!added.isEmpty()) {
+            Set<String> sub = new LinkedHashSet<>();
+            for (String a : added) if (a.startsWith(path + ".")) sub.add(a.substring(path.length() + 1));
+            out.added = sub;
+        }
+        return out;
     }
 
     /** Server value only (no bundled fallback): a list-like entry the server deleted stays deleted. */
@@ -172,6 +195,11 @@ public final class Cfg {
         Set<String> out = new LinkedHashSet<>();
         if (file != null && file.isConfigurationSection(path)) {
             out.addAll(file.getConfigurationSection(path).getKeys(false));
+            // entries a jar update added (NewDefaults) that the server file does not have yet
+            for (String a : added) {
+                int dot = a.lastIndexOf('.');
+                if (dot > 0 && a.substring(0, dot).equals(path)) out.add(a.substring(dot + 1));
+            }
             return new ArrayList<>(out);
         }
         if (bundled != null && bundled.isConfigurationSection(path)) {
