@@ -65,6 +65,17 @@ public final class GenMenuApi {
         return com.dex.gencore.util.BlockPos.of(at).cube();
     }
 
+    /**
+     * PvP allowed between these two players by GenCore's rules (not in spawn; in the base world only while the season
+     * is in its PvP phase). Teams / allies are not checked here.
+     */
+    public static boolean pvpAllowed(Player attacker, Player victim) {
+        GenCorePlugin c = plugin();
+        if (c.rules().inSpawn(com.dex.gencore.util.BlockPos.of(victim.getLocation()))
+                || c.rules().inSpawn(com.dex.gencore.util.BlockPos.of(attacker.getLocation()))) return false;
+        return !c.rules().isBaseWorld(victim.getWorld().getName()) || c.season().pvp();
+    }
+
     /** Same team or allies (false when one has no clan). */
     public static boolean friendly(java.util.UUID clanA, java.util.UUID clanB) {
         return clanA != null && clanB != null && plugin().clans().friendly(clanA, clanB);
