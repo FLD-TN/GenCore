@@ -324,7 +324,8 @@ public final class GenCorePlugin extends JavaPlugin {
         tasks.add(getServer().getScheduler().runTaskTimer(this, playtime::tick, 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, vaults::saveAll, 6000L, 6000L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, () -> combatTag.tick(), 20L, 20L));
-        tasks.add(getServer().getScheduler().runTaskTimer(this, this::validateBlocks, 1200L, 1200L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, this::validateBlocks, 1200L, 20L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, () -> db.warnBacklog(), 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, stats::flush, 100L, 100L));
     }
 
@@ -390,6 +391,7 @@ public final class GenCorePlugin extends JavaPlugin {
             Cfg newLoadout = Cfg.load(this, "loadout.yml");
             ShopConfig.discounts = config.bool("discounts.enabled", false);
             com.dex.gencore.profile.Stats.periods(config.bool("stats.periods", false));
+            com.dex.gencore.profile.Stats.cacheSeconds(config.integer("stats.top-cache-seconds", 30));
             ShopConfig newShop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
             Cfg season = Cfg.load(this, "season.yml");
             WeekClock newWeek = WeekClock.from(season, System::currentTimeMillis, getLogger());
@@ -459,35 +461,49 @@ public final class GenCorePlugin extends JavaPlugin {
      * WorldEdit, a rollback...) are forgotten, so no "ghost" keeps dropping or can be picked up twice; protection
      * blocks that became air too. Only loaded chunks are looked at.
      */
+    /** Positions still to look at in this round of {@link #validateBlocks} (a few hundred per second). */
+    private final java.util.ArrayDeque<com.dex.gencore.util.BlockPos> toValidate = new java.util.ArrayDeque<>();
+    private int validatedRemoved;
+
     private void validateBlocks() {
-        int removed = 0;
-        for (com.dex.gencore.world.Generators.Placed g : List.copyOf(gens.all())) {
-            if (!g.pos().chunkLoaded()) continue;
-            Types.Generator type = types.generator(g.type());
-            var b = g.pos().block();
-            if (b == null || type == null) continue;
-            if (b.getType() != type.block() && ghost(b)) {
-                gens.remove(g.pos());
-                removed++;
+        if (toValidate.isEmpty()) {
+            if (validatedRemoved > 0) {
+                getLogger().warning("Removed " + validatedRemoved + " registered block(s) whose block was gone");
+            }
+            validatedRemoved = 0;
+            for (var g : gens.all()) toValidate.add(g.pos());
+            for (var c : cubes.all()) toValidate.add(c.core());
+            for (var pb : protections.all()) toValidate.add(pb.pos());
+            return;
+        }
+        int budget = Math.max(50, cfg().integer("validate.blocks-per-second", 400));
+        while (budget-- > 0 && !toValidate.isEmpty()) {
+            com.dex.gencore.util.BlockPos pos = toValidate.poll();
+            if (!pos.chunkLoaded()) continue;
+            var b = pos.block();
+            if (b == null) continue;
+            var g = gens.at(pos);
+            if (g != null) {
+                Types.Generator type = types.generator(g.type());
+                if (type != null && b.getType() != type.block() && ghost(b)) {
+                    gens.remove(pos);
+                    validatedRemoved++;
+                }
+                continue;
+            }
+            var core = cubes.coreAt(pos);
+            if (core != null) {
+                if (b.getType() != settings.coreMaterial() && ghost(b)) {
+                    cubeService.remove(core, false);
+                    validatedRemoved++;
+                }
+                continue;
+            }
+            if (protections.at(pos) != null && b.getType().isAir()) {
+                protections.remove(pos);
+                validatedRemoved++;
             }
         }
-        for (com.dex.gencore.world.Cubes.Claim c : List.copyOf(cubes.all())) {
-            if (!c.core().chunkLoaded()) continue;
-            var b = c.core().block();
-            if (b != null && b.getType() != settings.coreMaterial() && ghost(b)) {
-                cubeService.remove(c, false);
-                removed++;
-            }
-        }
-        for (com.dex.gencore.world.Protections.Block pb : List.copyOf(protections.all())) {
-            if (!pb.pos().chunkLoaded()) continue;
-            var b = pb.pos().block();
-            if (b != null && b.getType().isAir()) {
-                protections.remove(pb.pos());
-                removed++;
-            }
-        }
-        if (removed > 0) getLogger().warning("Removed " + removed + " registered block(s) whose block was gone");
     }
 
     /** Nothing stands there (air, water, grass...): a config change of the block type never removes real ones. */

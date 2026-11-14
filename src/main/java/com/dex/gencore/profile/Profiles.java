@@ -20,8 +20,16 @@ public final class Profiles {
         this.db = db;
     }
 
+    /** Players having a key, cached per key until that key changes (bounty list, team permissions...). */
+    private final Map<String, Map<UUID, String>> withKeyCache = new HashMap<>();
+
+    /** Keys interned (each database row is its own string otherwise). */
     public void load(Map<UUID, Map<String, String>> rows) {
-        data.putAll(rows);
+        for (Map.Entry<UUID, Map<String, String>> e : rows.entrySet()) {
+            Map<String, String> m = new HashMap<>();
+            for (Map.Entry<String, String> s : e.getValue().entrySet()) m.put(s.getKey().intern(), s.getValue());
+            data.put(e.getKey(), m);
+        }
     }
 
     public String get(UUID p, String k) {
@@ -53,19 +61,23 @@ public final class Profiles {
             Map<String, String> m = data.get(p);
             if (m == null || m.remove(k) == null) return;
         } else {
-            data.computeIfAbsent(p, x -> new HashMap<>()).put(k, String.valueOf(v));
+            data.computeIfAbsent(p, x -> new HashMap<>()).put(k.intern(), String.valueOf(v));
         }
+        withKeyCache.remove(k);
         if (db != null) db.saveProfile(p, k, v == null ? null : String.valueOf(v));
     }
 
     /** Every player having a value for {@code k}. */
     public Map<UUID, String> withKey(String k) {
+        Map<UUID, String> cached = withKeyCache.get(k);
+        if (cached != null) return new LinkedHashMap<>(cached);
         Map<UUID, String> out = new LinkedHashMap<>();
         for (Map.Entry<UUID, Map<String, String>> e : data.entrySet()) {
             String v = e.getValue().get(k);
             if (v != null) out.put(e.getKey(), v);
         }
-        return out;
+        withKeyCache.put(k.intern(), out);
+        return new LinkedHashMap<>(out);
     }
 
     /** Every key of a player starting with {@code prefix} (prefix removed). */

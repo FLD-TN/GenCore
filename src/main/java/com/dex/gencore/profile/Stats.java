@@ -127,26 +127,51 @@ public final class Stats {
         period(p, k, v, true);
     }
 
-    /** Highest values of a stat. */
-    public List<Entry> top(String k, int limit) {
+    /** Sorted rankings per stat, built at most every {@link #cacheMs} (menus no longer sort every player each time). */
+    private record Ranking(long at, List<Entry> sorted) {
+    }
+
+    private final Map<String, Ranking> rankings = new HashMap<>();
+    private static volatile long cacheMs = 30_000;
+
+    public static void cacheSeconds(int s) {
+        cacheMs = Math.max(0, s) * 1000L;
+    }
+
+    private List<Entry> ranking(String k) {
+        long now = System.currentTimeMillis();
+        Ranking r = rankings.get(k);
+        if (r != null && now - r.at() < cacheMs) return r.sorted();
         List<Entry> out = new ArrayList<>();
         for (Map.Entry<UUID, Map<String, Double>> e : data.entrySet()) {
             Double v = e.getValue().get(k);
             if (v != null && v > 0) out.add(new Entry(e.getKey(), v));
         }
         out.sort((a, b) -> Double.compare(b.value(), a.value()));
-        return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
+        List<Entry> sorted = List.copyOf(out);
+        rankings.put(k.intern(), new Ranking(now, sorted));
+        return sorted;
     }
 
-    /** Rank of a player in a stat (1 = best), 0 when they have none. */
+    /** Highest values of a stat (cached {@code stats.top-cache-seconds}). */
+    public List<Entry> top(String k, int limit) {
+        List<Entry> all = ranking(k);
+        return new ArrayList<>(all.size() > limit ? all.subList(0, limit) : all);
+    }
+
+    /** Rank of a player in a stat (1 = best), 0 when they have none (from the cached ranking). */
     public int rank(UUID p, String k) {
         double mine = get(p, k);
         if (mine <= 0) return 0;
-        int rank = 1;
-        for (Map<String, Double> m : data.values()) {
-            Double v = m.get(k);
-            if (v != null && v > mine) rank++;
+        List<Entry> all = ranking(k);
+        // first index whose value is not above mine (sorted high to low)
+        int lo = 0;
+        int hi = all.size();
+        while (lo < hi) {
+            int mid = (lo + hi) >>> 1;
+            if (all.get(mid).value() > mine) lo = mid + 1;
+            else hi = mid;
         }
-        return rank;
+        return lo + 1;
     }
 }

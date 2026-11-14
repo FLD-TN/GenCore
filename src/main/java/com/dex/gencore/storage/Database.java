@@ -62,7 +62,8 @@ public final class Database {
 
     /** {@code null} when the file cannot be opened. */
     public static Database open(File file, Logger logger) {
-        ExecutorService ex = Executors.newSingleThreadExecutor(r -> {
+        java.util.concurrent.ThreadPoolExecutor ex = new java.util.concurrent.ThreadPoolExecutor(1, 1, 0L,
+                TimeUnit.MILLISECONDS, new java.util.concurrent.LinkedBlockingQueue<>(), r -> {
             Thread t = new Thread(r, "GenCore-DB");
             t.setDaemon(true);
             return t;
@@ -147,6 +148,14 @@ public final class Database {
                     + "data BLOB NOT NULL, PRIMARY KEY (uuid, n))");
         }
         return c;
+    }
+
+    /** Writes waiting; a long queue (slow disk) is logged once a minute. Nothing is dropped. */
+    public void warnBacklog() {
+        if (executor instanceof java.util.concurrent.ThreadPoolExecutor tp) {
+            int n = tp.getQueue().size();
+            if (n > 5000) logger.warning("Database: " + n + " write(s) waiting (slow disk?)");
+        }
     }
 
     /** Queues a write; errors are logged with {@code what}. */

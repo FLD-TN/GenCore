@@ -200,6 +200,12 @@ items:
 # 7 lần; bản theo ngày / tuần / tháng cũ bị xoá khi khởi động. Bật lại khi dùng profile.time-ranges daily / weekly.
 stats:
   periods: false
+  # Bảng xếp hạng (top, hạng của mình) tính lại tối đa mỗi bấy nhiêu giây (đỡ sort mọi người chơi mỗi lần mở menu)
+  top-cache-seconds: 30
+
+# Kiểm tra máy / lõi / block thủ "ma" (block đã mất): mỗi giây xem tối đa bấy nhiêu vị trí, xoay vòng hết danh sách
+validate:
+  blocks-per-second: 400
 #  - 'eco reset * 0'
 
 enchant:
