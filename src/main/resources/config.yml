@@ -71,6 +71,9 @@ drops:
   # true = máy chỉ rơi đồ khi chunk đang load (cũ). false = vẫn cộng vào đống đồ khi chunk không load
   # (clan online nhưng đang ở event / outpost vẫn có thu nhập, không phải đứng AFK ở base)
   only-loaded-chunks: false
+  # Money Totem và pet Bankrat cùng 1 cube: multiply = nhân (x3 * x5 = x15), add = cộng (x3 + x5 = x7),
+  # max = chỉ lấy cái lớn hơn (x5)
+  boost-stack: multiply
 
 sell:
   # Shift + chuột phải = bán hết đồ máy trong túi (tạm tắt: dùng /sell all, /sell auto theo rank)

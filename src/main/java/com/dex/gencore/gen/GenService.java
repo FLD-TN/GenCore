@@ -82,6 +82,7 @@ public final class GenService {
             }
         }
         boolean loadedOnly = plugin.cfg().bool("drops.only-loaded-chunks", false);
+        String stack = plugin.cfg().str("drops.boost-stack", "multiply").toLowerCase(java.util.Locale.ROOT);
         for (Generators.Placed g : plugin.gens().all()) {
             if (!plugin.rules().active(g.pos(), g.clan())) continue;
             // the pile is only a number: it fills while the chunk is unloaded too (the clan may be at an event)
@@ -90,7 +91,14 @@ public final class GenService {
                     && !online.computeIfAbsent(g.clan(), c -> plugin.clans().anyOnline(c))) continue;
             Piles.Key key = new Piles.Key(g.cube(), g.type());
             // Money Totem in this cube: x3 drops (Pika)
-            double mult = Math.max(totems.getOrDefault(g.cube(), 1.0), extra.getOrDefault(g.cube(), 1.0));
+            double totem = totems.getOrDefault(g.cube(), 1.0);
+            double pet = extra.getOrDefault(g.cube(), 1.0);
+            // Money Totem + Bankrat in one cube: multiply (x3 * x5 = x15), add (x3 + x5 - 1 = x7) or the bigger
+            double mult = switch (stack) {
+                case "add" -> totem + pet - 1;
+                case "max" -> Math.max(totem, pet);
+                default -> totem * pet;
+            };
             long amount = Math.round(s.dropAmount() * mult);
             if (plugin.piles().add(key, (int) amount, s.pileCap()) > 0) changed.put(key, true);
         }
