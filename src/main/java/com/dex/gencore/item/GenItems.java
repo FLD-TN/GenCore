@@ -25,7 +25,7 @@ import java.util.List;
 public final class GenItems {
 
     public enum Kind { GENERATOR, DROP, PICKAXE, CORE, BEACON_PERSONAL, BEACON_CLAN, PROTECTION, MENU, TURRET, BOMB,
-        TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND }
+        TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE }
 
     private final NamespacedKey kindKey;
     private final NamespacedKey idKey;
@@ -100,14 +100,40 @@ public final class GenItems {
     }
 
     public ItemStack generator(Types.Generator g, int durability) {
+        return generator(g, durability, false);
+    }
+
+    /** {@code offline}: the generator carries its Offline Generator Upgrade (picked up / stolen / placed again). */
+    public ItemStack generator(Types.Generator g, int durability, boolean offline) {
         int d = Math.max(1, Math.min(durability, g.durability()));
         List<String> lore = new ArrayList<>(lore("generator.lore", "income", Numbers.money(g.income()),
                 "durability", d, "max_durability", g.durability(), "week", g.unlockWeek(),
                 "drop_value", Numbers.money(dropValue(g))));
+        if (offline) lore.addAll(lore("generator.offline-lore"));
         ItemStack item = build(g.block(), 1, Kind.GENERATOR, g.id(),
                 Text.fill(cfg.str("generator.name", "%name%"), "name", g.name()), lore);
         ItemMeta meta = item.getItemMeta();
         meta.getPersistentDataContainer().set(durabilityKey, PersistentDataType.INTEGER, d);
+        if (offline) meta.getPersistentDataContainer().set(OFFLINE_KEY, PersistentDataType.BYTE, (byte) 1);
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    private static final org.bukkit.NamespacedKey OFFLINE_KEY = new org.bukkit.NamespacedKey("gencore", "offline-gen");
+
+    /** A generator item carrying the Offline Generator Upgrade. */
+    public boolean offlineGenerator(ItemStack item) {
+        return item != null && item.hasItemMeta()
+                && item.getItemMeta().getPersistentDataContainer().has(OFFLINE_KEY, PersistentDataType.BYTE);
+    }
+
+    /** Pika "Offline Generator Upgrade": right click a generator of your team to give it offline generation. */
+    public ItemStack offlineUpgrade(int amount) {
+        Material m = Material.matchMaterial(cfg.str("offline-upgrade.material", "ECHO_SHARD"));
+        ItemStack item = build(m == null ? Material.ECHO_SHARD : m, amount, Kind.OFFLINE_UPGRADE, "offline-upgrade",
+                cfg.str("offline-upgrade.name", "&#55FFFF&lOffline Generator &fUpgrade"), lore("offline-upgrade.lore"));
+        ItemMeta meta = item.getItemMeta();
+        meta.setEnchantmentGlintOverride(true);
         item.setItemMeta(meta);
         return item;
     }

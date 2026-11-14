@@ -137,7 +137,13 @@ public final class ResetService {
         if (!season && plugin.cfg().bool("weekly-reset.sell-piles", true)) sellPiles();
         int stored = 0;
         for (Generators.Placed g : java.util.List.copyOf(plugin.gens().all())) {
-            if (!season) plugin.genStorage().add(g.owner(), g.type(), g.durability(), 1);
+            if (!season) {
+                plugin.genStorage().add(g.owner(), g.type(), g.durability(), 1);
+                // the upgrade is not lost with the map: it comes back by mail, to put on a generator again
+                if (g.offline()) plugin.mailbox().send(g.owner(), null,
+                        plugin.gui().str("offline-upgrade.mail-sender", "Offline Upgrade"),
+                        java.util.List.of(plugin.items().offlineUpgrade(1)));
+            }
             stored++;
         }
         plugin.clearMap(season);

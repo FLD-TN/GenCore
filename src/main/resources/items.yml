@@ -2,6 +2,9 @@
 # Sửa ở đây chỉ đổi vật phẩm phát ra / mua mới; vật phẩm đã có trong túi giữ chữ cũ (vẫn dùng bình thường).
 
 generator:
+  # dòng thêm khi máy có Offline Generator Upgrade
+  offline-lore:
+    - '&#55FFFF⬩ &fOffline Generation'
   # %name% = tên máy (generators.yml)
   name: '%name%'
   # %income% %durability% %max_durability% %week% %drop_value%
@@ -121,6 +124,20 @@ tactical:
     - '&7⬩ Hồi chiêu: &f%cooldown% giây'
     - ''
     - '&8[&#7CFC9AChuột phải để dùng&8]'
+
+# Pika "Offline Generator Upgrade" (rơi từ boss, bán được ở chợ): chuột phải vào 1 máy của clan = máy đó có thu nhập
+# offline. Máy giữ nâng cấp khi nhấc lên / bị trộm / đặt lại; reset tuần (máy về kho) thì nâng cấp gửi lại qua /mail.
+offline-upgrade:
+  material: ECHO_SHARD
+  name: '&#55FFFF&lOffline Generator &fUpgrade'
+  lore:
+    - '&7Generator Upgrade'
+    - ''
+    - '&fEnables &#55FFFFoffline generation &fon a'
+    - '&fgenerator. While you are offline it stores'
+    - '&fits earnings for you to claim later.'
+    - ''
+    - '&e▸ Right Click to apply to a generator!'
 
 offline-token:
   material: CLOCK

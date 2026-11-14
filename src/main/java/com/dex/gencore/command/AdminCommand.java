@@ -26,7 +26,7 @@ public final class AdminCommand implements TabExecutor {
     private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help",
             "phase", "stat", "souls", "playtime");
     private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "totem",
-            "tactical", "offlinetoken");
+            "tactical", "offlinetoken", "offlineupgrade");
 
     private final GenCorePlugin plugin;
 
@@ -98,7 +98,7 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " cube info &7| &ecube unclaim &7- cube đang đứng");
         say(s, "&e/" + label + " week &7| &eweek set <n> &7| &eweek auto");
         say(s, "&e/" + label + " menuitem [người] &7- phát lại item menu");
-        say(s, "&e/" + label + " give <người> turret|bomb|totem|tactical <id> [số] &7| &eofflinetoken [số]");
+        say(s, "&e/" + label + " give <người> turret|bomb|totem|tactical <id> [số] &7| &eofflinetoken [số] &7| &eofflineupgrade [số]");
         say(s, "&e/" + label + " shield <người trong clan> <giờ|off> &7- bật / tắt shield của clan");
         say(s, "&e/" + label + " reset confirm &7- reset map ngay");
         say(s, "&e/" + label + " season end confirm &7- kết thúc mùa");
@@ -297,6 +297,7 @@ public final class AdminCommand implements TabExecutor {
                 yield t == null ? null : plugin.items().tactical(t, Math.max(1, Math.min(64, n)));
             }
             case "offlinetoken" -> plugin.items().offlineToken(Math.max(1, Math.min(64, id == null ? 1 : parse(id, 1))));
+            case "offlineupgrade" -> plugin.items().offlineUpgrade(Math.max(1, Math.min(64, id == null ? 1 : parse(id, 1))));
             default -> null;
         };
         if (item == null) {

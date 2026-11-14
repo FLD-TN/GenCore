@@ -23,6 +23,8 @@ public final class Generators {
         private UUID owner;
         private final UUID clan;
         private final long placedAt;
+        /** Offline Generator Upgrade applied (Pika): it keeps earning while its owner is offline. */
+        private boolean offline;
 
         public Placed(BlockPos pos, String type, int durability, UUID owner, UUID clan, long placedAt) {
             this.pos = pos;
@@ -61,6 +63,10 @@ public final class Generators {
             return placedAt;
         }
 
+        public boolean offline() {
+            return offline;
+        }
+
         Database.GenRow row() {
             return new Database.GenRow(pos, type, durability, owner, clan, placedAt);
         }
@@ -92,6 +98,21 @@ public final class Generators {
         if (o != null) {
             o.remove(p);
             if (o.isEmpty()) byOwner.remove(p.owner());
+        }
+    }
+
+    /** Offline generation on / off (saved). */
+    public void setOffline(Placed p, boolean on) {
+        if (p.offline == on) return;
+        p.offline = on;
+        if (db != null) db.saveOfflineGen(p.pos(), on);
+    }
+
+    /** Start-up: the generators that have offline generation. */
+    public void loadOffline(List<BlockPos> positions) {
+        for (BlockPos pos : positions) {
+            Placed p = byPos.get(pos);
+            if (p != null) p.offline = true;
         }
     }
 
@@ -149,7 +170,10 @@ public final class Generators {
             if (l.isEmpty()) byCube.remove(p.cube());
         }
         unindexOwner(p);
-        if (db != null) db.deleteGenerator(pos);
+        if (db != null) {
+            db.deleteGenerator(pos);
+            if (p.offline) db.saveOfflineGen(pos, false);
+        }
         return p;
     }
 

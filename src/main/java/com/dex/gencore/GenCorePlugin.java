@@ -163,6 +163,7 @@ public final class GenCorePlugin extends JavaPlugin {
             mailbox.load(db.loadMail());
             cubes.load(db.loadCubes());
             gens.load(db.loadGenerators());
+            gens.loadOffline(db.loadOfflineGens());
             protections.load(db.loadProtection());
             beacons.load(db.loadBeacons());
             piles.load(db.loadPiles());
@@ -530,6 +531,8 @@ public final class GenCorePlugin extends JavaPlugin {
                 var b = g.pos().block();
                 if (b != null) b.setType(org.bukkit.Material.AIR, false);
                 genStorage.add(player, g.type(), g.durability(), 1);
+                if (g.offline()) mailbox.send(player, null, gui.str("offline-upgrade.mail-sender", "Offline Upgrade"),
+                        List.of(items.offlineUpgrade(1)));
                 stored++;
             } else if (leader != null && !leader.equals(player)) {
                 gens.changeOwner(g, leader);

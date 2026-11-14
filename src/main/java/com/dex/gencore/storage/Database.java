@@ -146,6 +146,9 @@ public final class Database {
                         sent_at INTEGER NOT NULL, items BLOB NOT NULL)""");
             st.execute("CREATE TABLE IF NOT EXISTS player_vaults (uuid TEXT NOT NULL, n INTEGER NOT NULL, "
                     + "data BLOB NOT NULL, PRIMARY KEY (uuid, n))");
+            // 0.3.x: generators with the Offline Generator Upgrade
+            st.execute("CREATE TABLE IF NOT EXISTS gen_offline (world TEXT NOT NULL, x INTEGER NOT NULL, "
+                    + "y INTEGER NOT NULL, z INTEGER NOT NULL, PRIMARY KEY (world, x, y, z))");
         }
         return c;
     }
@@ -438,7 +441,7 @@ public final class Database {
     public void wipeMap() {
         write("wipe map", c -> {
             try (Statement st = c.createStatement()) {
-                for (String t : List.of("cubes", "generators", "protection_blocks", "beacons", "piles", "turrets",
+                for (String t : List.of("cubes", "generators", "gen_offline", "protection_blocks", "beacons", "piles", "turrets",
                         "landmines")) {
                     st.executeUpdate("DELETE FROM " + t);
                 }
@@ -468,6 +471,32 @@ public final class Database {
     }
 
     public record MineRow(BlockPos pos, String type, UUID clan, UUID owner) {
+    }
+
+    /** Positions of generators with offline generation. */
+    public List<BlockPos> loadOfflineGens() throws SQLException {
+        return read(() -> {
+            List<BlockPos> out = new ArrayList<>();
+            try (Statement st = connection.createStatement();
+                 ResultSet rs = st.executeQuery("SELECT world, x, y, z FROM gen_offline")) {
+                while (rs.next()) out.add(new BlockPos(rs.getString(1), rs.getInt(2), rs.getInt(3), rs.getInt(4)));
+            }
+            return out;
+        });
+    }
+
+    public void saveOfflineGen(BlockPos p, boolean on) {
+        write("offline gen " + p.text(), c -> {
+            try (PreparedStatement ps = c.prepareStatement(on
+                    ? "INSERT OR REPLACE INTO gen_offline VALUES (?, ?, ?, ?)"
+                    : "DELETE FROM gen_offline WHERE world = ? AND x = ? AND y = ? AND z = ?")) {
+                ps.setString(1, p.world());
+                ps.setInt(2, p.x());
+                ps.setInt(3, p.y());
+                ps.setInt(4, p.z());
+                ps.executeUpdate();
+            }
+        });
     }
 
     public List<StoredGen> loadStorage() throws SQLException {

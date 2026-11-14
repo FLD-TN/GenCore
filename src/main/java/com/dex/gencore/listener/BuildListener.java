@@ -166,7 +166,7 @@ public final class BuildListener implements Listener {
                 }
             }
             case TURRET -> event.setCancelled(true);
-            case TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND -> event.setCancelled(true);
+            case TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE -> event.setCancelled(true);
             default -> {
             }
         }
@@ -308,7 +308,8 @@ public final class BuildListener implements Listener {
         Types.Generator type = plugin.types().generator(plugin.items().id(hand));
         if (type == null) return;
         int durability = plugin.items().durability(hand);
-        plugin.gens().add(pos, type.id(), durability, p.getUniqueId(), clanOf(p), System.currentTimeMillis());
+        var placed = plugin.gens().add(pos, type.id(), durability, p.getUniqueId(), clanOf(p), System.currentTimeMillis());
+        if (plugin.items().offlineGenerator(hand)) plugin.gens().setOffline(placed, true);
         plugin.messages().send(p, "gen-placed", "name", type.name(),
                 "count", plugin.gens().countOwnedBy(p.getUniqueId()), "limit", plugin.genLimit(p));
     }
@@ -588,7 +589,7 @@ public final class BuildListener implements Listener {
         }
         plugin.gens().remove(g.pos());
         block.setType(Material.AIR);
-        give(p, plugin.items().generator(type, left), block.getLocation().add(0.5, 0.5, 0.5));
+        give(p, plugin.items().generator(type, left, g.offline()), block.getLocation().add(0.5, 0.5, 0.5));
         plugin.messages().send(p, "gen-picked-up", "name", type.name(), "durability", left,
                 "max_durability", type.durability());
     }
@@ -601,7 +602,7 @@ public final class BuildListener implements Listener {
         p.damageItemStack(EquipmentSlot.HAND, 1);
         Location at = block.getLocation().add(0.5, 0.5, 0.5);
         if (left > 0) {
-            at.getWorld().dropItemNaturally(at, plugin.items().generator(type, left));
+            at.getWorld().dropItemNaturally(at, plugin.items().generator(type, left, g.offline()));
             plugin.messages().send(p, "gen-stolen", "name", type.name(), "durability", left);
         } else {
             plugin.messages().send(p, "gen-shattered", "name", type.name());
@@ -699,6 +700,11 @@ public final class BuildListener implements Listener {
             event.setCancelled(true);
             UUID mine = clanOf(p);
             if (mine == null || !mine.equals(g.clan())) return;
+            ItemStack hand = p.getInventory().getItemInMainHand();
+            if (plugin.items().is(hand, GenItems.Kind.OFFLINE_UPGRADE)) {
+                applyOffline(p, g, hand);
+                return;
+            }
             if (p.isSneaking()) quickUpgrade(p, g);
             else new GenMenu(plugin, p, g).open();
             return;
@@ -751,6 +757,20 @@ public final class BuildListener implements Listener {
             return plugin.protections().at(BlockPos.of(b.getRelative(0, -1, 0)));
         }
         return null;
+    }
+
+    /** Pika: right click a generator of the team with an Offline Generator Upgrade. */
+    private void applyOffline(Player p, Generators.Placed g, ItemStack hand) {
+        Types.Generator type = plugin.types().generator(g.type());
+        String name = type == null ? g.type() : type.name();
+        if (g.offline()) {
+            deny(p, "offline-upgrade-already", "name", name);
+            return;
+        }
+        hand.setAmount(hand.getAmount() - 1);
+        plugin.gens().setOffline(g, true);
+        plugin.messages().send(p, "offline-upgrade-applied", "name", name);
+        plugin.sounds().success(p);
     }
 
     private void quickUpgrade(Player p, Generators.Placed g) {

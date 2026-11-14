@@ -141,10 +141,15 @@ public final class OfflineIncome implements Listener {
         }
     }
 
-    /** Money per second of the player's working generators. */
+    /**
+     * Money per second of the player's working generators that have the Offline Generator Upgrade (Pika 07/2026:
+     * only upgraded generators earn while offline; {@code offline.need-upgrade: false} = every generator).
+     */
     public double rate(UUID p) {
         double sum = 0;
+        boolean needUpgrade = plugin.cfg().bool("offline.need-upgrade", true);
         for (Generators.Placed g : plugin.gens().ownedBy(p)) {
+            if (needUpgrade && !g.offline()) continue;
             Types.Generator t = plugin.types().generator(g.type());
             if (t != null && plugin.rules().active(g.pos(), g.clan())) sum += t.income();
         }

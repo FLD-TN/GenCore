@@ -151,6 +151,9 @@ offline:
   # Mỗi Nâng cấp offline (rơi từ boss) +token-step %, tối đa token-max % miễn phí
   token-step: 5
   token-max: 50
+  # Pika 07/2026: chỉ máy đã dùng Offline Generator Upgrade (rơi từ boss, /genadmin give <người> offlineupgrade [số])
+  # mới có thu nhập offline. false = mọi máy (cũ)
+  need-upgrade: true
   # Thời gian offline chưa nhận sẽ mất sau bấy nhiêu giờ (0 = không bao giờ mất)
   claim-hours: 48
   # Có PlayerPoints thì đọc / trừ Xu qua API của PlayerPoints (chính xác); gold-placeholder và gold-take-command
@@ -246,7 +249,9 @@ enchant:
   # Giá từng level (I, II, III...). Pika: Protection I 500, II 25.000, III 500.000; từ IV trở đi là ước lượng.
   # Enchant không có trong prices dùng default-prices.
   default-prices: [500, 25000, 500000, 5000000, 50000000, 500000000]
-  prices: {}
+  prices:
+    # Strength (cúp): I 25K, II 500K, III 10M (Pika), IV / V ước lượng x20 mỗi level
+    strength: [25000, 500000, 10000000, 200000000, 4000000000]
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
   # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua
