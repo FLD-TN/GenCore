@@ -184,15 +184,7 @@ enchant-not-enchantable: '&#FF6B6B✘ Món này không enchant được'
 # %enchant%
 enchant-conflict: '&#FF6B6B✘ Xung đột với %enchant%'
 
-# ---------------------------------------------------------------- kit, shop Xu
-kit-not-owned: '&#FF6B6B✘ Chưa sở hữu kit này'
-kit-once: '&#FF6B6B✘ Kit này chỉ nhận 1 lần mỗi mùa'
-# %time%
-kit-cooldown: '&#FF6B6B✘ Kit đang hồi. Thử lại sau &f%time%'
-# %slots%
-kit-no-room: '&#FF6B6B✘ Cần &f%slots% &#FF6B6Bô trống trong túi đồ'
-# %kit%
-kit-taken: '&#7CFC9A✔ Đã nhận %kit%'
+# ---------------------------------------------------------------- shop Xu
 xushop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này'
 # %item% %price%
 xushop-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %item% &#FFD166với &e%price% Xu'

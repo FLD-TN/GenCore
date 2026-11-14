@@ -29,14 +29,6 @@ menu:
       - '&#FFD24C» &eRight Click to open previous menu'
 
 tabs:
-  kits:
-    title: 'Kit'
-    material: IRON_CHESTPLATE
-    name: '&#C8A27AKit'
-    lore:
-      - '&#BFC7D5Kit theo rank và class'
-      - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
   gen-storage:
     title: 'Kho máy'
     material: BARREL
@@ -768,63 +760,7 @@ xushop:
       name: '&cBack'
       lore:
         - '&7Back to Ranks'
-kits:
-  # Xem trước (chuột phải): %name% %cooldown% %menu%
-  preview:
-    title: 'Previewing %name%'
-    once: 'Once per season'
-    info:
-      material: BOOK
-      name: '&a&lClass %name%'
-      lore:
-        - ''
-        - '&fCooldown: &e%cooldown%'
-    back:
-      material: BARRIER
-      name: '&c&lGo Back'
-      lore:
-        - ''
-        - '&fReturn to the %menu% menu.'
-        - ''
-        - '&e▸ Click to go back'
-  not-owned: '&#FF5555▸ You are not allowed to claim this kit!'
-  taken-once: '&#FF5555▸ You already claimed this kit this season!'
-  # %time%
-  wait: '&#FF5555▸ You can claim this kit again in %time%'
-  ready: '&#F9FA6A▸ Left Click to redeem!'
-  click-preview: '&#F9FA6A▸ Right Click to preview!'
-  empty:
-    material: BARRIER
-    name: '&#FF5555Nothing here yet'
-    lore: []
-  back:
-    material: ARROW
-    name: '&#FF5555Back'
-    lore:
-      - '&7Back to the kits'
-
 # Tab Classes (Pika)
-classes:
-  # Icon class: nhận được ngay = icon-ready, chưa mở khoá / đang hồi = icon-locked (icon trong kits.yml không dùng)
-  icon-ready: LIME_DYE
-  icon-locked: GRAY_DYE
-  locked-lore:
-    - ''
-    - '&#FF5555You do not have permission!'
-    - ''
-    - '&#FF5555&lLOCKED'
-    - '&fThis item can be purchased'
-    - '&finside the &6Goldshop &funder'
-    - '&6&lClasses &fcategory.'
-    - ''
-  ready: '&#55FF55You can claim this class!'
-  taken-once: '&#FF5555You already claimed this class this season!'
-  # %time%
-  wait: '&#FF5555Claim it again in %time%'
-  click-lines:
-    - '&e▸ Right Click to preview class'
-    - '&e▸ Click to get the class'
-
 turret-menu:
   title: 'Manage Turret'
   # %from% %to% %cost% %health% %next_health% %delay% %next_delay% %targets% %next_targets% %range% %next_range%

@@ -85,6 +85,34 @@ public final class GenMenuApi {
         return combatProvider;
     }
 
+    // ------------------------------------------------------------------ player data (GenKits...)
+
+    /** A small saved value of a player (wiped with the season), null when not set. */
+    public static String playerData(java.util.UUID player, String key) {
+        return plugin().playerData().get(player, key);
+    }
+
+    public static void playerData(java.util.UUID player, String key, Object value) {
+        plugin().playerData().set(player, key, value);
+    }
+
+    /** A kit as other plugins show it (Goldshop rank contents): name, icon and its items. */
+    public record KitPreview(String name, org.bukkit.Material icon, java.util.List<org.bukkit.inventory.ItemStack> items) {
+    }
+
+    private static volatile java.util.function.Function<String, KitPreview> kits;
+
+    /** GenKits: kit id -> preview (null when unknown); null removes. */
+    public static void kitPreviews(java.util.function.Function<String, KitPreview> source) {
+        kits = source;
+    }
+
+    /** The preview of a kit, null when GenKits is missing or the kit is unknown. */
+    public static KitPreview kitPreview(String kitId) {
+        var k = kits;
+        return k == null ? null : k.apply(kitId);
+    }
+
     /** The combat plugin (GenCombat) registers itself here; null when it is disabled. */
     public static void setCombatProvider(CombatProvider provider) {
         combatProvider = provider;

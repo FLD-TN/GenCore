@@ -188,31 +188,6 @@ weekly-reset:
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []
 
-# Kit lần đầu vào game (mỗi mùa 1 lần) và kit mỗi lần hồi sinh (Pika). Mỗi món: material, amount, enchants,
-# hoặc genpvp-pickaxe: <id pickaxes.yml> / genpvp-generator: <id generators.yml>. Giáp tự mặc vào ô còn trống.
-starter-kit:
-  enabled: true
-  items:
-    helmet: { material: COPPER_HELMET, enchants: { protection: 2, unbreaking: 2 } }
-    chestplate: { material: COPPER_CHESTPLATE, enchants: { protection: 2, unbreaking: 2 } }
-    leggings: { material: COPPER_LEGGINGS, enchants: { protection: 2, unbreaking: 2 } }
-    boots: { material: COPPER_BOOTS, enchants: { protection: 2, unbreaking: 2 } }
-    sword: { material: COPPER_SWORD, enchants: { sharpness: 1, unbreaking: 2 } }
-    pickaxe: { genpvp-pickaxe: copper, enchants: { efficiency: 1, unbreaking: 2 } }
-    bow: { material: BOW }
-    arrows: { material: ARROW, amount: 16 }
-    food: { material: COOKED_PORKCHOP, amount: 16 }
-    generator: { genpvp-generator: coal }
-respawn-kit:
-  enabled: true
-  items:
-    helmet: { material: LEATHER_HELMET }
-    chestplate: { material: LEATHER_CHESTPLATE }
-    leggings: { material: LEATHER_LEGGINGS }
-    boots: { material: LEATHER_BOOTS }
-    sword: { material: STONE_SWORD }
-    food: { material: COOKED_PORKCHOP, amount: 6 }
-
 # Lửa của Fire Aspect / Flame: thời gian cháy không quá max-seconds (vanilla: Fire Aspect II = 8 giây, Flame = 5 giây),
 # cấp cao hơn chỉ làm mỗi giây cháy đau hơn: damage = nhân theo cấp (I, II, III, IV, V)
 enchant-fire:

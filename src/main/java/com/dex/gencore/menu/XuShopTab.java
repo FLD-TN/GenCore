@@ -218,13 +218,12 @@ public final class XuShopTab implements MenuTab {
         protected void draw() {
             int slot = 0;
             for (String kit : entry.list("preview-kits")) {
-                Cfg k = plugin.kitsCfg().section("kits." + kit);
+                var k = com.dex.gencore.api.GenMenuApi.kitPreview(kit);
                 if (k == null) continue;
                 if (slot % 9 != 0) slot = (slot / 9 + 1) * 9;
                 if (slot >= 45) break;
-                set(slot++, Icons.of(Icons.material(k.str("icon", "CHEST"), Material.CHEST), k.str("name", kit),
-                        gui().list("xushop.rank.kit-header-lore")), null);
-                for (ItemStack it : KitTab.items(k)) {
+                set(slot++, Icons.of(k.icon(), k.name(), gui().list("xushop.rank.kit-header-lore")), null);
+                for (ItemStack it : k.items()) {
                     if (slot >= 45) break;
                     set(slot++, it, null);
                 }

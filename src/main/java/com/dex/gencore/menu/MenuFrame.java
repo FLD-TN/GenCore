@@ -47,7 +47,7 @@ public final class MenuFrame extends Gui {
         this.tab = Math.max(0, tab);
     }
 
-    static int contentSlot(int index) {
+    public static int contentSlot(int index) {
         int row = index / 7;
         int col = index % 7;
         return row * 9 + 2 + col;

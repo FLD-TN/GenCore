@@ -100,11 +100,27 @@ public final class MenuRegistry {
         rebuild();
     }
 
+    private MenuTab externalTab(String id) {
+        for (List<MenuTab> l : external.values()) for (MenuTab t : l) if (t.id().equals(id)) return t;
+        return null;
+    }
+
+    /** Ids of tabs that come from other plugins (no warning when they are not installed). */
+    private static java.util.Set<String> pluginTabIds() {
+        return java.util.Set.of("kits", "classes", "enchant", "repair", "soul-shop", "playtime", "vaults");
+    }
+
     /** Reads menu.yml again. */
     public void rebuild() {
         Cfg cfg = plugin.menuCfg();
         List<Group> out = new ArrayList<>();
         java.util.Set<String> seen = new java.util.HashSet<>();
+        // ids menu.yml lists in some group's "tabs" (a tab of another plugin goes there, not to its own group)
+        java.util.Set<String> listedAnywhere = new java.util.HashSet<>();
+        for (String gid : cfg.keys("groups")) {
+            Cfg g = cfg.section("groups." + gid);
+            if (g != null) listedAnywhere.addAll(g.list("tabs"));
+        }
         for (String gid : cfg.keys("groups")) {
             Cfg g = cfg.section("groups." + gid);
             if (g == null) continue;
@@ -115,12 +131,22 @@ public final class MenuRegistry {
             List<String> tabIds = g.list("tabs");
             if (gid.equals("goldshop") && (tabIds.equals(OLD_GOLDSHOP) || tabIds.equals(GOLDSHOP_064))) tabIds = GOLDSHOP;
             if (gid.equals("loadout") && (tabIds.equals(OLD_LOADOUT) || tabIds.equals(LOADOUT_030))) tabIds = LOADOUT;
+            java.util.Set<String> placed = new java.util.HashSet<>();
             for (String tid : tabIds) {
                 MenuTab t = make(tid);
-                if (t != null) tabs.add(t);
-                else plugin.getLogger().warning("[menu.yml] group " + gid + ": unknown tab '" + tid + "'");
+                // a tab another plugin registered under that id (GenKits "kits"...) takes this place
+                if (t == null) t = externalTab(tid);
+                if (t != null) {
+                    tabs.add(t);
+                    placed.add(t.id());
+                } else if (!pluginTabIds().contains(tid)) {
+                    plugin.getLogger().warning("[menu.yml] group " + gid + ": unknown tab '" + tid + "'");
+                }
             }
-            tabs.addAll(external.getOrDefault(gid, List.of()));
+            // tabs of other plugins: here unless menu.yml lists them in another group
+            for (MenuTab t : external.getOrDefault(gid, List.of())) {
+                if (!placed.contains(t.id()) && !listedAnywhere.contains(t.id())) tabs.add(t);
+            }
             tabs.removeIf(t -> hidden(t.id()));
             if (!order.isEmpty()) {
                 // "order": tab ids (built-in or of other plugins) in the wanted order, the others after them

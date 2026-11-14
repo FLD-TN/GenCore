@@ -60,7 +60,6 @@ public final class GenCorePlugin extends JavaPlugin {
     private volatile Messages messages;
     private volatile Cfg gui;
     private volatile Cfg menuCfg;
-    private volatile Cfg kitsCfg;
     private volatile Cfg xuCfg;
     private volatile Cfg soulCfg;
     private volatile Cfg playtimeCfg;
@@ -218,8 +217,6 @@ public final class GenCorePlugin extends JavaPlugin {
         menus.builtin("clan", ClanTab::new);
         menus.builtin("gen-storage", com.dex.gencore.menu.StorageTab::new);
         menus.builtin("enchant", com.dex.gencore.menu.EnchantTab::new);
-        menus.builtin("kits", com.dex.gencore.menu.KitTab::new);
-        menus.builtin("classes", p -> new com.dex.gencore.menu.KitTab(p, "classes", "class"));
         soulShop = new com.dex.gencore.feature.SoulShop(this);
         playtime = new com.dex.gencore.feature.Playtime(this);
         vaults = new com.dex.gencore.feature.PlayerVaults(this);
@@ -246,7 +243,6 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
-        pm.registerEvents(new com.dex.gencore.feature.StarterKits(this), this);
         pm.registerEvents(new com.dex.gencore.feature.EnchantFire(this), this);
         pm.registerEvents(new com.dex.gencore.listener.ContainerReach(this), this);
         pm.registerEvents(menuCommands, this);
@@ -389,7 +385,6 @@ public final class GenCorePlugin extends JavaPlugin {
             Messages newMessages = new Messages(Cfg.load(this, "messages.yml"));
             Cfg newGui = Cfg.load(this, "gui.yml");
             Cfg newMenu = Cfg.load(this, "menu.yml");
-            Cfg newKits = Cfg.load(this, "kits.yml");
             Cfg newXu = Cfg.load(this, "xushop.yml");
             Cfg newSoul = Cfg.load(this, "soulshop.yml");
             Cfg newPlaytime = Cfg.load(this, "playtime.yml");
@@ -412,7 +407,6 @@ public final class GenCorePlugin extends JavaPlugin {
             messages = newMessages;
             gui = newGui;
             menuCfg = newMenu;
-            kitsCfg = newKits;
             xuCfg = newXu;
             soulCfg = newSoul;
             playtimeCfg = newPlaytime;
@@ -697,9 +691,6 @@ public final class GenCorePlugin extends JavaPlugin {
     }
 
     /** kits.yml */
-    public Cfg kitsCfg() {
-        return kitsCfg;
-    }
 
     public Cfg soulCfg() {
         return soulCfg;
