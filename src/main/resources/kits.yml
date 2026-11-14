@@ -469,7 +469,9 @@ kits:
     cooldown: 604800
     lore:
       - '&7A pet for your adventures.'
-    # Pika: hộp pet (server chưa có pet) - chỉ hiện, chưa phát
+    # Pika: 5 Random Pet Box (plugin GenPets); show = hình trong menu, commands = phát thật
+    commands:
+      - 'genpets box %player% random 5'
     show:
       box:
         material: PINK_SHULKER_BOX

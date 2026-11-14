@@ -48,6 +48,48 @@ public final class GenMenuApi {
         com.dex.gencore.menu.CosmeticShopTab.register(category, source);
     }
 
+    // ------------------------------------------------------------------ world (GenPets, MyGenMobs)
+
+    /** In the spawn area (no fights, no blocks). */
+    public static boolean inSpawn(org.bukkit.Location at) {
+        return plugin().rules().inSpawn(com.dex.gencore.util.BlockPos.of(at));
+    }
+
+    /** Clan owning the chunk cube at this place, null = nobody. */
+    public static java.util.UUID cubeOwner(org.bukkit.Location at) {
+        return plugin().cubes().owner(com.dex.gencore.util.BlockPos.of(at));
+    }
+
+    /** The chunk cube of a place (key of {@link #addDropBoost}). */
+    public static com.dex.gencore.util.CubePos cubeOf(org.bukkit.Location at) {
+        return com.dex.gencore.util.BlockPos.of(at).cube();
+    }
+
+    /** Same team or allies (false when one has no clan). */
+    public static boolean friendly(java.util.UUID clanA, java.util.UUID clanB) {
+        return clanA != null && clanB != null && plugin().clans().friendly(clanA, clanB);
+    }
+
+    /**
+     * Generator drops multiplier per cube, asked once per drop round (Bankrat pet); the biggest multiplier of a cube
+     * counts (Money Totem included).
+     */
+    public static void addDropBoost(java.util.function.Supplier<java.util.Map<com.dex.gencore.util.CubePos, Double>> boost) {
+        plugin().genService().addDropBoost(boost);
+    }
+
+    /** Temporary blocks in air only (not in spawn / unraidable cubes), removed after {@code seconds}, no drops. */
+    public static void placeTemporary(Player owner, java.util.List<org.bukkit.block.Block> blocks,
+                                      org.bukkit.Material material, int seconds) {
+        plugin().combatItems().placeTemporary(owner, blocks, material, seconds);
+    }
+
+    /** Items shown in a category of the Item Library (/items): pets, bosses...; null removes. */
+    public static void libraryItems(String category,
+                                    java.util.function.Function<Player, java.util.List<org.bukkit.inventory.ItemStack>> items) {
+        com.dex.gencore.menu.LibraryTab.extra(category, items);
+    }
+
     public static void unregisterTab(String tabId) {
         plugin().menus().unregister(tabId);
     }

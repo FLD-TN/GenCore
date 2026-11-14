@@ -41,6 +41,14 @@ public final class GenService {
         this.pileKey = new NamespacedKey(plugin, "pile");
     }
 
+    private final java.util.List<java.util.function.Supplier<Map<CubePos, Double>>> dropBoosts =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Drops multiplier per cube of another plugin (Bankrat pet), asked once per round. */
+    public void addDropBoost(java.util.function.Supplier<Map<CubePos, Double>> boost) {
+        dropBoosts.add(boost);
+    }
+
     public void addBoost(ToDoubleFunction<Player> boost) {
         boosts.add(boost);
     }
@@ -64,8 +72,15 @@ public final class GenService {
         Map<Piles.Key, Boolean> changed = new HashMap<>();
         // Money Totems of every cube, once per round (not once per generator)
         Map<CubePos, Double> totems = plugin.placedTotems() == null ? Map.of() : plugin.placedTotems().multipliers();
-        // Bankrat pets: the biggest of the two counts
-        Map<CubePos, Double> pets = plugin.pets() == null ? Map.of() : plugin.pets().dropBoosts();
+        // other plugins (Bankrat pet): the biggest multiplier of a cube counts
+        Map<CubePos, Double> extra = new HashMap<>();
+        for (var b : dropBoosts) {
+            try {
+                b.get().forEach((cube, m) -> extra.merge(cube, m, Math::max));
+            } catch (RuntimeException ex) {
+                plugin.getLogger().warning("drop boost failed: " + ex);
+            }
+        }
         boolean loadedOnly = plugin.cfg().bool("drops.only-loaded-chunks", false);
         for (Generators.Placed g : plugin.gens().all()) {
             if (!plugin.rules().active(g.pos(), g.clan())) continue;
@@ -75,7 +90,7 @@ public final class GenService {
                     && !online.computeIfAbsent(g.clan(), c -> plugin.clans().anyOnline(c))) continue;
             Piles.Key key = new Piles.Key(g.cube(), g.type());
             // Money Totem in this cube: x3 drops (Pika)
-            double mult = Math.max(totems.getOrDefault(g.cube(), 1.0), pets.getOrDefault(g.cube(), 1.0));
+            double mult = Math.max(totems.getOrDefault(g.cube(), 1.0), extra.getOrDefault(g.cube(), 1.0));
             long amount = Math.round(s.dropAmount() * mult);
             if (plugin.piles().add(key, (int) amount, s.pileCap()) > 0) changed.put(key, true);
         }

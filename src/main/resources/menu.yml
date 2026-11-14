@@ -58,6 +58,45 @@ aliases: {}
 # Tab không muốn hiện (kể cả tab của plugin khác), ví dụ [team-payouts]
 hidden-tabs: []
 
+# Lệnh mở thẳng 1 tab / 1 nhóm của menu (đỡ phải đi qua menu tổng): <lệnh>: <id tab>  hoặc  <lệnh>: 'group:<id nhóm>'
+# Lệnh đã thuộc plugin khác (/tags, /level, /bounty, /profile, /clan...) thì bỏ qua và báo trong console.
+# Tab của plugin chưa cài = mở menu tổng. Thêm / bớt tự do, /genadmin reload là có lệnh mới.
+commands:
+  team: 'group:team'
+  teamtop: team-top
+  payouts: team-payouts
+  teamlogs: team-logs
+  kit: kits
+  kits: kits
+  class: classes
+  classes: classes
+  playtime: playtime
+  loadout: 'group:loadout'
+  enchant: enchant
+  soulshop: soul-shop
+  souls: soul-shop
+  potions: 'shop:potions'
+  tools: 'shop:tools+combat'
+  combat: 'group:combat'
+  events: events
+  turrets: 'shop:utility+turrets'
+  blocks: 'shop:protection'
+  genstorage: gen-storage
+  repair: repair
+  progression: 'group:progression'
+  killstreak: killstreak
+  ks: killstreak
+  dailykill: daily-kill
+  cosmetics: 'group:cosmetics'
+  colors: colors
+  killmessages: kill-messages
+  glow: glow
+  joinmessages: join-messages
+  goldshop: 'group:goldshop'
+  xushop: 'group:goldshop'
+  ranks: 'xushop:ranks'
+  passes: 'xushop:passes'
+
 # Tab mở thẳng khi gõ /genshop
 shop-command-tab: shop:generators
 

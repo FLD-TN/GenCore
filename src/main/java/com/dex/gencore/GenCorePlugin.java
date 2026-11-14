@@ -65,8 +65,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private volatile Cfg soulCfg;
     private volatile Cfg playtimeCfg;
     private volatile Cfg loadoutCfg;
-    private volatile Cfg petsCfg;
-    private com.dex.gencore.feature.Pets pets;
+    private final com.dex.gencore.menu.MenuCommands menuCommands = new com.dex.gencore.menu.MenuCommands(this);
     /** config.yml as read last (for settings without a typed field). */
     private volatile Cfg rawConfig;
     private volatile ShopConfig shop;
@@ -252,8 +251,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
         pm.registerEvents(new com.dex.gencore.feature.StarterKits(this), this);
         pm.registerEvents(new com.dex.gencore.feature.EnchantFire(this), this);
-        pets = new com.dex.gencore.feature.Pets(this);
-        pm.registerEvents(pets, this);
+        pm.registerEvents(menuCommands, this);
         // Pika item browser (/items), a tab of the shop group
         menus.register(cfg().str("library.group", "shop"), new com.dex.gencore.menu.LibraryTab(this));
 
@@ -399,7 +397,6 @@ public final class GenCorePlugin extends JavaPlugin {
             Cfg newSoul = Cfg.load(this, "soulshop.yml");
             Cfg newPlaytime = Cfg.load(this, "playtime.yml");
             Cfg newLoadout = Cfg.load(this, "loadout.yml");
-            Cfg newPets = Cfg.load(this, "pets.yml");
             ShopConfig.discounts = config.bool("discounts.enabled", false);
             com.dex.gencore.profile.Stats.periods(config.bool("stats.periods", false));
             com.dex.gencore.profile.Stats.cacheSeconds(config.integer("stats.top-cache-seconds", 30));
@@ -423,7 +420,6 @@ public final class GenCorePlugin extends JavaPlugin {
             soulCfg = newSoul;
             playtimeCfg = newPlaytime;
             loadoutCfg = newLoadout;
-            petsCfg = newPets;
             rawConfig = config;
             shop = newShop;
             week = newWeek;
@@ -445,6 +441,7 @@ public final class GenCorePlugin extends JavaPlugin {
         boolean ok = loadConfigs();
         if (ok) {
             menus.rebuild();
+            menuCommands.register();
             if (settings.dropInterval() != oldInterval) startTasks();
         }
         return ok;
@@ -715,14 +712,6 @@ public final class GenCorePlugin extends JavaPlugin {
 
     public Cfg playtimeCfg() {
         return playtimeCfg;
-    }
-
-    public Cfg petsCfg() {
-        return petsCfg;
-    }
-
-    public com.dex.gencore.feature.Pets pets() {
-        return pets;
     }
 
     public Cfg loadoutCfg() {

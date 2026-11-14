@@ -26,7 +26,7 @@ public final class AdminCommand implements TabExecutor {
     private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help",
             "phase", "stat", "souls", "playtime");
     private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "totem",
-            "tactical", "offlinetoken", "offlineupgrade", "pet");
+            "tactical", "offlinetoken", "offlineupgrade");
 
     private final GenCorePlugin plugin;
 
@@ -296,7 +296,6 @@ public final class AdminCommand implements TabExecutor {
                 var t = plugin.items().extras().tactical(id);
                 yield t == null ? null : plugin.items().tactical(t, Math.max(1, Math.min(64, n)));
             }
-            case "pet" -> plugin.pets().item(id, a.length > 4 ? n : 1, 0);
             case "offlinetoken" -> plugin.items().offlineToken(Math.max(1, Math.min(64, id == null ? 1 : parse(id, 1))));
             case "offlineupgrade" -> plugin.items().offlineUpgrade(Math.max(1, Math.min(64, id == null ? 1 : parse(id, 1))));
             default -> null;
@@ -414,7 +413,6 @@ public final class AdminCommand implements TabExecutor {
                     case "turret" -> plugin.items().extras().turrets().forEach(t -> ids.add(t.id()));
                     case "bomb" -> plugin.items().extras().bombs().forEach(b -> ids.add(b.id()));
                     case "totem" -> plugin.items().extras().totems().forEach(t -> ids.add(t.id()));
-                    case "pet" -> ids.addAll(plugin.pets().ids());
                     case "tactical" -> plugin.items().extras().tacticals().forEach(t -> ids.add(t.id()));
                     default -> {
                     }

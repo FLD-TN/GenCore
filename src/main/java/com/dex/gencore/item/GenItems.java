@@ -25,7 +25,7 @@ import java.util.List;
 public final class GenItems {
 
     public enum Kind { GENERATOR, DROP, PICKAXE, CORE, BEACON_PERSONAL, BEACON_CLAN, PROTECTION, MENU, TURRET, BOMB,
-        TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE, PET }
+        TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE }
 
     private final NamespacedKey kindKey;
     private final NamespacedKey idKey;
@@ -251,11 +251,6 @@ public final class GenItems {
                     t.cooldownSeconds()));
         }
         return build(t.material(), amount, Kind.TACTICAL, t.id(), t.name(), lore);
-    }
-
-    /** Inventory pet item (level / XP added by Pets). */
-    public ItemStack pet(Material material, String id, String name, List<String> lore) {
-        return build(material, 1, Kind.PET, id, name, lore);
     }
 
     /** Raises the player's free share of offline income ({@code offline.token-step} in config.yml). */
