@@ -29,7 +29,7 @@ public final class TurretMenu extends Gui {
 
     @Override
     protected int rows() {
-        return 1;
+        return com.dex.gencore.gui.Layout.menu(gui(), "turret-menu").rows(1);
     }
 
     @Override
@@ -47,11 +47,11 @@ public final class TurretMenu extends Gui {
         if (type == null) return;
         Extras.Turret next = plugin.items().extras().nextTurret(type);
         if (next == null) {
-            set(3, Icons.of(gui(), "turret-menu.max", Material.NETHER_STAR, "name", type.name()), null);
+            set(com.dex.gencore.gui.Layout.menu(gui(), "turret-menu").slot('U'), Icons.of(gui(), "turret-menu.max", Material.NETHER_STAR, "name", type.name()), null);
         } else {
             double cost = plugin.items().extras().upgradeCost(type);
             boolean afford = plugin.money().balance(viewer) >= cost;
-            set(3, Icons.of(gui(), afford ? "turret-menu.upgrade" : "turret-menu.upgrade-poor", Material.SLIME_BALL,
+            set(com.dex.gencore.gui.Layout.menu(gui(), "turret-menu").slot('U'), Icons.of(gui(), afford ? "turret-menu.upgrade" : "turret-menu.upgrade-poor", Material.SLIME_BALL,
                     "from", type.name(), "to", next.name(), "cost", Numbers.money(cost),
                     "health", Numbers.grouped(type.health()), "next_health", Numbers.grouped(next.health()),
                     "delay", Numbers.format(type.delayTicks() / 20.0), "next_delay", Numbers.format(next.delayTicks() / 20.0),
@@ -68,7 +68,7 @@ public final class TurretMenu extends Gui {
                                 () -> upgrade(type, next, cost), () -> new TurretMenu(plugin, viewer, turret).open(), null);
                     });
         }
-        set(5, Icons.of(gui(), "turret-menu.pickup", Material.FIRE_CORAL, "health", Numbers.grouped(turret.health()),
+        set(com.dex.gencore.gui.Layout.menu(gui(), "turret-menu").slot('P'), Icons.of(gui(), "turret-menu.pickup", Material.FIRE_CORAL, "health", Numbers.grouped(turret.health()),
                 "max", Numbers.grouped(type.health())), click -> ConfirmMenu.ask(plugin, viewer, "pickup", type.name(),
                 "-", () -> pickUp(type), null, null));
     }

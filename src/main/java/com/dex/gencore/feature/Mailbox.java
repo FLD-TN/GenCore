@@ -209,18 +209,25 @@ public final class Mailbox implements Listener {
 
             @Override
             public int pages(Player viewer) {
-                return Paging.pages(of(viewer.getUniqueId()).size(), CONTENT);
+                return Paging.pages(of(viewer.getUniqueId()).size(), Math.max(1, cells().length));
+            }
+
+            private int[] cells() {
+                return com.dex.gencore.gui.Layout.tab(plugin.gui(), "mail").all('O');
             }
 
             @Override
             public void render(Player viewer, int page, Pane pane) {
                 List<Mail> mails = new ArrayList<>(of(viewer.getUniqueId()));
                 mails.sort(Comparator.comparingLong(Mail::sentAt).reversed());
+                int[] cells = cells();
                 if (mails.isEmpty()) {
-                    pane.content(17, Icons.of(plugin.gui(), "mail.empty", Material.MINECART), null);
+                    pane.content(com.dex.gencore.gui.Layout.tab(plugin.gui(), "mail").middle('O'),
+                            Icons.of(plugin.gui(), "mail.empty", Material.MINECART), null);
                 }
                 int i = 0;
-                for (Mail m : Paging.page(mails, page, CONTENT)) {
+                for (Mail m : Paging.page(mails, page, Math.max(1, cells.length))) {
+                    if (i >= cells.length) break;
                     List<String> lore = new ArrayList<>(Text.fill(plugin.gui().list("mail.entry-lore"),
                             "player", m.senderName(), "time", time(m.sentAt()), "count", m.items().length));
                     int shown = 0;
@@ -235,7 +242,7 @@ public final class Mailbox implements Listener {
                                 "amount", it.getAmount(), "item", itemName(it)));
                     }
                     lore.addAll(plugin.gui().list("mail.entry-click"));
-                    pane.content(i++, Icons.of(Material.CHEST_MINECART, Text.fill(plugin.gui().str("mail.entry-name",
+                    pane.content(cells[i++], Icons.of(Material.CHEST_MINECART, Text.fill(plugin.gui().str("mail.entry-name",
                             "&eDelivery from %player%"), "player", m.senderName()), lore), click -> {
                         if (click == ClickType.LEFT) {
                             collect(viewer, m);
@@ -274,7 +281,7 @@ public final class Mailbox implements Listener {
 
         @Override
         protected int rows() {
-            return 6;
+            return com.dex.gencore.gui.Layout.menu(plugin.gui(), "mail.pick").rows(6);
         }
 
         @Override
@@ -287,25 +294,28 @@ public final class Mailbox implements Listener {
             List<Player> players = new ArrayList<>(Bukkit.getOnlinePlayers());
             players.remove(viewer);
             players.sort(Comparator.comparing(Player::getName, String.CASE_INSENSITIVE_ORDER));
+            var l = com.dex.gencore.gui.Layout.menu(plugin.gui(), "mail.pick");
+            int[] list = l.all('O');
             int i = 0;
-            for (Player target : Paging.page(players, page, 45)) {
+            for (Player target : Paging.page(players, page, Math.max(1, list.length))) {
+                if (i >= list.length) break;
                 ItemStack head = Icons.of(Material.PLAYER_HEAD, Text.fill(plugin.gui().str("mail.pick-name", "&e%player%"),
                         "player", target.getName()), plugin.gui().list("mail.pick-lore"));
                 if (head.getItemMeta() instanceof SkullMeta sm) {
                     com.dex.gencore.util.Heads.owner(sm, target.getUniqueId(), target.getName());
                     head.setItemMeta(sm);
                 }
-                set(i++, head, click -> openBox(viewer, target));
+                set(list[i++], head, click -> openBox(viewer, target));
             }
-            if (page > 0) set(45, Icons.of(plugin.gui(), "menu.prev", Material.ARROW), click -> {
+            if (page > 0) set(l.slot('<'), Icons.of(plugin.gui(), "menu.prev", Material.ARROW), click -> {
                 page--;
                 refresh();
             });
-            if ((page + 1) * 45 < players.size()) set(53, Icons.of(plugin.gui(), "menu.next", Material.ARROW), click -> {
+            if ((page + 1) * Math.max(1, list.length) < players.size()) set(l.slot('>'), Icons.of(plugin.gui(), "menu.next", Material.ARROW), click -> {
                 page++;
                 refresh();
             });
-            set(49, Icons.of(plugin.gui(), "mail.pick-info", Material.OAK_SIGN), null);
+            set(l.slot('I'), Icons.of(plugin.gui(), "mail.pick-info", Material.OAK_SIGN), null);
         }
     }
 }

@@ -65,7 +65,8 @@ public final class MyGensTab implements MenuTab {
     public int pages(Player viewer) {
         if (repairing.contains(viewer.getUniqueId())) return repair.pages(viewer);
         int n = plugin.gens().countOwnedBy(viewer.getUniqueId());
-        return Math.max(1, (n + CONTENT - 1) / CONTENT);
+        int per = Math.max(1, com.dex.gencore.gui.Layout.tab(gui(), "my-gens").count('O'));
+        return Math.max(1, (n + per - 1) / per);
     }
 
     @Override
@@ -77,11 +78,13 @@ public final class MyGensTab implements MenuTab {
         }
         pane.footer(0, Icons.of(gui(), "my-gens.repair", Material.ANVIL), click -> toggle(viewer, pane));
         List<Generators.Placed> mine = plugin.gens().ownedBy(viewer.getUniqueId());
+        var l = com.dex.gencore.gui.Layout.tab(gui(), "my-gens");
+        int[] cells = l.all('O');
         if (mine.isEmpty()) {
-            pane.content(17, Icons.of(gui(), "my-gens.empty", Material.BARRIER), null);
+            pane.content(l.middle('O'), Icons.of(gui(), "my-gens.empty", Material.BARRIER), null);
         }
-        for (int i = 0; i < CONTENT; i++) {
-            int index = page * CONTENT + i;
+        for (int i = 0; i < cells.length; i++) {
+            int index = page * cells.length + i;
             if (index >= mine.size()) break;
             Generators.Placed g = mine.get(index);
             Types.Generator type = plugin.types().generator(g.type());
@@ -92,7 +95,7 @@ public final class MyGensTab implements MenuTab {
                     "max_durability", type.durability(), "x", g.pos().x(), "y", g.pos().y(), "z", g.pos().z()));
             lore.add(active ? gui().str("my-gens.working", "&#7CFC9A✔ Đang chạy")
                     : gui().str("my-gens.stopped", "&#FF6B6B✘ Không chạy &7(cube mất lõi)"));
-            pane.content(i, Icons.of(type.block(), type.name(), lore), null);
+            pane.content(cells[i], Icons.of(type.block(), type.name(), lore), null);
         }
         pane.footer(1, Icons.of(gui(), "my-gens.summary", Material.PAPER,
                 "count", mine.size(), "limit", plugin.genLimit(viewer),

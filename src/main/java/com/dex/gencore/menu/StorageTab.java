@@ -41,15 +41,18 @@ public final class StorageTab implements MenuTab {
 
     @Override
     public int pages(Player viewer) {
-        return Math.max(1, (plugin.genStorage().of(viewer.getUniqueId()).size() + CONTENT - 1) / CONTENT);
+        int per = Math.max(1, com.dex.gencore.gui.Layout.tab(plugin.gui(), "gen-storage").count('O'));
+        return Math.max(1, (plugin.genStorage().of(viewer.getUniqueId()).size() + per - 1) / per);
     }
 
     @Override
     public void render(Player viewer, int page, Pane pane) {
         List<GenStorage.Entry> all = plugin.genStorage().of(viewer.getUniqueId());
-        if (all.isEmpty()) pane.content(17, Icons.of(plugin.gui(), "gen-storage.empty", Material.BARRIER), null);
-        for (int i = 0; i < CONTENT; i++) {
-            int index = page * CONTENT + i;
+        var l = com.dex.gencore.gui.Layout.tab(plugin.gui(), "gen-storage");
+        int[] cells = l.all('O');
+        if (all.isEmpty()) pane.content(l.middle('O'), Icons.of(plugin.gui(), "gen-storage.empty", Material.BARRIER), null);
+        for (int i = 0; i < cells.length; i++) {
+            int index = page * cells.length + i;
             if (index >= all.size()) break;
             GenStorage.Entry e = all.get(index);
             Types.Generator type = plugin.types().generator(e.type());
@@ -59,7 +62,7 @@ public final class StorageTab implements MenuTab {
                     "max_durability", type.durability(), "count", e.count()));
             ItemStack icon = Icons.of(type.block(), type.name(), lore);
             icon.setAmount(Math.min(64, Math.max(1, e.count())));
-            pane.content(i, icon, click -> {
+            pane.content(cells[i], icon, click -> {
                 if (click != ClickType.LEFT) return;
                 if (viewer.getInventory().firstEmpty() < 0) {
                     plugin.messages().send(viewer, "inventory-full");

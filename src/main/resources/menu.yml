@@ -12,6 +12,18 @@
 # 49 = trang trước, 50 = ô thông tin, 51 = trang sau, 53 = đổi nhóm menu.
 # Chữ tạm bằng tiếng Anh theo Pika; sửa tự do.
 
+# Khung menu tổng (6 hàng x 9 ô). T = 6 ô tab (trên xuống dưới), | = 6 vạch ngăn (cạnh tab), O = vùng nội dung
+# (phải đủ 35 ô = 5 x 7, layout của từng tab xếp trong vùng này), F = 4 ô chân trang, < > = trang trước / sau,
+# G = đổi nhóm, . = trống. Sai số lượng thì dùng khung mặc định (báo trong console).
+frame:
+  layout:
+    - 'T|OOOOOOO'
+    - 'T|OOOOOOO'
+    - 'T|OOOOOOO'
+    - 'T|OOOOOOO'
+    - 'T|OOOOOOO'
+    - 'T|FF<F>FG'
+
 groups:
   progression:
     name: 'Progression Menu'

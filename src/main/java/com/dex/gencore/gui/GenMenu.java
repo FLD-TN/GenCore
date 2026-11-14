@@ -32,7 +32,7 @@ public final class GenMenu extends Gui {
 
     @Override
     protected int rows() {
-        return 3;
+        return com.dex.gencore.gui.Layout.menu(gui(), "gen-menu").rows(3);
     }
 
     @Override
@@ -50,23 +50,24 @@ public final class GenMenu extends Gui {
             return;
         }
         GenService gs = plugin.genService();
-        set(11, Icons.of(type.block(), type.name(), Text.fill(gui().list("gen-menu.info-lore"),
+        var l = com.dex.gencore.gui.Layout.menu(gui(), "gen-menu");
+        set(l.slot('I'), Icons.of(type.block(), type.name(), Text.fill(gui().list("gen-menu.info-lore"),
                 "income", Numbers.money(type.income()), "durability", gen.durability(),
                 "max_durability", type.durability(), "owner", name(gen))), null);
 
         Types.Generator next = plugin.types().next(type);
         if (next == null) {
-            set(13, Icons.of(gui(), "gen-menu.max-tier", Material.NETHER_STAR), null);
+            set(l.slot('U'), Icons.of(gui(), "gen-menu.max-tier", Material.NETHER_STAR), null);
         } else {
             boolean locked = next.unlockWeek() > plugin.week().week();
-            set(13, Icons.of(gui(), locked ? "gen-menu.upgrade-locked" : "gen-menu.upgrade", Material.EXPERIENCE_BOTTLE,
+            set(l.slot('U'), Icons.of(gui(), locked ? "gen-menu.upgrade-locked" : "gen-menu.upgrade", Material.EXPERIENCE_BOTTLE,
                     "next", next.name(), "income", Numbers.money(next.income()),
                     "cost", Numbers.money(gs.upgradeCost(type, next)), "week", next.unlockWeek()),
                     click -> {
                         if (click == ClickType.LEFT) upgrade(next);
                     });
             Types.Generator max = gs.maxReachable(viewer, type);
-            set(14, Icons.of(gui(), "gen-menu.upgrade-max", Material.ENCHANTED_BOOK,
+            set(l.slot('M'), Icons.of(gui(), "gen-menu.upgrade-max", Material.ENCHANTED_BOOK,
                     "next", max == null ? "-" : max.name(),
                     "cost", max == null ? "-" : Numbers.money(gs.upgradeCost(type, max))),
                     click -> {
@@ -74,7 +75,7 @@ public final class GenMenu extends Gui {
                     });
         }
         int missing = type.durability() - gen.durability();
-        set(15, Icons.of(gui(), missing > 0 ? "gen-menu.repair" : "gen-menu.repair-full", Material.ANVIL,
+        set(l.slot('R'), Icons.of(gui(), missing > 0 ? "gen-menu.repair" : "gen-menu.repair-full", Material.ANVIL,
                 "cost", Numbers.money(gs.repairCost(type, 1)), "durability", gen.durability(),
                 "max_durability", type.durability()), click -> {
             if (click != ClickType.LEFT || missing <= 0) return;

@@ -114,6 +114,7 @@ public final class MenuRegistry {
     /** Reads menu.yml again. */
     public void rebuild() {
         Cfg cfg = plugin.menuCfg();
+        MenuFrame.loadFrame(cfg, plugin.getLogger());
         List<Group> out = new ArrayList<>();
         java.util.Set<String> seen = new java.util.HashSet<>();
         // ids menu.yml lists in some group's "tabs" (a tab of another plugin goes there, not to its own group)

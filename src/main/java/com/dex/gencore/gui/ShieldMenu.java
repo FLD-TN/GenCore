@@ -37,7 +37,7 @@ public final class ShieldMenu extends Gui {
 
     @Override
     protected int rows() {
-        return 3;
+        return com.dex.gencore.gui.Layout.menu(gui(), "shield-menu").rows(3);
     }
 
     @Override
@@ -79,14 +79,14 @@ public final class ShieldMenu extends Gui {
         ItemFill.fill(this, Icons.filler(Material.GRAY_STAINED_GLASS_PANE), rows());
         UUID clan = plugin.clans().clanOf(viewer.getUniqueId());
         if (clan == null) {
-            set(13, Icons.of(gui(), "shield-menu.no-team", Material.BARRIER), null);
+            set(com.dex.gencore.gui.Layout.menu(gui(), "shield-menu").slot('S'), Icons.of(gui(), "shield-menu.no-team", Material.BARRIER), null);
             return;
         }
         long active = plugin.shields().activeLeft(clan);
         double price = price(clan);
         int h = hours();
         boolean afford = plugin.money().balance(viewer) >= price;
-        set(13, Icons.of(gui(), afford ? "shield-menu.purchase" : "shield-menu.purchase-poor",
+        set(com.dex.gencore.gui.Layout.menu(gui(), "shield-menu").slot('S'), Icons.of(gui(), afford ? "shield-menu.purchase" : "shield-menu.purchase-poor",
                 afford ? Material.PAPER : Material.FIRE_CORAL,
                 "remaining", active > 0 ? hms(active) : gui().str("shield-menu.none", "None"),
                 "status", gui().str(active > 0 ? "shield-menu.active" : "shield-menu.inactive", active > 0 ? "&a&lACTIVE" : "&c&lINACTIVE"),

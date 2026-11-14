@@ -240,7 +240,7 @@ public final class OfflineIncome implements Listener {
 
         @Override
         protected int rows() {
-            return 3;
+            return com.dex.gencore.gui.Layout.menu(gui(), "offline").rows(3);
         }
 
         @Override
@@ -256,14 +256,15 @@ public final class OfflineIncome implements Listener {
             double rate = claimRate(id);
             double full = rate * seconds;
             double pct = freePercent(id);
-            set(11, Icons.of(gui(), "offline.free", Material.LIME_DYE, "percent", Numbers.format(pct),
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "offline");
+            set(l.slot('F'), Icons.of(gui(), "offline.free", Material.LIME_DYE, "percent", Numbers.format(pct),
                     "money", Numbers.money(full * pct / 100), "time", WeekClock.duration(seconds * 1000)), click -> {
                 viewer.closeInventory();
                 claimFree(viewer);
             });
-            set(13, Icons.of(gui(), "offline.info", Material.CLOCK, "time", WeekClock.duration(seconds * 1000),
+            set(l.slot('I'), Icons.of(gui(), "offline.info", Material.CLOCK, "time", WeekClock.duration(seconds * 1000),
                     "rate", Numbers.money(rate)), null);
-            set(15, Icons.of(gui(), "offline.gold", Material.GOLD_INGOT, "cost", goldCost(seconds),
+            set(l.slot('G'), Icons.of(gui(), "offline.gold", Material.GOLD_INGOT, "cost", goldCost(seconds),
                     "money", Numbers.money(full), "time", WeekClock.duration(seconds * 1000)), click -> {
                 viewer.closeInventory();
                 claimWithGold(viewer);

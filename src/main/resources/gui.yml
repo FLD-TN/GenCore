@@ -100,6 +100,13 @@ enchanted-item:
     - '&#C9D3E0Durability: %durability%/%max%'
 
 my-gens:
+  # Tab: O = máy
+  layout:
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
   # nút chuyển qua lại với Sửa máy (ô 47)
   repair:
     material: ANVIL
@@ -138,6 +145,13 @@ my-gens:
       - '&7⬩ Thu nhập: &a%income%/giây'
 
 repair:
+  # Tab: O = máy cần sửa
+  layout:
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
   empty:
     material: LIME_DYE
     name: '&#7CFC9AKhông có máy cần sửa'
@@ -163,6 +177,13 @@ repair:
       - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
 
 clan:
+  # Tab: I thông tin clan, A đồng minh, S số chỗ, C chat
+  layout:
+    - '.......'
+    - '...I.A.'
+    - 'S.C....'
+    - '.......'
+    - '.......'
   none:
     material: GRAY_BANNER
     name: '&#FF8A8AChưa có clan'
@@ -208,6 +229,11 @@ clan:
       - '&7⬩ Chat liên minh: &f/ac <tin nhắn>'
 
 gen-menu:
+  # I thông tin, U nâng cấp, M nâng tối đa, R sửa
+  layout:
+    - '.........'
+    - '..I.UMR..'
+    - '.........'
   title: '%name%'
   # %income% %durability% %max_durability% %owner%
   info-lore:
@@ -266,6 +292,18 @@ gen-menu:
       - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
 
 cube-menu:
+  # Vị trí (9 chữ / hàng, số hàng = số hàng menu): S shield, G máy, P block thủ, T turret, U bỏ cube, . trống
+  layout:
+    - '.........'
+    - '.S.G.P.T.'
+    - '....U....'
+  gens:
+    # Danh sách máy: O = máy, B = quay lại
+    layout:
+      - 'OOOOOOOOO'
+      - 'OOOOOOOOO'
+      - 'OOOOOOOOO'
+      - '....B....'
   title: 'Tổng quan cube'
   gens-title: 'Máy trong cube'
   # %time% %cooldown%
@@ -334,6 +372,13 @@ cube-menu:
 turret-hologram: "%name%\n&c%health% ❤"
 
 gen-storage:
+  # Tab: O = máy trong kho
+  layout:
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
   empty:
     material: BARRIER
     name: '&#FF8A8AKho máy trống'
@@ -350,6 +395,11 @@ gen-storage:
     - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
 
 shield-menu:
+  # S mua shield
+  layout:
+    - '.........'
+    - '....S....'
+    - '.........'
   title: 'Raid Shield'
   none: 'None'
   active: '&a&lACTIVE'
@@ -393,6 +443,11 @@ shield-menu:
       - '&fJoin or create a team first.'
 
 offline:
+  # F nhận miễn phí, I thông tin, G trả Xu
+  layout:
+    - '.........'
+    - '..F.I.G..'
+    - '.........'
   title: 'Thu nhập offline'
   # %time% %rate%
   info:
@@ -432,6 +487,9 @@ tabs-extra: {}
 
 # Tab Classes (Pika)
 turret-menu:
+  # U nâng cấp, P nhặt turret
+  layout:
+    - '...U.P...'
   title: 'Manage Turret'
   # %from% %to% %cost% %health% %next_health% %delay% %next_delay% %targets% %next_targets% %range% %next_range%
   upgrade:
@@ -547,6 +605,22 @@ playtime:
     seconds: 'seconds'
 
 mail:
+  # Tab (7 chữ / hàng, 5 hàng = vùng nội dung): O = thư
+  layout:
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+    - 'OOOOOOO'
+  pick:
+    # Chọn người nhận: O người chơi, < > trang, I thông tin
+    layout:
+      - 'OOOOOOOOO'
+      - 'OOOOOOOOO'
+      - 'OOOOOOOOO'
+      - 'OOOOOOOOO'
+      - 'OOOOOOOOO'
+      - '<...I...>'
   title: 'Your Deliveries'
   box-title: 'Send to %player%'
   pick-title: 'Send Gift - Pick a player'
@@ -600,6 +674,13 @@ mail:
       - '&fthe box and close it to send.'
 
 vaults:
+  # Tab: V = mỗi ô một kho (theo thứ tự)
+  layout:
+    - '.......'
+    - '.VVVVV.'
+    - '.VVVVV.'
+    - '.VVVVV.'
+    - '.......'
   title: 'Player Vaults'
   vault-title: 'Vault #%n%'
   # %owned% %max%
@@ -694,6 +775,13 @@ vaults:
 # Item Library (/items, Pika): hàng trên ô 2-8 là các mục, đồ ở 21-25 / 30-34 / 39-43, mũi tên 29 / 35.
 # Giá máy dạng rút gọn (10B). %income% %durability% %cost% %week% / %hits% / %health% %speed% %damage% %targets%
 library:
+  # Tab (7 chữ / hàng, 5 hàng): C các mục, M vạch dưới mục, O vật phẩm, < > trang
+  layout:
+    - 'CCCCCCC'
+    - 'MMMMMMM'
+    - '.OOOOO.'
+    - '<OOOOO>'
+    - '.OOOOO.'
   title: 'Item Library'
   enemy: 'Enemy'
   enemies: 'Enemies'
@@ -844,6 +932,18 @@ library:
 
 # Instant Enchantment Rune: bấm 1 món đồ trong túi, rồi 1 enchant (+1 level). %name% %color% %from% %to%
 rune:
+  pick:
+    # I hướng dẫn
+    layout:
+      - '.........'
+      - '....I....'
+      - '.........'
+  choose:
+    # I món đồ, O các enchant
+    layout:
+      - '....I....'
+      - '.OOOOOOO.'
+      - '.OOOOOOO.'
   title-pick: 'Select an item...'
   title-choose: 'Select an enchantment...'
   info:
@@ -865,6 +965,9 @@ rune:
 # yes / no / info riêng: confirm.<loại>.yes ... %item% %cost%
 # 'yes' / 'no' phải có dấu nháy (YAML đọc yes / no không nháy thành true / false)
 confirm:
+  # Hộp 5 ô: Y đồng ý, I thông tin, N huỷ
+  layout:
+    - 'Y.I.N'
   title: 'Are you sure?'
   filler: GRAY_STAINED_GLASS_PANE
   'yes':
@@ -962,6 +1065,11 @@ confirm:
 
 # /settings
 settings:
+  # C hỏi lại trước khi mua, M item menu
+  layout:
+    - '.........'
+    - '..C...M..'
+    - '.........'
   title: 'Settings'
   confirm-on:
     material: LIME_DYE

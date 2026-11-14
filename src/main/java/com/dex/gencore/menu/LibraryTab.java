@@ -29,9 +29,10 @@ public final class LibraryTab implements MenuTab {
             "consumables"};
     private static final Material[] ICONS = {Material.OBSIDIAN, Material.DIAMOND_BLOCK, Material.ARROW, Material.TNT,
             Material.TOTEM_OF_UNDYING, Material.EGG, Material.GOLDEN_APPLE};
-    private static final int[] SLOTS = {21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43};
-    private static final int PREV = 29;
-    private static final int NEXT = 35;
+    /** library.layout: C categories (7), M markers under them, O items, < > pages. */
+    private com.dex.gencore.gui.Layout layout() {
+        return com.dex.gencore.gui.Layout.tab(gui(), "library");
+    }
 
     private final GenCorePlugin plugin;
     private final Map<UUID, Integer> category = new HashMap<>();
@@ -90,8 +91,9 @@ public final class LibraryTab implements MenuTab {
         page.remove(viewer.getUniqueId());
     }
 
-    private static int pages(int items) {
-        return Math.max(1, (items + SLOTS.length - 1) / SLOTS.length);
+    private int pages(int items) {
+        int per = Math.max(1, layout().count('O'));
+        return Math.max(1, (items + per - 1) / per);
     }
 
     @Override
@@ -100,34 +102,36 @@ public final class LibraryTab implements MenuTab {
         int c = category.getOrDefault(u, 0);
         ItemStack sep = Icons.filler(Material.GRAY_STAINED_GLASS_PANE);
         ItemStack lit = Icons.filler(Material.LIME_STAINED_GLASS_PANE);
+        var l = layout();
+        int[] slots = l.all('O');
         for (int i = 0; i < CATEGORIES.length; i++) {
             final int index = i;
             String path = "library.categories." + CATEGORIES[i];
-            pane.slot(2 + i, Icons.of(gui(), path, ICONS[i]), click -> {
+            pane.content(l.slot('C', i), Icons.of(gui(), path, ICONS[i]), click -> {
                 category.put(u, index);
                 page.put(u, 0);
                 plugin.sounds().click(viewer);
                 pane.redraw();
             });
-            pane.slot(11 + i, i == c ? lit : sep, null);
+            pane.content(l.slot('M', i), i == c ? lit : sep, null);
         }
         List<ItemStack> all = items(viewer, c);
         int pages = pages(all.size());
         int p = Math.max(0, Math.min(page.getOrDefault(u, 0), pages - 1));
         page.put(u, p);
         if (all.isEmpty()) {
-            pane.slot(31, Icons.of(gui(), "library.empty", Material.BARRIER), null);
+            pane.content(l.middle('O'), Icons.of(gui(), "library.empty", Material.BARRIER), null);
         }
-        for (int i = 0; i < SLOTS.length; i++) {
-            int index = p * SLOTS.length + i;
+        for (int i = 0; i < slots.length; i++) {
+            int index = p * slots.length + i;
             if (index >= all.size()) break;
-            pane.slot(SLOTS[i], all.get(index), null);
+            pane.content(slots[i], all.get(index), null);
         }
-        if (p > 0) pane.slot(PREV, Icons.of(gui(), "library.prev", Material.ARROW), click -> {
+        if (p > 0) pane.content(l.slot('<'), Icons.of(gui(), "library.prev", Material.ARROW), click -> {
             page.put(u, p - 1);
             pane.redraw();
         });
-        if (p + 1 < pages) pane.slot(NEXT, Icons.of(gui(), "library.next", Material.ARROW), click -> {
+        if (p + 1 < pages) pane.content(l.slot('>'), Icons.of(gui(), "library.next", Material.ARROW), click -> {
             page.put(u, p + 1);
             pane.redraw();
         });

@@ -198,7 +198,7 @@ public final class Consumables {
 
         @Override
         protected int rows() {
-            return 3;
+            return com.dex.gencore.gui.Layout.menu(plugin.gui(), "rune.pick").rows(3);
         }
 
         @Override
@@ -208,7 +208,8 @@ public final class Consumables {
 
         @Override
         protected void draw() {
-            set(13, Icons.of(plugin.gui(), "rune.info", Material.ENCHANTED_BOOK), null);
+            set(com.dex.gencore.gui.Layout.menu(plugin.gui(), "rune.pick").slot('I'),
+                    Icons.of(plugin.gui(), "rune.info", Material.ENCHANTED_BOOK), null);
         }
 
         @Override
@@ -236,7 +237,7 @@ public final class Consumables {
 
         @Override
         protected int rows() {
-            return 3;
+            return com.dex.gencore.gui.Layout.menu(plugin.gui(), "rune.choose").rows(3);
         }
 
         @Override
@@ -248,8 +249,9 @@ public final class Consumables {
         protected void draw() {
             ItemStack item = viewer.getInventory().getItem(slot);
             if (item == null) return;
-            set(4, item.clone(), null);
-            int[] slots = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25};
+            var l = com.dex.gencore.gui.Layout.menu(plugin.gui(), "rune.choose");
+            set(l.slot('I'), item.clone(), null);
+            int[] slots = l.all('O');
             int i = 0;
             for (String key : upgradable(item)) {
                 if (i >= slots.length) break;

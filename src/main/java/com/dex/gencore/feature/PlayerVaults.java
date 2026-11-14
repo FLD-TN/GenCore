@@ -237,8 +237,10 @@ public final class PlayerVaults implements Listener, TabExecutor {
 
     // ------------------------------------------------------------------ menu
 
-    /** Pika: 15 slots on 3 rows (12-16, 21-25, 30-34): chests owned, red glass locked, grey glass the rest. */
-    private static final int[] SLOTS = {12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34};
+    /** vaults.layout: V = one cell per vault (Pika: 15 on 3 rows), chests owned, red glass locked, grey the rest. */
+    private int[] cells() {
+        return com.dex.gencore.gui.Layout.tab(plugin.gui(), "vaults").all('V');
+    }
 
     public MenuTab tab() {
         return new MenuTab() {
@@ -267,17 +269,18 @@ public final class PlayerVaults implements Listener, TabExecutor {
                 UUID me = viewer.getUniqueId();
                 int owned = owned(viewer);
                 Integer picking = pickingIcon.get(me);
-                for (int i = 0; i < SLOTS.length; i++) {
+                int[] cells = cells();
+                for (int i = 0; i < cells.length; i++) {
                     final int vault = i + 1;
                     if (vault > max()) {
-                        pane.slot(SLOTS[i], Icons.filler(Material.GRAY_STAINED_GLASS_PANE), null);
+                        pane.content(cells[i], Icons.filler(Material.GRAY_STAINED_GLASS_PANE), null);
                     } else if (vault <= owned) {
                         boolean pick = picking != null && picking == vault;
                         List<String> lore = Text.fill(plugin.gui().list(pick ? "vaults.owned.picking-lore"
                                 : "vaults.owned.lore"), "n", vault);
                         ItemStack item = Icons.of(vaultIcon(me, vault), Text.fill(plugin.gui().str("vaults.owned.name",
                                 "&#FFA800&l%name%"), "name", name(me, vault), "n", vault), lore);
-                        pane.slot(SLOTS[i], item, click -> {
+                        pane.content(cells[i], item, click -> {
                             if (click == org.bukkit.event.inventory.ClickType.SHIFT_RIGHT) {
                                 pickingIcon.remove(me);
                                 renaming.put(me, vault);
@@ -296,7 +299,7 @@ public final class PlayerVaults implements Listener, TabExecutor {
                         String rank = plugin.gui().str("vaults.unlock-ranks." + vault, "");
                         List<String> lore = Text.fill(plugin.gui().list(rank.isBlank() ? "vaults.locked.lore-no-rank"
                                 : "vaults.locked.lore"), "n", vault, "rank", rank);
-                        pane.slot(SLOTS[i], Icons.of(Material.RED_STAINED_GLASS_PANE, Text.fill(plugin.gui().str(
+                        pane.content(cells[i], Icons.of(Material.RED_STAINED_GLASS_PANE, Text.fill(plugin.gui().str(
                                 "vaults.locked.name", "&#FF5555&lVault #%n%"), "n", vault), lore), click ->
                                 pane.openTab(plugin.gui().str("vaults.ranks.tab", "xushop:ranks")));
                     }

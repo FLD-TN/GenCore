@@ -77,8 +77,10 @@ public final class RepairTab implements MenuTab {
         List<Integer> slots = damaged(viewer);
         ItemStack[] items = viewer.getInventory().getStorageContents();
         double total = 0;
-        if (slots.isEmpty()) pane.content(17, Icons.of(gui(), "repair.empty", Material.LIME_DYE), null);
-        for (int i = 0; i < slots.size() && i < CONTENT; i++) {
+        var l = com.dex.gencore.gui.Layout.tab(gui(), "repair");
+        int[] cells = l.all('O');
+        if (slots.isEmpty()) pane.content(l.middle('O'), Icons.of(gui(), "repair.empty", Material.LIME_DYE), null);
+        for (int i = 0; i < slots.size() && i < cells.length; i++) {
             int slot = slots.get(i);
             ItemStack item = items[slot];
             double cost = cost(item);
@@ -86,11 +88,11 @@ public final class RepairTab implements MenuTab {
             List<String> lore = new ArrayList<>(Text.fill(gui().list("repair.item-lore"),
                     "durability", plugin.items().durability(item), "missing", missing(item),
                     "cost", Numbers.money(cost)));
-            pane.content(i, Icons.withLore(item, null, lore), click -> {
+            pane.content(cells[i], Icons.withLore(item, null, lore), click -> {
                 if (click == ClickType.LEFT) repair(viewer, slot, pane);
             });
         }
-        for (int i = CONTENT; i < slots.size(); i++) total += cost(items[slots.get(i)]);
+        for (int i = cells.length; i < slots.size(); i++) total += cost(items[slots.get(i)]);
         double sum = total;
         pane.footer(1, Icons.of(gui(), "repair.all", Material.ANVIL, "cost", Numbers.money(sum),
                 "count", slots.size()), click -> {

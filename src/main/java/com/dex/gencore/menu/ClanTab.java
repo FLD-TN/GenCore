@@ -50,20 +50,21 @@ public final class ClanTab implements MenuTab {
         UUID clan = plugin.clans().clanOf(viewer.getUniqueId());
         ClanBridge.ClanInfo info = clan == null ? null : plugin.clans().info(clan);
         if (info == null) {
-            pane.content(10, Icons.of(gui(), "clan.none", Material.GRAY_BANNER), click -> run(viewer, "clan"));
+            pane.content(com.dex.gencore.gui.Layout.tab(gui(), "clan").slot('I'), Icons.of(gui(), "clan.none", Material.GRAY_BANNER), click -> run(viewer, "clan"));
             return;
         }
         List<Cubes.Claim> cubes = plugin.cubes().of(clan);
         String leader = Bukkit.getOfflinePlayer(info.leader()).getName();
-        pane.content(10, Icons.of(gui(), "clan.info", Material.WHITE_BANNER, "clan", info.name(),
+        var l = com.dex.gencore.gui.Layout.tab(gui(), "clan");
+        pane.content(l.slot('I'), Icons.of(gui(), "clan.info", Material.WHITE_BANNER, "clan", info.name(),
                 "leader", leader == null ? "?" : leader, "members", info.members(), "slots", info.slots(),
                 "allies", info.allies().size(), "cubes", cubes.size(), "points", Numbers.grouped(info.points())),
                 click -> run(viewer, "clan"));
-        pane.content(12, Icons.of(gui(), "clan.allies", Material.TOTEM_OF_UNDYING, "allies", info.allies().size()),
+        pane.content(l.slot('A'), Icons.of(gui(), "clan.allies", Material.TOTEM_OF_UNDYING, "allies", info.allies().size()),
                 click -> run(viewer, "clan ally"));
-        pane.content(14, Icons.of(gui(), "clan.slots", Material.EXPERIENCE_BOTTLE, "slots", info.slots()),
+        pane.content(l.slot('S'), Icons.of(gui(), "clan.slots", Material.EXPERIENCE_BOTTLE, "slots", info.slots()),
                 click -> run(viewer, "clan nangcap"));
-        pane.content(16, Icons.of(gui(), "clan.chat", Material.WRITABLE_BOOK), null);
+        pane.content(l.slot('C'), Icons.of(gui(), "clan.chat", Material.WRITABLE_BOOK), null);
     }
 
     private void run(Player p, String command) {

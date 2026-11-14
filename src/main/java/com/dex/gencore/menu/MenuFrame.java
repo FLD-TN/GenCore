@@ -22,12 +22,45 @@ import java.util.List;
  */
 public final class MenuFrame extends Gui {
 
-    static final int[] TAB_SLOTS = {0, 9, 18, 27, 36, 45};
-    static final int[] SEPARATORS = {1, 10, 19, 28, 37, 46};
-    static final int[] FOOTER = {47, 48, 50, 52};
-    static final int PREV = 49;
-    static final int NEXT = 51;
-    static final int SWITCH = 53;
+    /** Default frame: T = tabs (6), | = separators (6), O = content (5 x 7 = 35), F = footer (4), < > = pages, G = group. */
+    static final java.util.List<String> DEFAULT_FRAME = java.util.List.of(
+            "T|OOOOOOO", "T|OOOOOOO", "T|OOOOOOO", "T|OOOOOOO", "T|OOOOOOO", "T|FF<F>FG");
+    static int[] TAB_SLOTS = {0, 9, 18, 27, 36, 45};
+    static int[] SEPARATORS = {1, 10, 19, 28, 37, 46};
+    static int[] FOOTER = {47, 48, 50, 52};
+    static int PREV = 49;
+    static int NEXT = 51;
+    static int SWITCH = 53;
+    private static int[] CONTENT_SLOTS = defaultContent();
+
+    private static int[] defaultContent() {
+        int[] out = new int[35];
+        for (int i = 0; i < 35; i++) out[i] = (i / 7) * 9 + 2 + i % 7;
+        return out;
+    }
+
+    /**
+     * {@code frame.layout} of menu.yml: where the tabs, separators, content area, footer, page arrows and group
+     * button go. The content area must stay 35 slots (5 x 7) so every tab's layout fits; a wrong frame is reported
+     * and the default one is used.
+     */
+    static void loadFrame(Cfg menu, java.util.logging.Logger log) {
+        java.util.List<String> lines = menu.list("frame.layout");
+        if (lines.isEmpty()) lines = DEFAULT_FRAME;
+        com.dex.gencore.gui.Layout l = com.dex.gencore.gui.Layout.of(lines, 9, 6);
+        if (l.count('T') != 6 || l.count('|') != 6 || l.count('O') != 35 || l.count('F') != 4 || l.count('<') != 1
+                || l.count('>') != 1 || l.count('G') != 1 || lines.size() != 6) {
+            log.warning("[menu.yml] frame.layout needs 6 lines with 6 T, 6 |, 35 O, 4 F, one < > G: default frame used");
+            l = com.dex.gencore.gui.Layout.of(DEFAULT_FRAME, 9, 6);
+        }
+        TAB_SLOTS = l.all('T');
+        SEPARATORS = l.all('|');
+        CONTENT_SLOTS = l.all('O');
+        FOOTER = l.all('F');
+        PREV = l.slot('<');
+        NEXT = l.slot('>');
+        SWITCH = l.slot('G');
+    }
 
     private final GenCorePlugin plugin;
     private final List<MenuRegistry.Group> groups;
@@ -47,10 +80,29 @@ public final class MenuFrame extends Gui {
         this.tab = Math.max(0, tab);
     }
 
+    /** Slot of content index 0-34 (frame.layout of menu.yml), -1 outside. */
     public static int contentSlot(int index) {
-        int row = index / 7;
-        int col = index % 7;
-        return row * 9 + 2 + col;
+        return index < 0 || index >= CONTENT_SLOTS.length ? -1 : CONTENT_SLOTS[index];
+    }
+
+    /**
+     * A slot number of the default frame (what older tabs and menu.yml use: content columns 2-8 of rows 0-4,
+     * footer 46-52) moved to where the configured frame has it.
+     */
+    static int frameSlot(int slot) {
+        int row = slot / 9;
+        int col = slot % 9;
+        if (slot >= 0 && slot < 45 && col >= 2) return contentSlot(row * 7 + col - 2);
+        return switch (slot) {
+            case 46 -> SEPARATORS[5];
+            case 47 -> FOOTER[0];
+            case 48 -> FOOTER[1];
+            case 49 -> PREV;
+            case 50 -> FOOTER[2];
+            case 51 -> NEXT;
+            case 52 -> FOOTER[3];
+            default -> -1;
+        };
     }
 
     private Cfg gui() {
@@ -148,7 +200,7 @@ public final class MenuFrame extends Gui {
                         continue;
                     }
                     String open = extras.str(s + ".open-tab", "");
-                    set(slot, Icons.of(extras, s, Material.BOOK), open.isBlank() ? null : click -> pane().openTab(open));
+                    set(frameSlot(slot), Icons.of(extras, s, Material.BOOK), open.isBlank() ? null : click -> pane().openTab(open));
                 }
             }
             current.render(viewer, page, pane());
@@ -233,13 +285,10 @@ public final class MenuFrame extends Gui {
 
             @Override
             public void slot(int slot, ItemStack item, Handler handler) {
-                // content columns 2-8 of rows 0-4 and the footer only
-                int col = slot % 9;
-                boolean content = slot >= 0 && slot < 45 && col >= 2;
-                // 46-52: footer (46 = Pika's previous-page arrow of Team Permissions); 49 / 51 are taken back by
-                // the page arrows when the tab has several pages
-                boolean footer = slot >= 46 && slot <= 52;
-                if (content || footer) set(slot, item, handler);
+                // slot numbers of the default frame (content columns 2-8 of rows 0-4, footer 46-52) go where the
+                // configured frame has them; 49 / 51 are taken back by the page arrows when a tab has several pages
+                int real = frameSlot(slot);
+                if (real >= 0) set(real, item, handler);
             }
 
             @Override

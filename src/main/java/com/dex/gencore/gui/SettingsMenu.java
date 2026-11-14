@@ -28,7 +28,7 @@ public final class SettingsMenu extends Gui {
 
     @Override
     protected int rows() {
-        return 3;
+        return com.dex.gencore.gui.Layout.menu(gui(), "settings").rows(3);
     }
 
     @Override
@@ -48,13 +48,14 @@ public final class SettingsMenu extends Gui {
     @Override
     protected void draw() {
         boolean confirm = on(ConfirmMenu.SETTING);
-        set(11, Icons.of(gui(), confirm ? "settings.confirm-on" : "settings.confirm-off",
+        var l = com.dex.gencore.gui.Layout.menu(gui(), "settings");
+        set(l.slot('C'), Icons.of(gui(), confirm ? "settings.confirm-on" : "settings.confirm-off",
                 confirm ? Material.LIME_DYE : Material.GRAY_DYE), click -> {
             toggle(ConfirmMenu.SETTING);
             refresh();
         });
         boolean item = on(NO_MENU_ITEM);
-        set(15, Icons.of(gui(), item ? "settings.menu-item-on" : "settings.menu-item-off",
+        set(l.slot('M'), Icons.of(gui(), item ? "settings.menu-item-on" : "settings.menu-item-off",
                 item ? Material.CLOCK : Material.GRAY_DYE), click -> {
             toggle(NO_MENU_ITEM);
             plugin.playerListener().giveMenuItem(viewer);

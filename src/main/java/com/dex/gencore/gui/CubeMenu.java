@@ -38,7 +38,12 @@ public final class CubeMenu extends Gui {
 
     @Override
     protected int rows() {
-        return showGens ? 4 : 3;
+        return layout().rows(showGens ? 4 : 3);
+    }
+
+    /** cube-menu.layout (S shield, G generators, P protection, T turrets, U unclaim) / gens-layout (O list, B back). */
+    private com.dex.gencore.gui.Layout layout() {
+        return com.dex.gencore.gui.Layout.menu(gui(), showGens ? "cube-menu.gens" : "cube-menu");
     }
 
     @Override
@@ -63,22 +68,23 @@ public final class CubeMenu extends Gui {
             return p == null ? 0 : p.hits();
         });
         long shield = plugin.shields().activeLeft(claim.clan());
-        set(10, Icons.of(gui(), shield > 0 ? "cube-menu.shield-on" : "cube-menu.shield", Material.SHIELD,
+        var l = layout();
+        set(l.slot('S'), Icons.of(gui(), shield > 0 ? "cube-menu.shield-on" : "cube-menu.shield", Material.SHIELD,
                 "time", com.dex.gencore.season.WeekClock.duration(shield),
                 "cooldown", com.dex.gencore.season.WeekClock.duration(plugin.shields().cooldownLeft(claim.clan()))),
                 click -> new ShieldMenu(plugin, viewer).open());
-        set(12, Icons.of(gui(), "cube-menu.generators", Material.FURNACE, "count", gens.size(),
+        set(l.slot('G'), Icons.of(gui(), "cube-menu.generators", Material.FURNACE, "count", gens.size(),
                 "max", plugin.settings().gensPerCube()), click -> {
             showGens = true;
             open();
         });
-        set(14, Icons.of(gui(), "cube-menu.protection", Material.CRYING_OBSIDIAN, "count", t.blocks(),
+        set(l.slot('P'), Icons.of(gui(), "cube-menu.protection", Material.CRYING_OBSIDIAN, "count", t.blocks(),
                 "hits", Numbers.grouped(t.hits()), "max_hits", Numbers.grouped(t.maxHits())), null);
         var turrets = plugin.turrets().in(claim.cube());
-        set(16, Icons.of(gui(), "cube-menu.turrets", Material.DISPENSER, "count", turrets.size(),
+        set(l.slot('T'), Icons.of(gui(), "cube-menu.turrets", Material.DISPENSER, "count", turrets.size(),
                 "max", plugin.more().turretsPerCube()), null);
         if (plugin.clans().manages(viewer.getUniqueId())) {
-            set(22, Icons.of(gui(), "cube-menu.unclaim", Material.BARRIER), click -> {
+            set(l.slot('U'), Icons.of(gui(), "cube-menu.unclaim", Material.BARRIER), click -> {
                 if (click != ClickType.SHIFT_LEFT) return;
                 long now = System.currentTimeMillis();
                 if (confirmUntil < now) {
@@ -94,7 +100,9 @@ public final class CubeMenu extends Gui {
 
     private void drawGens() {
         List<Generators.Placed> gens = plugin.gens().in(claim.cube());
-        for (int i = 0; i < gens.size() && i < 27; i++) {
+        var l = layout();
+        int[] list = l.all('O');
+        for (int i = 0; i < gens.size() && i < list.length; i++) {
             Generators.Placed g = gens.get(i);
             Types.Generator type = plugin.types().generator(g.type());
             if (type == null) continue;
@@ -103,9 +111,9 @@ public final class CubeMenu extends Gui {
                     "income", Numbers.money(type.income()), "durability", g.durability(),
                     "max_durability", type.durability(), "owner", owner == null ? "?" : owner,
                     "x", g.pos().x(), "y", g.pos().y(), "z", g.pos().z()));
-            set(i, Icons.of(type.block(), type.name(), lore), null);
+            set(list[i], Icons.of(type.block(), type.name(), lore), null);
         }
-        set(31, Icons.of(gui(), "cube-menu.back", Material.ARROW), click -> {
+        set(l.slot('B'), Icons.of(gui(), "cube-menu.back", Material.ARROW), click -> {
             showGens = false;
             open();
         });

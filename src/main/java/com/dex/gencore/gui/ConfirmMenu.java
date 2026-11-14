@@ -105,16 +105,17 @@ public final class ConfirmMenu extends Gui {
     protected void draw() {
         ItemStack pane = Icons.filler(Icons.material(gui().str("confirm.filler", "GRAY_STAINED_GLASS_PANE"),
                 Material.GRAY_STAINED_GLASS_PANE));
-        set(1, pane, null);
-        set(3, pane, null);
-        set(0, button("yes", Material.LIME_CONCRETE), click -> {
+        // confirm.layout: 5 letters (hopper): Y yes, I info, N no, . filler
+        var l = com.dex.gencore.gui.Layout.of(gui().list("confirm.layout"), 5, 1);
+        for (int i = 0; i < 5; i++) set(i, pane, null);
+        set(l.slot('Y'), button("yes", Material.LIME_CONCRETE), click -> {
             decided = true;
             action.run();
             if (back != null) back.run();
             else viewer.closeInventory();
         });
-        set(2, button("info", Material.YELLOW_CONCRETE), null);
-        set(4, button("no", Material.RED_CONCRETE), click -> {
+        set(l.slot('I'), button("info", Material.YELLOW_CONCRETE), null);
+        set(l.slot('N'), button("no", Material.RED_CONCRETE), click -> {
             decided = true;
             plugin.sounds().click(viewer);
             if (back != null) back.run();
