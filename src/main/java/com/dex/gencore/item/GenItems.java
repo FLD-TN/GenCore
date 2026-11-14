@@ -129,8 +129,8 @@ public final class GenItems {
 
     /** Pika "Offline Generator Upgrade": right click a generator of your team to give it offline generation. */
     public ItemStack offlineUpgrade(int amount) {
-        Material m = Material.matchMaterial(cfg.str("offline-upgrade.material", "ECHO_SHARD"));
-        ItemStack item = build(m == null ? Material.ECHO_SHARD : m, amount, Kind.OFFLINE_UPGRADE, "offline-upgrade",
+        Material m = Material.matchMaterial(cfg.str("offline-upgrade.material", "CLOCK"));
+        ItemStack item = build(m == null ? Material.CLOCK : m, amount, Kind.OFFLINE_UPGRADE, "offline-upgrade",
                 cfg.str("offline-upgrade.name", "&#55FFFF&lOffline Generator &fUpgrade"), lore("offline-upgrade.lore"));
         ItemMeta meta = item.getItemMeta();
         meta.setEnchantmentGlintOverride(true);
@@ -230,7 +230,17 @@ public final class GenItems {
         List<String> lore = new ArrayList<>(Text.fill(cfg.list("bomb.lore-top"), "damage", b.damage(),
                 "radius", Numbers.format(b.radius()), "cooldown", b.cooldownSeconds()));
         lore.addAll(b.lore());
-        return build(b.material(), amount, Kind.BOMB, b.id(), b.name(), lore);
+        ItemStack item = build(b.material(), amount, Kind.BOMB, b.id(), b.name(), lore);
+        // Pika: the Instant Block Breaker is a consumable (enchant glint)
+        if (b.kind() == com.dex.gencore.config.Extras.BombKind.INSTANT_BREAKER) glint(item);
+        return item;
+    }
+
+    /** Pika: every consumable item has the enchant glint. */
+    private static void glint(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        meta.setEnchantmentGlintOverride(true);
+        item.setItemMeta(meta);
     }
 
     public ItemStack totem(com.dex.gencore.config.Extras.Totem t, int amount) {
@@ -250,14 +260,18 @@ public final class GenItems {
             lore.addAll(Text.fill(cfg.list("tactical.lore-bottom"), "seconds", t.seconds(), "cooldown",
                     t.cooldownSeconds()));
         }
-        return build(t.material(), amount, Kind.TACTICAL, t.id(), t.name(), lore);
+        ItemStack item = build(t.material(), amount, Kind.TACTICAL, t.id(), t.name(), lore);
+        glint(item);
+        return item;
     }
 
     /** Raises the player's free share of offline income ({@code offline.token-step} in config.yml). */
     public ItemStack offlineToken(int amount) {
         Material m = Material.matchMaterial(cfg.str("offline-token.material", "CLOCK"));
-        return build(m == null ? Material.CLOCK : m, amount, Kind.OFFLINE_TOKEN, "offline",
+        ItemStack item = build(m == null ? Material.CLOCK : m, amount, Kind.OFFLINE_TOKEN, "offline",
                 cfg.str("offline-token.name", "&#FFD166Nâng cấp offline"), lore("offline-token.lore"));
+        glint(item);
+        return item;
     }
 
 

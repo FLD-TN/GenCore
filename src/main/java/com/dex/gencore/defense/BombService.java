@@ -37,7 +37,8 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 public final class BombService {
 
-    public record Mine(BlockPos pos, String type, UUID clan, UUID owner) {
+    /** {@code until}: the mine disappears then (Pika: armed for 30 seconds). */
+    public record Mine(BlockPos pos, String type, UUID clan, UUID owner, long until) {
     }
 
     private final GenCorePlugin plugin;
@@ -50,10 +51,79 @@ public final class BombService {
         this.plugin = plugin;
         this.bombKey = new NamespacedKey(plugin, "bomb");
         this.ownerKey = new NamespacedKey(plugin, "bomb-owner");
+        // landmines: enemies close by set them off, they disappear when their time is up
+        Bukkit.getScheduler().runTaskTimer(plugin, this::tickMines, 20L, 5L);
     }
 
+    private long armedMs(String type) {
+        Extras.Bomb b = plugin.items().extras().bomb(type);
+        return b == null ? 30_000L : Math.max(1, b.fuseTicks() / 20) * 1000L;
+    }
+
+    /** Mines saved before a restart are armed again for their full time. */
     public void loadMines(List<Database.MineRow> rows) {
-        for (Database.MineRow r : rows) mines.put(r.pos(), new Mine(r.pos(), r.type(), r.clan(), r.owner()));
+        long now = System.currentTimeMillis();
+        for (Database.MineRow r : rows) {
+            mines.put(r.pos(), new Mine(r.pos(), r.type(), r.clan(), r.owner(), now + armedMs(r.type())));
+        }
+    }
+
+    private void tickMines() {
+        if (mines.isEmpty()) return;
+        long now = System.currentTimeMillis();
+        for (Mine m : List.copyOf(mines.values())) {
+            // never load chunks for this
+            Block block = m.pos().chunkLoaded() ? m.pos().block() : null;
+            if (now >= m.until()) {
+                mines.remove(m.pos());
+                if (plugin.db() != null) plugin.db().deleteMine(m.pos());
+                if (block != null && block.getType().name().endsWith("_PRESSURE_PLATE")) block.setType(Material.AIR, false);
+                continue;
+            }
+            if (block == null) continue;
+            Extras.Bomb b = plugin.items().extras().bomb(m.type());
+            double r = b == null ? 2 : Math.max(0.5, b.radius());
+            Location c = block.getLocation().add(0.5, 0.2, 0.5);
+            for (Player p : block.getWorld().getPlayers()) {
+                if (p.getLocation().distanceSquared(c) > r * r || !enemyOfMine(p, m)) continue;
+                explode(m, block);
+                break;
+            }
+        }
+    }
+
+    private boolean enemyOfMine(Player p, Mine m) {
+        if (p.isDead() || p.getGameMode() == org.bukkit.GameMode.CREATIVE
+                || p.getGameMode() == org.bukkit.GameMode.SPECTATOR || p.getUniqueId().equals(m.owner())) return false;
+        UUID clan = plugin.clans().clanOf(p.getUniqueId());
+        return clan == null || !plugin.clans().friendly(clan, m.clan());
+    }
+
+    /** The mine goes off: enemies in its radius take up to its damage (less further away). */
+    private void explode(Mine m, Block block) {
+        Extras.Bomb b = plugin.items().extras().bomb(m.type());
+        mines.remove(m.pos());
+        if (plugin.db() != null) plugin.db().deleteMine(m.pos());
+        block.setType(Material.AIR);
+        Location c = block.getLocation().add(0.5, 0.2, 0.5);
+        c.getWorld().spawnParticle(Particle.EXPLOSION, c, 2);
+        c.getWorld().playSound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.2f);
+        Player owner = Bukkit.getPlayer(m.owner());
+        double r = b == null ? 2 : Math.max(0.5, b.radius());
+        double dmg = b == null ? 6 : b.damage();
+        for (Player p : block.getWorld().getPlayers()) {
+            double d = p.getLocation().distance(c);
+            if (d > r || !enemyOfMine(p, m)) continue;
+            if (owner != null && !com.dex.gencore.api.GenMenuApi.pvpAllowed(owner, p)) continue;
+            p.damage(dmg * (1 - 0.5 * d / r), owner);
+        }
+    }
+
+    /** Placing a landmine starts its cooldown (the block place took the item). */
+    public void startCooldown(Player p, Extras.Bomb b) {
+        cooldowns.put(p.getUniqueId() + ":" + b.id(), System.currentTimeMillis() + b.cooldownSeconds() * 1000L);
+        plugin.stats().add(p.getUniqueId(), "bombs-thrown", 1);
+        plugin.stats().add(p.getUniqueId(), "bombs-thrown." + b.kind().name().toLowerCase(java.util.Locale.ROOT), 1);
     }
 
     public Mine mineAt(BlockPos p) {
@@ -275,6 +345,10 @@ public final class BombService {
             }
             return true;
         }
+        if (b.kind() == Extras.BombKind.DRILL) {
+            if (hitBlock != null) drillDown(thrower, b, hitBlock);
+            return true;
+        }
         if (b.kind() == Extras.BombKind.GRENADE) {
             if (plugin.rules().isBaseWorld(at.getWorld().getName()) && !plugin.season().pvp()) return true;
             double r = Math.max(1, b.radius());
@@ -358,34 +432,52 @@ public final class BombService {
         }, Math.max(1, b.fuseTicks()), 10L);
     }
 
-    /** Drill: bores down from the targeted block, hitting each block until it gives way. */
-    public void drill(Player p, Extras.Bomb b, Block target) {
+    /** Drill (Pika): thrown; where it lands it burrows down. */
+    public void throwDrill(Player p, Extras.Bomb b) {
         consume(p, b);
-        UUID id = p.getUniqueId();
-        String name = p.getName();
-        int[] steps = {b.steps() * 4};
-        Block[] current = {target};
+        Snowball s = p.launchProjectile(Snowball.class);
+        s.setItem(new ItemStack(b.material()));
+        s.getPersistentDataContainer().set(bombKey, PersistentDataType.STRING, b.id());
+    }
+
+    /**
+     * Burrows {@code steps} levels down from the block it landed on, over {@code fuse-seconds}: every level hits the
+     * blocks within {@code radius} with an equal part of {@code damage} (60 total = 10 a level over 6 levels),
+     * particles on the blocks it damages.
+     */
+    private void drillDown(Player thrower, Extras.Bomb b, Block start) {
+        UUID id = thrower.getUniqueId();
+        String name = thrower.getName();
+        int levels = Math.max(1, b.steps());
+        int perLevel = Math.max(1, (int) Math.ceil(b.damage() / (double) levels));
+        long every = Math.max(1, Math.max(20, b.fuseTicks()) / levels);
+        double r = Math.max(0.5, b.radius());
+        int ri = (int) Math.ceil(r);
         Map<CubePos, Boolean> allowed = new HashMap<>();
+        int[] level = {0};
         Bukkit.getScheduler().runTaskTimer(plugin, task -> {
-            Block blk = current[0];
-            if (steps[0]-- <= 0 || blk.getY() <= blk.getWorld().getMinHeight()) {
+            if (level[0] >= levels) {
                 task.cancel();
                 return;
             }
-            Location c = blk.getLocation().add(0.5, 0.5, 0.5);
-            c.getWorld().spawnParticle(Particle.CRIT, c, 12, 0.3, 0.3, 0.3, 0.1);
-            c.getWorld().playSound(c, Sound.BLOCK_GRINDSTONE_USE, 0.6f, 0.7f);
-            if (blk.getType().isAir()) {
-                current[0] = blk.getRelative(BlockFace.DOWN);
-                return;
-            }
-            boolean gone = hitBlock(blk, id, name, Bukkit.getPlayer(id), b.damage(), true, allowed);
-            if (!gone && (plugin.gens().at(BlockPos.of(blk)) != null || blk.getType().getHardness() < 0)) {
+            int y = start.getY() - level[0]++;
+            if (y <= start.getWorld().getMinHeight()) {
                 task.cancel();
                 return;
             }
-            if (gone) current[0] = blk.getRelative(BlockFace.DOWN);
-        }, 10L, 10L);
+            Location c = new Location(start.getWorld(), start.getX() + 0.5, y + 0.5, start.getZ() + 0.5);
+            c.getWorld().playSound(c, Sound.BLOCK_GRINDSTONE_USE, 0.8f, 0.7f);
+            for (int dx = -ri; dx <= ri; dx++) {
+                for (int dz = -ri; dz <= ri; dz++) {
+                    if (dx * dx + dz * dz > r * r) continue;
+                    Block blk = start.getWorld().getBlockAt(start.getX() + dx, y, start.getZ() + dz);
+                    if (blk.getType().isAir()) continue;
+                    blk.getWorld().spawnParticle(Particle.BLOCK, blk.getLocation().add(0.5, 0.9, 0.5), 6, 0.3, 0.1, 0.3,
+                            blk.getBlockData());
+                    hitBlock(blk, id, name, Bukkit.getPlayer(id), perLevel, true, allowed);
+                }
+            }
+        }, 0L, every);
     }
 
     /** Landmine placed by a clan member; records it. */
@@ -393,27 +485,16 @@ public final class BombService {
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
         if (clan == null) clan = p.getUniqueId();
         BlockPos pos = BlockPos.of(block);
-        Mine m = new Mine(pos, b.id(), clan, p.getUniqueId());
+        Mine m = new Mine(pos, b.id(), clan, p.getUniqueId(), System.currentTimeMillis() + armedMs(b.id()));
         mines.put(pos, m);
         if (plugin.db() != null) plugin.db().saveMine(new Database.MineRow(pos, b.id(), clan, p.getUniqueId()));
     }
 
-    /** Someone stepped on a block: an enemy on a mine dies. */
+    /** Someone stepped on a mine's plate: an enemy sets it off. */
     public void stepped(Player p, Block block) {
         Mine m = mines.get(BlockPos.of(block));
-        if (m == null) return;
-        UUID clan = plugin.clans().clanOf(p.getUniqueId());
-        if ((clan != null && plugin.clans().friendly(clan, m.clan())) || p.getUniqueId().equals(m.owner())) return;
-        if (!plugin.season().pvp()) return;
-        Extras.Bomb b = plugin.items().extras().bomb(m.type());
-        mines.remove(m.pos());
-        if (plugin.db() != null) plugin.db().deleteMine(m.pos());
-        block.setType(Material.AIR);
-        Location c = block.getLocation().add(0.5, 0.2, 0.5);
-        c.getWorld().spawnParticle(Particle.EXPLOSION, c, 2);
-        c.getWorld().playSound(c, Sound.ENTITY_GENERIC_EXPLODE, 1f, 1.2f);
-        Player owner = Bukkit.getPlayer(m.owner());
-        p.damage(b == null ? 1000 : b.damage(), owner);
+        if (m == null || !enemyOfMine(p, m)) return;
+        explode(m, block);
     }
 
     /** A mine broken by hand: forgotten (no drop). */

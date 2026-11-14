@@ -31,7 +31,7 @@ items:
   # Pika Block Strength Bomb: mọi block thủ (khối đặc) của clan trong cube đang đứng lên 1 tier
   block-strength-bomb:
     name: '&#5555FFBlock Strength &fBomb'
-    material: AMETHYST_SHARD
+    material: GUNPOWDER
     type: BLOCK_STRENGTH
     cooldown: 30
     full-lore: true
@@ -61,7 +61,7 @@ items:
   # Pika Instant Enchantment Rune: chọn 1 món đồ rồi 1 enchant, +1 level (tối đa theo enchant.items)
   instant-enchantment-rune:
     name: '&fInstant &#B57BFFEnchantment Rune'
-    material: ECHO_SHARD
+    material: BOOK
     type: ENCHANT_RUNE
     cooldown: 0
     full-lore: true
@@ -155,7 +155,7 @@ items:
       - '&e▸ Right Click to use!'
   smoke-bomb:
     name: '&#BFC7D5Smoke Bomb'
-    material: GUNPOWDER
+    material: SNOWBALL
     type: SMOKE_BOMB
     seconds: 8
     cooldown: 45
@@ -164,7 +164,7 @@ items:
       - '&#BFC7D5Khói 7x7, người trong khói ẩn tên'
   recall-beacon:
     name: '&#C3A6FFRecall Beacon'
-    material: RECOVERY_COMPASS
+    material: BEACON
     type: RECALL_BEACON
     seconds: 45
     cooldown: 60

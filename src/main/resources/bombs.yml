@@ -2,10 +2,12 @@
 # type: TNT (đặt xuống, nổ sau fuse), NUKE (như TNT nhưng to hơn, báo toàn server), C4 (chuột phải vào block),
 #       RPG (chuột phải để bắn, trừ máu turret), GRENADE (ném, gây sát thương người), INSTANT_BREAKER (chuột phải
 #       vào block thủ = vỡ ngay), MORTAR (chuột phải vào cube địch = phá hết turret), AIRSTRIKE (chuột phải vào
-#       cube địch = mưa bom từ trên xuống), DRILL (chuột phải = khoan xuống), LANDMINE (đặt xuống, địch giẫm là nổ)
+#       cube địch = mưa bom từ trên xuống), DRILL (ném: rơi tới đâu khoan xuống tới đó), LANDMINE (đặt xuống, địch tới
+#       gần trong radius là nổ, mìn tự mất sau fuse-seconds)
 # damage: số hit trừ vào block thủ (TNT/NUKE/C4/AIRSTRIKE/DRILL), máu turret (RPG), sát thương người (GRENADE/LANDMINE)
 # radius: bán kính (block), fuse-seconds: chờ nổ, cooldown: giây giữa 2 lần dùng cùng loại,
-# steps: số đợt bom (AIRSTRIKE) hoặc độ sâu x4 (DRILL)
+# steps: số đợt bom (AIRSTRIKE) hoặc số tầng khoan (DRILL). DRILL: damage = tổng chia đều cho các tầng, radius = mỗi tầng,
+#   fuse-seconds = thời gian khoan hết các tầng. LANDMINE: radius = khoảng cách kích nổ, fuse-seconds = thời gian mìn còn
 # Không dùng được khi hoà bình, ở spawn, lên cube có shield (trừ End of the Week), lên cube của clan / đồng minh.
 # Pika công bố: TNT 10 / 5x5x5 / 15s, C4 500 / 15s, RPG 250 turret / 15s, Grenade tối đa 10 / bán kính 10 / 15s.
 bombs:
@@ -94,7 +96,7 @@ bombs:
       - '&e▸ Place to unleash a massive blast'
   instant-breaker:
     name: '&fInstant &c&lBlock Breaker'
-    material: ECHO_SHARD
+    material: END_CRYSTAL
     type: INSTANT_BREAKER
     cooldown: 5
     lore:
@@ -105,7 +107,7 @@ bombs:
       - '&e▸ Click a block to use!'
   mortar:
     name: '&#A8E063Mortar'
-    material: DECORATED_POT
+    material: TNT
     type: MORTAR
     fuse-seconds: 3
     cooldown: 60
@@ -122,20 +124,42 @@ bombs:
     cooldown: 120
     lore:
       - '&8[&#7CFC9AChuột phải vào cube địch để gọi oanh tạc&8]'
+  # Pika: Throwable, 60 damage total spread over the run, radius 3 per level, burrows 6 blocks over 5s, cooldown 15s
   drill:
-    name: '&#FFD166Drill'
-    material: HOPPER_MINECART
+    name: '&#55FFFF&lDrill'
+    material: TNT
     type: DRILL
-    damage: 100
-    steps: 4
-    cooldown: 30
+    damage: 60
+    radius: 3
+    steps: 6
+    fuse-seconds: 5
+    cooldown: 15
     lore:
-      - '&8[&#7CFC9AChuột phải vào block để khoan xuống&8]'
+      - '&7Explosive'
+      - ''
+      - '&b⬩ &fType: Throwable'
+      - '&b⬩ &fDamage: &a60 &ftotal, spread over the run'
+      - '&b⬩ &fArea: Radius 3 &7(per level)'
+      - '&b⬩ &fBurrows: 6 blocks over 5s'
+      - '&b⬩ &fCooldown: 15s'
+      - ''
+      - '&e▸ Throw to burrow down through protection blocks'
+  # Pika: Placement, damage up to 6, trigger 2 block radius, armed for 30s, cooldown 20s
   landmine:
-    name: '&#FF6B6BLandmine'
-    material: STONE_PRESSURE_PLATE
+    name: '&#FF5555&lLandmine'
+    material: TNT
     type: LANDMINE
-    damage: 1000
-    cooldown: 5
+    damage: 6
+    radius: 2
+    fuse-seconds: 30
+    cooldown: 20
     lore:
-      - '&8[&#7CFC9AĐặt xuống, địch giẫm là nổ&8]'
+      - '&7Explosive'
+      - ''
+      - '&c⬩ &fType: Placement'
+      - '&c⬩ &fDamage: &aUp to 6'
+      - '&c⬩ &fTrigger: 2 Block Radius'
+      - '&c⬩ &fArmed for: 30s'
+      - '&c⬩ &fCooldown: 20s'
+      - ''
+      - '&e▸ Place it and walk away'

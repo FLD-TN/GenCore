@@ -15,6 +15,28 @@ final class OldDefaults {
 
     /** file name -> path -> old default (a list, a map of a section's values, or a single value). */
     static final Map<String, Map<String, Object>> ALL = Map.of(
+            // Pika item looks (14/11/2026)
+            "tactical.yml", Map.of(
+                    "items.block-strength-bomb.material", "AMETHYST_SHARD",
+                    "items.instant-enchantment-rune.material", "ECHO_SHARD",
+                    "items.smoke-bomb.material", "GUNPOWDER",
+                    "items.recall-beacon.material", "RECOVERY_COMPASS"),
+            "items.yml", Map.of("offline-upgrade.material", "ECHO_SHARD"),
+            // Pika Drill / Landmine (14/11/2026)
+            "bombs.yml", Map.ofEntries(
+                    Map.entry("bombs.instant-breaker.material", "ECHO_SHARD"),
+                    Map.entry("bombs.mortar.material", "DECORATED_POT"),
+                    Map.entry("bombs.drill.name", "&#FFD166Drill"),
+                    Map.entry("bombs.drill.material", "HOPPER_MINECART"),
+                    Map.entry("bombs.drill.damage", 100),
+                    Map.entry("bombs.drill.steps", 4),
+                    Map.entry("bombs.drill.cooldown", 30),
+                    Map.entry("bombs.drill.lore", List.of("&8[&#7CFC9AChuột phải vào block để khoan xuống&8]")),
+                    Map.entry("bombs.landmine.name", "&#FF6B6BLandmine"),
+                    Map.entry("bombs.landmine.material", "STONE_PRESSURE_PLATE"),
+                    Map.entry("bombs.landmine.damage", 1000),
+                    Map.entry("bombs.landmine.cooldown", 5),
+                    Map.entry("bombs.landmine.lore", List.of("&8[&#7CFC9AĐặt xuống, địch giẫm là nổ&8]"))),
             "config.yml", Map.of(
                     // Item Library: own menu group instead of the Shop group (14/11/2026)
                     "library.group", "shop",

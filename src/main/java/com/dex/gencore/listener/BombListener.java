@@ -34,7 +34,11 @@ public final class BombListener implements Listener {
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
         Extras.Bomb b = bombs().bombOf(event.getItemInHand());
-        if (b == null || b.kind() == Extras.BombKind.LANDMINE) return;
+        if (b == null) return;
+        if (b.kind() == Extras.BombKind.LANDMINE) {
+            if (!bombs().ready(event.getPlayer(), b, event.getBlockPlaced().getLocation())) event.setCancelled(true);
+            return;
+        }
         event.setCancelled(true);
         Player p = event.getPlayer();
         if (b.kind() != Extras.BombKind.TNT && b.kind() != Extras.BombKind.NUKE) return;
@@ -47,6 +51,11 @@ public final class BombListener implements Listener {
         Extras.Bomb b = bombs().bombOf(event.getItemInHand());
         if (b == null || b.kind() != Extras.BombKind.LANDMINE) return;
         if (!plugin.rules().isBaseWorld(event.getBlock().getWorld().getName())) return;
+        // Pika shows a TNT; the mine itself is a plate on the ground
+        if (!event.getBlockPlaced().getType().name().endsWith("_PRESSURE_PLATE")) {
+            event.getBlockPlaced().setType(org.bukkit.Material.STONE_PRESSURE_PLATE, false);
+        }
+        bombs().startCooldown(event.getPlayer(), b);
         bombs().placeMine(event.getPlayer(), b, event.getBlockPlaced());
     }
 
@@ -69,9 +78,10 @@ public final class BombListener implements Listener {
         }
         Block target = event.getClickedBlock();
         switch (b.kind()) {
-            case RPG, GRENADE -> {
+            case RPG, GRENADE, DRILL -> {
                 if (!bombs().ready(p, b, p.getLocation())) return;
                 if (b.kind() == Extras.BombKind.RPG) bombs().rpg(p, b);
+                else if (b.kind() == Extras.BombKind.DRILL) bombs().throwDrill(p, b);
                 else bombs().grenade(p, b);
             }
             default -> {
@@ -85,7 +95,6 @@ public final class BombListener implements Listener {
                     case INSTANT_BREAKER -> bombs().instantBreak(p, b, target);
                     case MORTAR -> bombs().mortar(p, b, target);
                     case AIRSTRIKE -> bombs().airstrike(p, b, target);
-                    case DRILL -> bombs().drill(p, b, target);
                     default -> {
                     }
                 }
