@@ -16,6 +16,8 @@ final class OldDefaults {
     /** file name -> path -> old default (a list, a map of a section's values, or a single value). */
     static final Map<String, Map<String, Object>> ALL = Map.of(
             "config.yml", Map.of(
+                    // Item Library: own menu group instead of the Shop group (14/11/2026)
+                    "library.group", "shop",
                     // HOPPER / CHEST removed (B79)
                     "cube.place-anywhere", List.of("LADDER", "SCAFFOLDING", "CHEST", "HOPPER", "OAK_SIGN"),
                     // enchant levels of Pika (14/11/2026)

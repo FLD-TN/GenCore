@@ -252,8 +252,8 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new com.dex.gencore.feature.StarterKits(this), this);
         pm.registerEvents(new com.dex.gencore.feature.EnchantFire(this), this);
         pm.registerEvents(menuCommands, this);
-        // Pika item browser (/items), a tab of the shop group
-        menus.register(cfg().str("library.group", "shop"), new com.dex.gencore.menu.LibraryTab(this));
+        // Pika item browser (/items): its own group in the menu switcher
+        menus.register(cfg().str("library.group", "library"), new com.dex.gencore.menu.LibraryTab(this));
 
         PlayerCommands player = new PlayerCommands(this);
         for (String c : List.of("menu", "gens", "genshop", "cube", "offline", "items")) command(c, player);

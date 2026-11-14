@@ -228,9 +228,9 @@ enchant-fire:
     max-seconds: 5
     damage: [1.0, 1.25, 1.5, 1.75, 2.0]
 
-# Item Library (/items): tab trong nhóm menu này
+# Item Library (/items): nhóm menu riêng trong nút đổi nhóm (đặt tên nhóm khác có sẵn để gộp vào nhóm đó)
 library:
-  group: shop
+  group: library
 
 # Tên item tối đa bao nhiêu ký tự (đổi tên ở đe dài hơn thì không cho): chống tên siêu dài gây lag (Pika)
 items:

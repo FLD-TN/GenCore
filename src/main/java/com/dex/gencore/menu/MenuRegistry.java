@@ -140,7 +140,9 @@ public final class MenuRegistry {
         }
         for (Map.Entry<String, List<MenuTab>> e : external.entrySet()) {
             if (seen.contains(e.getKey()) || e.getValue().isEmpty()) continue;
-            out.add(new Group(e.getKey(), e.getKey(), List.copyOf(e.getValue())));
+            // a group only other code adds tabs to (Item Library): its name from menu.yml (bundled) when there
+            out.add(new Group(e.getKey(), cfg.str("groups." + e.getKey() + ".name", e.getKey()),
+                    List.copyOf(e.getValue())));
         }
         // /gens: My Generators + Generator Storage in a hidden group when no group shows them (Pika Loadout has not)
         List<MenuTab> loose = new ArrayList<>();

@@ -45,6 +45,10 @@ groups:
     name: 'Cosmetics Menu'
     tabs: []
     order: [tags, colors, kill-messages, glow, join-messages]
+  # Item Library (/items, GenCore tự thêm tab)
+  library:
+    name: 'Item Library'
+    tabs: []
   goldshop:
     name: 'Goldshop'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
