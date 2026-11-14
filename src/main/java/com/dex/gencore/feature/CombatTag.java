@@ -33,6 +33,16 @@ public final class CombatTag implements Listener {
 
     private final GenCorePlugin plugin;
     private final Map<UUID, Long> until = new HashMap<>();
+    /** GenCombat (or another combat plugin) when installed: this tag then only forwards to it. */
+    private static volatile com.dex.gencore.api.CombatProvider provider;
+
+    public static void provider(com.dex.gencore.api.CombatProvider p) {
+        provider = p;
+    }
+
+    public static com.dex.gencore.api.CombatProvider provider() {
+        return provider;
+    }
 
     public CombatTag(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -51,18 +61,21 @@ public final class CombatTag implements Listener {
     }
 
     public boolean tagged(Player p) {
+        if (provider != null) return provider.inCombat(p);
         Long u = until.get(p.getUniqueId());
         return u != null && u > System.currentTimeMillis();
     }
 
     /** Seconds left (rounded up), 0 when not in combat. */
     public long secondsLeft(Player p) {
+        if (provider != null) return provider.secondsLeft(p);
         Long u = until.get(p.getUniqueId());
         long left = u == null ? 0 : u - System.currentTimeMillis();
         return left <= 0 ? 0 : (left + 999) / 1000;
     }
 
     public void tag(Player p) {
+        if (provider != null) return;
         if (!enabled() || p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) return;
         boolean was = tagged(p);
         until.put(p.getUniqueId(), System.currentTimeMillis() + ms());
@@ -84,6 +97,10 @@ public final class CombatTag implements Listener {
 
     /** Every second: action bar countdown, end message. */
     public void tick() {
+        if (provider != null) {
+            until.clear();
+            return;
+        }
         long now = System.currentTimeMillis();
         for (Iterator<Map.Entry<UUID, Long>> it = until.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, Long> e = it.next();
@@ -105,6 +122,7 @@ public final class CombatTag implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDamage(EntityDamageByEntityEvent event) {
+        if (provider != null) return;
         if (!(event.getEntity() instanceof Player victim)) return;
         Player attacker = Attackers.of(event.getDamager());
         if (attacker == null || attacker.equals(victim)) return;
@@ -123,6 +141,7 @@ public final class CombatTag implements Listener {
     /** Leaving in combat = death (items drop where they stood). */
     @EventHandler(priority = EventPriority.LOWEST)
     public void onQuit(PlayerQuitEvent event) {
+        if (provider != null) return;
         Player p = event.getPlayer();
         boolean was = tagged(p);
         untag(p);
@@ -134,6 +153,7 @@ public final class CombatTag implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onCommand(PlayerCommandPreprocessEvent event) {
+        if (provider != null) return;
         Player p = event.getPlayer();
         if (!tagged(p) || p.hasPermission("gencore.combat.bypass")) return;
         String cmd = event.getMessage().substring(1).split(" ")[0].toLowerCase(Locale.ROOT);
@@ -149,6 +169,7 @@ public final class CombatTag implements Listener {
     /** Teleport commands of other plugins (/spawn, /home, /tpa...). */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
+        if (provider != null) return;
         if (event.getCause() != PlayerTeleportEvent.TeleportCause.COMMAND) return;
         Player p = event.getPlayer();
         if (tagged(p) && !p.hasPermission("gencore.combat.bypass")) {
@@ -159,6 +180,7 @@ public final class CombatTag implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onGlide(EntityToggleGlideEvent event) {
+        if (provider != null) return;
         if (!event.isGliding() || !(event.getEntity() instanceof Player p)) return;
         if (tagged(p) && c().bool("combat.no-elytra", true)) {
             event.setCancelled(true);

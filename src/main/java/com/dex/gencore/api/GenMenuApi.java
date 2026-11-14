@@ -71,9 +71,32 @@ public final class GenMenuApi {
      */
     public static boolean pvpAllowed(Player attacker, Player victim) {
         GenCorePlugin c = plugin();
+        CombatProvider cp = com.dex.gencore.feature.CombatTag.provider();
+        if (cp != null && (cp.pvpProtected(attacker) || cp.pvpProtected(victim))) return false;
         if (c.rules().inSpawn(com.dex.gencore.util.BlockPos.of(victim.getLocation()))
                 || c.rules().inSpawn(com.dex.gencore.util.BlockPos.of(attacker.getLocation()))) return false;
         return !c.rules().isBaseWorld(victim.getWorld().getName()) || c.season().pvp();
+    }
+
+    /** A combat plugin (GenCombat) takes over GenCore's combat tag; null gives it back. */
+    public static void setCombatProvider(CombatProvider provider) {
+        com.dex.gencore.feature.CombatTag.provider(provider);
+    }
+
+    /** A hit without a damage event (pet abilities): both players go into combat. */
+    public static void combatHit(Player attacker, Player victim) {
+        CombatProvider cp = com.dex.gencore.feature.CombatTag.provider();
+        if (cp != null) {
+            cp.hit(attacker, victim);
+        } else if (plugin().combatTag() != null) {
+            plugin().combatTag().tag(attacker);
+            plugin().combatTag().tag(victim);
+        }
+    }
+
+    /** The weekly map reset is running (players are kicked: no combat-log punishment). */
+    public static boolean resetting() {
+        return plugin().resetService() != null && plugin().resetService().resetting();
     }
 
     /** Same team or allies (false when one has no clan). */

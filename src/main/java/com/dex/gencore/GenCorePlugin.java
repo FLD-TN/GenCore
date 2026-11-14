@@ -551,8 +551,10 @@ public final class GenCorePlugin extends JavaPlugin {
 
     /** "Not while in combat" with the seconds left; true when the player is in combat. */
     public boolean denyInCombat(Player p) {
-        if (!inCombat(p)) return false;
-        messages.send(p, "combat-blocked", "seconds", combatTag == null ? 0 : combatTag.secondsLeft(p));
+        var provider = com.dex.gencore.feature.CombatTag.provider();
+        if (provider != null ? !provider.blocksMenus(p) : !inCombat(p)) return false;
+        messages.send(p, "combat-blocked", "seconds", provider != null ? provider.secondsLeft(p)
+                : combatTag == null ? 0 : combatTag.secondsLeft(p));
         sounds.error(p);
         return true;
     }
@@ -570,6 +572,8 @@ public final class GenCorePlugin extends JavaPlugin {
      * equal to {@code sell.combat-value} when another combat plugin is used.
      */
     public boolean inCombat(Player p) {
+        var provider = com.dex.gencore.feature.CombatTag.provider();
+        if (provider != null) return provider.inCombat(p);
         if (combatTag != null && combatTag.tagged(p)) return true;
         String ph = settings.combatPlaceholder();
         if (ph.isBlank() || papi == null) return false;
