@@ -532,6 +532,13 @@ categories:
         price: 215
         commands:
           - 'genadmin give %player% bomb instant-breaker 5'
+      # Pika Rotational Gold Shop: Random Pet Box (cần plugin GenPets)
+      pet-box:
+        name: '&#FFB3C1Random Pet Box'
+        material: PINK_SHULKER_BOX
+        price: 200
+        commands:
+          - 'genpets box %player% random 1'
       offline-token:
         name: '&#FFD166Nâng cấp offline'
         material: CLOCK
