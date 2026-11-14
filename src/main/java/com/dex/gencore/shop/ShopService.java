@@ -100,7 +100,10 @@ public final class ShopService {
                 }
             }
             case ITEMS -> {
-                for (ShopConfig.Entry e : c.entries()) out.add(offer(e));
+                for (ShopConfig.Entry e : c.entries()) {
+                    Offer o = offer(e);
+                    if (o != null) out.add(o);
+                }
             }
         }
         return out;
@@ -138,13 +141,8 @@ public final class ShopService {
                         p.material(), 1, e.price() > 0 ? e.price() : p.price(), e.unlockWeek(), 64,
                         n -> plugin.items().protection(p, n), List.of());
             }
-            case SELL_WAND -> {
-                int uses = Math.max(1, plugin.cfg().integer("sell-wand.uses", 100));
-                yield new Offer(e.id(), plugin.items().sellWandName(), gui("shop.label-utility", "Item"),
-                        plugin.items().sellWand(uses).getType(), 1, e.price(), e.unlockWeek(), 1,
-                        n -> plugin.items().sellWand(uses), Text.fill(plugin.gui().list("shop.sell-wand-info"),
-                        "uses", uses, "multiplier", Numbers.format(plugin.cfg().num("sell-wand.multiplier", 1.0))));
-            }
+            // removed (sell with /sell all and /sell auto of the ranks); old shop.yml entries show nothing
+            case SELL_WAND -> null;
             case OFFLINE_TOKEN -> new Offer(e.id(), null, gui("shop.label-item", "Vật phẩm"), Material.CLOCK, 1,
                     e.price(), e.unlockWeek(), 1, n -> plugin.items().offlineToken(1), List.of());
             case ITEM -> new Offer(e.id(), e.name().isEmpty() ? null : e.name(),

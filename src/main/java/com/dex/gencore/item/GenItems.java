@@ -234,32 +234,6 @@ public final class GenItems {
                 cfg.str("offline-token.name", "&#FFD166Nâng cấp offline"), lore("offline-token.lore"));
     }
 
-    /** Sell Wand: right click a container of your team to sell the drops inside; {@code uses} left. */
-    public ItemStack sellWand(int uses) {
-        Material m = Material.matchMaterial(cfg.str("sell-wand.material", "BLAZE_ROD"));
-        ItemStack item = build(m == null ? Material.BLAZE_ROD : m, 1, Kind.SELL_WAND, "sell-wand",
-                sellWandName(), lore("sell-wand.lore", "uses", uses));
-        ItemMeta meta = item.getItemMeta();
-        meta.getPersistentDataContainer().set(durabilityKey, PersistentDataType.INTEGER, uses);
-        meta.setEnchantmentGlintOverride(true);
-        item.setItemMeta(meta);
-        return item;
-    }
-
-    public String sellWandName() {
-        return cfg.str("sell-wand.name", "&#FFD166Sell Wand");
-    }
-
-    /** One use of a wand in hand: returns the uses left (lore updated). */
-    public int wandUse(ItemStack wand) {
-        ItemMeta meta = wand.getItemMeta();
-        Integer u = meta.getPersistentDataContainer().get(durabilityKey, PersistentDataType.INTEGER);
-        int left = Math.max(0, (u == null ? 1 : u) - 1);
-        meta.getPersistentDataContainer().set(durabilityKey, PersistentDataType.INTEGER, left);
-        meta.lore(Text.color(lore("sell-wand.lore", "uses", left)));
-        wand.setItemMeta(meta);
-        return left;
-    }
 
     public com.dex.gencore.config.Extras extras() {
         return extras;

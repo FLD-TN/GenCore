@@ -205,16 +205,6 @@ shop:
       lore:
         - ''
         - '&fPrice: %total%'
-  # Sell Wand. %uses% %multiplier%
-  sell-wand-info:
-    - '&fRight click a chest, barrel or'
-    - '&fshulker of your team to sell'
-    - '&fevery generator drop inside.'
-    - ''
-    - '%color%⬩ &fUses: &e%uses%'
-    - '%color%⬩ &fSell Multiplier: &ax%multiplier%'
-    - ''
-    - '{cost}'
   # %multiplier%
   core-info:
     - '&fClaim a chunk cube (16x16x16)'

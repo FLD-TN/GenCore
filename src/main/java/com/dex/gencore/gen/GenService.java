@@ -282,23 +282,6 @@ public final class GenService {
         return new Sale(count, money);
     }
 
-    /** Sells every drop of a container (Sell Wand), times {@code extra}. */
-    public Sale sellInventory(Player p, org.bukkit.inventory.Inventory inv, double extra) {
-        int count = 0;
-        double money = 0;
-        double mult = multiplier(p) * extra;
-        ItemStack[] contents = inv.getStorageContents();
-        for (int i = 0; i < contents.length; i++) {
-            double value = value(contents[i]);
-            if (value < 0) continue;
-            count += contents[i].getAmount();
-            money += value * contents[i].getAmount() * mult;
-            contents[i] = null;
-        }
-        inv.setStorageContents(contents);
-        return paid(p, count, money);
-    }
-
     /** Auto-sell: a whole pile picked up is sold instead of going into the inventory. */
     public Sale sellPile(Player p, Piles.Pile pile) {
         Types.Generator type = plugin.types().generator(pile.key().type());

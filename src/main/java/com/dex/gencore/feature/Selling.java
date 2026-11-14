@@ -27,7 +27,6 @@ import java.util.Locale;
  * <ul>
  *   <li>{@code /sell} or {@code /sell all} ({@code gencore.sell.all}): every drop of the inventory</li>
  *   <li>{@code /sell auto} ({@code gencore.sell.auto}): toggles auto-sell, drops picked up are sold at once</li>
- *   <li>Sell Wand (shop, anyone): right click a chest / barrel / shulker to sell the drops inside; limited uses</li>
  * </ul>
  */
 public final class Selling implements TabExecutor, Listener {
@@ -128,46 +127,17 @@ public final class Selling implements TabExecutor, Listener {
         return out;
     }
 
-    // ------------------------------------------------------------------ sell wand
+    // ------------------------------------------------------------------ old sell wands
 
+    /** The Sell Wand was removed (selling = /sell all and /sell auto of the ranks): an old one vanishes on use. */
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onWand(PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getHand() != EquipmentSlot.HAND) return;
         Player p = event.getPlayer();
         ItemStack wand = p.getInventory().getItemInMainHand();
         if (!plugin.items().is(wand, GenItems.Kind.SELL_WAND)) return;
-        // a wand never places / opens anything
         event.setCancelled(true);
-        BlockState state = event.getClickedBlock() == null ? null : event.getClickedBlock().getState();
-        if (!(state instanceof Container container)) {
-            plugin.messages().send(p, "sell-wand-container");
-            return;
-        }
-        // only containers in a cube of the player's own team (no remote selling of raided loot)
-        java.util.UUID owner = plugin.cubes().owner(com.dex.gencore.util.BlockPos.of(event.getClickedBlock()));
-        java.util.UUID mine = plugin.clans().clanOf(p.getUniqueId());
-        if (mine == null) mine = p.getUniqueId();
-        if (owner == null || !owner.equals(mine)) {
-            plugin.messages().send(p, "sell-wand-denied");
-            plugin.sounds().error(p);
-            return;
-        }
-        if (plugin.inCombat(p)) {
-            plugin.messages().send(p, "sell-in-combat");
-            plugin.sounds().error(p);
-            return;
-        }
-        double mult = Math.max(0, plugin.cfg().num("sell-wand.multiplier", 1.0));
-        GenService.Sale sale = plugin.genService().sellInventory(p, container.getInventory(), mult);
-        if (sale.items() <= 0) {
-            plugin.messages().send(p, "sell-nothing");
-            return;
-        }
-        int left = plugin.items().wandUse(wand);
-        if (left <= 0) {
-            p.getInventory().setItemInMainHand(null);
-            plugin.messages().send(p, "sell-wand-broken");
-        }
-        announce(p, sale);
+        p.getInventory().setItemInMainHand(null);
+        plugin.messages().send(p, "sell-wand-removed");
     }
 }

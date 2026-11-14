@@ -73,7 +73,7 @@ drops:
   only-loaded-chunks: false
 
 sell:
-  # Shift + chuột phải = bán hết đồ máy trong túi (tạm tắt: dùng /sell all theo rank, Sell Wand)
+  # Shift + chuột phải = bán hết đồ máy trong túi (tạm tắt: dùng /sell all, /sell auto theo rank)
   sneak-sells-all: false
   # /sell all: quyền gencore.sell.all (rank master trở lên); /sell auto: gencore.sell.auto (rank ultimate trở lên).
   # Tự bán: đống đồ máy nhặt lên được bán luôn (không bán khi đang combat).
@@ -121,12 +121,6 @@ turrets:
   per-cube: 4
   # Người ngoài đập turret 1 lần trừ bao nhiêu máu
   hit-damage: 10
-
-# Sell Wand (mua ở Shop > Utility, ai cũng mua được): chuột phải vào rương / thùng / shulker trong cube của
-# clan mình để bán hết đồ máy bên trong. uses = số lần dùng, multiplier = nhân giá bán.
-sell-wand:
-  uses: 100
-  multiplier: 1.0
 
 shield:
   # Pika: mỗi lần mua thêm amount-hours giờ, mua lúc shield đang bật thì cộng dồn thời gian.
