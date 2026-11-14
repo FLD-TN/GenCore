@@ -84,6 +84,15 @@ sell:
   combat-placeholder: ''
   combat-value: 'true'
 
+# Pika: rương, phễu, thùng, shulker, lò... chỉ mở được khi đứng gần (max-distance block, từ mắt tới tâm block)
+# và không có block đặc chắn giữa (line-of-sight). Chống lấy đồ qua tường / khe của base hoặc từ ngoài cube có shield.
+# base-world-only: chỉ áp dụng ở world base. Quyền gencore.container.bypass bỏ qua.
+container-reach:
+  enabled: true
+  max-distance: 3.0
+  line-of-sight: true
+  base-world-only: true
+
 protection:
   # Thành viên nhấc block thủ đã bị đập mòn có lấy lại được không
   return-damaged: false

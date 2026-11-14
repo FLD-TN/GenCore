@@ -51,6 +51,9 @@ permissions:
   gencore.admin:
     description: /genadmin
     default: op
+  gencore.container.bypass:
+    description: Mở rương / phễu ở xa, qua tường (container-reach)
+    default: op
   gencore.combat.bypass:
     description: Dùng lệnh / teleport khi đang combat
     default: op

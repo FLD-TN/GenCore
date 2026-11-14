@@ -298,6 +298,9 @@ cube-unbreakable: '&#FF6B6B✘ Cube này có block không phá được của ma
 # %max% %name%
 protection-cube-limit: '&#FF6B6B✘ Mỗi cube tối đa &f%max% %name%'
 # action bar
+# action bar
+container-too-far: '&#FF6B6B✘ Bạn đứng quá xa để mở cái này'
+container-not-visible: '&#FF6B6B✘ Có vật cản giữa bạn và cái này'
 door-raid-blocked: '&#FF6B6BClan này chưa raid được, không mở được cửa'
 tactical-no-room: '&#FF6B6B✘ Không đủ chỗ trống phía trên để dựng tháp'
 tactical-enemy-cube: '&#FF6B6B✘ Không dựng tháp vào cube của clan chưa raid được'
