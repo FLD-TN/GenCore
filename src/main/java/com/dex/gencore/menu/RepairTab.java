@@ -114,7 +114,13 @@ public final class RepairTab implements MenuTab {
         }
     }
 
+    @Override
+    public void left(Player viewer) {
+        confirmAll.remove(viewer.getUniqueId());
+    }
+
     private void repair(Player p, int slot, Pane pane) {
+        if (plugin.denyInCombat(p)) return;
         PlayerInventory inv = p.getInventory();
         ItemStack item = inv.getItem(slot);
         if (missing(item) <= 0) return;
@@ -139,6 +145,7 @@ public final class RepairTab implements MenuTab {
     }
 
     private void repairAll(Player p, Pane pane) {
+        if (plugin.denyInCombat(p)) return;
         List<Integer> slots = damaged(p);
         PlayerInventory inv = p.getInventory();
         double total = 0;

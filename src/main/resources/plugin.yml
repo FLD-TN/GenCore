@@ -5,7 +5,7 @@ api-version: '1.21'
 author: Dex
 description: GenPvP core - cubes, cube cores, generators, pickaxes, protection blocks, shop, main menu
 depend: [Vault]
-softdepend: [GenClans, PlaceholderAPI]
+softdepend: [GenClans, PlaceholderAPI, PlayerPoints, MythicMobs]
 
 commands:
   menu:
@@ -46,6 +46,9 @@ commands:
 permissions:
   gencore.admin:
     description: /genadmin
+    default: op
+  gencore.combat.bypass:
+    description: Dùng lệnh / teleport khi đang combat
     default: op
   gencore.bypass:
     description: Xây / phá mọi nơi (spawn, cube của clan khác)

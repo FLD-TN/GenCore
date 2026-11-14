@@ -642,6 +642,41 @@ public final class Database {
         });
     }
 
+    /** Many stats in one transaction. */
+    public void saveStats(Map<UUID, Map<String, Double>> rows) {
+        if (rows.isEmpty()) return;
+        write("save stats of " + rows.size() + " player(s)", c -> {
+            boolean auto = c.getAutoCommit();
+            c.setAutoCommit(false);
+            try (PreparedStatement ps = c.prepareStatement("INSERT OR REPLACE INTO stats VALUES (?, ?, ?)")) {
+                for (Map.Entry<UUID, Map<String, Double>> e : rows.entrySet()) {
+                    for (Map.Entry<String, Double> s : e.getValue().entrySet()) {
+                        ps.setString(1, e.getKey().toString());
+                        ps.setString(2, s.getKey());
+                        ps.setDouble(3, s.getValue());
+                        ps.addBatch();
+                    }
+                }
+                ps.executeBatch();
+                c.commit();
+            } catch (SQLException ex) {
+                c.rollback();
+                throw ex;
+            } finally {
+                c.setAutoCommit(auto);
+            }
+        });
+    }
+
+    /** {@code stats.periods: false}: the daily / weekly / monthly copies are deleted. */
+    public void deletePeriodStats() {
+        write("delete period stats", c -> {
+            try (Statement st = c.createStatement()) {
+                st.executeUpdate("DELETE FROM stats WHERE k LIKE '%@%'");
+            }
+        });
+    }
+
     public Map<UUID, Map<String, String>> loadProfiles() throws SQLException {
         return read(() -> {
             Map<UUID, Map<String, String>> out = new HashMap<>();
@@ -714,6 +749,38 @@ public final class Database {
     }
 
     /** One player vault, {@code null} when empty / never saved. Waits for the database thread. */
+    /**
+     * Runs {@code task} on the database thread and hands the result to {@code done} on the main thread (the main
+     * thread never waits behind queued writes). {@code error} gets the failure instead.
+     */
+    public <T> void async(java.util.concurrent.Callable<T> task, java.util.function.Consumer<T> done,
+                          java.util.function.Consumer<Throwable> error, org.bukkit.plugin.Plugin plugin) {
+        try {
+            executor.execute(() -> {
+                try {
+                    T v = task.call();
+                    org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> done.accept(v));
+                } catch (Throwable t) {
+                    org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> error.accept(t));
+                }
+            });
+        } catch (RejectedExecutionException ex) {
+            error.accept(ex);
+        }
+    }
+
+    /** Vault data, on the database thread ({@link #async}). */
+    public byte[] queryVault(UUID player, int n) throws SQLException {
+        try (PreparedStatement ps = connection.prepareStatement(
+                "SELECT data FROM player_vaults WHERE uuid = ? AND n = ?")) {
+            ps.setString(1, player.toString());
+            ps.setInt(2, n);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getBytes(1) : null;
+            }
+        }
+    }
+
     public byte[] loadVault(UUID player, int n) throws SQLException {
         return read(() -> {
             try (PreparedStatement ps = connection.prepareStatement(

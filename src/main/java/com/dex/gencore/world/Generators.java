@@ -20,7 +20,7 @@ public final class Generators {
         private final BlockPos pos;
         private String type;
         private int durability;
-        private final UUID owner;
+        private UUID owner;
         private final UUID clan;
         private final long placedAt;
 
@@ -69,6 +69,7 @@ public final class Generators {
     private final Database db;
     private final Map<BlockPos, Placed> byPos = new HashMap<>();
     private final Map<CubePos, List<Placed>> byCube = new HashMap<>();
+    private final Map<UUID, List<Placed>> byOwner = new HashMap<>();
 
     public Generators(Database db) {
         this.db = db;
@@ -83,6 +84,23 @@ public final class Generators {
     private void index(Placed p) {
         byPos.put(p.pos(), p);
         byCube.computeIfAbsent(p.cube(), k -> new ArrayList<>()).add(p);
+        byOwner.computeIfAbsent(p.owner(), k -> new ArrayList<>()).add(p);
+    }
+
+    private void unindexOwner(Placed p) {
+        List<Placed> o = byOwner.get(p.owner());
+        if (o != null) {
+            o.remove(p);
+            if (o.isEmpty()) byOwner.remove(p.owner());
+        }
+    }
+
+    /** Another member becomes the owner (the one who placed it left the clan). */
+    public void changeOwner(Placed p, UUID owner) {
+        unindexOwner(p);
+        p.owner = owner;
+        byOwner.computeIfAbsent(owner, k -> new ArrayList<>()).add(p);
+        if (db != null) db.saveGenerator(p.row());
     }
 
     public Placed at(BlockPos pos) {
@@ -101,16 +119,14 @@ public final class Generators {
 
     /** Generators placed by a player (the rank limit counts these). */
     public List<Placed> ownedBy(UUID owner) {
-        List<Placed> out = new ArrayList<>();
-        for (Placed p : byPos.values()) if (p.owner().equals(owner)) out.add(p);
+        List<Placed> out = new ArrayList<>(byOwner.getOrDefault(owner, List.of()));
         out.sort(Comparator.comparingLong(Placed::placedAt));
         return out;
     }
 
     public int countOwnedBy(UUID owner) {
-        int n = 0;
-        for (Placed p : byPos.values()) if (p.owner().equals(owner)) n++;
-        return n;
+        List<Placed> l = byOwner.get(owner);
+        return l == null ? 0 : l.size();
     }
 
     public Collection<Placed> all() {
@@ -132,6 +148,7 @@ public final class Generators {
             l.remove(p);
             if (l.isEmpty()) byCube.remove(p.cube());
         }
+        unindexOwner(p);
         if (db != null) db.deleteGenerator(pos);
         return p;
     }
@@ -158,5 +175,6 @@ public final class Generators {
     public void clear() {
         byPos.clear();
         byCube.clear();
+        byOwner.clear();
     }
 }

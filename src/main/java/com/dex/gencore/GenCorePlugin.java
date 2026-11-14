@@ -47,6 +47,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.logging.Level;
 
 /** GenPvP core: cubes and cores, generators, pickaxes, protection blocks, beacons, shop and the main menu. */
@@ -102,6 +103,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Selling selling;
     private com.dex.gencore.feature.PlacedTotems placedTotems;
     private com.dex.gencore.feature.ItemStyle itemStyle;
+    private com.dex.gencore.feature.CombatTag combatTag;
     private Rules rules;
     private GenService genService;
     private CubeService cubeService;
@@ -121,7 +123,8 @@ public final class GenCorePlugin extends JavaPlugin {
         try {
             Cfg config = Cfg.load(this, "config.yml");
             com.dex.gencore.season.ResetService.restoreIfFlagged(getDataFolder(), getServer().getWorldContainer(),
-                    config.str("weekly-reset.template", "template"), getLogger());
+                    config.str("weekly-reset.template", "template"),
+                    config.bool("weekly-reset.clear-essentials-homes", true), getLogger());
         } catch (Throwable t) {
             getLogger().log(Level.SEVERE, "World restore failed", t);
         }
@@ -240,6 +243,9 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(vaults, this);
         pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
+        combatTag = new com.dex.gencore.feature.CombatTag(this);
+        pm.registerEvents(combatTag, this);
+        pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
 
         PlayerCommands player = new PlayerCommands(this);
         for (String c : List.of("menu", "gens", "genshop", "cube", "offline")) command(c, player);
@@ -281,6 +287,7 @@ public final class GenCorePlugin extends JavaPlugin {
             ClanBridge bridge = com.dex.gencore.clan.GenClansBridge.create(this, cubeService::disbanded,
                     player -> playerData.set(player, com.dex.gencore.world.PlayerData.CLAN_JOINED,
                             System.currentTimeMillis()));
+            com.dex.gencore.clan.GenClansBridge.onLeave(this::memberLeft);
             if (bridge == null) getLogger().warning("GenClans has no ClanService: every player is a clan of one");
             else {
                 clans = bridge;
@@ -316,6 +323,9 @@ public final class GenCorePlugin extends JavaPlugin {
         tasks.add(getServer().getScheduler().runTaskTimer(this, resetService::watch, 20L, 20L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, playtime::tick, 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, vaults::saveAll, 6000L, 6000L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, () -> combatTag.tick(), 20L, 20L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, this::validateBlocks, 1200L, 1200L));
+        tasks.add(getServer().getScheduler().runTaskTimer(this, stats::flush, 100L, 100L));
     }
 
     private void command(String name, TabExecutor executor) {
@@ -344,11 +354,13 @@ public final class GenCorePlugin extends JavaPlugin {
             piles.flush();
         }
         if (vaults != null) vaults.saveAll();
+        if (stats != null) stats.flush();
         if (cubeService != null) cubeService.removeAllHolograms();
         if (turretService != null) turretService.removeAllHolograms();
         if (combatItems != null) combatItems.clearTemporary();
         if (papi != null) {
             try {
+                ((com.dex.gencore.hook.PapiHook) papi).stopCache();
                 ((com.dex.gencore.hook.PapiHook) papi).unregister();
             } catch (Throwable ignored) {
                 // PlaceholderAPI already gone
@@ -377,6 +389,7 @@ public final class GenCorePlugin extends JavaPlugin {
             Cfg newPlaytime = Cfg.load(this, "playtime.yml");
             Cfg newLoadout = Cfg.load(this, "loadout.yml");
             ShopConfig.discounts = config.bool("discounts.enabled", false);
+            com.dex.gencore.profile.Stats.periods(config.bool("stats.periods", false));
             ShopConfig newShop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
             Cfg season = Cfg.load(this, "season.yml");
             WeekClock newWeek = WeekClock.from(season, System::currentTimeMillis, getLogger());
@@ -441,8 +454,92 @@ public final class GenCorePlugin extends JavaPlugin {
         return limit;
     }
 
-    /** {@code sell.combat-placeholder} (e.g. %deluxecombat_in_combat%) equals {@code sell.combat-value}. */
+    /**
+     * Every minute: generators / cores whose block is gone or changed (another plugin cancelled the place after us,
+     * WorldEdit, a rollback...) are forgotten, so no "ghost" keeps dropping or can be picked up twice; protection
+     * blocks that became air too. Only loaded chunks are looked at.
+     */
+    private void validateBlocks() {
+        int removed = 0;
+        for (com.dex.gencore.world.Generators.Placed g : List.copyOf(gens.all())) {
+            if (!g.pos().chunkLoaded()) continue;
+            Types.Generator type = types.generator(g.type());
+            var b = g.pos().block();
+            if (b == null || type == null) continue;
+            if (b.getType() != type.block() && ghost(b)) {
+                gens.remove(g.pos());
+                removed++;
+            }
+        }
+        for (com.dex.gencore.world.Cubes.Claim c : List.copyOf(cubes.all())) {
+            if (!c.core().chunkLoaded()) continue;
+            var b = c.core().block();
+            if (b != null && b.getType() != settings.coreMaterial() && ghost(b)) {
+                cubeService.remove(c, false);
+                removed++;
+            }
+        }
+        for (com.dex.gencore.world.Protections.Block pb : List.copyOf(protections.all())) {
+            if (!pb.pos().chunkLoaded()) continue;
+            var b = pb.pos().block();
+            if (b != null && b.getType().isAir()) {
+                protections.remove(pb.pos());
+                removed++;
+            }
+        }
+        if (removed > 0) getLogger().warning("Removed " + removed + " registered block(s) whose block was gone");
+    }
+
+    /** Nothing stands there (air, water, grass...): a config change of the block type never removes real ones. */
+    private static boolean ghost(org.bukkit.block.Block b) {
+        return b.getType().isAir() || b.isLiquid() || !b.getType().isSolid();
+    }
+
+    /**
+     * A member left their clan (or was kicked, or the clan was disbanded): their generators in its cubes. In peace
+     * (no raid possible) they go back to the member's generator storage; otherwise they stay for the clan, owned by
+     * its leader, so leaving can never save generators from a raid going on.
+     */
+    public void memberLeft(UUID player, UUID clan) {
+        boolean peace = season.phase() == com.dex.gencore.season.Season.Phase.PEACE
+                || season.phase() == com.dex.gencore.season.Season.Phase.ENDED;
+        var info = clans.info(clan);
+        UUID leader = info == null ? null : info.leader();
+        int stored = 0;
+        for (com.dex.gencore.world.Generators.Placed g : gens.ownedBy(player)) {
+            if (!clan.equals(g.clan())) continue;
+            if (peace) {
+                gens.remove(g.pos());
+                var b = g.pos().block();
+                if (b != null) b.setType(org.bukkit.Material.AIR, false);
+                genStorage.add(player, g.type(), g.durability(), 1);
+                stored++;
+            } else if (leader != null && !leader.equals(player)) {
+                gens.changeOwner(g, leader);
+            }
+        }
+        Player p = Bukkit.getPlayer(player);
+        if (p != null && stored > 0) messages.send(p, "gens-to-storage-left", "count", stored);
+    }
+
+    /** "Not while in combat" with the seconds left; true when the player is in combat. */
+    public boolean denyInCombat(Player p) {
+        if (!inCombat(p)) return false;
+        messages.send(p, "combat-blocked", "seconds", combatTag == null ? 0 : combatTag.secondsLeft(p));
+        sounds.error(p);
+        return true;
+    }
+
+    public com.dex.gencore.feature.CombatTag combatTag() {
+        return combatTag;
+    }
+
+    /**
+     * In combat: GenCore's own combat tag, or {@code sell.combat-placeholder} (e.g. %deluxecombat_in_combat%)
+     * equal to {@code sell.combat-value} when another combat plugin is used.
+     */
     public boolean inCombat(Player p) {
+        if (combatTag != null && combatTag.tagged(p)) return true;
         String ph = settings.combatPlaceholder();
         if (ph.isBlank() || papi == null) return false;
         try {
@@ -536,6 +633,7 @@ public final class GenCorePlugin extends JavaPlugin {
         piles.clear();
         turrets.clear();
         bombs.clearMines();
+        if (placedTotems != null) placedTotems.clear();
         if (wholeSeason) {
             genStorage.clear();
             playerData.clear();

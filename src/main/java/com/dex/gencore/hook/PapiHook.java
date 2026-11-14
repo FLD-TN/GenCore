@@ -15,9 +15,15 @@ import org.bukkit.entity.Player;
 public final class PapiHook extends PlaceholderExpansion {
 
     private final GenCorePlugin plugin;
+    private final MainThreadCache cache;
 
     public PapiHook(GenCorePlugin plugin) {
         this.plugin = plugin;
+        this.cache = new MainThreadCache(plugin, this::compute);
+    }
+
+    public void stopCache() {
+        cache.stop();
     }
 
     @Override
@@ -42,6 +48,10 @@ public final class PapiHook extends PlaceholderExpansion {
 
     @Override
     public String onRequest(OfflinePlayer player, String params) {
+        return cache.get(player, params);
+    }
+
+    private String compute(OfflinePlayer player, String params) {
         switch (params.toLowerCase()) {
             case "week" -> {
                 return String.valueOf(plugin.week().week());

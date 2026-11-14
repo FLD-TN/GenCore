@@ -50,6 +50,8 @@ public final class PlayerVaults implements Listener, TabExecutor {
 
     private final GenCorePlugin plugin;
     private final Map<String, Holder> open = new HashMap<>();
+    /** Vaults being read from the database right now (a second click waits for the first). */
+    private final java.util.Set<String> loading = new java.util.HashSet<>();
 
     public PlayerVaults(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -78,28 +80,47 @@ public final class PlayerVaults implements Listener, TabExecutor {
 
     /** Opens vault {@code n} (1-based) of {@code owner} for {@code viewer} (staff may open others). */
     public void open(Player viewer, UUID owner, int n) {
+        // no vault in combat (Pika: no shop / storage while fighting); staff may still look
+        if (!viewer.hasPermission("gencore.admin") && plugin.denyInCombat(viewer)) return;
         String key = owner + ":" + n;
         Holder h = open.get(key);
-        if (h == null) {
-            h = new Holder(owner, n);
-            int rows = Math.max(1, Math.min(6, cfg().integer("player-vaults.rows", 6)));
-            h.inventory = Bukkit.createInventory(h, rows * 9, Text.color(Text.fill(
-                    plugin.gui().str("vaults.vault-title", "Vault #%n%"), "n", n)));
-            try {
-                byte[] data = plugin.db().loadVault(owner, n);
-                if (data != null) {
-                    ItemStack[] items = ItemStack.deserializeItemsFromBytes(data);
-                    for (int i = 0; i < items.length && i < h.inventory.getSize(); i++) h.inventory.setItem(i, items[i]);
-                }
-            } catch (Exception ex) {
-                plugin.getLogger().severe("Could not read vault " + n + " of " + owner + ": " + ex.getMessage());
-                plugin.messages().send(viewer, "vault-error");
-                return;
-            }
-            open.put(key, h);
+        if (h != null) {
+            viewer.openInventory(h.inventory);
+            plugin.sounds().click(viewer);
+            return;
         }
-        viewer.openInventory(h.inventory);
-        plugin.sounds().click(viewer);
+        if (!loading.add(key)) return;
+        // read on the database thread: the main thread does not wait behind queued writes
+        plugin.db().async(() -> plugin.db().queryVault(owner, n), data -> {
+            loading.remove(key);
+            Holder again = open.get(key);
+            if (again == null) {
+                again = new Holder(owner, n);
+                int rows = Math.max(1, Math.min(6, cfg().integer("player-vaults.rows", 6)));
+                again.inventory = Bukkit.createInventory(again, rows * 9, Text.color(Text.fill(
+                        plugin.gui().str("vaults.vault-title", "Vault #%n%"), "n", n)));
+                try {
+                    if (data != null) {
+                        ItemStack[] items = ItemStack.deserializeItemsFromBytes(data);
+                        for (int i = 0; i < items.length && i < again.inventory.getSize(); i++) {
+                            again.inventory.setItem(i, items[i]);
+                        }
+                    }
+                } catch (Exception ex) {
+                    plugin.getLogger().severe("Could not read vault " + n + " of " + owner + ": " + ex.getMessage());
+                    if (viewer.isOnline()) plugin.messages().send(viewer, "vault-error");
+                    return;
+                }
+                open.put(key, again);
+            }
+            if (!viewer.isOnline()) return;
+            viewer.openInventory(again.inventory);
+            plugin.sounds().click(viewer);
+        }, error -> {
+            loading.remove(key);
+            plugin.getLogger().severe("Could not read vault " + n + " of " + owner + ": " + error.getMessage());
+            if (viewer.isOnline()) plugin.messages().send(viewer, "vault-error");
+        }, plugin);
     }
 
     private void save(Holder h) {
@@ -110,6 +131,8 @@ public final class PlayerVaults implements Listener, TabExecutor {
     public void onClose(InventoryCloseEvent event) {
         if (!(event.getInventory().getHolder(false) instanceof Holder h)) return;
         save(h);
+        // the player's own file at once too: a crash right after can never keep the items in both places
+        if (event.getPlayer() instanceof Player p && p.isOnline()) p.saveData();
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (h.inventory.getViewers().isEmpty()) open.remove(h.owner + ":" + h.n);
         });

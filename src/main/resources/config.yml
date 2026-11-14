@@ -29,9 +29,13 @@ cube:
   outsider-place: false
   # Pika: các món Utility thường (không phải lõi / beacon) đặt được ở mọi cube, kể cả cube clan khác,
   # để leo lên chiếm các cube trên cao (cube 16x16x16 chồng lên nhau theo chiều cao).
-  place-anywhere: [LADDER, SCAFFOLDING, CHEST, HOPPER, OAK_SIGN]
+  # Không đặt được trong cube clan khác khi clan đó chưa raid được (Peace, shield): chống nhốt người.
+  # Bỏ HOPPER / CHEST: phễu người ngoài đặt lên máy hút trộm đồ (phễu trong cube clan khác giờ cũng không hút được).
+  place-anywhere: [LADDER, SCAFFOLDING, OAK_SIGN]
 
 core:
+  # Không cho chiếm cube có block không phá được của map (bedrock, barrier...): base sau các block đó không raid được
+  deny-unbreakable-cubes: true
   # Pika: lõi cube cách block thủ ít nhất bấy nhiêu block (và ngược lại: không đặt block thủ sát lõi). 0 = tắt
   protection-gap: 2
   material: SEA_LANTERN
@@ -64,6 +68,9 @@ drops:
   only-when-clan-online: true
   # Tên nổi trên đống đồ. %name% = tên máy, %amount% = số món
   pile-name: '%name% &7x&e%amount%'
+  # true = máy chỉ rơi đồ khi chunk đang load (cũ). false = vẫn cộng vào đống đồ khi chunk không load
+  # (clan online nhưng đang ở event / outpost vẫn có thu nhập, không phải đứng AFK ở base)
+  only-loaded-chunks: false
 
 sell:
   # Shift + chuột phải = bán hết đồ máy trong túi (tạm tắt: dùng /sell all theo rank, Sell Wand)
@@ -78,6 +85,10 @@ sell:
 protection:
   # Thành viên nhấc block thủ đã bị đập mòn có lấy lại được không
   return-damaged: false
+  # Pika 07/2026: tối đa bấy nhiêu block thủ mỗi loại trong 1 cube (theo đuôi tên vật liệu). -1 = không giới hạn
+  per-cube-limits:
+    FENCE_GATE: 10
+    PRESSURE_PLATE: 10
   # Actionbar khi người ngoài đào block thủ
   actionbar: '&f%name% &7- &e%hits%&7/&e%max%'
 
@@ -129,6 +140,8 @@ shield:
   cooldown-hours: 12
   # Mới vào clan phải chờ bấy nhiêu giờ mới mua được shield
   clan-join-hours: 24
+  # Clan đang có shield mà đi raid clan khác (phá block thủ / lõi / máy / turret) thì mất shield của mình
+  lose-on-raid: true
 
 offline:
   enabled: true
@@ -144,6 +157,10 @@ offline:
   # Mỗi Nâng cấp offline (rơi từ boss) +token-step %, tối đa token-max % miễn phí
   token-step: 5
   token-max: 50
+  # Thời gian offline chưa nhận sẽ mất sau bấy nhiêu giờ (0 = không bao giờ mất)
+  claim-hours: 48
+  # Có PlayerPoints thì đọc / trừ Xu qua API của PlayerPoints (chính xác); gold-placeholder và gold-take-command
+  # chỉ dùng khi không có PlayerPoints
 
 weekly-reset:
   # BẬT khi đã chuẩn bị bản mẫu: plugins/GenCore/<template>/<world.base> (copy cả folder world mẫu vào đây)
@@ -155,9 +172,34 @@ weekly-reset:
   # Lệnh khởi động lại (server phải có script tự bật lại: spigot.yml restart-script hoặc panel host)
   restart-command: restart
   kick-message: '&#FFD166Map base đang được làm mới, vào lại sau ít phút'
+  # Đồ máy còn trong đống lúc reset được bán cho chủ máy (không mất)
+  sell-piles: true
+  # Xoá home / vị trí /back / logout của Essentials ở world base khi world được làm mới (Pika xoá sethome lúc reset)
+  clear-essentials-homes: true
 
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []
+
+# Combat tag (theo luật Pika): đánh / bị đánh bởi người chơi khác clan thì vào combat seconds giây.
+# Thoát game / bị kick khi đang combat = chết, rơi đồ (trừ lúc server tắt hoặc đang reset map).
+# Khi đang combat: không mua shop / Goldshop / Soul shop, không bán, không sửa đồ, không mở vault,
+# không dùng các lệnh blocked-commands, không teleport bằng lệnh, không bay elytra (no-elytra).
+# Quyền gencore.combat.bypass bỏ qua lệnh / teleport.
+combat:
+  enabled: true
+  seconds: 15
+  no-elytra: true
+  blocked-commands: [spawn, home, homes, tpa, tpaccept, tpahere, tpyes, warp, warps, back, pv, playervault, ec, enderchest,
+                     fix, repair, sell, sellall, shop, genshop, ah, auctionhouse, trade, kit, kits, rtp, wild, hub, lobby]
+
+# Tên item tối đa bao nhiêu ký tự (đổi tên ở đe dài hơn thì không cho): chống tên siêu dài gây lag (Pika)
+items:
+  max-name-length: 32
+
+# Thống kê theo ngày / tuần / tháng (Profile time-ranges của GenLevel). false = chỉ lifetime: ít RAM và ghi đĩa hơn
+# 7 lần; bản theo ngày / tuần / tháng cũ bị xoá khi khởi động. Bật lại khi dùng profile.time-ranges daily / weekly.
+stats:
+  periods: false
 #  - 'eco reset * 0'
 
 enchant:

@@ -31,11 +31,29 @@ public final class RaidGate {
     /** Checks and tells the player why not; true when the raid may go on. */
     public boolean allow(Player p, UUID targetClan) {
         String why = blocked(targetClan);
-        if (why == null) return true;
+        if (why == null) {
+            loseShieldRaiding(p, targetClan);
+            return true;
+        }
         plugin.messages().send(p, why, "time", WeekClock.duration(why.equals("raid-shield")
                 ? plugin.shields().activeLeft(targetClan) : plugin.season().untilNextPhase()));
         plugin.sounds().error(p);
         return false;
+    }
+
+    /**
+     * {@code shield.lose-on-raid}: a clan that raids someone loses its own raid shield (it cannot hide behind a shield
+     * while attacking). Pika's rule is not known; on by default, off in config.yml.
+     */
+    private void loseShieldRaiding(Player p, UUID targetClan) {
+        if (targetClan == null || !plugin.cfg().bool("shield.lose-on-raid", true)) return;
+        UUID mine = plugin.clans().clanOf(p.getUniqueId());
+        if (mine == null || mine.equals(targetClan) || !plugin.shields().active(mine)) return;
+        plugin.shields().stop(mine, (long) (plugin.more().shieldCooldownHours() * 3_600_000L));
+        for (UUID m : plugin.clans().members(mine)) {
+            Player o = org.bukkit.Bukkit.getPlayer(m);
+            if (o != null) plugin.messages().send(o, "shield-lost-raiding", "player", p.getName());
+        }
     }
 
     /** Protection blocks and cores only stop raiders while defenses work (not End of the Week). */

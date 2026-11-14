@@ -26,6 +26,9 @@ public final class Piles {
         UUID entity;
         /** Last place the pile floated (block above its anchor), {@code null} until shown once. */
         org.bukkit.Location lastLocation;
+        /** Entity and count the floating name was last built for. */
+        UUID namedFor;
+        long namedCount = -1;
 
         Pile(Key key, long count) {
             this.key = key;

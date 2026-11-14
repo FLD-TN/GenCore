@@ -264,3 +264,33 @@ totem-not-here: '&#FF6B6B✘ Chỉ đặt totem trong cube của clan mình ho�
 totem-already: '&#FF6B6B✘ %name% &#FF6B6Bcủa bạn vẫn đang hoạt động, còn &f%time%'
 totem-placed: '&#7CFC9A✔ Đã đặt %name% &7(%time%)'
 totem-expired: '&#FFD166%name% &#FFD166của bạn đã hết hạn'
+totem-near-spawn: '&#FF6B6B✘ Quá gần spawn, vùng của totem không được chạm vào spawn'
+
+# ---------------------------------------------------------------- combat tag
+# %seconds%
+combat-tagged: '&#FF6B6B(!) Bạn đang combat &f%seconds% giây&#FF6B6B. Thoát game lúc này = chết, rơi đồ'
+combat-untagged: '&#7CFC9A✔ Đã hết combat'
+# action bar. %seconds%
+combat-actionbar: '&#FF6B6BCombat &f%seconds% giây'
+# %seconds%
+combat-blocked: '&#FF6B6B✘ Không dùng được khi đang combat. Thử lại sau &f%seconds% giây'
+# %player%
+combat-logged: '&#FF6B6B%player% &7thoát game khi đang combat và đã chết'
+# action bar. %seconds%
+combat-no-elytra: '&#FF6B6BKhông bay elytra khi đang combat &7(còn %seconds% giây)'
+
+# ---------------------------------------------------------------- chống base không raid được / nhốt người
+place-anywhere-peace: '&#FF6B6B✘ Cube của clan khác chưa raid được (Peace / shield), không đặt được block ở đây'
+core-walled-in: '&#FF6B6B✘ Lõi không được đặt sát máy, turret hoặc block không phá được'
+cube-unbreakable: '&#FF6B6B✘ Cube này có block không phá được của map, không chiếm được'
+# %max% %name%
+protection-cube-limit: '&#FF6B6B✘ Mỗi cube tối đa &f%max% %name%'
+# action bar
+door-raid-blocked: '&#FF6B6BClan này chưa raid được, không mở được cửa'
+tactical-no-room: '&#FF6B6B✘ Không đủ chỗ trống phía trên để dựng tháp'
+tactical-enemy-cube: '&#FF6B6B✘ Không dựng tháp vào cube của clan chưa raid được'
+recall-other-world: '&#FF6B6B✘ Điểm đánh dấu ở world khác, không quay về được'
+# %player%
+shield-lost-raiding: '&#FF6B6B(!) %player% &#FF6B6Bđã đi raid clan khác: shield của clan đã tắt'
+# %count%
+gens-to-storage-left: '&#FFD166%count% máy của bạn ở base clan cũ đã về Kho máy (/gens)'

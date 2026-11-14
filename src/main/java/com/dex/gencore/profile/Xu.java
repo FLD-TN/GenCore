@@ -15,9 +15,11 @@ public final class Xu {
         this.plugin = plugin;
     }
 
-    /** Balance, {@code -1} when PlaceholderAPI / PlayerPoints is missing. */
+    /** Balance, {@code -1} when PlayerPoints is missing. PlayerPoints' API first, the placeholder otherwise. */
     public double balance(Player p) {
-        return plugin.offline().gold(p);
+        int api = com.dex.gencore.hook.PlayerPointsHook.balance(p.getUniqueId());
+        if (api >= 0) return api;
+        return plugin.offline().placeholderGold(p);
     }
 
     /** Takes Xu with messages; false (and a message) when the player has too little. */
@@ -32,6 +34,16 @@ public final class Xu {
         if (xu < amount) {
             plugin.messages().send(p, "offline-not-enough-gold", "cost", Numbers.grouped(amount),
                     "gold", Numbers.grouped((long) xu));
+            plugin.sounds().error(p);
+            return false;
+        }
+        if (com.dex.gencore.hook.PlayerPointsHook.available()) {
+            // exact: false when PlayerPoints did not take it (nothing is given then)
+            if (com.dex.gencore.hook.PlayerPointsHook.take(p.getUniqueId(), (int) Math.min(Integer.MAX_VALUE, amount))) {
+                return true;
+            }
+            plugin.messages().send(p, "offline-not-enough-gold", "cost", Numbers.grouped(amount),
+                    "gold", Numbers.grouped((long) Math.max(0, balance(p))));
             plugin.sounds().error(p);
             return false;
         }

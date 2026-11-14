@@ -48,13 +48,40 @@ public final class Protections {
 
     private final Database db;
     private final Map<BlockPos, Block> byPos = new HashMap<>();
+    private final Map<CubePos, java.util.Set<BlockPos>> byCube = new HashMap<>();
+
+    private void index(Block b) {
+        byPos.put(b.pos(), b);
+        byCube.computeIfAbsent(b.pos().cube(), k -> new java.util.HashSet<>()).add(b.pos());
+    }
+
+    private Block unindex(BlockPos pos) {
+        Block b = byPos.remove(pos);
+        if (b != null) {
+            java.util.Set<BlockPos> s = byCube.get(pos.cube());
+            if (s != null && s.remove(pos) && s.isEmpty()) byCube.remove(pos.cube());
+        }
+        return b;
+    }
+
+    /** Protection blocks of a cube matching {@code test}. */
+    public int countIn(CubePos cube, java.util.function.Predicate<Block> test) {
+        java.util.Set<BlockPos> s = byCube.get(cube);
+        if (s == null) return 0;
+        int n = 0;
+        for (BlockPos p : s) {
+            Block b = byPos.get(p);
+            if (b != null && test.test(b)) n++;
+        }
+        return n;
+    }
 
     public Protections(Database db) {
         this.db = db;
     }
 
     public void load(List<Database.ProtectionRow> rows) {
-        for (Database.ProtectionRow r : rows) byPos.put(r.pos(), new Block(r.pos(), r.type(), r.hits(), r.clan()));
+        for (Database.ProtectionRow r : rows) index(new Block(r.pos(), r.type(), r.hits(), r.clan()));
     }
 
     public Block at(BlockPos pos) {
@@ -63,13 +90,14 @@ public final class Protections {
 
     public Block add(BlockPos pos, String type, int hits, UUID clan) {
         Block b = new Block(pos, type, hits, clan);
-        byPos.put(pos, b);
+        unindex(pos);
+        index(b);
         if (db != null) db.saveProtection(new Database.ProtectionRow(pos, type, hits, clan));
         return b;
     }
 
     public void remove(BlockPos pos) {
-        if (byPos.remove(pos) != null && db != null) db.deleteProtection(pos);
+        if (unindex(pos) != null && db != null) db.deleteProtection(pos);
     }
 
     /** One hit off; returns the hits left (0 = the block breaks, it is removed). */
@@ -88,8 +116,10 @@ public final class Protections {
         int n = 0;
         long hits = 0;
         long max = 0;
-        for (Block b : byPos.values()) {
-            if (!cube.contains(b.pos())) continue;
+        java.util.Set<BlockPos> s = byCube.get(cube);
+        for (BlockPos p : s == null ? java.util.Set.<BlockPos>of() : s) {
+            Block b = byPos.get(p);
+            if (b == null) continue;
             n++;
             hits += b.hits();
             max += Math.max(b.hits(), maxOf.applyAsInt(b.type()));
@@ -99,5 +129,10 @@ public final class Protections {
 
     public void clear() {
         byPos.clear();
+        byCube.clear();
+    }
+
+    public java.util.Collection<Block> all() {
+        return byPos.values();
     }
 }

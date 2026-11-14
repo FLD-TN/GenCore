@@ -89,11 +89,13 @@ public final class BombService {
             plugin.sounds().error(p);
             return false;
         }
-        cooldowns.put(key, now + b.cooldownSeconds() * 1000L);
+        // the cooldown starts when the bomb is really used (consume), not when a use was refused
+        cooldowns.values().removeIf(u -> u <= now);
         return true;
     }
 
     private void consume(Player p, Extras.Bomb b) {
+        cooldowns.put(p.getUniqueId() + ":" + b.id(), System.currentTimeMillis() + b.cooldownSeconds() * 1000L);
         ItemStack hand = p.getInventory().getItemInMainHand();
         hand.setAmount(hand.getAmount() - 1);
         // Profile > Usable Items

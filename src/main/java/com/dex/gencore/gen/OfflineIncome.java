@@ -30,6 +30,12 @@ import java.util.UUID;
 public final class OfflineIncome implements Listener {
 
     private static final String CLAN_OFFLINE = "clan-offline:";
+    /** Income per second of a member when the clan went offline (what is owed is never worth more than that). */
+    private static final String RATE_AT_QUIT = "offline-rate-quit";
+    /** Income per second the owed time is paid at (the lowest of every offline period not claimed yet). */
+    private static final String RATE = "offline-rate";
+    /** When the first unclaimed offline time was added; it expires after {@code offline.claim-hours}. */
+    private static final String SINCE = "offline-since";
 
     private final GenCorePlugin plugin;
 
@@ -50,7 +56,10 @@ public final class OfflineIncome implements Listener {
         UUID clan = plugin.clans().clanOf(event.getPlayer().getUniqueId());
         if (clan == null) return;
         Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!plugin.clans().anyOnline(clan)) plugin.kv(CLAN_OFFLINE + clan, String.valueOf(System.currentTimeMillis()));
+            if (plugin.clans().anyOnline(clan)) return;
+            plugin.kv(CLAN_OFFLINE + clan, String.valueOf(System.currentTimeMillis()));
+            // the generators working now set what the offline time is worth (buying more later does not raise it)
+            for (UUID m : plugin.clans().members(clan)) data().set(m, RATE_AT_QUIT, rate(m));
         });
     }
 
@@ -78,14 +87,58 @@ public final class OfflineIncome implements Listener {
         }
         long seconds = Math.max(0, (System.currentTimeMillis() - start) / 1000);
         long cap = (long) (s().offlineMaxHours() * 3600);
+        long now = System.currentTimeMillis();
         for (UUID m : plugin.clans().members(clan)) {
-            long owed = Math.min(cap, data().getLong(m, PlayerData.OFFLINE_SECONDS, 0) + seconds);
+            long before = owedSeconds(m);
+            long owed = Math.min(cap, before + seconds);
             data().set(m, PlayerData.OFFLINE_SECONDS, owed);
+            double atQuit = doubleOf(m, RATE_AT_QUIT, rate(m));
+            double r = before > 0 ? Math.min(doubleOf(m, RATE, atQuit), atQuit) : atQuit;
+            data().set(m, RATE, r);
+            data().set(m, RATE_AT_QUIT, null);
+            if (before <= 0) data().set(m, SINCE, now);
         }
     }
 
+    private double doubleOf(UUID p, String k, double fallback) {
+        String v = data().get(p, k);
+        if (v == null) return fallback;
+        try {
+            return Double.parseDouble(v);
+        } catch (NumberFormatException ex) {
+            return fallback;
+        }
+    }
+
+    /** Owed offline time; it expires {@code offline.claim-hours} after it was earned (0 = never). */
     public long owedSeconds(UUID p) {
-        return data().getLong(p, PlayerData.OFFLINE_SECONDS, 0);
+        long owed = data().getLong(p, PlayerData.OFFLINE_SECONDS, 0);
+        if (owed <= 0) return 0;
+        double hours = plugin.cfg().num("offline.claim-hours", 48);
+        long since = data().getLong(p, SINCE, 0);
+        if (hours > 0 && since > 0 && System.currentTimeMillis() - since > hours * 3_600_000L) {
+            forget(p);
+            return 0;
+        }
+        return owed;
+    }
+
+    private void forget(UUID p) {
+        data().set(p, PlayerData.OFFLINE_SECONDS, null);
+        data().set(p, RATE, null);
+        data().set(p, SINCE, null);
+    }
+
+    /** Income per second the owed time is paid at: never more than when the clan went offline. */
+    public double claimRate(UUID p) {
+        double now = rate(p);
+        String v = data().get(p, RATE);
+        if (v == null) return now;
+        try {
+            return Math.min(now, Double.parseDouble(v));
+        } catch (NumberFormatException ex) {
+            return now;
+        }
     }
 
     /** Money per second of the player's working generators. */
@@ -107,8 +160,13 @@ public final class OfflineIncome implements Listener {
         return (int) Math.ceil(seconds / 3600.0 * s().offlineGoldPerHour());
     }
 
-    /** {@code -1} when Gold cannot be read (no PlaceholderAPI or no placeholder). */
+    /** Xu balance (PlayerPoints API, else the placeholder), {@code -1} when it cannot be read. */
     public double gold(Player p) {
+        return plugin.xu().balance(p);
+    }
+
+    /** {@code -1} when Gold cannot be read (no PlaceholderAPI or no placeholder). */
+    public double placeholderGold(Player p) {
         String ph = s().goldPlaceholder();
         if (ph.isBlank() || !plugin.papiEnabled()) return -1;
         try {
@@ -122,8 +180,8 @@ public final class OfflineIncome implements Listener {
     public void claimFree(Player p) {
         long seconds = owedSeconds(p.getUniqueId());
         if (seconds <= 0) return;
-        double amount = rate(p.getUniqueId()) * seconds * freePercent(p.getUniqueId()) / 100.0;
-        data().set(p.getUniqueId(), PlayerData.OFFLINE_SECONDS, null);
+        double amount = claimRate(p.getUniqueId()) * seconds * freePercent(p.getUniqueId()) / 100.0;
+        forget(p.getUniqueId());
         plugin.money().give(p, amount);
         plugin.messages().send(p, "offline-claimed", "money", Numbers.money(amount));
         plugin.sounds().sell(p);
@@ -133,20 +191,10 @@ public final class OfflineIncome implements Listener {
         long seconds = owedSeconds(p.getUniqueId());
         if (seconds <= 0) return;
         int cost = goldCost(seconds);
-        double gold = gold(p);
-        if (gold < 0) {
-            plugin.messages().send(p, "offline-no-gold-plugin");
-            return;
-        }
-        if (gold < cost) {
-            plugin.messages().send(p, "offline-not-enough-gold", "cost", cost, "gold", Numbers.format(gold));
-            plugin.sounds().error(p);
-            return;
-        }
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
-                Text.fill(s().goldTakeCommand(), "player", p.getName(), "amount", cost));
-        double amount = rate(p.getUniqueId()) * seconds;
-        data().set(p.getUniqueId(), PlayerData.OFFLINE_SECONDS, null);
+        // PlayerPoints API when available: nothing is paid out unless the Xu were really taken
+        if (!plugin.xu().take(p, cost)) return;
+        double amount = claimRate(p.getUniqueId()) * seconds;
+        forget(p.getUniqueId());
         plugin.money().give(p, amount);
         plugin.messages().send(p, "offline-claimed", "money", Numbers.money(amount));
         plugin.sounds().sell(p);
@@ -200,7 +248,7 @@ public final class OfflineIncome implements Listener {
             for (int i = 0; i < 27; i++) set(i, Icons.filler(Material.GRAY_STAINED_GLASS_PANE), null);
             UUID id = viewer.getUniqueId();
             long seconds = owedSeconds(id);
-            double rate = rate(id);
+            double rate = claimRate(id);
             double full = rate * seconds;
             double pct = freePercent(id);
             set(11, Icons.of(gui(), "offline.free", Material.LIME_DYE, "percent", Numbers.format(pct),

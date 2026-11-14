@@ -43,6 +43,18 @@ public final class GenClansBridge implements ClanBridge, Listener {
         onDisband.accept(event.clan().uuid());
     }
 
+    /** Leaving / kicked / disband: what happens to the generators that member placed (GenCorePlugin#memberLeft). */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onLeave(com.dex.genclans.api.event.ClanMemberLeaveEvent event) {
+        if (onLeave != null) onLeave.accept(event.player(), event.clan().uuid());
+    }
+
+    private static java.util.function.BiConsumer<UUID, UUID> onLeave;
+
+    public static void onLeave(java.util.function.BiConsumer<UUID, UUID> handler) {
+        onLeave = handler;
+    }
+
     /** Joining a clan starts the wait before a raid shield can be bought. */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(com.dex.genclans.api.event.ClanMemberJoinEvent event) {

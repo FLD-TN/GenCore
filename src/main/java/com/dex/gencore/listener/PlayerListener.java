@@ -68,6 +68,15 @@ public final class PlayerListener implements Listener {
         }
     }
 
+    /** A map reset is running (players were kicked, the server restarts): nobody joins until it is back. */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPreLogin(org.bukkit.event.player.AsyncPlayerPreLoginEvent event) {
+        if (plugin.resetService() != null && plugin.resetService().resetting()) {
+            event.disallow(org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result.KICK_OTHER,
+                    com.dex.gencore.util.Text.color(plugin.more().resetKickMessage()));
+        }
+    }
+
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         giveMenuItem(event.getPlayer());
@@ -162,19 +171,18 @@ public final class PlayerListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPvp(EntityDamageByEntityEvent event) {
         if (!plugin.settings().spawnNoPvp() || !(event.getEntity() instanceof Player victim)) return;
-        if (!(event.getDamager() instanceof Player)
-                && !(event.getDamager() instanceof org.bukkit.entity.Projectile pr && pr.getShooter() instanceof Player)) {
-            return;
-        }
-        if (plugin.rules().inSpawn(BlockPos.of(victim.getLocation()))) {
+        // arrows, potions, lingering clouds, tamed pets, lit TNT: the player behind them
+        Player attacker = com.dex.gencore.util.Attackers.of(event.getDamager());
+        if (attacker == null || attacker.equals(victim)) return;
+        // no hitting from inside spawn either (safe zone camping)
+        if (plugin.rules().inSpawn(BlockPos.of(victim.getLocation()))
+                || plugin.rules().inSpawn(BlockPos.of(attacker.getLocation()))) {
             event.setCancelled(true);
             return;
         }
         // peace and after the season: no PvP in the base world
         if (plugin.rules().isBaseWorld(victim.getWorld().getName()) && !plugin.season().pvp()) {
             event.setCancelled(true);
-            Player attacker = event.getDamager() instanceof Player a ? a
-                    : (Player) ((org.bukkit.entity.Projectile) event.getDamager()).getShooter();
             plugin.messages().actionbar(attacker, "pvp-peace");
         }
     }

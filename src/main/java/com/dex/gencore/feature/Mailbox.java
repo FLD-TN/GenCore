@@ -243,10 +243,13 @@ public final class Mailbox implements Listener {
                         }
                     });
                 }
-                pane.footer(1, Icons.of(plugin.gui(), "mail.send", Material.CAKE), click -> {
-                    viewer.closeInventory();
-                    new PlayerPicker(viewer, 0).open();
-                });
+                // players send gifts only when mail.player-send is on (off in GenPvP: dupe risk)
+                if (plugin.gui().bool("mail.player-send", false)) {
+                    pane.footer(1, Icons.of(plugin.gui(), "mail.send", Material.CAKE), click -> {
+                        viewer.closeInventory();
+                        new PlayerPicker(viewer, 0).open();
+                    });
+                }
             }
         };
     }

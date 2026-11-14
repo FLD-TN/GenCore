@@ -26,13 +26,37 @@ public final class Stats {
 
     private final Database db;
     private final Map<UUID, Map<String, Double>> data = new HashMap<>();
+    /** Changed values not written yet: written together every few seconds ({@link #flush}). */
+    private final Map<UUID, Map<String, Double>> dirty = new HashMap<>();
+    /** Daily / weekly / monthly copies ({@code stats.periods}); off = 7 times less memory and writes. */
+    private static volatile boolean periods;
 
     public Stats(Database db) {
         this.db = db;
     }
 
+    public static void periods(boolean on) {
+        periods = on;
+    }
+
+    /**
+     * Keys are interned (every row of the database is its own string otherwise: millions of copies of "kills").
+     * Without periods the old period copies are not loaded and are deleted from the database.
+     */
     public void load(Map<UUID, Map<String, Double>> rows) {
-        data.putAll(rows);
+        boolean dropPeriods = false;
+        for (Map.Entry<UUID, Map<String, Double>> e : rows.entrySet()) {
+            Map<String, Double> m = new HashMap<>();
+            for (Map.Entry<String, Double> s : e.getValue().entrySet()) {
+                if (!periods && s.getKey().indexOf('@') >= 0) {
+                    dropPeriods = true;
+                    continue;
+                }
+                m.put(s.getKey().intern(), s.getValue());
+            }
+            if (!m.isEmpty()) data.put(e.getKey(), m);
+        }
+        if (dropPeriods && db != null) db.deletePeriodStats();
     }
 
     public double get(UUID p, String k) {
@@ -65,7 +89,7 @@ public final class Stats {
     }
 
     private void period(UUID p, String k, double amount, boolean max) {
-        if (k.indexOf('@') >= 0) return;
+        if (!periods || k.indexOf('@') >= 0) return;
         for (String per : PERIODS) {
             String vk = k + "@" + per;
             String ik = vk + "#id";
@@ -84,8 +108,17 @@ public final class Stats {
     }
 
     public void set(UUID p, String k, double v) {
-        data.computeIfAbsent(p, x -> new HashMap<>()).put(k, v);
-        if (db != null) db.saveStat(p, k, v);
+        String key = k.intern();
+        data.computeIfAbsent(p, x -> new HashMap<>()).put(key, v);
+        if (db != null) dirty.computeIfAbsent(p, x -> new HashMap<>()).put(key, v);
+    }
+
+    /** Writes the changed values in one transaction (every 5 seconds and at shutdown). */
+    public void flush() {
+        if (dirty.isEmpty() || db == null) return;
+        Map<UUID, Map<String, Double>> copy = new HashMap<>(dirty);
+        dirty.clear();
+        db.saveStats(copy);
     }
 
     /** Keeps the highest value (highest kill streak...). */

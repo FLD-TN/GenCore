@@ -23,7 +23,7 @@ import java.util.UUID;
 /** Claiming cubes with a core, losing them, and the name floating over each core. Main thread. */
 public final class CubeService {
 
-    public enum ClaimResult { OK, WRONG_WORLD, NO_CLAN, TAKEN, NEAR_SPAWN, OUTSIDE_MAP, NO_MONEY }
+    public enum ClaimResult { OK, WRONG_WORLD, NO_CLAN, TAKEN, NEAR_SPAWN, OUTSIDE_MAP, NO_MONEY, CORE_BLOCKED, UNBREAKABLE }
 
     private final GenCorePlugin plugin;
     private final Map<CubePos, UUID> holograms = new HashMap<>();
@@ -42,8 +42,11 @@ public final class CubeService {
         return Math.max(0, s().corePrice(owned) - s().corePrice(0));
     }
 
-    /** Checks and claims (the core block is already placed by the event). Takes the extra fee. */
-    public ClaimResult claim(Player p, Block coreBlock) {
+    /**
+     * Every rule of a claim, nothing changed (the block place event may still be cancelled by another plugin): the
+     * claim itself is made by {@link #claim} once the event went through.
+     */
+    public ClaimResult check(Player p, Block coreBlock) {
         BlockPos pos = BlockPos.of(coreBlock);
         if (!plugin.rules().isBaseWorld(pos.world())) return ClaimResult.WRONG_WORLD;
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
@@ -52,6 +55,56 @@ public final class CubeService {
         if (plugin.cubes().claim(cube) != null) return ClaimResult.TAKEN;
         if (plugin.rules().cubeNearSpawn(cube)) return ClaimResult.NEAR_SPAWN;
         if (!plugin.rules().cubeInsideMap(cube)) return ClaimResult.OUTSIDE_MAP;
+        if (coreWalledIn(pos)) return ClaimResult.CORE_BLOCKED;
+        if (plugin.cfg().bool("core.deny-unbreakable-cubes", true) && hasUnbreakable(cube)) return ClaimResult.UNBREAKABLE;
+        if (plugin.money().balance(p) < extraFee(clan)) return ClaimResult.NO_MONEY;
+        return ClaimResult.OK;
+    }
+
+    /**
+     * Pika 07/2026: a core placed among generators (which cannot be broken while the core stands, and bombs skip)
+     * would be unraidable. No generator, turret or unbreakable block may touch the core.
+     */
+    public boolean coreWalledIn(BlockPos core) {
+        int[][] faces = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+        for (int[] f : faces) {
+            BlockPos q = core.offset(f[0], f[1], f[2]);
+            if (plugin.gens().at(q) != null || plugin.turrets().at(q) != null || plugin.turrets().at(q.offset(0, -1, 0)) != null) {
+                return true;
+            }
+            Block b = q.block();
+            if (b != null && unbreakable(b.getType())) return true;
+        }
+        return false;
+    }
+
+    static boolean unbreakable(Material m) {
+        return m.isSolid() && m.getHardness() < 0;
+    }
+
+    /** Pika 04/2026: bases behind blocks of the map nobody can break (bedrock, barrier...) are unraidable. */
+    public boolean hasUnbreakable(CubePos cube) {
+        org.bukkit.World w = Bukkit.getWorld(cube.world());
+        if (w == null) return false;
+        int minY = Math.max(w.getMinHeight(), cube.minY());
+        int maxY = Math.min(w.getMaxHeight() - 1, cube.minY() + 15);
+        for (int x = cube.minX(); x < cube.minX() + 16; x++) {
+            for (int z = cube.minZ(); z < cube.minZ() + 16; z++) {
+                for (int y = minY; y <= maxY; y++) {
+                    if (unbreakable(w.getType(x, y, z))) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Claims (the core block is already placed by the event). Takes the extra fee. */
+    public ClaimResult claim(Player p, Block coreBlock) {
+        ClaimResult r = check(p, coreBlock);
+        if (r != ClaimResult.OK) return r;
+        BlockPos pos = BlockPos.of(coreBlock);
+        UUID clan = plugin.clans().clanOf(p.getUniqueId());
+        CubePos cube = pos.cube();
         double fee = extraFee(clan);
         if (!plugin.money().take(p, fee)) return ClaimResult.NO_MONEY;
         plugin.cubes().add(cube, clan, pos, System.currentTimeMillis());

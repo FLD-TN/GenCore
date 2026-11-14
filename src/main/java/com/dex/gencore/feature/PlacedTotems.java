@@ -71,8 +71,9 @@ public final class PlacedTotems {
             return false;
         }
         BlockPos pos = BlockPos.of(at);
-        if (plugin.rules().inSpawn(pos)) {
-            plugin.messages().send(p, "spawn-protected");
+        // the area of the totem must not reach into spawn either
+        if (plugin.rules().inSpawn(pos, (int) Math.ceil(t.radius()) + plugin.settings().spawnBuffer())) {
+            plugin.messages().send(p, "totem-near-spawn");
             return false;
         }
         if (!plugin.rules().isBaseWorld(pos.world())) {
@@ -182,7 +183,8 @@ public final class PlacedTotems {
             boolean target = switch (t.target()) {
                 case SELF -> p.getUniqueId().equals(a.owner());
                 case CLAN -> friend;
-                case ENEMIES -> !friend;
+                // debuffs only when PvP is on, never in spawn
+                case ENEMIES -> !friend && plugin.season().pvp() && !plugin.rules().inSpawn(BlockPos.of(l));
             };
             if (!target) continue;
             for (Extras.Effect e : t.effects()) {
@@ -190,6 +192,19 @@ public final class PlacedTotems {
                 if (type != null) p.addPotionEffect(new PotionEffect(type, 80, Math.max(0, e.level() - 1), true, false));
             }
         }
+    }
+
+    /** Money Totem multipliers of every cube that has one (computed once per drop round). */
+    public java.util.Map<CubePos, Double> multipliers() {
+        java.util.Map<CubePos, Double> out = new java.util.HashMap<>();
+        long now = System.currentTimeMillis();
+        for (Active a : active) {
+            if (now >= a.until()) continue;
+            Extras.Totem t = plugin.items().extras().totem(a.type());
+            if (t == null || t.moneyMultiplier() <= 0) continue;
+            out.merge(BlockPos.of(a.at()).cube(), t.moneyMultiplier(), Math::max);
+        }
+        return out;
     }
 
     /** Money Totem: generator drops multiplier of a chunk cube (1 = none). */

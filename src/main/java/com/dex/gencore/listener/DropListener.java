@@ -29,9 +29,26 @@ import java.util.Map;
 public final class DropListener implements Listener {
 
     private final GenCorePlugin plugin;
+    /** player -> last pickup that did not fit (full inventory): the event fires every tick while standing on it. */
+    private final java.util.Map<java.util.UUID, Long> full = new java.util.HashMap<>();
 
     public DropListener(GenCorePlugin plugin) {
         this.plugin = plugin;
+    }
+
+    /** Drops of another team's cube: only while that team can be raided (not in peace, not shielded); allies never. */
+    private boolean mayTake(Player p, Piles.Pile pile) {
+        var claim = plugin.cubes().claim(pile.key().cube());
+        if (claim == null) return true;
+        java.util.UUID mine = plugin.clans().clanOf(p.getUniqueId());
+        if (claim.clan().equals(mine)) return true;
+        if (mine != null && plugin.clans().friendly(mine, claim.clan())) return false;
+        return plugin.raidGate().blocked(claim.clan()) == null;
+    }
+
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        full.remove(event.getPlayer().getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -45,13 +62,21 @@ public final class DropListener implements Listener {
             item.remove();
             return;
         }
+        if (!mayTake(p, pile)) return;
+        Long last = full.get(p.getUniqueId());
+        if (last != null && System.currentTimeMillis() - last < 1000) return;
         // /sell auto: the pile is sold instead of picked up (not while in combat)
         if (plugin.selling() != null && plugin.selling().auto(p) && !plugin.inCombat(p)) {
             com.dex.gencore.gen.GenService.Sale sale = plugin.genService().sellPile(p, pile);
             if (sale.items() > 0) plugin.selling().autoSold(p, sale);
             return;
         }
-        if (plugin.genService().pickUp(p, pile) > 0) plugin.sounds().pickup(p);
+        if (plugin.genService().pickUp(p, pile) > 0) {
+            plugin.sounds().pickup(p);
+            full.remove(p.getUniqueId());
+        } else {
+            full.put(p.getUniqueId(), System.currentTimeMillis());
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -62,6 +87,11 @@ public final class DropListener implements Listener {
         Piles.Pile pile = plugin.genService().pileOf(item);
         if (pile == null) return;
         Inventory inv = event.getInventory();
+        // only hoppers (and hopper minecarts) standing in a cube of the generator's clan
+        var anchor = plugin.gens().anchor(pile.key().cube(), pile.key().type());
+        org.bukkit.Location at = inv.getLocation();
+        java.util.UUID owner = at == null ? null : plugin.cubes().owner(com.dex.gencore.util.BlockPos.of(at));
+        if (anchor == null || owner == null || !owner.equals(anchor.clan())) return;
         int room = room(inv, plugin.items().drop(plugin.types().generator(pile.key().type()), 1));
         ItemStack stack = plugin.genService().hopperTake(pile, room);
         if (stack != null) {

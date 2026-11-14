@@ -96,6 +96,10 @@ public final class BuildListener implements Listener {
 
     // ================================================================== placing
 
+    /**
+     * Checks only: nothing is saved here because another plugin (anti-cheat, protection) may still cancel the event
+     * after this one; generators, cores, protection blocks and beacons are recorded in {@link #onPlaced} (MONITOR).
+     */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
         Player p = event.getPlayer();
@@ -103,6 +107,10 @@ public final class BuildListener implements Listener {
         BlockPos pos = BlockPos.of(block);
         ItemStack hand = event.getItemInHand();
         GenItems.Kind kind = plugin.items().kind(hand);
+        if (plugin.resetService().resetting()) {
+            event.setCancelled(true);
+            return;
+        }
         if (kind == GenItems.Kind.DROP || kind == GenItems.Kind.MENU) {
             event.setCancelled(true);
             return;
@@ -125,13 +133,20 @@ public final class BuildListener implements Listener {
             return;
         }
         if (kind == GenItems.Kind.CORE) {
-            placeCore(event, p, block);
+            checkCore(event, p, block);
             return;
         }
         Rules.Relation rel = plugin.rules().relation(p.getUniqueId(), pos);
         // Pika: utility items (ladder, scaffolding, chest...) can be placed in any cube, so players can build
         // up through other teams' cubes to claim the empty cubes above
         boolean utility = kind == null && plugin.cfg().list("cube.place-anywhere").contains(hand.getType().name());
+        // no climbing / trapping in other teams' cubes while they cannot be raided (peace, shield)
+        if (utility && rel == Rules.Relation.OUTSIDER && !bypass(p)
+                && plugin.raidGate().blocked(plugin.cubes().owner(pos)) != null) {
+            event.setCancelled(true);
+            deny(p, "place-anywhere-peace");
+            return;
+        }
         if (!utility && (rel == Rules.Relation.ALLY || (rel == Rules.Relation.OUTSIDER && !s().outsiderPlace()))) {
             if (!bypass(p)) {
                 event.setCancelled(true);
@@ -142,11 +157,73 @@ public final class BuildListener implements Listener {
         }
         if (kind == null) return;
         switch (kind) {
-            case GENERATOR -> placeGenerator(event, p, pos, hand, rel);
-            case PROTECTION -> placeProtection(event, p, pos, hand, rel);
-            case BEACON_PERSONAL, BEACON_CLAN -> placeBeacon(event, p, pos, kind, rel);
+            case GENERATOR -> checkGenerator(event, p, pos, hand, rel);
+            case PROTECTION -> checkProtection(event, p, pos, hand, rel);
+            case BEACON_PERSONAL, BEACON_CLAN -> {
+                if (rel != Rules.Relation.OWNER) {
+                    event.setCancelled(true);
+                    deny(p, "beacon-need-own-cube");
+                }
+            }
             case TURRET -> event.setCancelled(true);
             case TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND -> event.setCancelled(true);
+            default -> {
+            }
+        }
+    }
+
+    /** The place went through every plugin: record what was placed. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlaced(BlockPlaceEvent event) {
+        Player p = event.getPlayer();
+        Block block = event.getBlockPlaced();
+        BlockPos pos = BlockPos.of(block);
+        ItemStack hand = event.getItemInHand();
+        GenItems.Kind kind = plugin.items().kind(hand);
+        if (kind == null) return;
+        switch (kind) {
+            case CORE -> placeCore(event, p, block);
+            case GENERATOR -> placeGenerator(p, pos, hand);
+            case PROTECTION -> {
+                Types.Protection type = plugin.types().protection(plugin.items().id(hand));
+                if (type != null) plugin.protections().add(pos, type.id(), type.hits(), clanOf(p));
+            }
+            case BEACON_PERSONAL, BEACON_CLAN -> placeBeacon(p, pos, kind);
+            default -> {
+            }
+        }
+    }
+
+    private void checkCore(BlockPlaceEvent event, Player p, Block block) {
+        if (s().requireClan() && clanOf(p) == null) {
+            event.setCancelled(true);
+            deny(p, "need-clan");
+            return;
+        }
+        UUID clan = clanOf(p);
+        int gap = plugin.cfg().integer("core.protection-gap", 2);
+        if (gap > 0 && near(BlockPos.of(block), gap, q -> plugin.protections().at(q) != null)) {
+            event.setCancelled(true);
+            deny(p, "core-near-protection", "blocks", gap);
+            return;
+        }
+        CubeService.ClaimResult r = plugin.cubeService().check(p, block);
+        if (r == CubeService.ClaimResult.OK) return;
+        event.setCancelled(true);
+        claimDenied(p, r, clan);
+    }
+
+    private void claimDenied(Player p, CubeService.ClaimResult r, UUID clan) {
+        switch (r) {
+            case WRONG_WORLD -> deny(p, "only-base-world");
+            case NO_CLAN -> deny(p, "need-clan");
+            case TAKEN -> deny(p, "cube-taken");
+            case NEAR_SPAWN -> deny(p, "cube-near-spawn");
+            case OUTSIDE_MAP -> deny(p, "cube-outside-map");
+            case CORE_BLOCKED -> deny(p, "core-walled-in");
+            case UNBREAKABLE -> deny(p, "cube-unbreakable");
+            case NO_MONEY -> deny(p, "core-fee", "fee", plugin.cubeService().feeText(clan),
+                    "balance", Numbers.money(plugin.money().balance(p)));
             default -> {
             }
         }
@@ -167,21 +244,15 @@ public final class BuildListener implements Listener {
             return;
         }
         CubeService.ClaimResult r = plugin.cubeService().claim(p, block);
-        switch (r) {
-            case OK -> {
-                CubePos c = BlockPos.of(block).cube();
-                plugin.messages().send(p, "cube-claimed", "x", c.minX(), "y", c.minY(), "z", c.minZ());
-                plugin.sounds().success(p);
-            }
-            case WRONG_WORLD -> deny(p, "only-base-world");
-            case NO_CLAN -> deny(p, "need-clan");
-            case TAKEN -> deny(p, "cube-taken");
-            case NEAR_SPAWN -> deny(p, "cube-near-spawn");
-            case OUTSIDE_MAP -> deny(p, "cube-outside-map");
-            case NO_MONEY -> deny(p, "core-fee", "fee", plugin.cubeService().feeText(clan),
-                    "balance", Numbers.money(plugin.money().balance(p)));
+        if (r == CubeService.ClaimResult.OK) {
+            CubePos c = BlockPos.of(block).cube();
+            plugin.messages().send(p, "cube-claimed", "x", c.minX(), "y", c.minY(), "z", c.minZ());
+            plugin.sounds().success(p);
+            return;
         }
-        if (r != CubeService.ClaimResult.OK) event.setCancelled(true);
+        // changed between the check and now (should not happen in one tick): the core is not placed
+        event.setCancelled(true);
+        claimDenied(p, r, clan);
     }
 
     /** Whether a block within {@code r} blocks (a cube of side 2r+1, itself excluded) matches. */
@@ -196,7 +267,7 @@ public final class BuildListener implements Listener {
         return false;
     }
 
-    private void placeGenerator(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
+    private void checkGenerator(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
         Types.Generator type = plugin.types().generator(plugin.items().id(hand));
         if (type == null) {
             event.setCancelled(true);
@@ -225,13 +296,24 @@ public final class BuildListener implements Listener {
             deny(p, "gen-limit", "limit", limit);
             return;
         }
+        // a core must never be walled in by generators (N1)
+        Cubes.Claim c = plugin.cubes().claim(cube);
+        if (c != null && c.core().touches(pos)) {
+            event.setCancelled(true);
+            deny(p, "gen-next-to-core");
+        }
+    }
+
+    private void placeGenerator(Player p, BlockPos pos, ItemStack hand) {
+        Types.Generator type = plugin.types().generator(plugin.items().id(hand));
+        if (type == null) return;
         int durability = plugin.items().durability(hand);
         plugin.gens().add(pos, type.id(), durability, p.getUniqueId(), clanOf(p), System.currentTimeMillis());
         plugin.messages().send(p, "gen-placed", "name", type.name(),
-                "count", plugin.gens().countOwnedBy(p.getUniqueId()), "limit", limit);
+                "count", plugin.gens().countOwnedBy(p.getUniqueId()), "limit", plugin.genLimit(p));
     }
 
-    private void placeProtection(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
+    private void checkProtection(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
         Types.Protection type = plugin.types().protection(plugin.items().id(hand));
         if (type == null) {
             event.setCancelled(true);
@@ -248,7 +330,29 @@ public final class BuildListener implements Listener {
             deny(p, "protection-near-core", "blocks", gap);
             return;
         }
-        plugin.protections().add(pos, type.id(), type.hits(), clanOf(p));
+        // Pika 07/2026: at most 10 fence gates and 10 pressure plates per cube (cheap blocks with many hits)
+        String group = limitGroup(type.material());
+        if (group != null) {
+            int max = plugin.cfg().integer("protection.per-cube-limits." + group, 10);
+            if (max >= 0 && plugin.protections().countIn(pos.cube(), b -> {
+                Types.Protection t = plugin.types().protection(b.type());
+                return t != null && group.equals(limitGroup(t.material()));
+            }) >= max) {
+                event.setCancelled(true);
+                deny(p, "protection-cube-limit", "max", max, "name", type.name());
+            }
+        }
+    }
+
+    /** Group of {@code protection.per-cube-limits}: FENCE_GATE, PRESSURE_PLATE, or {@code null}. */
+    private String limitGroup(Material m) {
+        String n = m.name();
+        for (String g : plugin.cfg().keys("protection.per-cube-limits")) if (n.endsWith(g)) return g;
+        if (!plugin.cfg().has("protection.per-cube-limits")) {
+            if (n.endsWith("FENCE_GATE")) return "FENCE_GATE";
+            if (n.endsWith("PRESSURE_PLATE")) return "PRESSURE_PLATE";
+        }
+        return null;
     }
 
     private void placeTurret(BlockPlaceEvent event, Player p, BlockPos pos, ItemStack hand, Rules.Relation rel) {
@@ -272,12 +376,7 @@ public final class BuildListener implements Listener {
         plugin.messages().send(p, "turret-placed", "name", type.name());
     }
 
-    private void placeBeacon(BlockPlaceEvent event, Player p, BlockPos pos, GenItems.Kind kind, Rules.Relation rel) {
-        if (rel != Rules.Relation.OWNER) {
-            event.setCancelled(true);
-            deny(p, "beacon-need-own-cube");
-            return;
-        }
+    private void placeBeacon(Player p, BlockPos pos, GenItems.Kind kind) {
         boolean personal = kind == GenItems.Kind.BEACON_PERSONAL;
         UUID owner = personal ? p.getUniqueId() : clanOf(p);
         Beacons.Beacon old = plugin.beacons().set(personal ? Beacons.Kind.PERSONAL : Beacons.Kind.CLAN, owner, pos);
@@ -316,6 +415,10 @@ public final class BuildListener implements Listener {
         Player p = event.getPlayer();
         Block block = event.getBlock();
         BlockPos pos = BlockPos.of(block);
+        if (plugin.resetService().resetting()) {
+            event.setCancelled(true);
+            return;
+        }
         if (plugin.rules().inSpawn(pos) && !bypass(p)) {
             event.setCancelled(true);
             deny(p, "spawn-protected");
@@ -346,7 +449,13 @@ public final class BuildListener implements Listener {
             breakTurret(event, p, turret);
             return;
         }
-        if (plugin.bombs().mineAt(pos) != null) {
+        com.dex.gencore.defense.BombService.Mine mine = plugin.bombs().mineAt(pos);
+        if (mine != null) {
+            if (!bypass(p) && !p.getUniqueId().equals(mine.owner()) && !friendlyTo(p, mine.clan())
+                    && !plugin.raidGate().allow(p, mine.clan())) {
+                event.setCancelled(true);
+                return;
+            }
             event.setDropItems(false);
             plugin.bombs().mineRemoved(pos);
             return;
@@ -359,7 +468,15 @@ public final class BuildListener implements Listener {
         } else if (rel == Rules.Relation.OUTSIDER && !s().outsiderBreakNormal()) {
             event.setCancelled(true);
             deny(p, "cube-not-yours", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
+        } else if (rel == Rules.Relation.OUTSIDER && !plugin.raidGate().allow(p, plugin.cubes().owner(pos))) {
+            // peace / shield: other teams' cubes cannot be touched at all
+            event.setCancelled(true);
         }
+    }
+
+    private boolean friendlyTo(Player p, UUID clan) {
+        UUID mine = clanOf(p);
+        return mine != null && clan != null && plugin.clans().friendly(mine, clan);
     }
 
     private void breakTurret(BlockBreakEvent event, Player p, com.dex.gencore.world.Turrets.Turret t) {
@@ -545,6 +662,10 @@ public final class BuildListener implements Listener {
             deny(p, "beacon-not-yours");
             return;
         }
+        if (!own && !bypass(p) && beaconClan != null && !plugin.raidGate().allow(p, beaconClan)) {
+            event.setCancelled(true);
+            return;
+        }
         plugin.beacons().remove(b.pos());
         event.setDropItems(false);
         if (own) {
@@ -593,6 +714,16 @@ public final class BuildListener implements Listener {
             return;
         }
         // doors, trapdoors, fence gates, buttons placed as protection blocks: only their team uses them
+        if (usable(block) && !bypass(p) && plugin.rules().isBaseWorld(pos.world())) {
+            UUID owner = plugin.cubes().owner(pos);
+            UUID mine = clanOf(p);
+            boolean friend = owner != null && mine != null && (owner.equals(mine) || plugin.clans().friendly(mine, owner));
+            if (owner != null && !friend && plugin.raidGate().blocked(owner) != null) {
+                event.setCancelled(true);
+                plugin.messages().actionbar(p, "door-raid-blocked");
+                return;
+            }
+        }
         Protections.Block pb = protectionAt(block);
         if (pb != null && usable(block) && !bypass(p)) {
             UUID mine = clanOf(p);
@@ -645,12 +776,22 @@ public final class BuildListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onEntityExplode(EntityExplodeEvent event) {
-        event.blockList().removeIf(b -> registered(BlockPos.of(b)));
+        event.blockList().removeIf(this::explosionProof);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBlockExplode(BlockExplodeEvent event) {
-        event.blockList().removeIf(b -> registered(BlockPos.of(b)));
+        event.blockList().removeIf(this::explosionProof);
+    }
+
+    /** Registered blocks never; any block of a cube that cannot be raided now (peace, shield, spawn). */
+    private boolean explosionProof(Block b) {
+        BlockPos pos = BlockPos.of(b);
+        if (registered(pos)) return true;
+        if (!plugin.rules().isBaseWorld(pos.world())) return false;
+        if (plugin.rules().inSpawn(pos)) return true;
+        UUID owner = plugin.cubes().owner(pos);
+        return owner != null && plugin.raidGate().blocked(owner) != null;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

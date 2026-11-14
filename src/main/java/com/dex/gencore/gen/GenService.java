@@ -62,14 +62,18 @@ public final class GenService {
         Settings s = s();
         Map<UUID, Boolean> online = new HashMap<>();
         Map<Piles.Key, Boolean> changed = new HashMap<>();
+        // Money Totems of every cube, once per round (not once per generator)
+        Map<CubePos, Double> totems = plugin.placedTotems() == null ? Map.of() : plugin.placedTotems().multipliers();
+        boolean loadedOnly = plugin.cfg().bool("drops.only-loaded-chunks", false);
         for (Generators.Placed g : plugin.gens().all()) {
             if (!plugin.rules().active(g.pos(), g.clan())) continue;
-            if (!g.pos().chunkLoaded()) continue;
+            // the pile is only a number: it fills while the chunk is unloaded too (the clan may be at an event)
+            if (loadedOnly && !g.pos().chunkLoaded()) continue;
             if (s.dropOnlyWhenOnline()
                     && !online.computeIfAbsent(g.clan(), c -> plugin.clans().anyOnline(c))) continue;
             Piles.Key key = new Piles.Key(g.cube(), g.type());
             // Money Totem in this cube: x3 drops (Pika)
-            double mult = plugin.placedTotems() == null ? 1 : plugin.placedTotems().dropMultiplier(g.cube());
+            double mult = totems.getOrDefault(g.cube(), 1.0);
             long amount = Math.round(s.dropAmount() * mult);
             if (plugin.piles().add(key, (int) amount, s.pileCap()) > 0) changed.put(key, true);
         }
@@ -87,7 +91,10 @@ public final class GenService {
     private void feedHopper(Piles.Pile p) {
         if (p == null || p.count() <= 0) return;
         Generators.Placed anchor = plugin.gens().anchor(p.key().cube(), p.key().type());
-        if (anchor == null) return;
+        if (anchor == null || !anchor.pos().chunkLoaded()) return;
+        // only a hopper in a cube of the generator's own clan (no other team stealing the drops)
+        UUID hopperCube = plugin.cubes().owner(anchor.pos().offset(0, 1, 0));
+        if (hopperCube == null || !hopperCube.equals(anchor.clan())) return;
         var above = anchor.pos().offset(0, 1, 0).block();
         if (above == null || above.getType() != org.bukkit.Material.HOPPER) return;
         if (!(above.getState(false) instanceof org.bukkit.block.Hopper hopper)) return;
@@ -154,9 +161,14 @@ public final class GenService {
             shown.setAmount(amount);
             item.setItemStack(shown);
         }
-        item.customName(Text.color(Text.fill(s().pileName(), "name", type.name(),
-                "amount", Numbers.grouped(p.count()))));
-        item.setCustomNameVisible(true);
+        // the name is only built again when the count changed (or the entity is new)
+        if (!item.getUniqueId().equals(p.namedFor) || p.namedCount != p.count()) {
+            item.customName(Text.color(Text.fill(s().pileName(), "name", type.name(),
+                    "amount", Numbers.grouped(p.count()))));
+            item.setCustomNameVisible(true);
+            p.namedFor = item.getUniqueId();
+            p.namedCount = p.count();
+        }
         item.setVelocity(new Vector());
     }
 

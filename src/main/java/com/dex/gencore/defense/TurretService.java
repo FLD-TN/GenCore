@@ -151,6 +151,7 @@ public final class TurretService {
     /** Every 5 ticks. */
     public void tick() {
         tick += 5;
+        candidates.clear();
         for (Turrets.Turret t : List.copyOf(plugin.turrets().all())) {
             if (!t.pos().chunkLoaded() || tick < t.nextShot()) continue;
             Extras.Turret type = plugin.items().extras().turret(t.type());
@@ -171,12 +172,26 @@ public final class TurretService {
         return c == null ? null : c.add(0, 1.25, 0);
     }
 
+    /** Players turrets may shoot this tick, per world (alive, survival, not in spawn): built once per tick. */
+    private final Map<World, List<Player>> candidates = new HashMap<>();
+
+    private List<Player> candidates(World w) {
+        return candidates.computeIfAbsent(w, x -> {
+            List<Player> out = new ArrayList<>();
+            for (Player p : x.getPlayers()) {
+                if (p.isDead() || p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) continue;
+                if (plugin.rules().inSpawn(com.dex.gencore.util.BlockPos.of(p.getLocation()))) continue;
+                out.add(p);
+            }
+            return out;
+        });
+    }
+
     private List<Player> targets(Turrets.Turret t, Extras.Turret type, Location eye) {
         List<Player> out = new ArrayList<>();
         World w = eye.getWorld();
         double r2 = type.range() * type.range();
-        for (Player p : w.getPlayers()) {
-            if (p.isDead() || p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) continue;
+        for (Player p : candidates(w)) {
             if (p.getLocation().distanceSquared(eye) > r2) continue;
             UUID clan = plugin.clans().clanOf(p.getUniqueId());
             if (clan != null && plugin.clans().friendly(clan, t.clan())) continue;

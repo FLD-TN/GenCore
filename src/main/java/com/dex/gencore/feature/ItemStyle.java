@@ -30,6 +30,8 @@ public final class ItemStyle implements Listener {
 
     private final GenCorePlugin plugin;
     private final NamespacedKey styledKey;
+    /** player -> last durability redraw (at most once a second, not on every block mined). */
+    private final java.util.Map<java.util.UUID, Long> lastDraw = new java.util.HashMap<>();
 
     public ItemStyle(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -82,6 +84,15 @@ public final class ItemStyle implements Listener {
         ItemStack item = event.getItem();
         if (!item.hasItemMeta() || !item.getItemMeta().getPersistentDataContainer().has(styledKey)) return;
         if (!plugin.items().is(item, GenItems.Kind.PICKAXE)) return;
+        long now = System.currentTimeMillis();
+        Long last = lastDraw.get(event.getPlayer().getUniqueId());
+        if (last != null && now - last < 1000) return;
+        lastDraw.put(event.getPlayer().getUniqueId(), now);
         if (item.getItemMeta() instanceof Damageable d) restyle(item, d.getDamage() + event.getDamage());
+    }
+
+    @EventHandler
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        lastDraw.remove(event.getPlayer().getUniqueId());
     }
 }

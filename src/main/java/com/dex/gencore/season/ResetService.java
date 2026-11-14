@@ -33,6 +33,8 @@ public final class ResetService {
     private int lastWeek = -1;
     private Season.Phase lastPhase;
     private final Set<String> warned = new HashSet<>();
+    /** A reset is running: no logins, no building until the restart. */
+    private volatile boolean resetting;
 
     public ResetService(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -46,6 +48,7 @@ public final class ResetService {
         if (lastWeek < 0) {
             lastWeek = week;
             lastPhase = phase;
+            catchUp(week, phase);
             return;
         }
         if (plugin.more().resetEnabled() && phase != Season.Phase.ENDED) {
@@ -62,6 +65,8 @@ public final class ResetService {
         Season.Phase oldPhase = lastPhase;
         lastWeek = week;
         lastPhase = phase;
+        // saved before anything else: the reset restarts the server
+        if (week != oldWeek) plugin.kv(LAST_WEEK, String.valueOf(week));
         Bukkit.getPluginManager().callEvent(new SeasonPhaseEvent(oldWeek, week, oldPhase, phase));
         if (phase != oldPhase) {
             String key = "phase-" + phase.name().toLowerCase();
@@ -75,8 +80,61 @@ public final class ResetService {
         }
     }
 
+    /** Week last handled ({@code kv}), so a rollover while the server was off is caught up at start-up. */
+    private static final String LAST_WEEK = "last-week";
+
+    /**
+     * First check after start-up: the server was off when the week rolled over (maintenance, crash). The week change
+     * is announced now ({@link SeasonPhaseEvent}: payouts of GenEvents) and the weekly reset runs late.
+     */
+    private void catchUp(int week, Season.Phase phase) {
+        String saved = plugin.kv(LAST_WEEK);
+        plugin.kv(LAST_WEEK, String.valueOf(week));
+        int old;
+        try {
+            old = saved == null ? week : Integer.parseInt(saved.trim());
+        } catch (NumberFormatException ex) {
+            old = week;
+        }
+        if (old >= week) return;
+        plugin.getLogger().warning("The week rolled over while the server was off (week " + old + " -> " + week
+                + "): catching up");
+        Bukkit.getPluginManager().callEvent(new SeasonPhaseEvent(old, week, phase, phase));
+        if (old >= 1 && plugin.more().resetEnabled() && week <= plugin.season().weeks() + 1) {
+            plugin.getLogger().info("Week " + old + " -> " + week + ": weekly map reset (late)");
+            reset(false);
+        }
+    }
+
+    public boolean resetting() {
+        return resetting;
+    }
+
+    /** Drops still in the piles are sold for the owner of their generator (else the clan leader), nothing is lost. */
+    private void sellPiles() {
+        double total = 0;
+        for (com.dex.gencore.gen.Piles.Pile pile : java.util.List.copyOf(plugin.piles().all())) {
+            com.dex.gencore.config.Types.Generator type = plugin.types().generator(pile.key().type());
+            if (type == null || pile.count() <= 0) continue;
+            Generators.Placed anchor = plugin.gens().anchor(pile.key().cube(), pile.key().type());
+            java.util.UUID to = anchor != null ? anchor.owner() : null;
+            if (to == null) {
+                var claim = plugin.cubes().claim(pile.key().cube());
+                var info = claim == null ? null : plugin.clans().info(claim.clan());
+                to = info == null ? null : info.leader();
+            }
+            if (to == null) continue;
+            double money = plugin.items().dropValue(type) * pile.count();
+            plugin.money().give(Bukkit.getOfflinePlayer(to), money);
+            total += money;
+        }
+        if (total > 0) plugin.getLogger().info("Reset: piles sold for " + total);
+    }
+
     /** Generators back to storage, map data wiped, world restored after a restart. */
     public void reset(boolean season) {
+        resetting = true;
+        if (!season && plugin.cfg().bool("weekly-reset.sell-piles", true)) sellPiles();
         int stored = 0;
         for (Generators.Placed g : java.util.List.copyOf(plugin.gens().all())) {
             if (!season) plugin.genStorage().add(g.owner(), g.type(), g.durability(), 1);
@@ -94,12 +152,14 @@ public final class ResetService {
                 + plugin.settings().baseWorld());
         if (!template.isDirectory()) {
             plugin.getLogger().severe("No template " + template + ": the map data was reset but the world is kept as it is");
+            resetting = false;
             return;
         }
         try {
             Files.writeString(new File(plugin.getDataFolder(), FLAG).toPath(), plugin.settings().baseWorld());
         } catch (IOException ex) {
             plugin.getLogger().severe("Could not write " + FLAG + ": " + ex.getMessage());
+            resetting = false;
             return;
         }
         String kick = Text.legacy(plugin.more().resetKickMessage());
@@ -113,6 +173,12 @@ public final class ResetService {
      * the flag. Never deletes a world without a template to copy.
      */
     public static void restoreIfFlagged(File dataFolder, File worldContainer, String templateName, Logger log) {
+        restoreIfFlagged(dataFolder, worldContainer, templateName, true, log);
+    }
+
+    /** {@code clearHomes}: Essentials homes and last locations in the restored world are removed (they pointed at the old map). */
+    public static void restoreIfFlagged(File dataFolder, File worldContainer, String templateName, boolean clearHomes,
+                                        Logger log) {
         File flag = new File(dataFolder, FLAG);
         if (!flag.exists()) return;
         try {
@@ -127,11 +193,54 @@ public final class ResetService {
             copy(template.toPath(), target.toPath());
             new File(target, "uid.dat").delete();
             log.info("Restored world " + world + " from " + template);
+            if (clearHomes) clearEssentialsHomes(new File(dataFolder.getParentFile(), "Essentials/userdata"), world, log);
         } catch (IOException ex) {
             log.severe("Could not restore the world: " + ex.getMessage());
         } finally {
             flag.delete();
         }
+    }
+
+    /**
+     * Essentials userdata (before Essentials loads): homes, the /back location and the logout location in
+     * {@code world} are removed (Pika clears sethomes on the map reset).
+     */
+    static void clearEssentialsHomes(File userdata, String world, Logger log) {
+        File[] files = userdata.listFiles((d, n) -> n.endsWith(".yml"));
+        if (files == null) return;
+        int homes = 0;
+        for (File f : files) {
+            try {
+                org.bukkit.configuration.file.YamlConfiguration y =
+                        org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f);
+                boolean changed = false;
+                var hs = y.getConfigurationSection("homes");
+                if (hs != null) {
+                    for (String h : hs.getKeys(false)) {
+                        if (inWorld(y, "homes." + h, world)) {
+                            y.set("homes." + h, null);
+                            homes++;
+                            changed = true;
+                        }
+                    }
+                }
+                for (String k : new String[]{"lastlocation", "logoutlocation"}) {
+                    if (inWorld(y, k, world)) {
+                        y.set(k, null);
+                        changed = true;
+                    }
+                }
+                if (changed) y.save(f);
+            } catch (Exception ex) {
+                log.warning("Could not clear the homes of " + f.getName() + ": " + ex.getMessage());
+            }
+        }
+        if (homes > 0) log.info("Removed " + homes + " Essentials home(s) in " + world);
+    }
+
+    private static boolean inWorld(org.bukkit.configuration.file.YamlConfiguration y, String path, String world) {
+        return world.equalsIgnoreCase(y.getString(path + ".world-name", ""))
+                || world.equalsIgnoreCase(y.getString(path + ".world", ""));
     }
 
     private static void delete(Path dir) throws IOException {

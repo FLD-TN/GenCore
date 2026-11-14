@@ -217,6 +217,27 @@ public final class GenMenuApi {
         return plugin().week().startMs() + (long) (Math.max(1, week) - 1) * com.dex.gencore.season.WeekClock.WEEK_MS;
     }
 
+    /** When the player joined their current clan (epoch ms), {@code 0} when unknown (joined before it was recorded). */
+    public static long clanJoinedAt(java.util.UUID player) {
+        return plugin().playerData().getLong(player, com.dex.gencore.world.PlayerData.CLAN_JOINED, 0);
+    }
+
+    /** In combat (GenCore combat tag or the configured combat plugin). */
+    public static boolean inCombat(Player p) {
+        return plugin().inCombat(p);
+    }
+
+    /** Sends "not in combat" with the seconds left; true when the player is in combat. */
+    public static boolean denyInCombat(Player p) {
+        return plugin().denyInCombat(p);
+    }
+
+    /** Placeholder values computed on the main thread only (TAB asks from its own threads). */
+    public static com.dex.gencore.hook.MainThreadCache placeholderCache(org.bukkit.plugin.Plugin owner,
+            java.util.function.BiFunction<org.bukkit.OfflinePlayer, String, String> compute) {
+        return new com.dex.gencore.hook.MainThreadCache(owner, compute);
+    }
+
     /** The mailbox: sends items to a player (offline too). */
     public static void mail(java.util.UUID receiver, String senderName, java.util.List<org.bukkit.inventory.ItemStack> items) {
         plugin().mailbox().send(receiver, null, senderName, items);

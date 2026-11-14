@@ -113,6 +113,8 @@ public final class EnchantTab implements MenuTab {
         removing.remove(u);
         if (it == null || it.getType().isAir()) return;
         deliver(plugin, p, it);
+        // written with the item back in the inventory before the menu copy is forgotten (crash: never lost)
+        if (p.isOnline()) p.saveData();
         plugin.profiles().set(u, SAVED_KEY, null);
     }
 
@@ -161,6 +163,7 @@ public final class EnchantTab implements MenuTab {
         held.put(viewer.getUniqueId(), taken);
         save(viewer);
         viewer.getInventory().setItem(slot, null);
+        viewer.saveData();
         plugin.sounds().click(viewer);
         pane.redraw();
     }
@@ -389,7 +392,7 @@ public final class EnchantTab implements MenuTab {
 
     private void buy(Player p, Enchantment e, int level, Pane pane) {
         ItemStack item = item(p);
-        if (item == null) return;
+        if (item == null || plugin.denyInCombat(p)) return;
         for (Enchantment has : item.getEnchantments().keySet()) {
             if (!has.equals(e) && has.conflictsWith(e)) {
                 plugin.messages().send(p, "enchant-conflict", "enchant", name(has));
@@ -435,6 +438,7 @@ public final class EnchantTab implements MenuTab {
     }
 
     private void repair(Player p, double cost, Pane pane) {
+        if (plugin.denyInCombat(p)) return;
         ItemStack item = item(p);
         if (item == null || !(item.getItemMeta() instanceof Damageable d)) return;
         if (!plugin.money().take(p, cost)) {

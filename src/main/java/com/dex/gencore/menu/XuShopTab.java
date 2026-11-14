@@ -132,6 +132,7 @@ public final class XuShopTab implements MenuTab {
     }
 
     private void buy(Player p, String id, Cfg e, Pane pane) {
+        if (plugin.denyInCombat(p)) return;
         if (owned(p, e)) {
             plugin.messages().send(p, "xushop-owned");
             return;

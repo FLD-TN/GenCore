@@ -144,11 +144,29 @@ public final class CombatItems implements Listener {
             recallBeacon(p, t);
             return;
         }
+        int tower = 0;
+        if (t.kind() == Extras.TacticalKind.ESCAPE_TOWER) {
+            tower = towerHeight(p, t);
+            if (tower < 1) {
+                plugin.messages().send(p, "tactical-no-room");
+                plugin.sounds().error(p);
+                return;
+            }
+            if (!towerAllowed(p, tower)) {
+                plugin.messages().send(p, "tactical-enemy-cube");
+                plugin.sounds().error(p);
+                return;
+            }
+        }
         if (onCooldown(p, "tactical:" + t.id(), t.cooldownSeconds())) return;
         consume(p);
         tacticalUsed(p, t);
+        if (t.kind() == Extras.TacticalKind.ESCAPE_TOWER) {
+            escapeTower(p, t, tower);
+            p.getWorld().playSound(p.getLocation(), Sound.BLOCK_STONE_PLACE, 1f, 0.8f);
+            return;
+        }
         switch (t.kind()) {
-            case ESCAPE_TOWER -> escapeTower(p, t);
             case DEFENCE_WALL -> wall(p, t);
             case CORNER_BUNKER -> bunker(p, t);
             case SMOKE_BOMB -> smoke(p, t);
@@ -158,12 +176,47 @@ public final class CombatItems implements Listener {
         p.getWorld().playSound(p.getLocation(), Sound.BLOCK_STONE_PLACE, 1f, 0.8f);
     }
 
+    /** Another team's cube that cannot be raided now (peace, shield). */
+    private boolean protectedFrom(Player p, BlockPos pos) {
+        UUID owner = plugin.cubes().owner(pos);
+        if (owner == null) return false;
+        UUID mine = plugin.clans().clanOf(p.getUniqueId());
+        if (owner.equals(mine) || (mine != null && plugin.clans().friendly(mine, owner))) return false;
+        return plugin.raidGate().blocked(owner) != null;
+    }
+
+    /**
+     * Height of the escape tower: it stops under the first block above the player (Pika's tower never goes through a
+     * ceiling into a base), leaving two free blocks for the player on top. 0 = no room.
+     */
+    private int towerHeight(Player p, Extras.Tactical t) {
+        Block base = p.getLocation().getBlock();
+        int want = Math.max(3, t.size());
+        int free = 0;
+        for (int y = 1; y <= want + 1; y++) {
+            if (!base.getRelative(0, y, 0).getType().isAir()) break;
+            free = y;
+        }
+        return Math.min(want, free - 1);
+    }
+
+    /** The tower and the place on top stay out of cubes of teams that cannot be raided now. */
+    private boolean towerAllowed(Player p, int height) {
+        Block base = p.getLocation().getBlock();
+        for (int y = 0; y <= height + 1; y++) {
+            if (protectedFrom(p, BlockPos.of(base.getRelative(0, y, 0)))) return false;
+        }
+        return true;
+    }
+
     /** Places temporary blocks in air only; they vanish after the item's seconds. */
-    private void build(List<Block> blocks, Extras.Tactical t) {
+    private void build(Player owner, List<Block> blocks, Extras.Tactical t) {
         List<Block> placed = new ArrayList<>();
         for (Block b : blocks) {
             if (!b.getType().isAir()) continue;
             if (plugin.rules().inSpawn(BlockPos.of(b))) continue;
+            // no walls / bunkers trapping people inside other teams' cubes while they cannot be raided
+            if (protectedFrom(owner, BlockPos.of(b))) continue;
             b.setType(t.blockMaterial(), false);
             temporary.add(BlockPos.of(b));
             placed.add(b);
@@ -175,16 +228,15 @@ public final class CombatItems implements Listener {
         }, t.seconds() * 20L);
     }
 
-    private void escapeTower(Player p, Extras.Tactical t) {
+    private void escapeTower(Player p, Extras.Tactical t, int height) {
         Block base = p.getLocation().getBlock();
-        int height = Math.max(3, t.size());
         List<Block> blocks = new ArrayList<>();
         for (int y = 0; y < height; y++) {
             for (int dx = -1; dx <= 1; dx++) {
                 for (int dz = -1; dz <= 1; dz++) blocks.add(base.getRelative(dx, y, dz));
             }
         }
-        build(blocks, t);
+        build(p, blocks, t);
         Location top = base.getLocation().add(0.5, height, 0.5);
         top.setYaw(p.getLocation().getYaw());
         top.setPitch(p.getLocation().getPitch());
@@ -208,7 +260,7 @@ public final class CombatItems implements Listener {
         for (int w = -half; w <= half; w++) {
             for (int y = 0; y < 4; y++) blocks.add(centre.getRelative(side, w).getRelative(BlockFace.UP, y));
         }
-        build(blocks, t);
+        build(p, blocks, t);
     }
 
     /**
@@ -229,7 +281,7 @@ public final class CombatItems implements Listener {
                 if (i > 0) blocks.add(corner.getRelative(front, i).getRelative(BlockFace.UP, y));
             }
         }
-        build(blocks, t);
+        build(p, blocks, t);
     }
 
     private static BlockFace sideOf(BlockFace f) {
@@ -267,10 +319,17 @@ public final class CombatItems implements Listener {
         long now = System.currentTimeMillis();
         Object[] mark = recall.get(p.getUniqueId());
         if (mark != null && (long) mark[1] > now) {
+            Location back = (Location) mark[0];
+            // never across worlds (event world, outposts...), never out of a fight
+            if (back.getWorld() == null || !back.getWorld().equals(p.getWorld())) {
+                recall.remove(p.getUniqueId());
+                plugin.messages().send(p, "recall-other-world");
+                return;
+            }
+            if (plugin.combatTag() != null && plugin.combatTag().deny(p)) return;
             recall.remove(p.getUniqueId());
             consume(p);
             tacticalUsed(p, t);
-            Location back = (Location) mark[0];
             p.teleport(back);
             p.getWorld().playSound(back, Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
             plugin.messages().send(p, "recall-back");
@@ -358,5 +417,9 @@ public final class CombatItems implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         recall.remove(event.getPlayer().getUniqueId());
+        // expired cooldowns / money boosts are forgotten (running ones stay: relogging does not reset them)
+        long now = System.currentTimeMillis();
+        cooldowns.values().removeIf(until -> until <= now);
+        money.values().removeIf(m -> m[1] < now);
     }
 }

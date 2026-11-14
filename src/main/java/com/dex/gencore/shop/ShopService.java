@@ -26,7 +26,7 @@ public final class ShopService {
                         int unlockWeek, int maxStack, IntFunction<ItemStack> make, List<String> info) {
     }
 
-    public enum Result { OK, LOCKED, NO_MONEY, NO_ROOM }
+    public enum Result { OK, LOCKED, NO_MONEY, NO_ROOM, COMBAT }
 
     private final GenCorePlugin plugin;
 
@@ -204,6 +204,7 @@ public final class ShopService {
 
     /** Buys {@code times} of an offer (1, or a stack worth). */
     public Result buy(Player p, ShopConfig.Category c, Offer o, int times) {
+        if (plugin.denyInCombat(p)) return Result.COMBAT;
         if (o.unlockWeek() > plugin.week().week()) return Result.LOCKED;
         int n = Math.max(1, Math.min(times, o.maxStack()));
         double cost = price(c, o) * n;
@@ -221,6 +222,7 @@ public final class ShopService {
 
     /** Buys {@code qty} of an offer at once (quantity menu): stacks of up to maxStack, or one by one. */
     public Result buyMany(Player p, ShopConfig.Category c, Offer o, int qty) {
+        if (plugin.denyInCombat(p)) return Result.COMBAT;
         if (o.unlockWeek() > plugin.week().week()) return Result.LOCKED;
         int n = Math.max(1, qty);
         double cost = price(c, o) * n;

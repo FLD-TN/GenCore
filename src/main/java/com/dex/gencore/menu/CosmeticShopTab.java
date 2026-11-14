@@ -142,6 +142,7 @@ public final class CosmeticShopTab implements MenuTab {
     @Override
     public void left(Player viewer) {
         pages.remove(viewer.getUniqueId());
+        category.remove(viewer.getUniqueId());
     }
 
     @Override
