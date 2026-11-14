@@ -35,7 +35,31 @@ public final class Cfg {
     public static Cfg load(JavaPlugin plugin, String name) {
         File f = new File(plugin.getDataFolder(), name);
         if (!f.exists() && plugin.getResource(name) != null) plugin.saveResource(name, false);
-        return load(f, plugin.getResource(name), plugin.getLogger());
+        Cfg c = load(f, plugin.getResource(name), plugin.getLogger());
+        c.dropOldDefaults(OldDefaults.of(name));
+        return c;
+    }
+
+    /**
+     * Server lines still holding a default that changed in the jar ({@link OldDefaults}) are ignored (in memory only):
+     * the jar's new default applies; values changed by hand stay.
+     */
+    void dropOldDefaults(java.util.Map<String, Object> old) {
+        if (file == null || old.isEmpty()) return;
+        for (java.util.Map.Entry<String, Object> e : old.entrySet()) {
+            if (!file.contains(e.getKey(), true)) continue;
+            Object now = file.get(e.getKey());
+            Object was = e.getValue();
+            boolean same;
+            if (now instanceof ConfigurationSection s && was instanceof java.util.Map<?, ?> m) {
+                same = s.getValues(false).equals(m);
+            } else if (now instanceof List<?> l && was instanceof List<?> w) {
+                same = l.stream().map(String::valueOf).toList().equals(w.stream().map(String::valueOf).toList());
+            } else {
+                same = String.valueOf(now).equals(String.valueOf(was));
+            }
+            if (same) file.set(e.getKey(), null);
+        }
     }
 
     public static Cfg load(File f, InputStream bundledStream, Logger logger) {

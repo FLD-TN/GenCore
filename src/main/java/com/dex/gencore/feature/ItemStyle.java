@@ -52,7 +52,17 @@ public final class ItemStyle implements Listener {
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return;
         Map<Enchantment, Integer> enchants = meta.getEnchants();
-        if (enchants.isEmpty()) return;
+        int strength = com.dex.gencore.item.CustomEnchants.strength(item);
+        if (enchants.isEmpty() && strength <= 0) {
+            // every enchantment removed: back to the plain look
+            if (meta.getPersistentDataContainer().has(styledKey)) {
+                meta.displayName(null);
+                meta.lore(null);
+                meta.getPersistentDataContainer().remove(styledKey);
+                item.setItemMeta(meta);
+            }
+            return;
+        }
         boolean pickaxe = plugin.items().is(item, GenItems.Kind.PICKAXE);
         String color = Tiers.color(gui(), item.getType());
         meta.displayName(Text.color(Text.fill(gui().str("enchanted-item.name", "%color%%name%"),
@@ -63,6 +73,12 @@ public final class ItemStyle implements Listener {
             lore.add(Text.fill(gui().str("enchanted-item.line", "&7| %ecolor%%enchant% %level%"),
                     "ecolor", gui().str("enchant-menu.enchants." + key + ".color", "&b"),
                     "enchant", gui().str("enchant-menu.enchants." + key + ".name", key), "level", e.getValue()));
+        }
+        if (strength > 0) {
+            String key = com.dex.gencore.item.CustomEnchants.STRENGTH;
+            lore.add(Text.fill(gui().str("enchanted-item.line", "&7| %ecolor%%enchant% %level%"),
+                    "ecolor", gui().str("enchant-menu.enchants." + key + ".color", "&c"),
+                    "enchant", gui().str("enchant-menu.enchants." + key + ".name", "Strength"), "level", strength));
         }
         if (pickaxe && meta instanceof Damageable d) {
             int max = d.hasMaxDamage() ? d.getMaxDamage() : item.getType().getMaxDurability();

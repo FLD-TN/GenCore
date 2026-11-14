@@ -2,7 +2,9 @@ package com.dex.gencore.menu;
 
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Cfg;
+import com.dex.gencore.gui.Gui;
 import com.dex.gencore.gui.Icons;
+import com.dex.gencore.item.CustomEnchants;
 import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Text;
 import com.dex.gencore.util.Tiers;
@@ -19,12 +21,10 @@ import org.bukkit.permissions.PermissionAttachmentInfo;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 
@@ -33,8 +33,9 @@ import java.util.UUID;
  * the inventory moves it into the menu (slot 5); it goes back to the inventory when the menu is closed, another tab
  * is opened, slot 5 is clicked or another item is picked - the menu keeps nothing. Slots: 12-16 / 21-25 the item's
  * enchantments (gray panes when none), 29 help / the chosen enchantment, 30-34 / 39-43 its levels (gray bundles
- * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 48 remove mode,
- * 50 armor trims (armor only), 51 repair (remove 49).
+ * before one is chosen; then a pane per level, amount = level: lime owned, yellow next, red locked), 49 remove
+ * (Pika "Remove an enchantment..." then "Confirm removal..."), 50 armor trims (armor only), 51 repair.
+ * Pickaxes have GenPvP's own Strength I - V (1 more hit on protection blocks per level, {@link CustomEnchants}).
  */
 public final class EnchantTab implements MenuTab {
 
@@ -46,11 +47,14 @@ public final class EnchantTab implements MenuTab {
     private static final int TRIMS_SLOT = 50;
     private static final int REPAIR_SLOT = 51;
 
+    /** An enchantment of the menu: vanilla, or one of GenPvP's own ({@code vanilla == null}). */
+    private record Ench(String key, Enchantment vanilla) {
+    }
+
     private final GenCorePlugin plugin;
     /** viewer -> the item placed in the menu (taken out of the inventory). */
     private final Map<UUID, ItemStack> held = new HashMap<>();
     private final Map<UUID, String> chosen = new HashMap<>();
-    private final Set<UUID> removing = new HashSet<>();
     private final Cfg config;
 
     public EnchantTab(GenCorePlugin plugin) {
@@ -81,7 +85,7 @@ public final class EnchantTab implements MenuTab {
     public String title(Player viewer) {
         UUID u = viewer.getUniqueId();
         if (held.get(u) == null) return gui().str("enchant-menu.title-pick", "Select an item...");
-        Enchantment e = chosen.containsKey(u) ? enchantment(chosen.get(u)) : null;
+        Ench e = chosen.containsKey(u) ? ench(chosen.get(u)) : null;
         if (e == null) return gui().str("enchant-menu.title-enchant", "Select an enchantment...");
         return Text.fill(gui().str("enchant-menu.title-upgrading", "Upgrading %name%..."), "name", name(e));
     }
@@ -110,7 +114,6 @@ public final class EnchantTab implements MenuTab {
         UUID u = p.getUniqueId();
         ItemStack it = held.remove(u);
         chosen.remove(u);
-        removing.remove(u);
         if (it == null || it.getType().isAir()) return;
         deliver(plugin, p, it);
         // written with the item back in the inventory before the menu copy is forgotten (crash: never lost)
@@ -168,7 +171,51 @@ public final class EnchantTab implements MenuTab {
         pane.redraw();
     }
 
-    // ------------------------------------------------------------------ rules
+    // ------------------------------------------------------------------ enchantments
+
+    private Ench ench(String key) {
+        if (CustomEnchants.isCustom(key)) return new Ench(key, null);
+        Enchantment e = vanilla(key);
+        return e == null ? null : new Ench(e.getKey().getKey(), e);
+    }
+
+    private static Enchantment vanilla(String key) {
+        try {
+            return Registry.ENCHANTMENT.get(NamespacedKey.minecraft(key.trim().toLowerCase(Locale.ROOT)));
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static int level(ItemStack item, Ench e) {
+        return e.vanilla() != null ? item.getEnchantmentLevel(e.vanilla()) : CustomEnchants.level(item, e.key());
+    }
+
+    private static void setLevel(ItemStack item, Ench e, int level) {
+        if (e.vanilla() == null) {
+            CustomEnchants.set(item, e.key(), level);
+            return;
+        }
+        item.removeEnchantment(e.vanilla());
+        if (level > 0) item.addUnsafeEnchantment(e.vanilla(), level);
+    }
+
+    /** A vanilla enchantment of the item that cannot go with {@code e}, {@code null} when none. */
+    private static Enchantment conflict(ItemStack item, Ench e) {
+        if (e.vanilla() == null) return null;
+        for (Enchantment has : item.getEnchantments().keySet()) {
+            if (!has.equals(e.vanilla()) && has.conflictsWith(e.vanilla())) return has;
+        }
+        return null;
+    }
+
+    /** Enchantments on the item (vanilla ones, then GenPvP's own). */
+    private List<Ench> applied(ItemStack item) {
+        List<Ench> out = new ArrayList<>();
+        for (Enchantment e : item.getEnchantments().keySet()) out.add(new Ench(e.getKey().getKey(), e));
+        if (CustomEnchants.strength(item) > 0) out.add(new Ench(CustomEnchants.STRENGTH, null));
+        return out;
+    }
 
     private int tier(Player p) {
         int tier = 0;
@@ -200,30 +247,24 @@ public final class EnchantTab implements MenuTab {
         return n.toLowerCase(Locale.ROOT);
     }
 
-    private Map<Enchantment, Integer> offered(ItemStack item) {
-        Map<Enchantment, Integer> out = new LinkedHashMap<>();
+    private Map<Ench, Integer> offered(ItemStack item) {
+        Map<Ench, Integer> out = new LinkedHashMap<>();
         Cfg list = cfg().section("enchant.items." + type(item.getType()));
         if (list == null) return out;
         for (String key : list.keys()) {
-            Enchantment e = enchantment(key);
-            if (e != null && out.size() < ENCHANT_SLOTS.length) out.put(e, Math.max(1, list.integer(key, e.getMaxLevel())));
+            Ench e = ench(key);
+            if (e == null || out.size() >= ENCHANT_SLOTS.length) continue;
+            int max = e.vanilla() != null ? e.vanilla().getMaxLevel() : 5;
+            out.put(e, Math.max(1, list.integer(key, max)));
         }
         return out;
     }
 
-    private static Enchantment enchantment(String key) {
-        try {
-            return Registry.ENCHANTMENT.get(NamespacedKey.minecraft(key.trim().toLowerCase(Locale.ROOT)));
-        } catch (Throwable t) {
-            return null;
-        }
-    }
-
     /** Base price: {@code enchant.prices.<key>} list (level I, II...), else {@code enchant.default-prices}. */
-    private double basePrice(Enchantment e, int level) {
-        List<String> list = cfg().list("enchant.prices." + e.getKey().getKey());
+    private double basePrice(Ench e, int level) {
+        List<String> list = cfg().list("enchant.prices." + e.key());
         if (list.isEmpty()) list = cfg().list("enchant.default-prices");
-        if (list.isEmpty()) return plugin.more().enchantPrice(e.getKey().getKey(), level);
+        if (list.isEmpty()) return plugin.more().enchantPrice(e.key(), level);
         String v = list.get(Math.min(level, list.size()) - 1);
         try {
             return Double.parseDouble(v.trim());
@@ -249,16 +290,23 @@ public final class EnchantTab implements MenuTab {
         return e == null ? 0 : Math.max(0, Math.min(100, e.getValue()));
     }
 
-    private double price(Enchantment e, int level) {
+    private double price(Ench e, int level) {
         return basePrice(e, level) * (100 - discount()) / 100.0;
     }
 
-    private String color(Enchantment e) {
-        return gui().str("enchant-menu.enchants." + e.getKey().getKey() + ".color", "&b");
+    /** Money back for removing {@code e} entirely: {@code remove-refund-percent} of every level's price. */
+    private double refund(ItemStack item, Ench e) {
+        double total = 0;
+        for (int l = 1; l <= level(item, e); l++) total += price(e, l);
+        return total * Math.max(0, cfg().num("enchant.remove-refund-percent", 10)) / 100.0;
     }
 
-    private String name(Enchantment e) {
-        return gui().str("enchant-menu.enchants." + e.getKey().getKey() + ".name", pretty(e.getKey().getKey()));
+    private String color(Ench e) {
+        return gui().str("enchant-menu.enchants." + e.key() + ".color", "&b");
+    }
+
+    private String name(Ench e) {
+        return gui().str("enchant-menu.enchants." + e.key() + ".name", pretty(e.key()));
     }
 
     // ------------------------------------------------------------------ drawing
@@ -281,26 +329,21 @@ public final class EnchantTab implements MenuTab {
             giveBack(viewer);
             pane.redraw();
         });
-        Map<Enchantment, Integer> offered = offered(item);
-        Enchantment chosenE = chosen.containsKey(u) ? enchantment(chosen.get(u)) : null;
+        Map<Ench, Integer> offered = offered(item);
+        Ench chosenE = chosen.containsKey(u) ? ench(chosen.get(u)) : null;
         if (chosenE != null && !offered.containsKey(chosenE)) chosenE = null;
         int i = 0;
-        for (Map.Entry<Enchantment, Integer> en : offered.entrySet()) {
-            Enchantment e = en.getKey();
+        for (Map.Entry<Ench, Integer> en : offered.entrySet()) {
+            Ench e = en.getKey();
             Object[] ph = {"name", name(e), "color", color(e), "max", roman(en.getValue())};
             List<String> lore = new ArrayList<>(Text.fill(gui().list("enchant-menu.enchant.lore-top"), ph));
-            lore.addAll(Text.fill(gui().list("enchant-menu.enchants." + e.getKey().getKey() + ".description"), ph));
+            lore.addAll(Text.fill(gui().list("enchant-menu.enchants." + e.key() + ".description"), ph));
             lore.add("");
-            lore.addAll(Text.fill(gui().list(removing.contains(u) ? "enchant-menu.enchant.lore-remove"
-                    : "enchant-menu.enchant.lore-click"), ph));
+            lore.addAll(Text.fill(gui().list("enchant-menu.enchant.lore-click"), ph));
             pane.slot(ENCHANT_SLOTS[i++], Icons.of(Material.ENCHANTED_BOOK,
                     Text.fill(gui().str("enchant-menu.enchant.name", "%color%%name% &fI - %max%"), ph), lore), click -> {
-                if (removing.contains(u)) {
-                    remove(viewer, e);
-                } else {
-                    chosen.put(u, e.getKey().getKey());
-                    plugin.sounds().click(viewer);
-                }
+                chosen.put(u, e.key());
+                plugin.sounds().click(viewer);
                 pane.redraw();
             });
         }
@@ -311,12 +354,15 @@ public final class EnchantTab implements MenuTab {
         } else {
             renderLevels(viewer, item, chosenE, offered.get(chosenE), pane);
         }
-        boolean rm = removing.contains(u);
-        pane.slot(REMOVE_SLOT, Icons.of(gui(), rm ? "enchant-menu.remove-on" : "enchant-menu.remove",
-                Material.GRINDSTONE, "refund", Numbers.format(cfg().num("enchant.remove-refund-percent", 10))), click -> {
-            if (!removing.remove(u)) removing.add(u);
+        pane.slot(REMOVE_SLOT, Icons.of(gui(), "enchant-menu.remove", Material.GRINDSTONE,
+                "refund", Numbers.format(cfg().num("enchant.remove-refund-percent", 10))), click -> {
+            if (applied(item).isEmpty()) {
+                plugin.messages().send(viewer, "enchant-none-to-remove");
+                plugin.sounds().error(viewer);
+                return;
+            }
             plugin.sounds().click(viewer);
-            pane.redraw();
+            pane.sub().open(new RemoveMenu(viewer, pane.sub()));
         });
         String t = type(item.getType());
         boolean armor = t.equals("helmet") || t.equals("chestplate") || t.equals("leggings") || t.equals("boots");
@@ -337,13 +383,10 @@ public final class EnchantTab implements MenuTab {
         });
     }
 
-    private void renderLevels(Player viewer, ItemStack item, Enchantment e, int max, Pane pane) {
-        int current = item.getEnchantmentLevel(e);
+    private void renderLevels(Player viewer, ItemStack item, Ench e, int max, Pane pane) {
+        int current = level(item, e);
         int cap = rankCap(viewer);
-        Enchantment conflict = null;
-        for (Enchantment has : item.getEnchantments().keySet()) {
-            if (!has.equals(e) && has.conflictsWith(e)) conflict = has;
-        }
+        Enchantment conflict = conflict(item, e);
         pane.slot(INFO_SLOT, Icons.of(gui(), "enchant-menu.info-chosen", Material.ENCHANTED_BOOK,
                 "name", name(e), "color", color(e)), null);
         double off = discount();
@@ -358,7 +401,7 @@ public final class EnchantTab implements MenuTab {
                     "base", Numbers.money(basePrice(e, level)), "price", Numbers.money(price))
                     : Text.fill(gui().str("enchant-menu.price", "&a%price%"), "price", Numbers.money(price));
             Object[] ph = {"name", name(e), "color", color(e), "level", roman(level), "price", priceText,
-                    "conflict", conflict == null ? "" : name(conflict)};
+                    "conflict", conflict == null ? "" : name(new Ench(conflict.getKey().getKey(), conflict))};
             Material m = switch (state) {
                 case "owned" -> Material.LIME_STAINED_GLASS_PANE;
                 case "buy", "poor" -> Material.YELLOW_STAINED_GLASS_PANE;
@@ -367,7 +410,7 @@ public final class EnchantTab implements MenuTab {
             ItemStack icon = Icons.of(gui(), "enchant-menu.level-" + state, m, ph);
             icon.setAmount(level);
             pane.slot(LEVEL_SLOTS[i], icon, click -> {
-                if (click == ClickType.LEFT && item.getEnchantmentLevel(e) + 1 == level && level <= rankCap(viewer)) {
+                if (click == ClickType.LEFT && level(item, e) + 1 == level && level <= rankCap(viewer)) {
                     buy(viewer, e, level, pane);
                 }
             });
@@ -376,12 +419,13 @@ public final class EnchantTab implements MenuTab {
 
     private ItemStack selectedItem(ItemStack item) {
         List<String> lore = new ArrayList<>(gui().list("enchant-menu.selected.lore-top"));
-        if (item.getEnchantments().isEmpty()) {
+        List<Ench> on = applied(item);
+        if (on.isEmpty()) {
             lore.addAll(gui().list("enchant-menu.selected.none"));
         } else {
-            for (Map.Entry<Enchantment, Integer> e : item.getEnchantments().entrySet()) {
+            for (Ench e : on) {
                 lore.add(Text.fill(gui().str("enchant-menu.selected.line", "&7| %color%%name% %level%"),
-                        "color", color(e.getKey()), "name", name(e.getKey()), "level", e.getValue()));
+                        "color", color(e), "name", name(e), "level", level(item, e)));
             }
         }
         lore.addAll(gui().list("enchant-menu.selected.lore-bottom"));
@@ -390,15 +434,14 @@ public final class EnchantTab implements MenuTab {
 
     // ------------------------------------------------------------------ actions
 
-    private void buy(Player p, Enchantment e, int level, Pane pane) {
+    private void buy(Player p, Ench e, int level, Pane pane) {
         ItemStack item = item(p);
         if (item == null || plugin.denyInCombat(p)) return;
-        for (Enchantment has : item.getEnchantments().keySet()) {
-            if (!has.equals(e) && has.conflictsWith(e)) {
-                plugin.messages().send(p, "enchant-conflict", "enchant", name(has));
-                plugin.sounds().error(p);
-                return;
-            }
+        Enchantment has = conflict(item, e);
+        if (has != null) {
+            plugin.messages().send(p, "enchant-conflict", "enchant", name(new Ench(has.getKey().getKey(), has)));
+            plugin.sounds().error(p);
+            return;
         }
         double price = price(e, level);
         if (!plugin.money().take(p, price)) {
@@ -407,7 +450,7 @@ public final class EnchantTab implements MenuTab {
             plugin.sounds().error(p);
             return;
         }
-        item.addUnsafeEnchantment(e, level);
+        setLevel(item, e, level);
         plugin.itemStyle().restyle(item);
         save(p);
         plugin.messages().send(p, "enchanted", "enchant", color(e) + name(e), "level", roman(level),
@@ -416,24 +459,16 @@ public final class EnchantTab implements MenuTab {
         pane.redraw();
     }
 
-    /** Remove mode: one level down (never below I), part of that level's price back. */
-    private void remove(Player p, Enchantment e) {
+    /** Removes an enchantment entirely (Pika), part of what its levels cost back. */
+    private void removeAll(Player p, Ench e) {
         ItemStack item = item(p);
-        if (item == null) return;
-        int level = item.getEnchantmentLevel(e);
-        if (level <= 1) {
-            plugin.messages().send(p, "enchant-remove-min");
-            plugin.sounds().error(p);
-            return;
-        }
-        double refund = price(e, level) * Math.max(0, cfg().num("enchant.remove-refund-percent", 10)) / 100.0;
-        item.removeEnchantment(e);
-        item.addUnsafeEnchantment(e, level - 1);
+        if (item == null || level(item, e) <= 0) return;
+        double refund = refund(item, e);
+        setLevel(item, e, 0);
         plugin.itemStyle().restyle(item);
         save(p);
         plugin.money().give(p, refund);
-        plugin.messages().send(p, "enchant-removed", "enchant", name(e), "level", roman(level - 1),
-                "refund", Numbers.money(refund));
+        plugin.messages().send(p, "enchant-removed-all", "enchant", color(e) + name(e), "refund", Numbers.money(refund));
         plugin.sounds().success(p);
     }
 
@@ -454,6 +489,111 @@ public final class EnchantTab implements MenuTab {
         plugin.messages().send(p, "enchant-repaired", "price", Numbers.money(cost));
         plugin.sounds().success(p);
         pane.redraw();
+    }
+
+    // ------------------------------------------------------------------ remove menus (Pika)
+
+    /** A menu of this tab outside the main frame; closing it (not moving to another one) gives the item back. */
+    private abstract class Sub extends Gui {
+        final SubMenus nav;
+        private boolean moving;
+
+        Sub(Player viewer, SubMenus nav) {
+            super(viewer);
+            this.nav = nav;
+        }
+
+        void go(Gui next) {
+            moving = true;
+            nav.open(next);
+        }
+
+        void back() {
+            moving = true;
+            nav.back();
+        }
+
+        @Override
+        protected void closed() {
+            if (!moving) nav.abandoned();
+            moving = true;
+        }
+    }
+
+    /** "Remove an enchantment...": the item on top, one book per enchantment from slot 10. */
+    private final class RemoveMenu extends Sub {
+        RemoveMenu(Player viewer, SubMenus nav) {
+            super(viewer, nav);
+        }
+
+        @Override
+        protected int rows() {
+            return 4;
+        }
+
+        @Override
+        protected String title() {
+            return gui().str("enchant-remove.title", "Remove an enchantment...");
+        }
+
+        @Override
+        protected void draw() {
+            ItemStack item = item(viewer);
+            if (item == null) return;
+            set(4, selectedItem(item), null);
+            int[] slots = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25};
+            int i = 0;
+            for (Ench e : applied(item)) {
+                if (i >= slots.length) break;
+                Object[] ph = {"name", name(e), "color", color(e), "level", roman(level(item, e)),
+                        "refund", Numbers.money(refund(item, e))};
+                set(slots[i++], Icons.of(gui(), "enchant-remove.entry", Material.ENCHANTED_BOOK, ph),
+                        click -> go(new ConfirmRemove(viewer, nav, e)));
+            }
+        }
+    }
+
+    /** "Confirm removal...": 11 confirm, 15 cancel (back to the remove menu). */
+    private final class ConfirmRemove extends Sub {
+        private final Ench ench;
+
+        ConfirmRemove(Player viewer, SubMenus nav, Ench ench) {
+            super(viewer, nav);
+            this.ench = ench;
+        }
+
+        @Override
+        protected int rows() {
+            return 3;
+        }
+
+        @Override
+        protected String title() {
+            return gui().str("enchant-remove.confirm-title", "Confirm removal...");
+        }
+
+        @Override
+        protected void draw() {
+            ItemStack item = item(viewer);
+            if (item == null) return;
+            Object[] ph = {"name", name(ench), "color", color(ench), "level", roman(level(item, ench)),
+                    "refund", Numbers.money(refund(item, ench))};
+            set(4, selectedItem(item), null);
+            set(11, Icons.of(gui(), "enchant-remove.confirm", Material.LIME_STAINED_GLASS_PANE, ph), click -> {
+                removeAll(viewer, ench);
+                ItemStack now = item(viewer);
+                if (now != null && !applied(now).isEmpty()) {
+                    go(new RemoveMenu(viewer, nav));
+                } else {
+                    plugin.messages().send(viewer, "enchant-none-to-remove");
+                    back();
+                }
+            });
+            set(15, Icons.of(gui(), "enchant-remove.cancel", Material.RED_STAINED_GLASS_PANE, ph), click -> {
+                plugin.sounds().click(viewer);
+                go(new RemoveMenu(viewer, nav));
+            });
+        }
     }
 
     private static String pretty(String key) {

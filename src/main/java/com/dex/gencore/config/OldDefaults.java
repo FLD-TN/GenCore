@@ -1,0 +1,75 @@
+package com.dex.gencore.config;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Defaults that changed in a jar update. A server file still holding the exact old default for one of these paths is
+ * read as if the line was missing, so the new default of the jar applies (no file to edit). A value the owner changed
+ * by hand is never touched.
+ */
+final class OldDefaults {
+
+    private OldDefaults() {
+    }
+
+    /** file name -> path -> old default (a list, a map of a section's values, or a single value). */
+    static final Map<String, Map<String, Object>> ALL = Map.of(
+            "config.yml", Map.of(
+                    // HOPPER / CHEST removed (B79)
+                    "cube.place-anywhere", List.of("LADDER", "SCAFFOLDING", "CHEST", "HOPPER", "OAK_SIGN"),
+                    // enchant levels of Pika (14/11/2026)
+                    "enchant.items.sword", Map.of("sharpness", 6, "fire_aspect", 2, "knockback", 2, "unbreaking", 6,
+                            "vanishing_curse", 1),
+                    "enchant.items.axe", Map.of("sharpness", 6, "efficiency", 5, "unbreaking", 6, "vanishing_curse", 1),
+                    "enchant.items.pickaxe", Map.of("efficiency", 6, "unbreaking", 6, "fortune", 3, "vanishing_curse", 1),
+                    "enchant.items.spear", Map.of("sharpness", 6, "unbreaking", 6, "knockback", 2, "vanishing_curse", 1),
+                    "enchant.items.bow", Map.of("power", 6, "punch", 2, "flame", 1, "infinity", 1, "unbreaking", 6,
+                            "vanishing_curse", 1),
+                    "enchant.items.crossbow", Map.of("quick_charge", 3, "multishot", 1, "piercing", 4, "unbreaking", 6,
+                            "vanishing_curse", 1)),
+            "gui.yml", Map.of(
+                    // remove button: whole enchantment removed now (Pika), not one level
+                    "enchant-menu.remove.lore", List.of("&7Item Modification", "", "&fRemove unwanted enchantments from",
+                            "&fyour item. Only enchantments above", "&fLevel I can be lowered.", "",
+                            "&fRefunds %refund%% of the level cost.", "", "&#FFD24C▸ &eClick to select")),
+            "xushop.yml", Map.of(
+                    // /sell all moved from master to hero (14/11/2026)
+                    "categories.ranks.entries.hero.lore", List.of(
+                            "&fYou will get every perk from",
+                            "&fthe &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &frank and below",
+                            "",
+                            "&#2FAE4E⬩ &#2FAE4EChat Prefix &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ",
+                            "&#2FAE4E⬩ &#2FAE4EAccess to &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ&#2FAE4E Kit",
+                            "&#2FAE4E⬩ &#2FAE4E10 Generator Limit",
+                            "&#2FAE4E⬩ &#2FAE4E1 Player Vault",
+                            "&#2FAE4E⬩ &#2FAE4EJoin When Server is Full",
+                            "&#2FAE4E⬩ &#2FAE4EAFK Without Being Kicked",
+                            "&#2FAE4E⬩ &#2FAE4E/ptime",
+                            "&7And many more..",
+                            "",
+                            "&eRight Click this item to",
+                            "&eview more rank perks!",
+                            "",
+                            "%price-lines%"),
+                    "categories.ranks.entries.master.lore", List.of(
+                            "&fYou will get every perk from",
+                            "&fthe &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &frank and below",
+                            "",
+                            "&#117ED4⬩ &#117ED4Chat Prefix &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ",
+                            "&#117ED4⬩ &#117ED4Access to &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ&#117ED4 Kit",
+                            "&#117ED4⬩ &#117ED412 Generator Limit",
+                            "&#117ED4⬩ &#117ED42 Player Vaults",
+                            "&#117ED4⬩ &#117ED4/pweather, /tptoggle, /msgtoggle",
+                            "&#117ED4⬩ &#117ED4/sell all",
+                            "&7And many more..",
+                            "",
+                            "&eRight Click this item to",
+                            "&eview more rank perks!",
+                            "",
+                            "%price-lines%")));
+
+    static Map<String, Object> of(String file) {
+        return ALL.getOrDefault(file, Map.of());
+    }
+}

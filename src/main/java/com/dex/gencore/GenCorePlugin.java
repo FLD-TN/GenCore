@@ -246,6 +246,7 @@ public final class GenCorePlugin extends JavaPlugin {
         combatTag = new com.dex.gencore.feature.CombatTag(this);
         pm.registerEvents(combatTag, this);
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
+        pm.registerEvents(new com.dex.gencore.feature.StarterKits(this), this);
 
         PlayerCommands player = new PlayerCommands(this);
         for (String c : List.of("menu", "gens", "genshop", "cube", "offline")) command(c, player);

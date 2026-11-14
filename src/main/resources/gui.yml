@@ -1272,11 +1272,10 @@ enchant-menu:
     lore:
       - '&7Item Modification'
       - ''
-      - '&fRemove unwanted enchantments from'
-      - '&fyour item. Only enchantments above'
-      - '&fLevel I can be lowered.'
+      - '&fRemove an enchantment from your'
+      - '&fitem entirely.'
       - ''
-      - '&fRefunds %refund%% of the level cost.'
+      - '&fRefunds %refund%% of what its levels cost.'
       - ''
       - '&#FFD24C▸ &eClick to select'
   remove-on:
@@ -1343,6 +1342,41 @@ enchant-menu:
     loyalty: { name: 'Loyalty', color: '&#7CFC9A', description: ['&fThe trident comes back to you.'] }
     impaling: { name: 'Impaling', color: '&#3F76E4', description: ['&fMore damage to wet targets.'] }
     riptide: { name: 'Riptide', color: '&#55FFFF', description: ['&fLaunch yourself in water or rain.'] }
+    lunge: { name: 'Lunge', color: '&#55FFFF', description: ['&fDash forward with your spear.'] }
+    # riêng GenPvP (cúp): mỗi level +1 hit vào block thủ
+    strength: { name: 'Strength', color: '&#FF5555', description: ['&fDeal 1 more damage to protected blocks per break.'] }
+
+# Pika "Remove an enchantment..." (4 hàng: ô 4 món đồ, sách từ ô 10) và "Confirm removal..." (3 hàng: 11 xác nhận,
+# 15 huỷ). %name% %color% %level% %refund%
+enchant-remove:
+  title: 'Remove an enchantment...'
+  confirm-title: 'Confirm removal...'
+  entry:
+    material: ENCHANTED_BOOK
+    name: '&#FF5555Remove %color%%name% %level%'
+    lore:
+      - '&7Enchantment'
+      - ''
+      - '&fYou get back:'
+      - '&7⬩ &a%refund%'
+      - ''
+      - '&e▸ Click here to remove it'
+  confirm:
+    material: LIME_STAINED_GLASS_PANE
+    name: '&a&lConfirm'
+    lore:
+      - ''
+      - '&fThis removes %color%%name% %level%'
+      - '&ffrom your item entirely.'
+      - ''
+      - '&fYou get back:'
+      - '&7⬩ &f%refund%'
+  cancel:
+    material: RED_STAINED_GLASS_PANE
+    name: '&c&lCancel'
+    lore:
+      - ''
+      - '&fKeep the enchantment.'
 
 # Hộp xác nhận "Are you sure?" (phễu 5 ô: 0 đồng ý, 2 thông tin, 4 huỷ) trước khi mua / bán / xoá.
 # texture = base64 đầu người chơi (trống = dùng material). Từng loại (buy, upgrade, remove, pickup) có thể ghi đè

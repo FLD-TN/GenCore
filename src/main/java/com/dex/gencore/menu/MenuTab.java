@@ -38,6 +38,23 @@ public interface MenuTab {
         /** Shows another page of this tab (tabs drawing their own arrows, see {@link MenuTab#framePaging}). */
         default void page(int page) {
         }
+
+        /** Menus of the tab's own outside the frame (Pika "Remove an enchantment..."). */
+        default SubMenus sub() {
+            throw new UnsupportedOperationException("no sub menus here");
+        }
+    }
+
+    /**
+     * Leaving the main frame for menus of a tab: {@link #open} shows one (the tab is not left), {@link #back} opens
+     * the frame again on this tab, {@link #abandoned} = the player closed them (the tab is left, like closing the frame).
+     */
+    interface SubMenus {
+        void open(Gui gui);
+
+        void back();
+
+        void abandoned();
     }
 
     int CONTENT = 35;

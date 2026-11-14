@@ -262,6 +262,30 @@ public final class MenuFrame extends Gui {
             }
 
             @Override
+            public MenuTab.SubMenus sub() {
+                return new MenuTab.SubMenus() {
+                    @Override
+                    public void open(com.dex.gencore.gui.Gui gui) {
+                        suspended = true;
+                        gui.open();
+                    }
+
+                    @Override
+                    public void back() {
+                        MenuFrame.this.open();
+                        suspended = false;
+                    }
+
+                    @Override
+                    public void abandoned() {
+                        suspended = false;
+                        if (drawn != null) drawn.left(viewer);
+                        drawn = null;
+                    }
+                };
+            }
+
+            @Override
             public void page(int p) {
                 page = Math.max(0, p);
                 MenuFrame.this.redraw();

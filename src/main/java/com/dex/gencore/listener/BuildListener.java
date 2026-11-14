@@ -644,7 +644,9 @@ public final class BuildListener implements Listener {
             return;
         }
         if (!plugin.raidGate().allow(p, pb.clan())) return;
-        int left = plugin.protections().hit(pb, 1);
+        // Strength (pickaxe enchant, Pika): 1 more hit per level
+        int left = plugin.protections().hit(pb, 1 + com.dex.gencore.item.CustomEnchants.strength(
+                p.getInventory().getItemInMainHand()));
         p.damageItemStack(EquipmentSlot.HAND, 1);
         p.sendActionBar(com.dex.gencore.util.Text.color(com.dex.gencore.util.Text.fill(s().protectionActionbar(),
                 "name", type.name(), "hits", Numbers.grouped(left), "max", Numbers.grouped(type.hits()))));

@@ -75,7 +75,7 @@ drops:
 sell:
   # Shift + chuột phải = bán hết đồ máy trong túi (tạm tắt: dùng /sell all, /sell auto theo rank)
   sneak-sells-all: false
-  # /sell all: quyền gencore.sell.all (rank master trở lên); /sell auto: gencore.sell.auto (rank ultimate trở lên).
+  # /sell all: quyền gencore.sell.all (rank hero trở lên); /sell auto: gencore.sell.auto (rank ultimate trở lên).
   # Tự bán: đống đồ máy nhặt lên được bán luôn (không bán khi đang combat).
   # Không bán khi đang combat: placeholder của plugin combat (cần PlaceholderAPI), '' = tắt
   # Ví dụ DeluxeCombat: '%deluxecombat_in_combat%' với combat-value: 'true'
@@ -186,6 +186,31 @@ combat:
   blocked-commands: [spawn, home, homes, tpa, tpaccept, tpahere, tpyes, warp, warps, back, pv, playervault, ec, enderchest,
                      fix, repair, sell, sellall, shop, genshop, ah, auctionhouse, trade, kit, kits, rtp, wild, hub, lobby]
 
+# Kit lần đầu vào game (mỗi mùa 1 lần) và kit mỗi lần hồi sinh (Pika). Mỗi món: material, amount, enchants,
+# hoặc genpvp-pickaxe: <id pickaxes.yml> / genpvp-generator: <id generators.yml>. Giáp tự mặc vào ô còn trống.
+starter-kit:
+  enabled: true
+  items:
+    helmet: { material: COPPER_HELMET, enchants: { protection: 2, unbreaking: 2 } }
+    chestplate: { material: COPPER_CHESTPLATE, enchants: { protection: 2, unbreaking: 2 } }
+    leggings: { material: COPPER_LEGGINGS, enchants: { protection: 2, unbreaking: 2 } }
+    boots: { material: COPPER_BOOTS, enchants: { protection: 2, unbreaking: 2 } }
+    sword: { material: COPPER_SWORD, enchants: { sharpness: 1, unbreaking: 2 } }
+    pickaxe: { genpvp-pickaxe: copper, enchants: { efficiency: 1, unbreaking: 2 } }
+    bow: { material: BOW }
+    arrows: { material: ARROW, amount: 16 }
+    food: { material: COOKED_PORKCHOP, amount: 16 }
+    generator: { genpvp-generator: coal }
+respawn-kit:
+  enabled: true
+  items:
+    helmet: { material: LEATHER_HELMET }
+    chestplate: { material: LEATHER_CHESTPLATE }
+    leggings: { material: LEATHER_LEGGINGS }
+    boots: { material: LEATHER_BOOTS }
+    sword: { material: STONE_SWORD }
+    food: { material: COOKED_PORKCHOP, amount: 6 }
+
 # Tên item tối đa bao nhiêu ký tự (đổi tên ở đe dài hơn thì không cho): chống tên siêu dài gây lag (Pika)
 items:
   max-name-length: 32
@@ -224,7 +249,7 @@ enchant:
   prices: {}
   # Giảm giá enchant theo tuần (tuần: %), chỉ dùng khi discounts.enabled: true. Pika đang giảm 50%.
   discount: {}
-  # Nút Remove Enchantments: hạ 1 level (không dưới I), hoàn % giá của level đó
+  # Nút Remove Enchantments (Pika): chọn 1 enchant, xác nhận, xoá hẳn enchant đó và hoàn % tổng giá các level đã mua
   remove-refund-percent: 10
   # Nút Repair Item: giá mỗi điểm độ bền bị mất
   repair-cost-per-point: 50
@@ -238,14 +263,16 @@ enchant:
     chestplate: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
     leggings: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
     boots: { protection: 6, vanishing_curse: 1, unbreaking: 6, thorns: 6 }
-    # Pika: kiếm có 5 enchant (chưa rõ tên từng cái)
-    sword: { sharpness: 6, fire_aspect: 2, knockback: 2, unbreaking: 6, vanishing_curse: 1 }
-    axe: { sharpness: 6, efficiency: 5, unbreaking: 6, vanishing_curse: 1 }
-    pickaxe: { efficiency: 6, unbreaking: 6, fortune: 3, vanishing_curse: 1 }
+    # Pika (14/11/2026): kiếm / rìu Knockback III, Fire Aspect V; spear Lunge III; cung Flame V, Punch V;
+    # nỏ Quick Charge VI, Piercing V. Cúp: Strength I - V (riêng GenPvP: mỗi level +1 hit vào block thủ), không Fortune.
+    # Lưu ý vanilla: Flame trên I không mạnh hơn (lửa luôn 5 giây); Quick Charge V trở lên = nạp tức thì.
+    sword: { sharpness: 6, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    axe: { sharpness: 6, efficiency: 5, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    pickaxe: { strength: 5, efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
     shovel: { efficiency: 6, unbreaking: 6, vanishing_curse: 1 }
-    spear: { sharpness: 6, unbreaking: 6, knockback: 2, vanishing_curse: 1 }
-    bow: { power: 6, punch: 2, flame: 1, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
-    crossbow: { quick_charge: 3, multishot: 1, piercing: 4, unbreaking: 6, vanishing_curse: 1 }
+    spear: { sharpness: 6, lunge: 3, fire_aspect: 5, knockback: 3, unbreaking: 6, vanishing_curse: 1 }
+    bow: { power: 6, punch: 5, flame: 5, infinity: 1, unbreaking: 6, vanishing_curse: 1 }
+    crossbow: { quick_charge: 6, multishot: 1, piercing: 5, unbreaking: 6, vanishing_curse: 1 }
     mace: { density: 5, breach: 4, wind_burst: 3, unbreaking: 6, vanishing_curse: 1 }
     trident: { loyalty: 3, impaling: 5, riptide: 3, unbreaking: 6, vanishing_curse: 1 }
     shield: { unbreaking: 6, vanishing_curse: 1 }
