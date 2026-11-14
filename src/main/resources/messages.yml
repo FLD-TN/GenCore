@@ -240,6 +240,13 @@ enchant-removed-all:
 offline-upgrade-applied: '&#7CFC9A✔ %name% &#7CFC9Ađã có thu nhập offline'
 offline-upgrade-already: '&#FF6B6B✘ %name% &#FF6B6Bđã có Offline Generator Upgrade rồi'
 # %name%
+pet-used: '&#7CFC9A✔ %name% &#7CFC9Ađã dùng kỹ năng'
+# %name% %level%
+pet-level-up: '&#FFD166%name% &#FFD166đã lên cấp &f%level%'
+# %radius%
+pet-no-target: '&#FF6B6B✘ Không có kẻ địch nào trong &f%radius% &#FF6B6Bblock'
+pet-own-cube: '&#FF6B6B✘ Phải đứng trong cube của clan mình'
+# %name%
 consumable-used: '&#7CFC9A✔ Đã dùng %name%'
 gen-token-hint: '&#FFD166Chuột phải vào 1 máy của clan để nâng máy lên 1 tier'
 # %name%

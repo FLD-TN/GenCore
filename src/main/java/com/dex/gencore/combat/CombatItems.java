@@ -274,21 +274,26 @@ public final class CombatItems implements Listener {
 
     /** Places temporary blocks in air only; they vanish after the item's seconds. */
     private void build(Player owner, List<Block> blocks, Extras.Tactical t) {
+        placeTemporary(owner, blocks, t.blockMaterial(), t.seconds());
+    }
+
+    /** Temporary blocks (air only, not in spawn / unraidable cubes), removed after {@code seconds}. */
+    public void placeTemporary(Player owner, List<Block> blocks, Material material, int seconds) {
         List<Block> placed = new ArrayList<>();
         for (Block b : blocks) {
             if (!b.getType().isAir()) continue;
             if (plugin.rules().inSpawn(BlockPos.of(b))) continue;
             // no walls / bunkers trapping people inside other teams' cubes while they cannot be raided
             if (protectedFrom(owner, BlockPos.of(b))) continue;
-            b.setType(t.blockMaterial(), false);
+            b.setType(material, false);
             temporary.add(BlockPos.of(b));
             placed.add(b);
         }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             for (Block b : placed) {
-                if (temporary.remove(BlockPos.of(b)) && b.getType() == t.blockMaterial()) b.setType(Material.AIR, false);
+                if (temporary.remove(BlockPos.of(b)) && b.getType() == material) b.setType(Material.AIR, false);
             }
-        }, t.seconds() * 20L);
+        }, Math.max(1, seconds) * 20L);
     }
 
     private void escapeTower(Player p, Extras.Tactical t, int height) {

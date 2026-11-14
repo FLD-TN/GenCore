@@ -64,6 +64,8 @@ public final class GenService {
         Map<Piles.Key, Boolean> changed = new HashMap<>();
         // Money Totems of every cube, once per round (not once per generator)
         Map<CubePos, Double> totems = plugin.placedTotems() == null ? Map.of() : plugin.placedTotems().multipliers();
+        // Bankrat pets: the biggest of the two counts
+        Map<CubePos, Double> pets = plugin.pets() == null ? Map.of() : plugin.pets().dropBoosts();
         boolean loadedOnly = plugin.cfg().bool("drops.only-loaded-chunks", false);
         for (Generators.Placed g : plugin.gens().all()) {
             if (!plugin.rules().active(g.pos(), g.clan())) continue;
@@ -73,7 +75,7 @@ public final class GenService {
                     && !online.computeIfAbsent(g.clan(), c -> plugin.clans().anyOnline(c))) continue;
             Piles.Key key = new Piles.Key(g.cube(), g.type());
             // Money Totem in this cube: x3 drops (Pika)
-            double mult = totems.getOrDefault(g.cube(), 1.0);
+            double mult = Math.max(totems.getOrDefault(g.cube(), 1.0), pets.getOrDefault(g.cube(), 1.0));
             long amount = Math.round(s.dropAmount() * mult);
             if (plugin.piles().add(key, (int) amount, s.pileCap()) > 0) changed.put(key, true);
         }
