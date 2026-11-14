@@ -1,5 +1,16 @@
 # GenCore - config.yml
 # Thiếu dòng nào thì plugin dùng giá trị mặc định trong jar. /genadmin reload để nạp lại.
+#
+# Các file của GenCore:
+#   config.yml      cài đặt chung (file này)       messages.yml   tin nhắn
+#   gui.yml         chữ / icon của các menu        menu.yml       bố cục menu tổng, lệnh mở từng menu
+#   generators/     generators.yml (các bậc máy), pickaxes.yml (cúp phá máy)
+#   defense/        protection-blocks.yml (block thủ), turrets.yml (turret)
+#   items/          items.yml (tên / lore item chung), bombs.yml, tactical.yml, totems.yml
+#   season/         season.yml (mùa, tuần, pha)
+#   player/         loadout.yml (Player Vaults), playtime.yml (quà thời gian chơi), souls.yml (kiếm soul)
+#   data/           gencore.db, totems-active.yml: plugin tự ghi, KHÔNG sửa tay
+#   template/       world mẫu cho reset map (xem GHI_CHU_VAN_HANH)
 
 world:
   # World xây base (cube, máy, block thủ chỉ có tác dụng ở đây)

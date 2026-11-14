@@ -1,4 +1,4 @@
-# GenCore - tactical.yml: vật phẩm chiến thuật (phát qua crate / kit: /genadmin give <người> tactical <id> [số]).
+# GenCore - items/tactical.yml: vật phẩm chiến thuật (phát qua crate / kit: /genadmin give <người> tactical <id> [số]).
 # type: ESCAPE_TOWER (tháp 3x3 cao size block, đưa bạn lên đỉnh), DEFENCE_WALL (tường rộng size, cao 4, sau lưng),
 #       CORNER_BUNKER (tường chữ L size x size sau lưng), SMOKE_BOMB (khói rộng size, người trong khói tàng hình),
 #       RECALL_BEACON (dùng lần 1 đánh dấu, dùng lần 2 trong seconds giây là quay về)

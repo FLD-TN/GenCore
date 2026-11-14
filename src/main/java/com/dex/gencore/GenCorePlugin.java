@@ -115,6 +115,8 @@ public final class GenCorePlugin extends JavaPlugin {
     /** Before worlds load: a weekly / season reset left a flag, the base world is replaced by its template. */
     @Override
     public void onLoad() {
+        // files of the old flat layout go to their sub folders first
+        com.dex.gencore.config.ConfigLayout.migrate(getDataFolder(), getLogger());
         try {
             Cfg config = Cfg.load(this, "config.yml");
             com.dex.gencore.season.ResetService.restoreIfFlagged(getDataFolder(), getServer().getWorldContainer(),
@@ -133,7 +135,7 @@ public final class GenCorePlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        db = Database.open(new File(getDataFolder(), Database.FILE), getLogger());
+        db = Database.open(new File(getDataFolder(), com.dex.gencore.config.ConfigLayout.DATABASE), getLogger());
         if (db == null) {
             getLogger().severe("The database is unavailable, GenCore is disabled");
             getServer().getPluginManager().disablePlugin(this);
@@ -370,22 +372,26 @@ public final class GenCorePlugin extends JavaPlugin {
         try {
             Cfg config = Cfg.load(this, "config.yml");
             Settings newSettings = Settings.from(config, getLogger());
-            Types newTypes = Types.load(Cfg.load(this, "generators.yml"), Cfg.load(this, "pickaxes.yml"),
-                    Cfg.load(this, "protection-blocks.yml"), getLogger());
+            Types newTypes = Types.load(Cfg.load(this, com.dex.gencore.config.ConfigLayout.GENERATORS),
+                    Cfg.load(this, com.dex.gencore.config.ConfigLayout.PICKAXES),
+                    Cfg.load(this, com.dex.gencore.config.ConfigLayout.PROTECTION_BLOCKS), getLogger());
             Messages newMessages = new Messages(Cfg.load(this, "messages.yml"));
             Cfg newGui = Cfg.load(this, "gui.yml");
             Cfg newMenu = Cfg.load(this, "menu.yml");
             Cfg newSouls = loadSouls();
-            Cfg newPlaytime = Cfg.load(this, "playtime.yml");
-            Cfg newLoadout = Cfg.load(this, "loadout.yml");
+            Cfg newPlaytime = Cfg.load(this, com.dex.gencore.config.ConfigLayout.PLAYTIME);
+            Cfg newLoadout = Cfg.load(this, com.dex.gencore.config.ConfigLayout.LOADOUT);
             com.dex.gencore.profile.Stats.periods(config.bool("stats.periods", false));
             com.dex.gencore.profile.Stats.cacheSeconds(config.integer("stats.top-cache-seconds", 30));
-            Cfg season = Cfg.load(this, "season.yml");
+            Cfg season = Cfg.load(this, com.dex.gencore.config.ConfigLayout.SEASON);
             WeekClock newWeek = WeekClock.from(season, System::currentTimeMillis, getLogger());
             if (week != null) newWeek.override(week.override());
-            Cfg itemsCfg = Cfg.load(this, "items.yml");
-            com.dex.gencore.config.Extras newExtras = com.dex.gencore.config.Extras.load(Cfg.load(this, "turrets.yml"),
-                    Cfg.load(this, "bombs.yml"), Cfg.load(this, "totems.yml"), Cfg.load(this, "tactical.yml"), config,
+            Cfg itemsCfg = Cfg.load(this, com.dex.gencore.config.ConfigLayout.ITEMS);
+            com.dex.gencore.config.Extras newExtras = com.dex.gencore.config.Extras.load(
+                    Cfg.load(this, com.dex.gencore.config.ConfigLayout.TURRETS),
+                    Cfg.load(this, com.dex.gencore.config.ConfigLayout.BOMBS),
+                    Cfg.load(this, com.dex.gencore.config.ConfigLayout.TOTEMS),
+                    Cfg.load(this, com.dex.gencore.config.ConfigLayout.TACTICAL), config,
                     getLogger());
             com.dex.gencore.config.MoreSettings newMore = com.dex.gencore.config.MoreSettings.from(config);
             com.dex.gencore.season.Season newSeason = com.dex.gencore.season.Season.from(season, newWeek);
@@ -682,7 +688,7 @@ public final class GenCorePlugin extends JavaPlugin {
      * this folder is taken over.
      */
     private Cfg loadSouls() {
-        java.io.File f = new java.io.File(getDataFolder(), "souls.yml");
+        java.io.File f = new java.io.File(getDataFolder(), com.dex.gencore.config.ConfigLayout.SOULS);
         java.io.File old = new java.io.File(getDataFolder(), "soulshop.yml");
         if (!f.exists() && old.isFile()) {
             var y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(old);
@@ -692,13 +698,14 @@ public final class GenCorePlugin extends JavaPlugin {
                     if (!y.isConfigurationSection("earn." + k)) out.set("earn." + k, y.get("earn." + k));
                 }
                 try {
+                    java.nio.file.Files.createDirectories(f.getParentFile().toPath());
                     out.save(f);
                 } catch (java.io.IOException ex) {
                     getLogger().warning("Cannot write souls.yml: " + ex.getMessage());
                 }
             }
         }
-        return Cfg.load(this, "souls.yml");
+        return Cfg.load(this, com.dex.gencore.config.ConfigLayout.SOULS);
     }
 
     public Cfg soulsCfg() {

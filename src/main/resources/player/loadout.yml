@@ -1,4 +1,4 @@
-# GenCore - loadout.yml: Player Vaults và hồi chiêu thuốc.
+# GenCore - player/loadout.yml: Player Vaults và hồi chiêu thuốc.
 
 player-vaults:
   # Số kho mặc định; quyền genpvp.vaults.<n> cho thêm (lấy số lớn nhất)

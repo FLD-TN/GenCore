@@ -1,4 +1,4 @@
-# GenCore - totems.yml: totem kiểu Pika - đặt xuống (chuột phải vào block), đầu totem lơ lửng 1 block kèm tên +
+# GenCore - items/totems.yml: totem kiểu Pika - đặt xuống (chuột phải vào block), đầu totem lơ lửng 1 block kèm tên +
 # thời gian còn lại; trong duration-minutes phút cho hiệu ứng trong vùng vuông (radius = nửa cạnh: 16 = 32x32).
 # target: SELF (chỉ người đặt - "Personal Totem"), CLAN (clan + đồng minh), ENEMIES (người không cùng clan / đồng minh)
 # effects: "<hiệu ứng> <cấp>"; money-multiplier: nhân đồ máy rơi trong cube đặt totem ("Chunk Cube").

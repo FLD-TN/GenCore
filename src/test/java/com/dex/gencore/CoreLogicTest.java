@@ -35,7 +35,7 @@ class CoreLogicTest {
     }
 
     private static Types types() {
-        return Types.load(bundled("generators.yml"), bundled("pickaxes.yml"), bundled("protection-blocks.yml"), LOG);
+        return Types.load(bundled("generators/generators.yml"), bundled("generators/pickaxes.yml"), bundled("defense/protection-blocks.yml"), LOG);
     }
 
     @Test

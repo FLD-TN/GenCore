@@ -52,8 +52,9 @@ public final class Cfg {
         File f = new File(plugin.getDataFolder(), name);
         if (!f.exists() && plugin.getResource(name) != null) plugin.saveResource(name, false);
         Cfg c = load(f, plugin.getResource(name), plugin.getLogger());
-        c.dropOldDefaults(OldDefaults.of(name));
-        c.addNewDefaults(NewDefaults.of(name));
+        String file = f.getName();
+        c.dropOldDefaults(OldDefaults.of(file));
+        c.addNewDefaults(NewDefaults.of(file));
         return c;
     }
 

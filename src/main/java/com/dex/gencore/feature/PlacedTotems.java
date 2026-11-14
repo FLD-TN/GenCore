@@ -54,7 +54,7 @@ public final class PlacedTotems {
     }
 
     private File file() {
-        return new File(plugin.getDataFolder(), "totems-active.yml");
+        return new File(plugin.getDataFolder(), com.dex.gencore.config.ConfigLayout.TOTEMS_ACTIVE);
     }
 
     // ------------------------------------------------------------------ placing

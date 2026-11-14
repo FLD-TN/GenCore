@@ -1,4 +1,4 @@
-# GenCore - turrets.yml: turret, thứ tự từ yếu đến mạnh. Đặt trong cube của clan (tối đa turrets.per-cube mỗi cube).
+# GenCore - defense/turrets.yml: turret, thứ tự từ yếu đến mạnh. Đặt trong cube của clan (tối đa turrets.per-cube mỗi cube).
 # Turret không phải block: là 1 hàng rào (fence) + 1 đầu người chơi phía trên, người chơi đi xuyên qua được.
 # Đặt: chuột phải vào mặt trên 1 block (cần 2 ô trống). Clan chuột phải vào turret: Nâng cấp / Nhấc lên (giữ máu).
 # Tự bắn MŨI TÊN vào người không cùng clan / đồng minh trong tầm (phải nhìn thấy), Flamethrower phun lửa.

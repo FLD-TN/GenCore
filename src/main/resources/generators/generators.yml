@@ -1,4 +1,4 @@
-# GenCore - generators.yml: các bậc máy, theo thứ tự từ thấp đến cao (thứ tự = bậc, so với cúp).
+# GenCore - generators/generators.yml: các bậc máy, theo thứ tự từ thấp đến cao (thứ tự = bậc, so với cúp).
 # block = block của máy khi đặt, drop = vật phẩm máy rơi ra (bán bằng chuột phải),
 # price = giá gốc trong shop, income = tiền mỗi giây, durability = số lần nhấc / bị phá, unlock-week = mở từ tuần.
 # Giá 1 món rơi ra = income x drops.interval-seconds / drops.amount (config.yml), mặc định income x 5 / 4.

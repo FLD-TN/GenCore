@@ -1,4 +1,4 @@
-# GenCore - protection-blocks.yml: block thủ. hits = số lần người ngoài phải đào để phá.
+# GenCore - defense/protection-blocks.yml: block thủ. hits = số lần người ngoài phải đào để phá.
 # Chủ và thành viên clan đập là vỡ ngay. Chỉ có tác dụng trong cube còn lõi.
 # Số hit theo guide Pika. Giá: Pika chỉ công bố Lime Concrete 2.500$, các giá khác là ước lượng (QUYET_DINH_RIENG B13).
 # Reinforced Deepslate thật không đào được trong survival, nên dùng DEEPSLATE_TILES.

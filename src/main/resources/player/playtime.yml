@@ -1,4 +1,4 @@
-# GenCore - playtime.yml: thưởng theo thời gian chơi trong mùa (Loadout > Playtime Rewards). Mốc + lore y như Pika.
+# GenCore - player/playtime.yml: thưởng theo thời gian chơi trong mùa (Loadout > Playtime Rewards). Mốc + lore y như Pika.
 # Nhận theo thứ tự. minutes = số phút chơi cần có. rewards = dòng hiện trong lore; commands chạy bằng console (%player%).
 # Thời gian chơi tính mỗi phút khi online, reset theo mùa. Ô trong menu: gui.yml playtime.slots (đường rắn như Pika).
 # Random Pet Box, Instant Enchantment Rune, Wild Armor Trim Voucher: lore giữ như Pika nhưng server chưa có món này

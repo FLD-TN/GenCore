@@ -1,4 +1,4 @@
-# GenCore - items.yml: tên và lore các vật phẩm của plugin.
+# GenCore - items/items.yml: tên và lore các vật phẩm của plugin.
 # Sửa ở đây chỉ đổi vật phẩm phát ra / mua mới; vật phẩm đã có trong túi giữ chữ cũ (vẫn dùng bình thường).
 
 generator:

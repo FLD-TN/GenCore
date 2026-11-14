@@ -1,4 +1,4 @@
-# GenCore - bombs.yml: đồ raid, KHÔNG bán trong shop (phát qua crate / lootbox: /genadmin give <người> bomb <id> [số]).
+# GenCore - items/bombs.yml: đồ raid, KHÔNG bán trong shop (phát qua crate / lootbox: /genadmin give <người> bomb <id> [số]).
 # type: TNT (đặt xuống, nổ sau fuse), NUKE (như TNT nhưng to hơn, báo toàn server), C4 (chuột phải vào block),
 #       RPG (chuột phải để bắn, trừ máu turret), GRENADE (ném, gây sát thương người), INSTANT_BREAKER (chuột phải
 #       vào block thủ = vỡ ngay), MORTAR (chuột phải vào cube địch = phá hết turret), AIRSTRIKE (chuột phải vào

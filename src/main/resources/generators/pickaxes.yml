@@ -1,4 +1,4 @@
-# GenCore - pickaxes.yml: cúp phá máy. Thứ tự từ yếu đến mạnh.
+# GenCore - generators/pickaxes.yml: cúp phá máy. Thứ tự từ yếu đến mạnh.
 # breaks-up-to = id máy cao nhất cúp phá được (generators.yml), 'all' = mọi máy.
 # Bảng đã chỉnh cho tăng dần (QUYET_DINH_RIENG A8); Pika: copper và golden tới quartz_block, iron tới emerald_block.
 # Cúp không có trong file này (cúp vanilla, cúp kit) không phá được máy, vẫn phá được block thủ.

@@ -1,4 +1,4 @@
-# GenCore - souls.yml: soul (tiền của Soul Shop trong GenShop) kiếm được khi giết mob. Soul tính theo mùa.
+# GenCore - player/souls.yml: soul (tiền của Soul Shop trong GenShop) kiếm được khi giết mob. Soul tính theo mùa.
 
 earn:
   # Giết mob ở các world này mới có soul (trống = mọi world)
