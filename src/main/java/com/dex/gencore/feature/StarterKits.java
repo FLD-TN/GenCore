@@ -41,8 +41,8 @@ public final class StarterKits implements Listener {
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!p.isOnline() || plugin.playerData().getLong(p.getUniqueId(), GIVEN, 0) > 0) return;
             plugin.playerData().set(p.getUniqueId(), GIVEN, System.currentTimeMillis());
+            // silent: no chat line for the starter kit (owner, 14/11)
             give(p, "starter-kit");
-            plugin.messages().send(p, "starter-kit-given");
         }, 20L);
     }
 

@@ -255,7 +255,6 @@ block-strength-used: '&#7CFC9A✔ &f%count% &#7CFC9Ablock thủ đã lên 1 tier
 rune-nothing: '&#FF6B6B✘ Món đồ này không có enchant nào nâng được nữa'
 # %enchant% %level%
 rune-used: '&#7CFC9A✔ %enchant% &#7CFC9Alên cấp &f%level%'
-starter-kit-given: '&#7CFC9A✔ Đã nhận kit khởi đầu: giáp đồng, kiếm, cúp, cung, đồ ăn và 1 máy than'
 enchant-none-to-remove: '&#FF6B6B✘ Món đồ này không còn enchant nào để xoá'
 # %enchant% %level% %refund%
 enchant-removed: '&#7CFC9A✔ %enchant% còn %level% &7(hoàn %refund%)'
