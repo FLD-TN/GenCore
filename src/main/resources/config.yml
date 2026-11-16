@@ -195,6 +195,15 @@ weekly-reset:
   sell-piles: true
   # Xoá home / vị trí /back / logout của Essentials ở world base khi world được làm mới (Pika xoá sethome lúc reset)
   clear-essentials-homes: true
+  # Lúc thay world base bằng bản mẫu, các mục này của world cũ được GIỮ NGUYÊN (không lấy của bản mẫu).
+  # Luôn giữ (không cần ghi, không bỏ được): playerdata (túi đồ, vị trí), stats (thời gian chơi, TAB
+  # %statistic_time_played%, /playtime), advancements, data (map art, scoreboard), datapacks, paper-world.yml.
+  # Cần vì world base đang là world chính (level-name trong server.properties). Bản sao lưu: data/reset-backup (3 lần gần nhất).
+  keep: []
+  # Lần vào đầu tiên sau khi world được làm mới: người đang ở world base được đưa về spawn (vị trí cũ thuộc map cũ)
+  spawn-after-restore: true
+  # Lệnh console đưa về spawn khi có Essentials (không có Essentials thì về điểm spawn của world)
+  spawn-command: 'spawn %player%'
 
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []

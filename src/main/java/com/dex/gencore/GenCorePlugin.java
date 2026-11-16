@@ -112,6 +112,16 @@ public final class GenCorePlugin extends JavaPlugin {
         return instance;
     }
 
+    /**
+     * World folder entries kept on a restore: {@code weekly-reset.keep} plus the player data folders, which are
+     * always kept (the base world can be the main world, where Minecraft stores inventories and play time).
+     */
+    private static java.util.List<String> resetKeep(Cfg config) {
+        java.util.List<String> keep = new java.util.ArrayList<>(com.dex.gencore.season.ResetService.DEFAULT_KEEP);
+        for (String k : config.list("weekly-reset.keep")) if (!keep.contains(k)) keep.add(k);
+        return keep;
+    }
+
     /** Before worlds load: a weekly / season reset left a flag, the base world is replaced by its template. */
     @Override
     public void onLoad() {
@@ -121,7 +131,7 @@ public final class GenCorePlugin extends JavaPlugin {
             Cfg config = Cfg.load(this, "config.yml");
             com.dex.gencore.season.ResetService.restoreIfFlagged(getDataFolder(), getServer().getWorldContainer(),
                     config.str("weekly-reset.template", "template"),
-                    config.bool("weekly-reset.clear-essentials-homes", true), getLogger());
+                    config.bool("weekly-reset.clear-essentials-homes", true), resetKeep(config), getLogger());
         } catch (Throwable t) {
             getLogger().log(Level.SEVERE, "World restore failed", t);
         }
@@ -238,6 +248,8 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
         pm.registerEvents(new com.dex.gencore.listener.ContainerReach(this), this);
         pm.registerEvents(menuCommands, this);
+        pm.registerEvents(new com.dex.gencore.season.RestoreSpawn(this,
+                com.dex.gencore.season.ResetService.lastRestore(getDataFolder())), this);
         // Pika item browser (/items): its own group in the menu switcher
         menus.register(cfg().str("library.group", "library"), new com.dex.gencore.menu.LibraryTab(this));
 

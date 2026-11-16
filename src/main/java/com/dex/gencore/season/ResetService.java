@@ -15,7 +15,10 @@ import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.logging.Logger;
 
@@ -175,16 +178,30 @@ public final class ResetService {
     }
 
     /**
+     * Entries of a world folder that belong to players, not to the map: kept on a restore. When the base world is
+     * the server's main world ({@code level-name}), Minecraft stores every player's inventory / position
+     * ({@code playerdata}), play time ({@code stats}) and advancements there.
+     */
+    public static final List<String> DEFAULT_KEEP =
+            List.of("playerdata", "stats", "advancements", "data", "datapacks", "paper-world.yml");
+    /** Written after a restore: time of the restore (players are sent to spawn on their next join). */
+    public static final String RESTORED = "data" + File.separator + "world-restored.txt";
+    private static final int KEEP_BACKUPS = 3;
+
+    /**
      * Start-up, before worlds load ({@code onLoad}): replaces the base world with the template when a reset left
      * the flag. Never deletes a world without a template to copy.
      */
     public static void restoreIfFlagged(File dataFolder, File worldContainer, String templateName, Logger log) {
-        restoreIfFlagged(dataFolder, worldContainer, templateName, true, log);
+        restoreIfFlagged(dataFolder, worldContainer, templateName, true, DEFAULT_KEEP, log);
     }
 
-    /** {@code clearHomes}: Essentials homes and last locations in the restored world are removed (they pointed at the old map). */
+    /**
+     * {@code clearHomes}: Essentials homes and last locations in the restored world are removed (they pointed at the old map).
+     * {@code keep}: top level entries of the old world kept as they are (backup copy in data/reset-backup first).
+     */
     public static void restoreIfFlagged(File dataFolder, File worldContainer, String templateName, boolean clearHomes,
-                                        Logger log) {
+                                        Collection<String> keep, Logger log) {
         File flag = new File(dataFolder, FLAG);
         if (!flag.exists()) return;
         try {
@@ -195,15 +212,87 @@ public final class ResetService {
                 log.severe("Reset flag found but no template " + template + ": world kept");
                 return;
             }
-            if (target.exists()) delete(target.toPath());
-            copy(template.toPath(), target.toPath());
+            Set<String> kept = new HashSet<>();
+            for (String k : keep) if (k != null && !k.isBlank()) kept.add(k.trim().toLowerCase(Locale.ROOT));
+            Set<String> present = new HashSet<>();
+            if (target.exists()) {
+                File[] children = target.listFiles();
+                if (children != null) {
+                    for (File c : children) {
+                        if (kept.contains(c.getName().toLowerCase(Locale.ROOT))) present.add(c.getName().toLowerCase(Locale.ROOT));
+                    }
+                }
+                if (!present.isEmpty()) {
+                    Path backup = new File(dataFolder, "data" + File.separator + "reset-backup" + File.separator + world
+                            + "-" + System.currentTimeMillis()).toPath();
+                    // no backup = nothing is deleted
+                    for (File c : children) {
+                        if (present.contains(c.getName().toLowerCase(Locale.ROOT))) {
+                            copy(c.toPath(), backup.resolve(c.getName()));
+                        }
+                    }
+                    pruneBackups(backup.getParent(), world, log);
+                }
+                clearExcept(target.toPath(), present);
+            }
+            copyExcept(template.toPath(), target.toPath(), present);
             new File(target, "uid.dat").delete();
-            log.info("Restored world " + world + " from " + template);
+            log.info("Restored world " + world + " from " + template + (present.isEmpty() ? "" : " (kept " + present + ")"));
+            File restored = new File(dataFolder, RESTORED);
+            restored.getParentFile().mkdirs();
+            Files.writeString(restored.toPath(), String.valueOf(System.currentTimeMillis()));
             if (clearHomes) clearEssentialsHomes(new File(dataFolder.getParentFile(), "Essentials/userdata"), world, log);
         } catch (IOException ex) {
             log.severe("Could not restore the world: " + ex.getMessage());
         } finally {
             flag.delete();
+        }
+    }
+
+    /** Time of the last restore, 0 when none. */
+    public static long lastRestore(File dataFolder) {
+        File f = new File(dataFolder, RESTORED);
+        if (!f.isFile()) return 0;
+        try {
+            return Long.parseLong(Files.readString(f.toPath()).trim());
+        } catch (IOException | NumberFormatException ex) {
+            return 0;
+        }
+    }
+
+    /** Only the newest {@value #KEEP_BACKUPS} backups of {@code world} stay. */
+    private static void pruneBackups(Path dir, String world, Logger log) {
+        File[] all = dir.toFile().listFiles((d, n) -> n.startsWith(world + "-"));
+        if (all == null || all.length <= KEEP_BACKUPS) return;
+        java.util.Arrays.sort(all, java.util.Comparator.comparing(File::getName));
+        for (int i = 0; i < all.length - KEEP_BACKUPS; i++) {
+            try {
+                delete(all[i].toPath());
+            } catch (IOException ex) {
+                log.warning("Could not delete old backup " + all[i] + ": " + ex.getMessage());
+            }
+        }
+    }
+
+    /** Deletes everything in {@code dir} except its top level entries named in {@code keep} (lower case). */
+    static void clearExcept(Path dir, Set<String> keep) throws IOException {
+        File[] children = dir.toFile().listFiles();
+        if (children == null) return;
+        for (File c : children) {
+            if (keep.contains(c.getName().toLowerCase(Locale.ROOT))) continue;
+            if (c.isDirectory()) delete(c.toPath());
+            else Files.delete(c.toPath());
+        }
+    }
+
+    /** Copies {@code from} into {@code to}, skipping top level entries named in {@code skip} (lower case). */
+    static void copyExcept(Path from, Path to, Set<String> skip) throws IOException {
+        Files.createDirectories(to);
+        File[] children = from.toFile().listFiles();
+        if (children == null) return;
+        for (File c : children) {
+            if (skip.contains(c.getName().toLowerCase(Locale.ROOT))) continue;
+            copy(c.toPath(), to.resolve(c.getName()));
         }
     }
 
@@ -266,6 +355,13 @@ public final class ResetService {
     }
 
     private static void copy(Path from, Path to) throws IOException {
+        if (!Files.isDirectory(from)) {
+            if (!from.getFileName().toString().equals("session.lock")) {
+                Files.createDirectories(to.getParent());
+                Files.copy(from, to, StandardCopyOption.REPLACE_EXISTING);
+            }
+            return;
+        }
         Files.walkFileTree(from, new SimpleFileVisitor<>() {
             @Override
             public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
