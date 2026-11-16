@@ -193,7 +193,8 @@ weekly-reset:
   kick-message: '&#FFD166Map base đang được làm mới, vào lại sau ít phút'
   # Reset tuần xoá mọi thứ đặt trên map: base, block thủ, turret, lõi, máy đang đặt (Pika), kể cả Offline Upgrade
   # trên máy. Tiền, túi đồ, ender chest, máy còn trong túi giữ nguyên. true = máy đang đặt về Kho máy (cách cũ)
-  # và tab Kho máy hiện lại trong menu (false = tab ẩn, lệnh /genstorage mở menu tổng).
+  # và nhóm My Generators (máy của tôi + Kho máy) hiện ở nút đổi nhóm. false = không có nhóm này, rời clan lúc
+  # hoà bình thì máy về thẳng túi đồ.
   keep-generators: false
   # false = đống đồ máy chưa ai nhặt lúc reset bị xoá luôn (như mọi thứ trên map). true = bán cho chủ máy trước khi xoá
   sell-piles: false

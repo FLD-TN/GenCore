@@ -11,9 +11,6 @@ commands:
   menu:
     description: Mở menu tổng
     usage: /menu
-  gens:
-    description: Máy của bạn
-    usage: /gens
   genshop:
     description: Cửa hàng GenPvP
     usage: /genshop

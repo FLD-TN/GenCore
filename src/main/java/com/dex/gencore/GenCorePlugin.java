@@ -254,7 +254,7 @@ public final class GenCorePlugin extends JavaPlugin {
         menus.register(cfg().str("library.group", "library"), new com.dex.gencore.menu.LibraryTab(this));
 
         PlayerCommands player = new PlayerCommands(this);
-        for (String c : List.of("menu", "gens", "genshop", "cube", "offline", "items")) command(c, player);
+        for (String c : List.of("menu", "genshop", "cube", "offline", "items")) command(c, player);
         command("genadmin", new AdminCommand(this));
         command("mail", new com.dex.gencore.feature.MailCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
@@ -525,13 +525,20 @@ public final class GenCorePlugin extends JavaPlugin {
         var info = clans.info(clan);
         UUID leader = info == null ? null : info.leader();
         int stored = 0;
+        // Kho máy hidden (keep-generators false): the generators go back as items (inventory, else delivery on join)
+        boolean toStorage = cfg().bool("weekly-reset.keep-generators", false);
+        List<org.bukkit.inventory.ItemStack> back = new java.util.ArrayList<>();
         for (com.dex.gencore.world.Generators.Placed g : gens.ownedBy(player)) {
             if (!clan.equals(g.clan())) continue;
             if (peace) {
                 gens.remove(g.pos());
                 var b = g.pos().block();
                 if (b != null) b.setType(org.bukkit.Material.AIR, false);
-                genStorage.add(player, g.type(), g.durability(), 1);
+                if (toStorage) genStorage.add(player, g.type(), g.durability(), 1);
+                else {
+                    var type = types.generator(g.type());
+                    if (type != null) back.add(items.generator(type, g.durability()));
+                }
                 if (g.offline()) mailbox.send(player, null, gui.str("offline-upgrade.mail-sender", "Offline Upgrade"),
                         List.of(items.offlineUpgrade(1)));
                 stored++;
@@ -540,7 +547,12 @@ public final class GenCorePlugin extends JavaPlugin {
             }
         }
         Player p = Bukkit.getPlayer(player);
-        if (p != null && stored > 0) messages.send(p, "gens-to-storage-left", "count", stored);
+        if (!back.isEmpty()) {
+            mailbox.send(player, null, gui.str("gens-return.mail-sender", "Generators"), back);
+            if (p != null) mailbox.deliver(p);
+        }
+        if (p != null && stored > 0) messages.send(p, toStorage ? "gens-to-storage-left" : "gens-to-inventory-left",
+                "count", stored);
     }
 
     /** "Not while in combat" with the seconds left; true when the player is in combat. */

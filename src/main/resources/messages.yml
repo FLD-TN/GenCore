@@ -267,4 +267,6 @@ recall-other-world: '&#FF6B6B✘ Điểm đánh dấu ở world khác, không qu
 # %player%
 shield-lost-raiding: '&#FF6B6B(!) %player% &#FF6B6Bđã đi raid clan khác: shield của clan đã tắt'
 # %count%
-gens-to-storage-left: '&#FFD166%count% máy của bạn ở base clan cũ đã về Kho máy (/gens)'
+gens-to-storage-left: '&#FFD166%count% máy của bạn ở base clan cũ đã về Kho máy'
+# %count%
+gens-to-inventory-left: '&#FFD166%count% máy của bạn ở base clan cũ đã về túi đồ'

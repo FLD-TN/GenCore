@@ -47,11 +47,6 @@ groups:
   loadout:
     name: 'Loadout Menu'
     tabs: [kits, classes, playtime, vaults]
-  # My Generators (+ Sửa máy) và Kho máy: không có trong menu Pika, chỉ mở bằng /gens (hidden = không hiện ở nút đổi nhóm)
-  generators:
-    name: 'My Generators'
-    hidden: true
-    tabs: [my-gens, gen-storage]
   # GenCosmetic: tags, kill-messages, glow, join-messages; GenColor: colors (Rank Color đã bỏ)
   cosmetics:
     name: 'Cosmetics Menu'
@@ -97,8 +92,6 @@ commands:
   events: events
   turrets: 'shop:utility+turrets'
   blocks: 'shop:protection'
-  genstorage: gen-storage
-  repair: repair
   progression: 'group:progression'
   killstreak: killstreak
   ks: killstreak

@@ -172,9 +172,11 @@ public final class MenuRegistry {
             out.add(new Group(e.getKey(), cfg.str("groups." + e.getKey() + ".name", e.getKey()),
                     List.copyOf(e.getValue())));
         }
-        // /gens: My Generators + Generator Storage in a hidden group when no group shows them (Pika Loadout has not)
+        // keep-generators (old reset): My Generators + Generator Storage in their own group of the switcher
+        // (no command opens a hidden group any more: the old /gens group only comes back with keep-generators)
         List<MenuTab> loose = new ArrayList<>();
-        for (String id : COMMAND_TABS) {
+        boolean keepGens = plugin.cfg().bool("weekly-reset.keep-generators", false);
+        for (String id : keepGens ? COMMAND_TABS : List.<String>of()) {
             boolean shown = false;
             for (Group g : out) for (MenuTab t : g.tabs()) if (t.id().equals(id)) shown = true;
             if (shown || hidden(id)) continue;
@@ -182,7 +184,7 @@ public final class MenuRegistry {
             if (t != null) loose.add(t);
         }
         if (!loose.isEmpty()) {
-            out.add(new Group("generators", cfg.str("generators-group-name", "My Generators"), List.copyOf(loose), true));
+            out.add(new Group("generators", cfg.str("generators-group-name", "My Generators"), List.copyOf(loose), false));
         }
         groups = List.copyOf(out);
     }

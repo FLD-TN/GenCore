@@ -31,9 +31,6 @@ public final class PlayerCommands implements TabExecutor {
             case "items" -> {
                 if (!plugin.menus().openTab(p, "library")) plugin.menus().open(p);
             }
-            case "gens" -> {
-                if (!plugin.menus().openTab(p, "my-gens")) plugin.menus().open(p);
-            }
             case "genshop" -> {
                 String first = plugin.menuCfg().str("shop-command-tab", "shop:generators");
                 if (!plugin.menus().openTab(p, first)) plugin.menus().open(p);

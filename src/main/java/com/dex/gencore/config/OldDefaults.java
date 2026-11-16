@@ -64,6 +64,12 @@ final class OldDefaults {
                     "enchant-menu.remove.lore", List.of("&7Item Modification", "", "&fRemove unwanted enchantments from",
                             "&fyour item. Only enchantments above", "&fLevel I can be lowered.", "",
                             "&fRefunds %refund%% of the level cost.", "", "&#FFD24C▸ &eClick to select")),
+            // hidden "My Generators" group and the commands of hidden tabs removed (16/11/2026)
+            "menu.yml", Map.of(
+                    "groups.generators", Map.of("name", "My Generators", "hidden", true,
+                            "tabs", List.of("my-gens", "gen-storage")),
+                    "commands.genstorage", "gen-storage",
+                    "commands.repair", "repair"),
             "xushop.yml", Map.of(
                     // /sell all moved from master to hero (14/11/2026)
                     "categories.ranks.entries.hero.lore", List.of(
