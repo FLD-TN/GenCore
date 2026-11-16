@@ -203,8 +203,12 @@ public final class MenuRegistry {
         return f == null ? null : f.apply(plugin);
     }
 
-    /** {@code hidden-tabs} of menu.yml: tabs (of other plugins too) nobody wants. */
+    /**
+     * {@code hidden-tabs} of menu.yml: tabs (of other plugins too) nobody wants. Kho máy only exists while the weekly
+     * reset puts placed generators in it ({@code weekly-reset.keep-generators}).
+     */
     private boolean hidden(String tabId) {
+        if (tabId.equals("gen-storage") && !plugin.cfg().bool("weekly-reset.keep-generators", false)) return true;
         return plugin.menuCfg().list("hidden-tabs").contains(tabId);
     }
 
