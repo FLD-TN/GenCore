@@ -191,6 +191,9 @@ weekly-reset:
   # Lệnh khởi động lại (server phải có script tự bật lại: spigot.yml restart-script hoặc panel host)
   restart-command: restart
   kick-message: '&#FFD166Map base đang được làm mới, vào lại sau ít phút'
+  # Reset tuần xoá mọi thứ đặt trên map: base, block thủ, turret, lõi, máy đang đặt (Pika), kể cả Offline Upgrade
+  # trên máy. Tiền, túi đồ, ender chest, máy còn trong túi / Kho máy giữ nguyên. true = máy đang đặt về Kho máy (cách cũ).
+  keep-generators: false
   # Đồ máy còn trong đống lúc reset được bán cho chủ máy (không mất)
   sell-piles: true
   # Xoá home / vị trí /back / logout của Essentials ở world base khi world được làm mới (Pika xoá sethome lúc reset)

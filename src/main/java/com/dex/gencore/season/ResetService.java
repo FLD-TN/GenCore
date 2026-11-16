@@ -134,13 +134,18 @@ public final class ResetService {
         if (total > 0) plugin.getLogger().info("Reset: piles sold for " + total);
     }
 
-    /** Generators back to storage, map data wiped, world restored after a restart. */
+    /**
+     * Map data wiped (bases, protection blocks, turrets, cores, placed generators: Pika "World resets clear all
+     * existing bases, generators, protections"), world restored after a restart. {@code weekly-reset.keep-generators}
+     * (off by default): placed generators go back to their owners' storage instead.
+     */
     public void reset(boolean season) {
         resetting = true;
         if (!season && plugin.cfg().bool("weekly-reset.sell-piles", true)) sellPiles();
+        boolean keepGens = !season && plugin.cfg().bool("weekly-reset.keep-generators", false);
         int stored = 0;
         for (Generators.Placed g : java.util.List.copyOf(plugin.gens().all())) {
-            if (!season) {
+            if (keepGens) {
                 plugin.genStorage().add(g.owner(), g.type(), g.durability(), 1);
                 // the upgrade is not lost with the map: it comes back by mail, to put on a generator again
                 if (g.offline()) plugin.mailbox().send(g.owner(), null,
@@ -151,7 +156,7 @@ public final class ResetService {
         }
         plugin.clearMap(season);
         plugin.getLogger().info((season ? "Season" : "Weekly") + " reset: " + stored + " generator(s) "
-                + (season ? "removed" : "moved to storage"));
+                + (keepGens ? "moved to storage" : "removed"));
         if (season) {
             for (String c : plugin.more().seasonEndCommands()) {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), c);

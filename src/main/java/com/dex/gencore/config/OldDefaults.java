@@ -52,7 +52,12 @@ final class OldDefaults {
                             "vanishing_curse", 1),
                     "enchant.items.crossbow", Map.of("quick_charge", 3, "multishot", 1, "piercing", 4, "unbreaking", 6,
                             "vanishing_curse", 1)),
+            // weekly reset removes placed generators (Pika, 16/11/2026)
+            "messages.yml", Map.of("reset-warning",
+                    "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy"),
             "gui.yml", Map.of(
+                    "tabs.gen-storage.lore", List.of("&#BFC7D5Máy được trả về khi reset map", "", "&#FFD166Thông tin:",
+                            "&7⬩ Trong kho: &f%count%", "", "&8[&#7CFC9AChuột trái để mở&8]"),
                     // remove button: whole enchantment removed now (Pika), not one level
                     "enchant-menu.remove.lore", List.of("&7Item Modification", "", "&fRemove unwanted enchantments from",
                             "&fyour item. Only enchantments above", "&fLevel I can be lowered.", "",

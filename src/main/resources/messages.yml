@@ -125,7 +125,7 @@ phase-ended-title:
   title: '&#FFD166Kết thúc mùa'
   subtitle: ''
 # %minutes%
-reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy'
+reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166: base, block thủ, turret và máy đang đặt sẽ mất'
 
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của clan mình'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống (hàng rào + đầu)'

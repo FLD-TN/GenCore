@@ -126,7 +126,8 @@ tactical:
     - '&8[&#7CFC9AChuột phải để dùng&8]'
 
 # Pika "Offline Generator Upgrade" (rơi từ boss, bán được ở chợ): chuột phải vào 1 máy của clan = máy đó có thu nhập
-# offline. Máy giữ nâng cấp khi nhấc lên / bị trộm / đặt lại; reset tuần (máy về kho) thì nâng cấp gửi lại qua /mail.
+# offline. Máy giữ nâng cấp khi nhấc lên / bị trộm / đặt lại; reset tuần thì mất cùng máy (weekly-reset.keep-generators: true
+# = máy về kho, nâng cấp gửi lại qua /mail).
 offline-upgrade:
   material: CLOCK
   name: '&#55FFFF&lOffline Generator &fUpgrade'

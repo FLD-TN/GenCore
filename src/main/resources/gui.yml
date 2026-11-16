@@ -35,7 +35,7 @@ tabs:
     name: '&#C8A27AKho máy'
     # %count%
     lore:
-      - '&#BFC7D5Máy được trả về khi reset map'
+      - '&#BFC7D5Máy đang cất trong kho'
       - ''
       - '&#FFD166Thông tin:'
       - '&7⬩ Trong kho: &f%count%'
