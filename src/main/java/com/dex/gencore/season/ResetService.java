@@ -113,7 +113,7 @@ public final class ResetService {
         return resetting;
     }
 
-    /** Drops still in the piles are sold for the owner of their generator (else the clan leader), nothing is lost. */
+    /** {@code weekly-reset.sell-piles} (off by default): drops still in the piles are sold for the owner of their generator (else the clan leader). */
     private void sellPiles() {
         double total = 0;
         for (com.dex.gencore.gen.Piles.Pile pile : java.util.List.copyOf(plugin.piles().all())) {
@@ -141,7 +141,7 @@ public final class ResetService {
      */
     public void reset(boolean season) {
         resetting = true;
-        if (!season && plugin.cfg().bool("weekly-reset.sell-piles", true)) sellPiles();
+        if (!season && plugin.cfg().bool("weekly-reset.sell-piles", false)) sellPiles();
         boolean keepGens = !season && plugin.cfg().bool("weekly-reset.keep-generators", false);
         int stored = 0;
         for (Generators.Placed g : java.util.List.copyOf(plugin.gens().all())) {

@@ -40,6 +40,8 @@ final class OldDefaults {
             "config.yml", Map.of(
                     // Item Library: own menu group instead of the Shop group (14/11/2026)
                     "library.group", "shop",
+                    // unpicked generator drops are lost with the map (16/11/2026)
+                    "weekly-reset.sell-piles", true,
                     // HOPPER / CHEST removed (B79)
                     "cube.place-anywhere", List.of("LADDER", "SCAFFOLDING", "CHEST", "HOPPER", "OAK_SIGN"),
                     // enchant levels of Pika (14/11/2026)
