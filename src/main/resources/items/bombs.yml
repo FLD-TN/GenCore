@@ -27,7 +27,7 @@ bombs:
       - '&6⬩ &fVùng nổ: 5x5x5 (bán kính 5)'
       - '&6⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&8[&#7CFC9AĐặt xuống để kích nổ&8]'
+      - '&e▸ Đặt xuống để kích nổ'
   c4:
     name: '&c&lC4'
     material: TNT
@@ -44,7 +44,7 @@ bombs:
       - '&c⬩ &fVùng nổ: Chỗ chạm (bán kính 1)'
       - '&c⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&8[&#7CFC9AĐặt lên block thủ để kích nổ&8]'
+      - '&e▸ Đặt lên block thủ để kích nổ'
   rpg:
     name: '&9&lRPG'
     material: TNT
@@ -60,7 +60,7 @@ bombs:
       - '&9⬩ &fVùng nổ: 1 mục tiêu (bán kính 1)'
       - '&9⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&8[&#7CFC9ANém về phía turret để bắn&8]'
+      - '&e▸ Ném về phía turret để bắn'
   grenade:
     name: '&6&lGrenade'
     material: TNT
@@ -76,7 +76,7 @@ bombs:
       - '&6⬩ &fVùng nổ: Bán kính 10 (người chơi)'
       - '&6⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&8[&#7CFC9ANém để gây sát thương người ngoài bang&8]'
+      - '&e▸ Ném để gây sát thương người ngoài bang'
   nuke:
     name: '&c&lNuke'
     material: TNT
@@ -93,7 +93,7 @@ bombs:
       - '&c⬩ &fVùng nổ: 5x5x5 (bán kính 5)'
       - '&c⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&8[&#7CFC9AĐặt xuống để tạo vụ nổ cực lớn&8]'
+      - '&e▸ Đặt xuống để tạo vụ nổ cực lớn'
   instant-breaker:
     name: '&fInstant &c&lBlock Breaker'
     material: END_CRYSTAL
@@ -104,7 +104,7 @@ bombs:
       - '&fPhá ngay &c1 block thủ'
       - '&fdo kẻ địch đặt!'
       - ''
-      - '&8[&#7CFC9ABấm vào block để dùng&8]'
+      - '&e▸ Bấm vào block để dùng'
   mortar:
     name: '&#A8E063Mortar'
     material: TNT
@@ -143,7 +143,7 @@ bombs:
       - '&b⬩ &fKhoan sâu: 6 block trong 5 giây'
       - '&b⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&8[&#7CFC9ANém để khoan xuyên block thủ&8]'
+      - '&e▸ Ném để khoan xuyên block thủ'
   # Pika: Placement, damage up to 6, trigger 2 block radius, armed for 30s, cooldown 20s
   landmine:
     name: '&#FF5555&lLandmine'
@@ -162,4 +162,4 @@ bombs:
       - '&c⬩ &fTồn tại: 30 giây'
       - '&c⬩ &fHồi chiêu: 20 giây'
       - ''
-      - '&8[&#7CFC9AĐặt xuống rồi tránh xa&8]'
+      - '&e▸ Đặt xuống rồi tránh xa'

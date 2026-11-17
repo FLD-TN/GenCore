@@ -25,8 +25,8 @@ menu:
     line-selected: '&#FFD24C⬩ &a%name% &8(đang mở)'
     lore-bottom:
       - ''
-      - '&8[&#7CFC9AChuột trái để mở menu sau&8]'
-      - '&8[&#7FDBFFChuột phải để mở menu trước&8]'
+      - '&#FFD24C» &eChuột trái để mở menu sau'
+      - '&#FFD24C» &eChuột phải để mở menu trước'
 
 tabs:
   gen-storage:
@@ -115,12 +115,12 @@ my-gens:
       - '&fHồi độ bền cho các máy'
       - '&ftrong túi đồ của bạn.'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&eChuột trái để mở'
   back:
     material: ARROW
     name: '&#FFB86BMáy của tôi'
     lore:
-      - '&8[&#7FDBFFChuột trái để quay lại&8]'
+      - '&eChuột trái để quay lại'
   empty:
     material: BARRIER
     name: '&#FF8A8AChưa đặt máy nào'
@@ -421,7 +421,7 @@ shield-menu:
       - ' &7▪ &fThời gian: &a%amount%'
       - ' &7▪ &fGiá: &a%price%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mua&8]'
+      - '&e▸ Chuột trái để mua'
   # không đủ tiền (Pika: chữ đỏ, icon đỏ)
   purchase-poor:
     material: FIRE_CORAL
@@ -435,7 +435,7 @@ shield-menu:
       - ' &7▪ &fThời gian: &e%amount%'
       - ' &7▪ &fGiá: &a%price%'
       - ''
-      - '&#FF6B6B✘ Bạn không đủ tiền'
+      - '&c▸ Bạn không đủ tiền'
   no-team:
     material: BARRIER
     name: '&cBạn chưa có bang hội'
@@ -505,7 +505,7 @@ turret-menu:
       - '&a⬩ &fNhịp bắn: &b%delay%s &7➡ &b%next_delay%s'
       - '&a⬩ &fSố mục tiêu: &d%targets% &7➡ &d%next_targets%'
       - ''
-      - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
+      - '&e▸ Chuột trái để nâng cấp'
   upgrade-poor:
     material: SLIME_BALL
     name: '&aNâng cấp turret'
@@ -519,7 +519,7 @@ turret-menu:
       - '&a⬩ &fNhịp bắn: &b%delay%s &7➡ &b%next_delay%s'
       - '&a⬩ &fSố mục tiêu: &d%targets% &7➡ &d%next_targets%'
       - ''
-      - '&#FF6B6B✘ Bạn không đủ tiền'
+      - '&c▸ Bạn không đủ tiền'
   max:
     material: NETHER_STAR
     name: '&aCấp tối đa'
@@ -536,7 +536,7 @@ turret-menu:
       - '&fThu hồi turret về túi đồ'
       - '&fđể đặt lại ở chỗ khác.'
       - ''
-      - '&8[&#7CFC9AChuột trái để thu hồi&8]'
+      - '&e▸ Chuột trái để thu hồi'
 
 playtime:
   title: 'Quà online'
@@ -555,7 +555,7 @@ playtime:
       - '&#FFD24C⬩ &fQuà theo mốc giờ chơi'
       - '&#FFD24C⬩ &fThưởng giờ chơi theo mùa'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&eChuột trái để mở'
   name: '&#59AEEE&l%name%'
   # %need% %have%
   lore:
@@ -569,10 +569,10 @@ playtime:
     - '&ePhần thưởng:'
   # mỗi dòng thưởng (%reward%)
   reward-line: '&7▪ %reward%'
-  claimed: '&#7CFC9A✔ Đã nhận'
-  ready: '&8[&#7CFC9AChuột trái để nhận&8]'
-  previous: '&#FFD166(!) Nhận mốc trước đó trước'
-  locked: '&#FF6B6B✘ Chưa đủ giờ chơi'
+  claimed: '&e▸ Đã nhận'
+  ready: '&a▸ Chuột trái để nhận'
+  previous: '&a▸ Nhận mốc trước đó trước'
+  locked: '&c▸ Chưa đủ giờ chơi'
   material-claimed: MINECART
   material-ready: CHEST_MINECART
   material-previous: CHEST_MINECART
@@ -636,7 +636,7 @@ mail:
       - ''
       - '&#FF9F43Đang chờ: &f%count%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở hộp thư&8]'
+      - '&eChuột trái để mở hộp thư'
   empty:
     material: MINECART
     name: '&cKhông có thư'
@@ -652,7 +652,7 @@ mail:
   more: '&7... và %more% món khác'
   entry-click:
     - ''
-    - '&8[&#7CFC9AChuột trái để nhận&8]'
+    - '&eChuột trái để nhận'
   send:
     material: CAKE
     name: '&#FF9F43Gửi quà'
@@ -662,10 +662,10 @@ mail:
       - ''
       - '&7Người offline: &f/mail send <tên>'
       - ''
-      - '&8[&#7CFC9AChuột trái để chọn người nhận&8]'
+      - '&eChuột trái để chọn người nhận'
   pick-name: '&#FF9F43%player%'
   pick-lore:
-    - '&8[&#7CFC9AChuột trái để bỏ quà vào hộp&8]'
+    - '&eChuột trái để bỏ quà vào hộp'
   pick-info:
     material: OAK_SIGN
     name: '&#FF9F43Cách gửi'
@@ -699,7 +699,7 @@ vaults:
       - '&#AC8AFF⬩ &fMở các rương đã có'
       - '&#AC8AFF⬩ &fTối đa %max% rương theo rank'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#F9FA6A▸ Chuột trái để mở'
   default-name: 'Rương #%n%'
   # %name% %n%
   owned:
@@ -709,16 +709,16 @@ vaults:
       - ''
       - '&fMở bằng &e/pv %n%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
-      - '&8[&#7FDBFFChuột phải để đổi biểu tượng&8]'
-      - '&8[&#7FDBFFShift + chuột phải để đổi tên&8]'
+      - '&7▪ &eChuột trái để mở'
+      - '&7▪ &eChuột phải để đổi biểu tượng'
+      - '&7▪ &eShift + chuột phải để đổi tên'
     # sau khi chuột phải: bấm 1 món trong túi để lấy làm icon
     picking-lore:
       - ''
       - '&fBấm một món trong túi đồ'
       - '&fđể làm biểu tượng.'
       - ''
-      - '&8[&#FF8A8AChuột phải để huỷ&8]'
+      - '&7▪ &eChuột phải để huỷ'
   # %n% %rank%
   locked:
     name: '&#FF5555Rương #%n%'
@@ -731,13 +731,13 @@ vaults:
       - '&fkhi lên rank cao hơn'
       - '&fto &7<%rank%&7>'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
+      - '&e▸ Chuột trái để xem Shop Xu'
     lore-no-rank:
       - ''
       - '&fBạn chưa mở'
       - '&frương này.'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
+      - '&e▸ Chuột trái để xem Shop Xu'
   # rank mở kho thứ n (prefix rank của server; số kho mỗi rank = quyền genpvp.vaults.<n>)
   unlock-ranks:
     2: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
@@ -768,7 +768,7 @@ vaults:
       - '&fCần thêm rương? Rank cao hơn'
       - '&fcó thêm rương.'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
+      - '&e▸ Chuột trái để xem Shop Xu'
     tab: 'xushop:ranks'
 
 
@@ -795,7 +795,7 @@ library:
       - '&fturret, bom, totem, pet và'
       - '&fvật phẩm dùng của GenPvP.'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&e▸ Chuột trái để mở'
   categories:
     protection:
       material: OBSIDIAN
@@ -810,7 +810,7 @@ library:
         - ''
         - '&7Mua ở /genshop'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem block thủ&8]'
+        - '&e▸ Chuột trái để xem block thủ'
     generators:
       material: DIAMOND_BLOCK
       name: '&aMáy gens'
@@ -824,7 +824,7 @@ library:
         - ''
         - '&7Mua ở /genshop'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem máy gens&8]'
+        - '&e▸ Chuột trái để xem máy gens'
     turrets:
       material: ARROW
       name: '&aTurret'
@@ -838,7 +838,7 @@ library:
         - ''
         - '&7Mua ở /genshop'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem turret&8]'
+        - '&e▸ Chuột trái để xem turret'
     bombs:
       material: TNT
       name: '&aBom'
@@ -852,7 +852,7 @@ library:
         - ''
         - '&7Có trong Crate và Box.'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem bom&8]'
+        - '&e▸ Chuột trái để xem bom'
     totems:
       material: TOTEM_OF_UNDYING
       name: '&aTotem'
@@ -866,7 +866,7 @@ library:
         - ''
         - '&7Có trong Crate và Box.'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem totem&8]'
+        - '&e▸ Chuột trái để xem totem'
     pets:
       material: EGG
       name: '&aPet túi đồ'
@@ -880,7 +880,7 @@ library:
         - ''
         - '&7Có trong Pet Box.'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem pet&8]'
+        - '&e▸ Chuột trái để xem pet'
     consumables:
       material: GOLDEN_APPLE
       name: '&aVật phẩm dùng'
@@ -893,7 +893,7 @@ library:
         - ''
         - '&7Có trong Crate và Box.'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem vật phẩm dùng&8]'
+        - '&e▸ Chuột trái để xem vật phẩm dùng'
   protection-lore:
     - '&7Block thủ'
     - ''
@@ -958,7 +958,7 @@ rune:
     name: '%color%%name% &f%from% &7-> &a%to%'
     lore:
       - ''
-      - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
+      - '&e▸ Chuột trái để nâng cấp'
 
 # Hộp xác nhận "Are you sure?" (phễu 5 ô: 0 đồng ý, 2 thông tin, 4 huỷ) trước khi mua / bán / xoá.
 # texture = base64 đầu người chơi (trống = dùng material). Từng loại (buy, upgrade, remove, pickup) có thể ghi đè
@@ -980,7 +980,7 @@ confirm:
       - '&7▪ &fVật phẩm: &7%item%'
       - '&7▪ &fGiá: &a%cost%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mua&8]'
+      - '&#FFD24C▸ &eChuột trái để mua'
   info:
     material: YELLOW_CONCRETE
     texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzE4MDc5ZDU4NDc0MTZhYmY0NGU4YzJmZWMyY2NkNDRmMDhkNzM2Y2E4ZTUxZjk1YTQzNmQ4NWY2NDNmYmMifX19'
@@ -998,7 +998,7 @@ confirm:
       - '&7Dùng &f/settings &7để'
       - '&7tắt bước xác nhận.'
       - ''
-      - '&8[&#FF8A8AChuột trái để huỷ&8]'
+      - '&#FFD24C▸ &eChuột trái để huỷ'
   upgrade:
     'yes':
       material: LIME_CONCRETE
@@ -1008,7 +1008,7 @@ confirm:
         - '&7▪ &fNâng cấp: %item%'
         - '&7▪ &fGiá: &a%cost%'
         - ''
-        - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
+        - '&#FFD24C▸ &eChuột trái để nâng cấp'
     info:
       material: YELLOW_CONCRETE
       name: '&eBạn chắc chứ?'
@@ -1024,7 +1024,7 @@ confirm:
         - '&7▪ &fGỡ 1 cấp của: %item%'
         - '&7▪ &fHoàn lại: &a%cost%'
         - ''
-        - '&8[&#7CFC9AChuột trái để gỡ&8]'
+        - '&#FFD24C▸ &eChuột trái để gỡ'
     info:
       material: YELLOW_CONCRETE
       name: '&eBạn chắc chứ?'
@@ -1041,7 +1041,7 @@ confirm:
         - '&7▪ &f%item%'
         - '&7▪ &f%cost%'
         - ''
-        - '&8[&#7CFC9AChuột trái để xác nhận&8]'
+        - '&#FFD24C▸ &eChuột trái để xác nhận'
     info:
       material: YELLOW_CONCRETE
       name: '&eBạn chắc chứ?'
@@ -1055,7 +1055,7 @@ confirm:
         - ''
         - '&7▪ &fThu hồi: %item%'
         - ''
-        - '&8[&#7CFC9AChuột trái để thu hồi&8]'
+        - '&#FFD24C▸ &eChuột trái để thu hồi'
     info:
       material: YELLOW_CONCRETE
       name: '&eBạn chắc chứ?'
@@ -1078,28 +1078,28 @@ settings:
       - '&7Hỏi "Bạn chắc chứ?" trước khi'
       - '&7mua, bán hoặc gỡ.'
       - ''
-      - '&8[&#FF8A8AChuột trái để tắt&8]'
+      - '&#FFD24C▸ &eChuột trái để tắt'
   confirm-off:
     material: GRAY_DYE
     name: '&#7CFC9AHỏi xác nhận &c(Tắt)'
     lore:
       - '&7Mua ngay với một lần bấm.'
       - ''
-      - '&8[&#7CFC9AChuột trái để bật&8]'
+      - '&#FFD24C▸ &eChuột trái để bật'
   menu-item-on:
     material: CLOCK
     name: '&#FFD24CVật phẩm menu &a(Bật)'
     lore:
       - '&7Vật phẩm mở menu trên thanh nóng.'
       - ''
-      - '&8[&#FF8A8AChuột trái để tắt&8]'
+      - '&#FFD24C▸ &eChuột trái để tắt'
   menu-item-off:
     material: GRAY_DYE
     name: '&#FFD24CVật phẩm menu &c(Tắt)'
     lore:
       - '&7Mở menu bằng &f/menu&7.'
       - ''
-      - '&8[&#7CFC9AChuột trái để bật&8]'
+      - '&#FFD24C▸ &eChuột trái để bật'
 
 # Chữ nổi trên totem đã đặt. %name% %time%
 totem-label: '%name%\n&f%time%'
