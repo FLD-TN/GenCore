@@ -24,6 +24,8 @@ cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
 cube-near-spawn: '&#FF6B6B✘ Không chiếm cube sát spawn được'
 cube-outside-map: '&#FF6B6B✘ Cube này nằm ngoài vùng chiếm được (sát viền map, quá cao hoặc quá thấp)'
 # %name%: tên khu cấm xây
+cube-unclaimed-place: '&#FF6B6B✘ Cube chưa có chủ, chỉ đặt được đồ Utility (thang, giàn giáo, biển) hoặc lõi để chiếm'
+cube-unclaimed-break: '&#FF6B6B✘ Cube chưa có chủ, không phá được block của map'
 cube-near-area: '&#FF6B6B✘ Cube này sát &f%name%&#FF6B6B, không chiếm được'
 # %fee% %balance%
 core-fee: '&#FF6B6B✘ Lõi thứ này tốn thêm &a%fee% &#FF6B6Bkhi đặt, bạn có &a%balance%'

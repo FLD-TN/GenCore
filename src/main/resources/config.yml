@@ -84,6 +84,10 @@ cube:
   outsider-break-normal-blocks: true
   # Người ngoài đặt được block vào cube của clan khác
   outsider-place: false
+  # Pika: cube chưa ai chiếm giữ nguyên map: không phá được vỏ cube / block của map (cả bom, nổ), chỉ đặt được đồ
+  # Utility trong place-anywhere (và lõi để chiếm). Thang / giàn giáo / biển và block tạm của đồ tactical vẫn phá được.
+  # Máy, block thủ, beacon luôn cần cube của mình.
+  lock-unclaimed: true
   # Pika: các món Utility thường (không phải lõi / beacon) đặt được ở mọi cube, kể cả cube clan khác,
   # để leo lên chiếm các cube trên cao (cube 16x16x16 chồng lên nhau theo chiều cao).
   # Không đặt được trong cube clan khác khi clan đó chưa raid được (Peace, shield): chống nhốt người.
@@ -183,8 +187,8 @@ sounds:
 
 # ---------------------------------------------------------------- 0.2.0
 raid:
-  # Bom phá block thường ở ngoài cube (map base reset mỗi tuần)
-  bombs-break-wild-blocks: true
+  # Bom phá block thường ở cube chưa ai chiếm (chỉ khi cube.lock-unclaimed: false)
+  bombs-break-wild-blocks: false
 
 turrets:
   per-cube: 4

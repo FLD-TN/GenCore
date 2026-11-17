@@ -63,7 +63,9 @@ final class OldDefaults {
                     Map.entry("spawn.max.z", 48),
                     Map.entry("spawn.buffer", 32),
                     // border flush with the last cubes like the map's own border (17/11/2026)
-                    Map.entry("world.border.padding", 4)),
+                    Map.entry("world.border.padding", 4),
+                    // Pika: cubes nobody owns keep their walls (17/11/2026)
+                    Map.entry("raid.bombs-break-wild-blocks", true)),
             // weekly reset removes placed generators (Pika, 16/11/2026)
             "messages.yml", Map.of("reset-warning",
                     "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy",

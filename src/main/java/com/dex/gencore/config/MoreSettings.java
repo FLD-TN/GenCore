@@ -43,7 +43,7 @@ public record MoreSettings(
         }
         if (warn.isEmpty()) warn.addAll(List.of(10, 5, 1));
         return new MoreSettings(
-                c.bool("raid.bombs-break-wild-blocks", true),
+                c.bool("raid.bombs-break-wild-blocks", false),
                 Math.max(0, c.integer("turrets.per-cube", 4)), Math.max(1, c.integer("turrets.hit-damage", 10)),
                 shields, Math.max(0, c.num("shield.cooldown-hours", 12)), Math.max(0, c.num("shield.clan-join-hours", 24)),
                 c.bool("offline.enabled", true), Math.max(0, c.num("offline.max-hours", 24)),

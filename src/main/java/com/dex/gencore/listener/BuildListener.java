@@ -79,6 +79,19 @@ public final class BuildListener implements Listener {
                 || plugin.turrets().at(pos) != null || plugin.bombs().mineAt(pos) != null;
     }
 
+    /** {@code cube.lock-unclaimed}: cubes of the base world nobody owns keep the map as it is. */
+    private boolean lockedWild(BlockPos pos) {
+        return plugin.cfg().bool("cube.lock-unclaimed", true) && plugin.rules().isBaseWorld(pos.world());
+    }
+
+    /** In a cube nobody owns: utility items (wall signs too) and temporary tactical blocks can still be broken. */
+    private boolean wildBreakable(Block block, BlockPos pos) {
+        if (plugin.combatItems() != null && plugin.combatItems().isTemporary(pos)) return true;
+        Material m = block.getBlockData().getPlacementMaterial();
+        return plugin.cfg().list("cube.place-anywhere").contains(m.name())
+                || plugin.cfg().list("cube.place-anywhere").contains(block.getType().name());
+    }
+
     /** Spawn or a no-build area (KOTH...): tells the player and returns true (admins in creative build anyway). */
     private boolean noBuild(Player p, BlockPos pos) {
         if (bypass(p)) return false;
@@ -157,6 +170,12 @@ public final class BuildListener implements Listener {
                 && plugin.raidGate().blocked(plugin.cubes().owner(pos)) != null) {
             event.setCancelled(true);
             deny(p, "place-anywhere-peace");
+            return;
+        }
+        // Pika: a cube nobody owns takes only utility items (and the core that claims it)
+        if (kind == null && !utility && rel == Rules.Relation.UNCLAIMED && lockedWild(pos)) {
+            event.setCancelled(true);
+            deny(p, "cube-unclaimed-place");
             return;
         }
         if (!utility && (rel == Rules.Relation.ALLY || (rel == Rules.Relation.OUTSIDER && !s().outsiderPlace()))) {
@@ -478,6 +497,12 @@ public final class BuildListener implements Listener {
         }
         if (bypass(p)) return;
         Rules.Relation rel = plugin.rules().relation(p.getUniqueId(), pos);
+        // Pika: the walls of a cube nobody owns cannot be broken (utility items and tactical blocks can)
+        if (rel == Rules.Relation.UNCLAIMED && lockedWild(pos) && !wildBreakable(block, pos)) {
+            event.setCancelled(true);
+            deny(p, "cube-unclaimed-break");
+            return;
+        }
         if (rel == Rules.Relation.ALLY) {
             event.setCancelled(true);
             deny(p, "ally-cube", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
@@ -835,7 +860,8 @@ public final class BuildListener implements Listener {
         if (!plugin.rules().isBaseWorld(pos.world())) return false;
         if (plugin.rules().noBuild(pos)) return true;
         UUID owner = plugin.cubes().owner(pos);
-        return owner != null && plugin.raidGate().blocked(owner) != null;
+        if (owner == null) return plugin.cfg().bool("cube.lock-unclaimed", true);
+        return plugin.raidGate().blocked(owner) != null;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

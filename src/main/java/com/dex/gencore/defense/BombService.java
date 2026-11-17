@@ -248,7 +248,10 @@ public final class BombService {
             return true;
         }
         if (!normal) return false;
-        if (owner == null && !plugin.more().bombsBreakWild()) return false;
+        // a cube nobody owns: map walls stay (cube.lock-unclaimed, Pika) unless bombs may break wild blocks
+        if (owner == null && (!plugin.more().bombsBreakWild() || plugin.cfg().bool("cube.lock-unclaimed", true))) {
+            return false;
+        }
         b.setType(Material.AIR, false);
         return true;
     }
