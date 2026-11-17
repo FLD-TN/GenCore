@@ -49,7 +49,7 @@ public record MapArea(int gridX, int gridY, int gridZ,
         return new MapArea(c.integer("world.grid-offset.x", 0), c.integer("world.grid-offset.y", 0),
                 c.integer("world.grid-offset.z", 0),
                 Math.min(x1, x2), Math.min(z1, z2), Math.max(x1, x2), Math.max(z1, z2),
-                Math.min(y1, y2), Math.max(y1, y2), Math.max(0, c.integer("world.border-margin-cubes", 1)),
+                Math.min(y1, y2), Math.max(y1, y2), Math.max(0, c.integer("world.border-margin-cubes", 0)),
                 c.bool("world.border.enabled", true), Math.max(0, c.integer("world.border.padding", 0)),
                 c.bool("world.block-portals", true), List.copyOf(areas));
     }

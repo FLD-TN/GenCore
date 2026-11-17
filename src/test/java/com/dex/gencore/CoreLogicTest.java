@@ -182,15 +182,16 @@ class CoreLogicTest {
             // spawn x -39..40 = cubes -3..1; the 16 buffer reaches cube 2 (x 41..56), not cube 3
             assertTrue(rules.cubeNearSpawn(new CubePos("Main", 2, 5, 0)));
             assertFalse(rules.cubeNearSpawn(new CubePos("Main", 3, 5, 0)));
-            // 33 x 33 cubes, 1 cube of margin; cube layers y 84..211
+            // 33 x 33 cubes, edge cubes too (margin 0); cube layers y 68..211 (sunken cubes of the ground layer)
             assertTrue(rules.cubeInsideMap(new CubePos("Main", 14, 5, 14)), "x 233..248, z 225..240");
-            assertFalse(rules.cubeInsideMap(new CubePos("Main", 15, 5, 0)), "edge cube x 249..264");
-            assertFalse(rules.cubeInsideMap(new CubePos("Main", -17, 5, 0)), "edge cube x -263..-248");
-            assertTrue(rules.cubeInsideMap(new CubePos("Main", -16, 5, 0)), "x -247..-232");
-            assertTrue(rules.cubeInsideMap(new CubePos("Main", -15, 5, -15)));
-            assertFalse(rules.cubeInsideMap(new CubePos("Main", 3, 4, 3)), "ground layer y 68..83");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 15, 5, 0)), "edge cube x 249..264");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", -17, 5, -16)), "corner cube x -263.., z -255..");
+            assertEquals("border", rules.outsideReason(new CubePos("Main", 16, 5, 0)), "x 265.. is past the edge");
+            assertEquals("border", rules.outsideReason(new CubePos("Main", 0, 5, -17)));
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 4, 3)), "ground layer y 68..83 (sunken cubes)");
+            assertEquals("low", rules.outsideReason(new CubePos("Main", 3, 3, 3)), "y 52..67");
             assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 12, 3)), "top layer y 196..211");
-            assertFalse(rules.cubeInsideMap(new CubePos("Main", 3, 13, 3)), "above the map");
+            assertEquals("high", rules.outsideReason(new CubePos("Main", 3, 13, 3)), "above the map");
             // KOTH x -23..24, z -111..-64, buffer 16
             assertEquals("khu KOTH", rules.areaAt(new BlockPos("Main", 0, 90, -80)).name());
             // roads: ground + the corridor y 84..99 only; cubes beside and above stay claimable

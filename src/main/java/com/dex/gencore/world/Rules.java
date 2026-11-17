@@ -59,11 +59,18 @@ public final class Rules {
      * cubes from the edge, between {@code min-y} and {@code max-y}.
      */
     public boolean cubeInsideMap(CubePos c) {
+        return outsideReason(c) == null;
+    }
+
+    /** Why the cube cannot be claimed by its place: "border", "low", "high"; {@code null} when it is inside. */
+    public String outsideReason(CubePos c) {
         MapArea m = map.get();
         int margin = m.borderMarginCubes() * 16;
-        return c.minX() >= m.minX() + margin && c.minX() + 15 <= m.maxX() - margin
-                && c.minZ() >= m.minZ() + margin && c.minZ() + 15 <= m.maxZ() - margin
-                && c.minY() >= m.minY() && c.minY() + 15 <= m.maxY();
+        if (c.minX() < m.minX() + margin || c.minX() + 15 > m.maxX() - margin
+                || c.minZ() < m.minZ() + margin || c.minZ() + 15 > m.maxZ() - margin) return "border";
+        if (c.minY() < m.minY()) return "low";
+        if (c.minY() + 15 > m.maxY()) return "high";
+        return null;
     }
 
     /** The no-build area (KOTH...) the block is in, {@code null} when none. */

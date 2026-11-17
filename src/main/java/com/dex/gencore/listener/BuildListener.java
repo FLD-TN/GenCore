@@ -254,7 +254,13 @@ public final class BuildListener implements Listener {
             case NO_CLAN -> deny(p, "need-clan");
             case TAKEN -> deny(p, "cube-taken");
             case NEAR_SPAWN -> deny(p, "cube-near-spawn");
-            case OUTSIDE_MAP -> deny(p, "cube-outside-map");
+            case OUTSIDE_MAP -> {
+                String why = plugin.rules().outsideReason(BlockPos.of(block).cube());
+                com.dex.gencore.config.MapArea m = plugin.map();
+                if ("low".equals(why)) deny(p, "cube-too-low", "y", m.minY());
+                else if ("high".equals(why)) deny(p, "cube-too-high", "y", m.maxY());
+                else deny(p, "cube-outside-map");
+            }
             case CORE_BLOCKED -> deny(p, "core-walled-in");
             case UNBREAKABLE -> deny(p, "cube-unbreakable");
             case NO_MONEY -> deny(p, "core-fee", "fee", plugin.cubeService().feeText(clan),

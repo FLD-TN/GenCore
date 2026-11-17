@@ -1,7 +1,7 @@
 # GenCore - messages.yml. Chuỗi rỗng '' = không gửi. Placeholder ghi cạnh từng dòng.
 prefix: '&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) '
 # Các khoá không có prefix
-no-prefix: [cube-info-claimed, cube-info-free, cube-info-spawn, cube-info-border, cube-info-area]
+no-prefix: [cube-info-claimed, cube-info-free, cube-info-spawn, cube-info-border, cube-info-area, cube-info-unbreakable]
 
 player-only: '&#FF6B6BLệnh này chỉ dùng trong game'
 no-permission: '&#FF6B6B✘ Bạn không có quyền làm việc này'
@@ -22,7 +22,10 @@ need-clan: '&#FF6B6B✘ Cần có clan mới đặt được lõi &7(/clan creat
 cube-claimed: '&#7CFC9A✔ Clan đã chiếm cube tại &f%x% %y% %z%'
 cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
 cube-near-spawn: '&#FF6B6B✘ Không chiếm cube sát spawn được'
-cube-outside-map: '&#FF6B6B✘ Cube này nằm ngoài vùng chiếm được (sát viền map, quá cao hoặc quá thấp)'
+cube-outside-map: '&#FF6B6B✘ Cube này nằm ngoài khu chơi của map, không chiếm được'
+# %y%: tầng thấp nhất / cao nhất chiếm được (config.yml world.area)
+cube-too-low: '&#FF6B6B✘ Cube này thấp quá, chỉ chiếm được cube từ y &f%y% &#FF6B6Btrở lên'
+cube-too-high: '&#FF6B6B✘ Cube này cao quá, chỉ chiếm được cube tới y &f%y%'
 # %name%: tên khu cấm xây
 cube-unclaimed-place: '&#FF6B6B✘ Cube chưa có chủ, chỉ đặt được đồ Utility (thang, giàn giáo, biển) hoặc lõi để chiếm'
 cube-unclaimed-break: '&#FF6B6B✘ Cube chưa có chủ, không phá được block của map'
@@ -51,6 +54,7 @@ cube-info-world: '&#FF6B6B✘ Bạn không ở map base'
 cube-info-free: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5chưa có chủ &7(đặt lõi để chiếm)'
 cube-info-spawn: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát spawn, không chiếm được'
 cube-info-border: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5nằm ngoài vùng chiếm được, không chiếm được'
+cube-info-unbreakable: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5có block không phá được của map (bedrock...), không chiếm được'
 cube-info-area: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát &f%name%&#BFC7D5, không chiếm được'
 cube-info-claimed:
   - '&#FFD166Cube &f%x% %y% %z%'

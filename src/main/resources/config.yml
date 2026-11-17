@@ -22,15 +22,16 @@ world:
   # Chỉ đổi lúc reset map: đổi khi còn cube đang chiếm thì cube của mọi clan bị lệch chỗ.
   grid-offset: { x: 9, y: 4, z: 1 }
   # Khu chơi (toạ độ block): cube phải nằm trọn trong đây mới chiếm được.
-  # Map Main: 33 x 33 cube = 528 x 528 block. min-y / max-y: tầng cube thấp nhất / cao nhất chiếm được
-  # (mặt đất y 83, 8 tầng cube y 84 tới 211).
+  # Map Main: 33 x 33 cube = 528 x 528 block. min-y / max-y: tầng cube thấp nhất / cao nhất chiếm được.
+  # Mặt đất y 83, 8 tầng cube y 84 tới 211. min-y 68: tầng đất (y 68..83) chiếm được ở 18 cube hầm khoét sâu
+  # (đứng ở y 69); các cube tầng đất còn lại đầy bedrock nên luật core.deny-unbreakable-cubes vẫn chặn.
   area:
     min: { x: -263, z: -255 }
     max: { x: 264, z: 272 }
-    min-y: 84
+    min-y: 68
     max-y: 211
-  # Không đặt lõi ở cube cách viền khu chơi ít hơn số cube này
-  border-margin-cubes: 1
+  # Không đặt lõi ở cube cách viền khu chơi ít hơn số cube này (0 = cube sát border chiếm được)
+  border-margin-cubes: 0
   # World border tự đặt quanh khu chơi, sát mặt ngoài của cube cuối (padding: chừa thêm bấy nhiêu block mỗi bên).
   # enabled: false = không đụng tới border của world (giữ border tự đặt bằng /worldborder)
   border:

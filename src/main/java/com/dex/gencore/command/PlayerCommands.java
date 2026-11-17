@@ -58,7 +58,9 @@ public final class PlayerCommands implements TabExecutor {
         if (claim == null) {
             com.dex.gencore.config.MapArea.Area area = plugin.rules().cubeNearArea(cube);
             String why = plugin.rules().cubeNearSpawn(cube) ? "cube-info-spawn" : area != null ? "cube-info-area"
-                    : !plugin.rules().cubeInsideMap(cube) ? "cube-info-border" : "cube-info-free";
+                    : !plugin.rules().cubeInsideMap(cube) ? "cube-info-border"
+                    : plugin.cfg().bool("core.deny-unbreakable-cubes", true) && plugin.cubeService().hasUnbreakable(cube)
+                    ? "cube-info-unbreakable" : "cube-info-free";
             plugin.messages().send(p, why, "x", cube.minX(), "y", cube.minY(), "z", cube.minZ(), "gens", gens,
                     "name", area == null ? "" : area.name());
             return;

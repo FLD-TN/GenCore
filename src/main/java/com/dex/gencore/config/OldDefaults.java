@@ -13,6 +13,13 @@ final class OldDefaults {
     private OldDefaults() {
     }
 
+    /** Several old defaults of one path (the default changed more than once). */
+    record Any(List<Object> values) {
+        static Any of(Object... v) {
+            return new Any(List.of(v));
+        }
+    }
+
     /** file name -> path -> old default (a list, a map of a section's values, or a single value). */
     static final Map<String, Map<String, Object>> ALL = Map.of(
             // Pika item looks (14/11/2026)
@@ -65,14 +72,26 @@ final class OldDefaults {
                     // border flush with the last cubes like the map's own border (17/11/2026)
                     Map.entry("world.border.padding", 4),
                     // Pika: cubes nobody owns keep their walls (17/11/2026)
-                    Map.entry("raid.bombs-break-wild-blocks", true)),
+                    Map.entry("raid.bombs-break-wild-blocks", true),
+                    // edge cubes and the 18 sunken cubes of map Main claimable (17/11/2026)
+                    Map.entry("world.border-margin-cubes", 1),
+                    Map.entry("world.area.min-y", 84),
+                    Map.entry("no-build-areas.koth.name", "KOTH")),
             // weekly reset removes placed generators (Pika, 16/11/2026)
             "messages.yml", Map.of("reset-warning",
                     "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy",
                     // no-build areas, play area with heights (17/11/2026)
-                    "no-prefix", List.of("cube-info-claimed", "cube-info-free", "cube-info-spawn", "cube-info-border"),
-                    "cube-outside-map", "&#FF6B6B✘ Không chiếm cube sát viền map được",
-                    "cube-info-border", "&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát viền map, không chiếm được"),
+                    "no-prefix", Any.of(
+                            List.of("cube-info-claimed", "cube-info-free", "cube-info-spawn", "cube-info-border"),
+                            List.of("cube-info-claimed", "cube-info-free", "cube-info-spawn", "cube-info-border",
+                                    "cube-info-area")),
+                    "cube-outside-map", Any.of("&#FF6B6B✘ Không chiếm cube sát viền map được",
+                            "&#FF6B6B✘ Cube này nằm ngoài vùng chiếm được (sát viền map, quá cao hoặc quá thấp)"),
+                    "cube-info-border", "&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát viền map, không chiếm được",
+                    // area names carry their own word now ("khu KOTH", "đường chính")
+                    "area-protected", "&#FF6B6B✘ Không xây / phá được ở khu &f%name%",
+                    "cube-near-area", "&#FF6B6B✘ Cube này sát khu &f%name%&#FF6B6B, không chiếm được",
+                    "cube-info-area", "&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát khu &f%name%&#BFC7D5, không chiếm được"),
             "gui.yml", Map.of(
                     "tabs.gen-storage.lore", List.of("&#BFC7D5Máy được trả về khi reset map", "", "&#FFD166Thông tin:",
                             "&7⬩ Trong kho: &f%count%", "", "&8[&#7CFC9AChuột trái để mở&8]"),

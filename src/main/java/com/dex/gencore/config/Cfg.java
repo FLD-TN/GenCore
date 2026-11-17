@@ -67,17 +67,24 @@ public final class Cfg {
         for (java.util.Map.Entry<String, Object> e : old.entrySet()) {
             if (!file.contains(e.getKey(), true)) continue;
             Object now = file.get(e.getKey());
-            Object was = e.getValue();
-            boolean same;
-            if (now instanceof ConfigurationSection s && was instanceof java.util.Map<?, ?> m) {
-                same = s.getValues(false).equals(m);
-            } else if (now instanceof List<?> l && was instanceof List<?> w) {
-                same = l.stream().map(String::valueOf).toList().equals(w.stream().map(String::valueOf).toList());
+            boolean same = false;
+            if (e.getValue() instanceof OldDefaults.Any any) {
+                for (Object was : any.values()) same |= sameValue(now, was);
             } else {
-                same = String.valueOf(now).equals(String.valueOf(was));
+                same = sameValue(now, e.getValue());
             }
             if (same) file.set(e.getKey(), null);
         }
+    }
+
+    private static boolean sameValue(Object now, Object was) {
+        if (now instanceof ConfigurationSection s && was instanceof java.util.Map<?, ?> m) {
+            return s.getValues(false).equals(m);
+        }
+        if (now instanceof List<?> l && was instanceof List<?> w) {
+            return l.stream().map(String::valueOf).toList().equals(w.stream().map(String::valueOf).toList());
+        }
+        return String.valueOf(now).equals(String.valueOf(was));
     }
 
     public static Cfg load(File f, InputStream bundledStream, Logger logger) {
