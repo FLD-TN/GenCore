@@ -106,7 +106,7 @@ sold:
 protection-need-own-cube: '&#FF6B6B✘ Block thủ chỉ đặt được trong cube của clan mình'
 beacon-need-own-cube: '&#FF6B6B✘ Beacon chỉ đặt được trong cube của clan mình'
 beacon-personal-set: '&#7CFC9A✔ Bạn sẽ hồi sinh tại beacon này'
-beacon-clan-set: '&#7CFC9A✔ Cả clan sẽ hồi sinh tại beacon này'
+beacon-clan-removed: '&#FF6B6B✘ Team Respawn Beacon đã bỏ, bang dùng &e/clan sethome &#FF6B6Bvà &e/clan home'
 beacon-moved: '&#FFD166(!) Beacon cũ đã được gỡ và trả về túi đồ'
 beacon-not-yours: '&#FF6B6B✘ Beacon của người khác trong clan, không phá được'
 

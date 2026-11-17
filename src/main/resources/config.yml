@@ -179,13 +179,11 @@ protection:
   # Actionbar khi người ngoài đào block thủ
   actionbar: '&f%name% &7- &e%hits%&7/&e%max%'
 
+# Respawn Beacon cá nhân (Team Respawn Beacon đã bỏ: bang dùng /clan sethome, /clan home của GenClans)
 beacons:
   personal:
-    material: LODESTONE
+    material: BEACON
     price: 1000
-  clan:
-    material: RESPAWN_ANCHOR
-    price: 10000
 
 number-format:
   # Từ số này trở lên viết gọn: 2,5M - 80,3B - 10T. 0 = luôn viết đủ (1.250.000)

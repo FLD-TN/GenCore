@@ -18,8 +18,6 @@ groups:
     name: Goldshop
 tab-icons:
   shop-generators:
-    title: Generators
-    name: '&#FFB86BGenerators'
     lore:
     - '&fBuy generators that produce drops'
     - '&fautomatically on your claimed cubes.'

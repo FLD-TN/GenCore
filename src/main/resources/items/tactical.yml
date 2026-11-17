@@ -27,7 +27,7 @@ items:
       - ''
       - '&fHồi chiêu: &a1 phút'
       - ''
-      - '&e▸ Chuột phải để ăn'
+      - '&8[&#7CFC9AChuột phải để ăn&8]'
   # Pika Block Strength Bomb: mọi block thủ (khối đặc) của clan trong cube đang đứng lên 1 tier
   block-strength-bomb:
     name: '&#5555FFBlock Strength &fBomb'
@@ -44,7 +44,7 @@ items:
       - '&fblock thủ trong'
       - '&fcube này thêm &#5555FF+1 cấp&f!'
       - ''
-      - '&e▸ Chuột phải để dùng'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   # Pika Generator Upgrade Token: chuột phải vào 1 máy của clan = lên 1 tier (miễn phí, vẫn theo tuần mở khoá)
   generator-upgrade-token:
     name: '&#55FF55Generator Upgrade &fToken'
@@ -55,9 +55,9 @@ items:
     lore:
       - ''
       - '&fTăng cấp cho'
-      - '&f1 máy gens thêm &a+1 cấp&f!'
+      - '&f1 Generators thêm &a+1 cấp&f!'
       - ''
-      - '&e▸ Chuột phải vào máy để dùng'
+      - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
   # Pika Instant Enchantment Rune: chọn 1 món đồ rồi 1 enchant, +1 level (tối đa theo enchant.items)
   instant-enchantment-rune:
     name: '&fInstant &#B57BFFEnchantment Rune'
@@ -73,7 +73,7 @@ items:
       - '&fTăng cấp cho một'
       - '&fphù phép bất kỳ thêm &#B57BFF+1 cấp&f!'
       - ''
-      - '&e▸ Chuột phải để dùng'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   # Pika Repair All: shift + chuột phải = sửa mọi món đồ trong túi (miễn phí, mất item)
   repair-all:
     name: '&#FFAA00Repair &fAll'
@@ -87,7 +87,7 @@ items:
       - '&ftheo giá trị và'
       - '&fcấp phù phép của chúng.'
       - ''
-      - '&e▸ Shift + chuột phải để dùng'
+      - '&8[&#7CFC9AShift + chuột phải để dùng&8]'
   # Escape Tower / Defense Wall / Corner Bunker: lore + số liệu theo Pika (full-lore = không thêm lore-bottom
   # của items.yml). Icon Pika đoán theo ảnh (obsidian / gạch / gạch đá).
   escape-tower:
@@ -110,7 +110,7 @@ items:
       - ''
       - '&fHồi chiêu: &c%cooldown% giây'
       - ''
-      - '&e▸ Chuột phải để dùng'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   defence-wall:
     name: '&cDefense &fWall'
     material: BRICKS
@@ -131,7 +131,7 @@ items:
       - ''
       - '&fHồi chiêu: &c%cooldown% giây'
       - ''
-      - '&e▸ Chuột phải để dùng'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   corner-bunker:
     name: '&cCorner &fBunker'
     material: STONE_BRICKS
@@ -152,7 +152,7 @@ items:
       - ''
       - '&fHồi chiêu: &c%cooldown% giây'
       - ''
-      - '&e▸ Chuột phải để dùng'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   smoke-bomb:
     name: '&#BFC7D5Smoke Bomb'
     material: SNOWBALL

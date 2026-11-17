@@ -26,35 +26,35 @@ frame:
 
 groups:
   progression:
-    name: 'Menu tiến trình'
+    name: 'Tiến Trình'
     tabs: []
     # Pika: 0 Levels, 9 Killstreak, 18 Daily Kill Challenge, 27 Flips, 36 Bounties, 45 Profile
     order: [level, killstreak, daily-kill, flips, bounty, profile]
   team:
-    name: 'Menu bang hội'
+    name: 'Bang Hội'
     tabs: []
     # Bố cục Pika: 0 Team Members, 9 Upgrades & Management, 18 Logs, (Cosmetics bỏ), Team Top, Payouts
     order: [team-members, team-manage, team-logs, team-top, team-payouts]
   shop:
-    name: 'Menu cửa hàng'
+    name: 'Cửa Hàng'
     tabs: [shop:generators, shop:utility+turrets, shop:protection]
   # Ô 0 Games & Events, 9 Combat & Tools, 18 Potions, 27 Enchantments, 36 Soul Shop, 45 Duels
   combat:
-    name: 'Menu chiến đấu'
+    name: 'Chiến Đấu'
     tabs: [shop:tools+combat, shop:potions, enchant, soul-shop]
     order: [events, shop:tools+combat, shop:potions, enchant, soul-shop, duels]
   # Pika: 0 Kits, 9 Classes, 18 Playtime Rewards, (Mail Delivery - bỏ, tránh dupe), 27 Player Vaults.
   loadout:
-    name: 'Menu trang bị'
+    name: 'Trang Bị'
     tabs: [kits, classes, playtime, vaults]
   # GenCosmetic: tags, kill-messages, glow, join-messages; GenColor: colors (Rank Color đã bỏ)
   cosmetics:
-    name: 'Menu trang trí'
+    name: 'Trang Trí'
     tabs: []
     order: [tags, colors, kill-messages, glow, join-messages]
   # Item Library (/items, GenCore tự thêm tab)
   library:
-    name: 'Thư viện vật phẩm'
+    name: 'Thư Viện Vật Phẩm'
     tabs: []
   goldshop:
     name: 'Shop Xu'
@@ -112,19 +112,19 @@ shop-command-tab: shop:generators
 # Icon / tiêu đề thay cho icon gốc của tab (key = id tab, ':' và '+' đổi thành '-').
 tab-icons:
   shop-generators:
-    title: 'Máy gens'
+    title: 'Generators'
     material: HOPPER
-    name: '&#FFB86BMáy gens'
+    name: '&#FFB86BGenerators'
     lore:
-      - '&fMua máy gens tự rơi đồ'
+      - '&fMua Generators tự rơi đồ'
       - '&ftrên các cube bạn đã chiếm.'
       - ''
       - '&#FF6EC7Gồm có:'
-      - '&#FFD24C⬩ &fMáy gens mọi cấp'
+      - '&#FFD24C⬩ &fGenerators mọi cấp'
       - '&#FFD24C⬩ &fMở khoá & giảm giá theo tuần'
       - '&#FFD24C⬩ &fĐộ bền 3/3'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   shop-utility-turrets:
     title: 'Tiện ích'
     material: DISPENSER
@@ -139,7 +139,7 @@ tab-icons:
       - '&#FFD24C⬩ &fBlock tiện ích & di chuyển'
       - '&#FFD24C⬩ &fLõi cube & beacon'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   shop-protection:
     title: 'Block thủ'
     material: CRYING_OBSIDIAN
@@ -153,7 +153,7 @@ tab-icons:
       - '&#FFD24C⬩ &fCấp càng cao giá càng cao'
       - '&#FFD24C⬩ &fĐặt trong cube 16x16x16'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   shop-tools-combat:
     title: 'Chiến đấu & công cụ'
     material: IRON_SWORD
@@ -167,16 +167,16 @@ tab-icons:
       - '&#FFD24C⬩ &fCúp & tiện ích'
       - '&#FFD24C⬩ &fĐồ ăn & đạn'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   my-gens:
     title: 'Máy của tôi'
     material: FURNACE
     name: '&#FFB86BMáy của tôi'
     lore:
-      - '&fXem mọi máy gens bạn đã đặt'
+      - '&fXem mọi Generators bạn đã đặt'
       - '&fvà vị trí của chúng.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   repair:
     title: 'Sửa máy'
     material: ANVIL
@@ -185,7 +185,7 @@ tab-icons:
       - '&fHồi độ bền cho các máy'
       - '&ftrong túi đồ của bạn.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   shop-potions:
     title: 'Thuốc'
     material: POTION
@@ -199,7 +199,7 @@ tab-icons:
       - '&#FFD24C⬩ &fThuốc tiện ích'
       - '&#FFD24C⬩ &fThuốc ném'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   enchant:
     material: ENCHANTED_BOOK
     name: '&#B57BFFPhù phép'
@@ -212,7 +212,7 @@ tab-icons:
       - '&#FFD24C⬩ &fPhù phép giáp'
       - '&#FFD24C⬩ &fPhù phép công cụ'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   kits:
     title: 'Menu kit'
     material: DIAMOND_SWORD
@@ -226,7 +226,7 @@ tab-icons:
       - '&#57FA56⬩ &fKit rank'
       - '&#57FA56⬩ &fKit thường'
       - ''
-      - '&#F9FA6A▸ Chuột trái để mở'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   classes:
     title: 'Class'
     material: CHEST_MINECART
@@ -241,16 +241,16 @@ tab-icons:
       - '&#57FA56⬩ &fClass tiện ích & tài nguyên'
       - '&#57FA56⬩ &fClass đặc biệt'
       - ''
-      - '&#F9FA6A▸ Chuột trái để mở'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   gen-storage:
     title: 'Kho máy'
     material: BARREL
     name: '&#C8A27AKho máy'
     lore:
-      - '&fMáy gens được trả về khi'
+      - '&fGenerators được trả về khi'
       - '&fmap làm mới hằng tuần nằm ở đây.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   xushop-ranks:
     title: 'Shop Xu - Rank'
     material: GOLD_INGOT
@@ -259,7 +259,7 @@ tab-icons:
       - '&fDùng Xu mua rank với'
       - '&fquyền lợi và trang trí riêng.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   xushop-classes:
     title: 'Class'
     material: CHEST_MINECART
@@ -274,7 +274,7 @@ tab-icons:
       - ' &7⬩ &aClass tiện ích'
       - ' &7⬩ &cClass đặc biệt'
       - ''
-      - '&e▸ Chuột trái để xem Class'
+      - '&8[&#7CFC9AChuột trái để xem Class&8]'
   xushop-passes:
     title: 'Pass'
     material: PAPER
@@ -292,7 +292,7 @@ tab-icons:
       - '&c⌛ &fTiến độ Pass tính theo mùa; một số quà'
       - '&fcó thể không giữ qua lần reset.'
       - ''
-      - '&e▸ Chuột trái để xem các Pass'
+      - '&8[&#7CFC9AChuột trái để xem các Pass&8]'
   xushop-items:
     title: 'Shop Xu - Vật phẩm'
     material: CHEST
@@ -300,7 +300,7 @@ tab-icons:
     lore:
       - '&fKey crate, pass và nhiều thứ khác.'
       - ''
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
 
 # Bố cục shop theo ô (0-53). slots = các ô điền lần lượt, hết thì sang trang sau.
 # pages = mỗi trang 1 bảng ô: id món (id máy / turret / block thủ / mục trong shop.yml). Món không ghi thì không hiện.
@@ -324,7 +324,6 @@ shop-layouts:
         34: sign
         40: core
         41: beacon-personal
-        42: beacon-clan
   shop-tools-combat:
     pages:
       1:
@@ -446,7 +445,7 @@ tab-info:
       - ''
       - '&fMỗi Class nhận 1 lần mỗi ngày.'
       - ''
-      - '&#FFD24C▸ &eChuột phải vào Class để xem trước'
+      - '&7Chuột phải vào Class để xem trước'
   kits:
     material: BOOK
     name: '&#57FA56Thông tin kit'
@@ -458,7 +457,7 @@ tab-info:
       - '&fBạn nhận kit của rank mình'
       - '&fvà mọi rank thấp hơn.'
       - ''
-      - '&#FFD24C▸ &eChuột phải vào kit để xem trước'
+      - '&7Chuột phải vào kit để xem trước'
   shop-utility-turrets:
     material: ENCHANTED_BOOK
     name: '&fThông tin turret & tiện ích'
@@ -481,9 +480,9 @@ tab-info:
       - '&fGiới hạn tính theo mỗi cube &#FF55FF16x16x16&f.'
   shop-generators:
     material: BOOK
-    name: '&#FFB86BThông tin máy gens'
+    name: '&#FFB86BThông tin Generators'
     lore:
-      - '&fMáy gens là nguồn'
+      - '&fGenerators là nguồn'
       - '&fthu nhập chính. Đặt máy lên'
       - '&fcube của bạn để máy rơi đồ.'
       - ''
@@ -539,7 +538,7 @@ tab-extras:
         - ''
         - '&fMua Class trong Shop Xu.'
         - ''
-        - '&e▸ Chuột trái để mở'
+        - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Tab gọi lệnh của plugin khác: bấm vào là đóng menu và chạy lệnh (as-console: true = chạy bằng console,
 # %player% = tên người chơi). Lệnh không có trên server thì báo lỗi của server.
@@ -549,16 +548,16 @@ command-tabs:
     material: GOLD_INGOT
     command: 'ah'
     lore:
-      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&eChuột trái để mở'
   crates:
     name: '&#FF5555Crate'
     material: TRIPWIRE_HOOK
     command: 'warp crates'
     lore:
-      - '&#FFD24C▸ &eChuột trái để dịch chuyển'
+      - '&eChuột trái để dịch chuyển'
   spawn:
     name: '&#55FFFFSpawn'
     material: COMPASS
     command: 'spawn'
     lore:
-      - '&#FFD24C▸ &eChuột trái để dịch chuyển'
+      - '&eChuột trái để dịch chuyển'

@@ -184,7 +184,7 @@ public final class MenuRegistry {
             if (t != null) loose.add(t);
         }
         if (!loose.isEmpty()) {
-            out.add(new Group("generators", cfg.str("generators-group-name", "My Generators"), List.copyOf(loose), false));
+            out.add(new Group("generators", cfg.str("generators-group-name", "Generators Của Tôi"), List.copyOf(loose), false));
         }
         groups = List.copyOf(out);
     }

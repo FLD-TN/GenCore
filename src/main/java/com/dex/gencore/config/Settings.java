@@ -17,7 +17,6 @@ public record Settings(
         boolean sellAllOnSneak, String combatPlaceholder, String combatValue,
         boolean returnDamagedProtection, String protectionActionbar,
         Material personalBeaconMaterial, double personalBeaconPrice,
-        Material clanBeaconMaterial, double clanBeaconPrice,
         double shortNumbersFrom) {
 
     public static Settings from(Cfg c, Logger log) {
@@ -42,10 +41,8 @@ public record Settings(
                 c.str("sell.combat-value", "true"),
                 c.bool("protection.return-damaged", false),
                 c.str("protection.actionbar", "&f%name% &7- &e%hits%&7/&e%max%"),
-                Types.material(c.str("beacons.personal.material", "LODESTONE"), Material.LODESTONE, log, "config.yml beacons"),
+                Types.material(c.str("beacons.personal.material", "BEACON"), Material.BEACON, log, "config.yml beacons"),
                 Math.max(0, c.num("beacons.personal.price", 1000)),
-                Types.material(c.str("beacons.clan.material", "RESPAWN_ANCHOR"), Material.RESPAWN_ANCHOR, log, "config.yml beacons"),
-                Math.max(0, c.num("beacons.clan.price", 10000)),
                 c.num("number-format.short-from", 1_000_000));
     }
 

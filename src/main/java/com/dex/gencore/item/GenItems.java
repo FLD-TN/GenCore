@@ -24,7 +24,7 @@ import java.util.List;
  */
 public final class GenItems {
 
-    public enum Kind { GENERATOR, DROP, PICKAXE, CORE, BEACON_PERSONAL, BEACON_CLAN, PROTECTION, MENU, TURRET, BOMB,
+    public enum Kind { GENERATOR, DROP, PICKAXE, CORE, BEACON_PERSONAL, /** removed 18/11 (clan home in GenClans) */ BEACON_CLAN, PROTECTION, MENU, TURRET, BOMB,
         TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE }
 
     private final NamespacedKey kindKey;
@@ -168,10 +168,6 @@ public final class GenItems {
         return cfg.str("beacon-personal.name", "&#C3A6FFRespawn Beacon cá nhân");
     }
 
-    public String clanBeaconName() {
-        return cfg.str("beacon-clan.name", "&#7CFC9ARespawn Beacon clan");
-    }
-
     public ItemStack core() {
         return build(settings.coreMaterial(), 1, Kind.CORE, null, cfg.str("core.name", "&#7FDBFFLõi Cube"),
                 lore("core.lore"));
@@ -180,11 +176,6 @@ public final class GenItems {
     public ItemStack personalBeacon() {
         return build(settings.personalBeaconMaterial(), 1, Kind.BEACON_PERSONAL, null,
                 cfg.str("beacon-personal.name", "&#C3A6FFRespawn Beacon cá nhân"), lore("beacon-personal.lore"));
-    }
-
-    public ItemStack clanBeacon() {
-        return build(settings.clanBeaconMaterial(), 1, Kind.BEACON_CLAN, null,
-                cfg.str("beacon-clan.name", "&#7CFC9ARespawn Beacon clan"), lore("beacon-clan.lore"));
     }
 
     public ItemStack protection(Types.Protection p, int amount) {

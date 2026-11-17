@@ -271,7 +271,7 @@ public final class AdminCommand implements TabExecutor {
                 yield p == null ? null : plugin.items().pickaxe(p);
             }
             case "core" -> plugin.items().core();
-            case "beacon" -> "clan".equalsIgnoreCase(id) ? plugin.items().clanBeacon() : plugin.items().personalBeacon();
+            case "beacon" -> plugin.items().personalBeacon();
             case "block" -> {
                 Types.Protection p = plugin.types().protection(id);
                 yield p == null ? null : plugin.items().protection(p, Math.max(1, Math.min(64, n)));
@@ -412,7 +412,7 @@ public final class AdminCommand implements TabExecutor {
                     case "gen", "drop" -> plugin.types().generators().forEach(g -> ids.add(g.id()));
                     case "pickaxe" -> plugin.types().pickaxes().forEach(p -> ids.add(p.id()));
                     case "block" -> plugin.types().protections().forEach(p -> ids.add(p.id()));
-                    case "beacon" -> ids.addAll(List.of("personal", "clan"));
+                    case "beacon" -> ids.add("personal");
                     case "turret" -> plugin.items().extras().turrets().forEach(t -> ids.add(t.id()));
                     case "bomb" -> plugin.items().extras().bombs().forEach(b -> ids.add(b.id()));
                     case "totem" -> plugin.items().extras().totems().forEach(t -> ids.add(t.id()));

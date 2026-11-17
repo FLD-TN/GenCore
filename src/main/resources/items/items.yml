@@ -9,7 +9,7 @@ generator:
   name: '%name%'
   # %income% %durability% %max_durability% %week% %drop_value%
   lore:
-    - '&#BFC7D5Máy gens'
+    - '&#BFC7D5Generators'
     - ''
     - '&#FFD166Thông tin:'
     - '&7⬩ Thu nhập: &a%income%/giây'
@@ -28,8 +28,8 @@ drop:
     - '&#FFD166Thông tin:'
     - '&7⬩ Giá bán: &a%value% &7/ món'
     - ''
-    - '&#FFD24C▸ &eChuột phải để bán cả stack'
-    - '&#FFD24C▸ &eShift + chuột phải để bán hết'
+    - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
+    - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
 
 # Cúp phá máy: mua về giống cúp vanilla (Pika). Enchant rồi mới có tên màu + lore (gui.yml enchanted-item).
 pickaxe:
@@ -56,15 +56,6 @@ beacon-personal:
     - '&7⬩ Đặt trong cube của clan'
     - '&7⬩ Mỗi người 1 beacon'
 
-beacon-clan:
-  name: '&#3DDC84Team &fRespawn Beacon'
-  lore:
-    - '&#BFC7D5Cả clan hồi sinh tại beacon'
-    - ''
-    - '&#FFD166Lưu ý:'
-    - '&7⬩ Đặt trong cube của clan'
-    - '&7⬩ Mỗi clan 1 beacon'
-
 protection:
   name: '%name% &7(block thủ)'
   # %hits%
@@ -89,7 +80,7 @@ menu:
     - ''
     - '&7Tắt món này trong /settings'
     - ''
-    - '&#FFD24C▸ &eChuột phải để mở'
+    - '&#F9FA6AChuột phải để mở'
 
 turret:
   name: '%name%'
@@ -123,7 +114,7 @@ tactical:
     - '&7⬩ Tồn tại: &f%seconds% giây'
     - '&7⬩ Hồi chiêu: &f%cooldown% giây'
     - ''
-    - '&#FFD24C▸ &eChuột phải để dùng'
+    - '&8[&#7CFC9AChuột phải để dùng&8]'
 
 # Pika "Offline Generator Upgrade" (rơi từ boss, bán được ở chợ): chuột phải vào 1 máy của clan = máy đó có thu nhập
 # offline. Máy giữ nâng cấp khi nhấc lên / bị trộm / đặt lại; reset tuần thì mất cùng máy (weekly-reset.keep-generators: true
@@ -134,11 +125,11 @@ offline-upgrade:
   lore:
     - '&7Nâng cấp máy'
     - ''
-    - '&fCho máy gens &#55FFFFchạy cả khi offline&f.'
+    - '&fCho Generators &#55FFFFchạy cả khi offline&f.'
     - '&fKhi bạn offline, máy vẫn tích'
     - '&ftiền để bạn nhận sau.'
     - ''
-    - '&e▸ Chuột phải vào máy để dùng'
+    - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
 
 offline-token:
   material: CLOCK
@@ -146,5 +137,5 @@ offline-token:
   lore:
     - '&#BFC7D5Tăng % thu nhập offline miễn phí'
     - ''
-    - '&#FFD24C▸ &eChuột phải để dùng'
+    - '&8[&#7CFC9AChuột phải để dùng&8]'
 

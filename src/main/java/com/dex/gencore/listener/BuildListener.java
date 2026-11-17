@@ -190,7 +190,12 @@ public final class BuildListener implements Listener {
         switch (kind) {
             case GENERATOR -> checkGenerator(event, p, pos, hand, rel);
             case PROTECTION -> checkProtection(event, p, pos, hand, rel);
-            case BEACON_PERSONAL, BEACON_CLAN -> {
+            case BEACON_CLAN -> {
+                // the team respawn beacon was removed (18/11): the clan home of GenClans replaces it
+                event.setCancelled(true);
+                deny(p, "beacon-clan-removed");
+            }
+            case BEACON_PERSONAL -> {
                 if (rel != Rules.Relation.OWNER) {
                     event.setCancelled(true);
                     deny(p, "beacon-need-own-cube");
@@ -219,7 +224,7 @@ public final class BuildListener implements Listener {
                 Types.Protection type = plugin.types().protection(plugin.items().id(hand));
                 if (type != null) plugin.protections().add(pos, type.id(), type.hits(), clanOf(p));
             }
-            case BEACON_PERSONAL, BEACON_CLAN -> placeBeacon(p, pos, kind);
+            case BEACON_PERSONAL -> placeBeacon(p, pos, kind);
             default -> {
             }
         }
@@ -419,16 +424,14 @@ public final class BuildListener implements Listener {
     }
 
     private void placeBeacon(Player p, BlockPos pos, GenItems.Kind kind) {
-        boolean personal = kind == GenItems.Kind.BEACON_PERSONAL;
-        UUID owner = personal ? p.getUniqueId() : clanOf(p);
-        Beacons.Beacon old = plugin.beacons().set(personal ? Beacons.Kind.PERSONAL : Beacons.Kind.CLAN, owner, pos);
+        Beacons.Beacon old = plugin.beacons().set(Beacons.Kind.PERSONAL, p.getUniqueId(), pos);
         if (old != null && !old.pos().equals(pos)) {
             Block ob = old.pos().block();
             if (ob != null) ob.setType(Material.AIR, false);
-            give(p, personal ? plugin.items().personalBeacon() : plugin.items().clanBeacon(), p.getLocation());
+            give(p, plugin.items().personalBeacon(), p.getLocation());
             plugin.messages().send(p, "beacon-moved");
         }
-        plugin.messages().send(p, personal ? "beacon-personal-set" : "beacon-clan-set");
+        plugin.messages().send(p, "beacon-personal-set");
         plugin.sounds().success(p);
     }
 
@@ -718,7 +721,7 @@ public final class BuildListener implements Listener {
         plugin.beacons().remove(b.pos());
         event.setDropItems(false);
         if (own) {
-            give(p, b.kind() == Beacons.Kind.PERSONAL ? plugin.items().personalBeacon() : plugin.items().clanBeacon(),
+            give(p, plugin.items().personalBeacon(),
                     event.getBlock().getLocation().add(0.5, 0.5, 0.5));
         }
     }
@@ -741,6 +744,8 @@ public final class BuildListener implements Listener {
         if (block == null) return;
         BlockPos pos = BlockPos.of(block);
         Player p = event.getPlayer();
+        // a placed respawn beacon (BEACON block) does not open the vanilla beacon window
+        if (plugin.beacons().at(pos) != null) event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
         Generators.Placed g = plugin.gens().at(pos);
         if (g != null) {
             event.setCancelled(true);

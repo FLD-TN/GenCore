@@ -147,10 +147,6 @@ public final class PlayerListener implements Listener {
         Player p = event.getPlayer();
         plugin.getServer().getScheduler().runTask(plugin, () -> giveMenuItem(p));
         Location at = beacon(plugin.beacons().personal(p.getUniqueId()), p);
-        if (at == null) {
-            UUID clan = plugin.clans().clanOf(p.getUniqueId());
-            if (clan != null) at = beacon(plugin.beacons().clan(clan), p);
-        }
         if (at != null) event.setRespawnLocation(at);
     }
 

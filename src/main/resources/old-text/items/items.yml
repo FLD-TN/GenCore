@@ -42,17 +42,17 @@ drop:
   - '&#FFD166Thông tin:'
   - '&7⬩ Giá bán: &a%value% &7/ món'
   - ''
-  - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
-  - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
+  - '&#FFD24C▸ &eChuột phải để bán cả stack'
+  - '&#FFD24C▸ &eShift + chuột phải để bán hết'
 tactical:
   lore-bottom:
   - ''
   - '&7⬩ Tồn tại: &f%seconds% giây'
   - '&7⬩ Hồi chiêu: &f%cooldown% giây'
   - ''
-  - '&8[&#7CFC9AChuột phải để dùng&8]'
+  - '&#FFD24C▸ &eChuột phải để dùng'
 offline-token:
   lore:
   - '&#BFC7D5Tăng % thu nhập offline miễn phí'
   - ''
-  - '&8[&#7CFC9AChuột phải để dùng&8]'
+  - '&#FFD24C▸ &eChuột phải để dùng'

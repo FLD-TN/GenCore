@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Respawn beacons: one personal per player, one per clan. Main thread. */
+/** Respawn beacons: one personal per player (the clan kind was removed 18/11, clan home lives in GenClans). Main thread. */
 public final class Beacons {
 
     public enum Kind { PERSONAL, CLAN }
@@ -31,6 +31,11 @@ public final class Beacons {
             try {
                 k = Kind.valueOf(r.kind());
             } catch (IllegalArgumentException ex) {
+                continue;
+            }
+            if (k == Kind.CLAN) {
+                // team respawn beacons were removed (18/11): forget the old rows
+                if (db != null) db.deleteBeacon(k.name(), r.owner());
                 continue;
             }
             index(new Beacon(k, r.owner(), r.pos()));

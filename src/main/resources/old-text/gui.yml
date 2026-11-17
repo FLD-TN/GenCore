@@ -22,7 +22,7 @@ tabs:
     lore:
     - '&#BFC7D5Clan, liên minh, slot thành viên'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   gen-storage:
     lore:
     - '&#BFC7D5Máy đang cất trong kho'
@@ -30,7 +30,7 @@ tabs:
     - '&#FFD166Thông tin:'
     - '&7⬩ Trong kho: &f%count%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   my-gens:
     lore:
     - '&#BFC7D5Máy bạn đã đặt và nơi đặt'
@@ -38,7 +38,7 @@ tabs:
     - '&#FFD166Thông tin:'
     - '&7⬩ Đã đặt: &f%count%&7/&f%limit%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   repair:
     lore:
     - '&#BFC7D5Sửa máy trong túi đồ'
@@ -46,7 +46,7 @@ tabs:
     - '&#FFD166Thông tin:'
     - '&7⬩ +1 độ bền: &f%percent%% &7giá gốc'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
 enchanted-item:
   lore-top:
   - ''
@@ -76,7 +76,7 @@ clan:
     - '&#BFC7D5Tạo hoặc vào 1 clan để'
     - '&#BFC7D5chiếm cube và đặt máy'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+    - '&#FFD24C▸ &eChuột trái để mở menu clan'
   info:
     lore:
     - '&#FFD166Thông tin:'
@@ -85,7 +85,7 @@ clan:
     - '&7⬩ Đồng minh: &f%allies%'
     - '&7⬩ Cube: &f%cubes%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+    - '&#FFD24C▸ &eChuột trái để mở menu clan'
   allies:
     lore:
     - '&#BFC7D5Đồng minh không đánh nhau'
@@ -93,12 +93,12 @@ clan:
     - ''
     - '&7⬩ Đồng minh: &f%allies%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mở&8]'
+    - '&#FFD24C▸ &eChuột trái để mở'
   slots:
     lore:
     - '&7⬩ Slot hiện tại: &f%slots%'
     - ''
-    - '&8[&#7CFC9AChuột trái để nâng&8]'
+    - '&#FFD24C▸ &eChuột trái để nâng'
 cube-menu:
   shield:
     name: '&#7FDBFFShield'
@@ -107,17 +107,17 @@ cube-menu:
     - ''
     - '&7⬩ Mua lại sau: &f%cooldown%'
     - ''
-    - '&8[&#7CFC9AChuột trái để mua&8]'
+    - '&#FFD24C▸ &eChuột trái để mua'
   shield-on:
     lore:
     - '&7⬩ Còn: &f%time%'
     - ''
-    - '&8[&#7CFC9AChuột trái để xem&8]'
+    - '&#FFD24C▸ &eChuột trái để xem'
   generators:
     lore:
     - '&7⬩ Máy: &f%count%&7/&f%max%'
     - ''
-    - '&8[&#7CFC9AChuột trái để xem&8]'
+    - '&#FFD24C▸ &eChuột trái để xem'
   unclaim:
     lore:
     - '&#BFC7D5Lõi trở về túi đồ'
@@ -125,7 +125,7 @@ cube-menu:
     - '&#FFD166Lưu ý:'
     - '&7⬩ Máy trong cube sẽ ngừng chạy'
     - ''
-    - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
+    - '&#FF7575▸ &cShift + chuột trái 2 lần để bỏ'
 shield-menu:
   title: Raid Shield
   none: None
@@ -627,14 +627,14 @@ repair:
   - '&7⬩ Độ bền: &e%durability% &7(thiếu %missing%)'
   - '&7⬩ Giá sửa: &a%cost%'
   - ''
-  - '&8[&#7CFC9AChuột trái để sửa&8]'
+  - '&#FFD24C▸ &eChuột trái để sửa'
   all:
     lore:
     - '&#FFD166Thông tin:'
     - '&7⬩ Máy cần sửa: &f%count%'
     - '&7⬩ Tổng giá: &a%cost%'
     - ''
-    - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
+    - '&#FFD24C▸ &eShift + chuột trái 2 lần để sửa'
 gen-menu:
   upgrade:
     lore:
@@ -644,7 +644,7 @@ gen-menu:
     - '&7⬩ Thu nhập mới: &a%income%/giây'
     - '&7⬩ Giá: &a%cost%'
     - ''
-    - '&8[&#7CFC9AChuột trái để nâng&8]'
+    - '&#FFD24C▸ &eChuột trái để nâng'
   upgrade-max:
     lore:
     - '&#BFC7D5Nâng tới bậc cao nhất mà'
@@ -653,13 +653,13 @@ gen-menu:
     - '&7⬩ Lên: %next%'
     - '&7⬩ Giá: &a%cost%'
     - ''
-    - '&8[&#7CFC9AChuột trái để nâng&8]'
+    - '&#FFD24C▸ &eChuột trái để nâng'
   repair:
     lore:
     - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
     - '&7⬩ Giá: &a%cost%'
     - ''
-    - '&8[&#7CFC9AChuột trái để sửa&8]'
+    - '&#FFD24C▸ &eChuột trái để sửa'
 gen-storage:
   lore:
   - '&#FFD166Thông tin:'
@@ -667,16 +667,16 @@ gen-storage:
   - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
   - '&7⬩ Số lượng: &fx%count%'
   - ''
-  - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
+  - '&#FFD24C▸ &eChuột trái để lấy 1 máy'
 offline:
   free:
     lore:
     - '&7⬩ Nhận: &a%money%'
     - ''
-    - '&8[&#7CFC9AChuột trái để nhận&8]'
+    - '&#FFD24C▸ &eChuột trái để nhận'
   gold:
     lore:
     - '&7⬩ Nhận: &a%money%'
     - '&7⬩ Giá: &e%cost% Xu'
     - ''
-    - '&8[&#7CFC9AChuột trái để trả Xu&8]'
+    - '&#FFD24C▸ &eChuột trái để trả Xu'

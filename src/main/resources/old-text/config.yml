@@ -1,0 +1,4 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+beacons:
+  personal:
+    material: LODESTONE
