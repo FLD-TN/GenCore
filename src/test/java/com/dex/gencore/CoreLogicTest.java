@@ -179,9 +179,9 @@ class CoreLogicTest {
         try {
             assertTrue(rules.inSpawn(new BlockPos("Main", 1, 92, 15)));
             assertFalse(rules.inSpawn(new BlockPos("Main", 200, 92, 0)));
-            // spawn x -23..24 = cubes -2..0; the 16 buffer reaches cube 1 (x 25..40), not cube 2
-            assertTrue(rules.cubeNearSpawn(new CubePos("Main", 1, 5, 0)));
-            assertFalse(rules.cubeNearSpawn(new CubePos("Main", 2, 5, 0)));
+            // spawn x -39..40 = cubes -3..1; the 16 buffer reaches cube 2 (x 41..56), not cube 3
+            assertTrue(rules.cubeNearSpawn(new CubePos("Main", 2, 5, 0)));
+            assertFalse(rules.cubeNearSpawn(new CubePos("Main", 3, 5, 0)));
             // 33 x 33 cubes, 1 cube of margin; cube layers y 84..211
             assertTrue(rules.cubeInsideMap(new CubePos("Main", 14, 5, 14)), "x 233..248, z 225..240");
             assertFalse(rules.cubeInsideMap(new CubePos("Main", 15, 5, 0)), "edge cube x 249..264");
@@ -192,9 +192,17 @@ class CoreLogicTest {
             assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 12, 3)), "top layer y 196..211");
             assertFalse(rules.cubeInsideMap(new CubePos("Main", 3, 13, 3)), "above the map");
             // KOTH x -23..24, z -111..-64, buffer 16
-            assertEquals("KOTH", rules.areaAt(new BlockPos("Main", 0, 90, -80)).name());
+            assertEquals("khu KOTH", rules.areaAt(new BlockPos("Main", 0, 90, -80)).name());
+            // roads: ground + the corridor y 84..99 only; cubes beside and above stay claimable
+            assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, 150)), "south road corridor");
+            assertTrue(rules.noBuild(new BlockPos("Main", 200, 83, 8)), "east road surface");
+            assertFalse(rules.noBuild(new BlockPos("Main", 0, 100, 150)), "cube floor above the road");
+            assertNotNull(rules.cubeNearArea(new CubePos("Main", -1, 5, 8)), "the road cube itself");
+            assertNull(rules.cubeNearArea(new CubePos("Main", -1, 6, 8)), "cube above the road");
+            assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, 8)), "cube beside the road");
             assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -80)));
-            assertFalse(rules.noBuild(new BlockPos("Main", 0, 90, -40)));
+            assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -40)), "north road between spawn and KOTH");
+            assertFalse(rules.noBuild(new BlockPos("Main", 100, 90, -40)));
             assertNotNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -4)), "z -63..-48 touches the buffer");
             assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -3)), "z -47..-32 is outside");
             assertEquals(1.0, m.centerX());

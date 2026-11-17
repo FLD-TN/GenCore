@@ -40,22 +40,41 @@ world:
   block-portals: true
 
 spawn:
-  # Hộp spawn: không xây / phá (luật PvP ở spawn: GenCombat). Map Main: 3 x 3 cube giữa map.
+  # Hộp spawn: không xây / phá (luật PvP ở spawn: GenCombat). Map Main: 5 x 5 cube giữa map (sàn đặc biệt).
   world: Main
-  min: { x: -23, y: -64, z: -15 }
-  max: { x: 24, y: 320, z: 32 }
+  min: { x: -39, y: -64, z: -31 }
+  max: { x: 40, y: 320, z: 48 }
   # Vành đệm quanh spawn (block): không đặt lõi cube trong vùng này (16 = 1 vòng cube)
   buffer: 16
 
 # Khu cấm xây: không đặt / phá block, bom không phá, không đặt totem, không chiếm cube chạm khu (nới thêm buffer
 # block mỗi bên). PvP vẫn bình thường (luật PvP: GenCombat). min / max: toạ độ block, world bỏ trống = world base.
 # Vùng tính điểm KOTH vẫn tạo bên GenEvents (/ge pos1, /ge pos2, /ge zone create <id> KOTH).
+# name hiện trong tin nhắn: "Không xây / phá được ở <name>".
 no-build-areas:
   koth:
-    name: 'KOTH'
+    name: 'khu KOTH'
     min: { x: -23, y: -64, z: -111 }
     max: { x: 24, y: 320, z: -64 }
     buffer: 16
+  # Map Main: 4 đường từ spawn (mặt đường y 83 lát len / bê tông xanh, lòng đường 1 tầng cube y 84..99).
+  # Chỉ cấm tới y 99: cube bắc ngang phía trên đường (từ y 100) và cube hai bên đường vẫn chiếm được.
+  road-north:
+    name: 'đường chính'
+    min: { x: -7, y: -64, z: -63 }
+    max: { x: 8, y: 99, z: -32 }
+  road-south:
+    name: 'đường chính'
+    min: { x: -7, y: -64, z: 49 }
+    max: { x: 8, y: 99, z: 272 }
+  road-west:
+    name: 'đường chính'
+    min: { x: -263, y: -64, z: 1 }
+    max: { x: -40, y: 99, z: 16 }
+  road-east:
+    name: 'đường chính'
+    min: { x: 41, y: -64, z: 1 }
+    max: { x: 264, y: 99, z: 16 }
 
 cube:
   # Phải có clan mới đặt được lõi (bỏ qua khi chưa cài GenClans)
