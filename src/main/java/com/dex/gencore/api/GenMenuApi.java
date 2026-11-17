@@ -190,6 +190,17 @@ public final class GenMenuApi {
         if (cp != null) cp.hit(attacker, victim);
     }
 
+    private static volatile MapRegenerator mapRegenerator;
+
+    /** GenMap registers itself here (null = the weekly reset restores the template world and restarts). */
+    public static void setMapRegenerator(MapRegenerator regenerator) {
+        mapRegenerator = regenerator;
+    }
+
+    public static MapRegenerator mapRegenerator() {
+        return mapRegenerator;
+    }
+
     /** The weekly map reset is running (players are kicked: no combat-log punishment). */
     public static boolean resetting() {
         return plugin().resetService() != null && plugin().resetService().resetting();

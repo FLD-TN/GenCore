@@ -250,6 +250,9 @@ weekly-reset:
   # Sang tuần mới: máy về kho máy, xoá base / block thủ / turret / lõi, kick người chơi, chạy restart-command,
   # khởi động lại thì world base được thay bằng bản mẫu. Không có bản mẫu = chỉ xoá dữ liệu, world giữ nguyên.
   enabled: false
+  # auto: có GenMap (đã /genmap learn) thì sinh lại map tại chỗ, không kick, không restart; không có thì thay world
+  # bằng bản mẫu + restart như dưới. genmap: chỉ dùng GenMap. template: luôn thay world + restart.
+  mode: auto
   template: template
   warn-minutes: [10, 5, 1]
   # Lệnh khởi động lại (server phải có script tự bật lại: spigot.yml restart-script hoặc panel host)

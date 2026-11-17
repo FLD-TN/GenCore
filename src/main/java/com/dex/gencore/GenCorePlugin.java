@@ -55,6 +55,7 @@ public final class GenCorePlugin extends JavaPlugin {
 
     private volatile Settings settings;
     private volatile com.dex.gencore.config.MapArea map;
+    private com.dex.gencore.season.RestoreSpawn restoreSpawn;
     private volatile Types types;
     private volatile Messages messages;
     private volatile Cfg gui;
@@ -251,8 +252,9 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new com.dex.gencore.listener.ContainerReach(this), this);
         pm.registerEvents(new com.dex.gencore.listener.MapGuard(this), this);
         pm.registerEvents(menuCommands, this);
-        pm.registerEvents(new com.dex.gencore.season.RestoreSpawn(this,
-                com.dex.gencore.season.ResetService.lastRestore(getDataFolder())), this);
+        restoreSpawn = new com.dex.gencore.season.RestoreSpawn(this,
+                com.dex.gencore.season.ResetService.lastRestore(getDataFolder()));
+        pm.registerEvents(restoreSpawn, this);
         // Pika item browser (/items): its own group in the menu switcher
         menus.register(cfg().str("library.group", "library"), new com.dex.gencore.menu.LibraryTab(this));
 
@@ -716,6 +718,10 @@ public final class GenCorePlugin extends JavaPlugin {
         } else {
             db.wipeMap();
         }
+    }
+
+    public com.dex.gencore.season.RestoreSpawn restoreSpawn() {
+        return restoreSpawn;
     }
 
     /** Play area, grid offset, no-build areas, border and portals of the base world. */

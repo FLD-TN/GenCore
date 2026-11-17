@@ -36,8 +36,10 @@ public final class ResetService {
     private int lastWeek = -1;
     private Season.Phase lastPhase;
     private final Set<String> warned = new HashSet<>();
-    /** A reset is running: no logins, no building until the restart. */
+    /** A reset is running: no building until it is over. */
     private volatile boolean resetting;
+    /** The template path kicked everybody and restarts the server: no logins until then. */
+    private volatile boolean restartPending;
 
     public ResetService(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -113,6 +115,58 @@ public final class ResetService {
         return resetting;
     }
 
+    public boolean restartPending() {
+        return restartPending;
+    }
+
+    /**
+     * {@code weekly-reset.mode}: auto (GenMap when it is installed and has learned its pieces, else the template),
+     * genmap, template.
+     */
+    private com.dex.gencore.api.MapRegenerator liveRegenerator() {
+        String mode = plugin.cfg().str("weekly-reset.mode", "auto").trim().toLowerCase(Locale.ROOT);
+        if (mode.equals("template")) return null;
+        com.dex.gencore.api.MapRegenerator r = com.dex.gencore.api.GenMenuApi.mapRegenerator();
+        if (r != null && r.ready()) return r;
+        if (mode.equals("genmap")) {
+            plugin.getLogger().severe("weekly-reset.mode is genmap but GenMap is " + (r == null ? "not installed"
+                    : "not ready (/genmap learn)") + ": using the template world");
+        }
+        return null;
+    }
+
+    /**
+     * GenMap path: nobody is kicked, no restart. Players in the base world go to spawn and stay there (GenMap keeps
+     * them in) while the map is rebuilt; building stays blocked until it is done.
+     */
+    private void liveReset(com.dex.gencore.api.MapRegenerator regenerator) {
+        long now = System.currentTimeMillis();
+        try {
+            File restored = new File(plugin.getDataFolder(), RESTORED);
+            Files.createDirectories(restored.getParentFile().toPath());
+            Files.writeString(restored.toPath(), String.valueOf(now));
+        } catch (IOException ex) {
+            plugin.getLogger().warning("Could not write " + RESTORED + ": " + ex.getMessage());
+        }
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (p.getWorld().getName().equalsIgnoreCase(plugin.settings().baseWorld())
+                    && !plugin.rules().inSpawn(com.dex.gencore.util.BlockPos.of(p.getLocation()))) {
+                plugin.restoreSpawn().toSpawn(p);
+            }
+        }
+        plugin.restoreSpawn().liveReset(now);
+        int week = plugin.season().clock().week();
+        try {
+            regenerator.regenerate(week, () -> {
+                resetting = false;
+                plugin.getLogger().info("Weekly reset: the map of week " + week + " is ready");
+            });
+        } catch (RuntimeException ex) {
+            plugin.getLogger().log(java.util.logging.Level.SEVERE, "GenMap failed, the map stays as it is", ex);
+            resetting = false;
+        }
+    }
+
     /** {@code weekly-reset.sell-piles} (off by default): drops still in the piles are sold for the owner of their generator (else the clan leader). */
     private void sellPiles() {
         double total = 0;
@@ -162,6 +216,11 @@ public final class ResetService {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), c);
             }
         }
+        com.dex.gencore.api.MapRegenerator live = liveRegenerator();
+        if (live != null) {
+            liveReset(live);
+            return;
+        }
         File template = new File(plugin.getDataFolder(), plugin.more().resetTemplate() + File.separator
                 + plugin.settings().baseWorld());
         if (!template.isDirectory()) {
@@ -176,6 +235,7 @@ public final class ResetService {
             resetting = false;
             return;
         }
+        restartPending = true;
         String kick = Text.legacy(plugin.more().resetKickMessage());
         for (Player p : Bukkit.getOnlinePlayers()) p.kickPlayer(kick);
         Bukkit.getScheduler().runTaskLater(plugin, () -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(),

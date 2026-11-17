@@ -71,7 +71,7 @@ public final class PlayerListener implements Listener {
     /** A map reset is running (players were kicked, the server restarts): nobody joins until it is back. */
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPreLogin(org.bukkit.event.player.AsyncPlayerPreLoginEvent event) {
-        if (plugin.resetService() != null && plugin.resetService().resetting()) {
+        if (plugin.resetService() != null && plugin.resetService().restartPending()) {
             event.disallow(org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result.KICK_OTHER,
                     com.dex.gencore.util.Text.color(plugin.more().resetKickMessage()));
         }
