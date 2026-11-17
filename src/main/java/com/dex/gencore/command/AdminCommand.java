@@ -56,8 +56,8 @@ public final class AdminCommand implements TabExecutor {
             case "playtime" -> playtime(sender, args);
             case "reset" -> {
                 if (args.length < 2 || !args[1].equalsIgnoreCase("confirm")) {
-                    say(sender, "&#FFD166(!) Reset map ngay: máy về kho, xoá base, khôi phục world, restart. "
-                            + "Gõ &e/genadmin reset confirm");
+                    say(sender, "&#FFD166(!) Reset map ngay: xoá base, lõi, máy đang đặt; có GenMap thì sinh lại map tại chỗ, "
+                            + "không có thì thay world bằng bản mẫu + restart. Gõ &e/genadmin reset confirm");
                 } else {
                     plugin.resetService().reset(false);
                     say(sender, "&#7CFC9A✔ Đã reset map");
