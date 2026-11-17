@@ -31,10 +31,11 @@ world:
     max-y: 211
   # Không đặt lõi ở cube cách viền khu chơi ít hơn số cube này
   border-margin-cubes: 1
-  # World border tự đặt quanh khu chơi (+ padding block mỗi bên), không ai đi ra ngoài map
+  # World border tự đặt quanh khu chơi, sát mặt ngoài của cube cuối (padding: chừa thêm bấy nhiêu block mỗi bên).
+  # enabled: false = không đụng tới border của world (giữ border tự đặt bằng /worldborder)
   border:
     enabled: true
-    padding: 4
+    padding: 0
   # Cổng nether / end không hoạt động trong base world: không ai đi qua, cổng không sinh zombified piglin
   # (cổng trang trí ở spawn vẫn giữ nguyên hình)
   block-portals: true

@@ -207,7 +207,7 @@ class CoreLogicTest {
             assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -3)), "z -47..-32 is outside");
             assertEquals(1.0, m.centerX());
             assertEquals(9.0, m.centerZ());
-            assertEquals(536.0, m.borderSize());
+            assertEquals(528.0, m.borderSize(), "flush with the outer cubes x -263..264");
         } finally {
             com.dex.gencore.util.Grid.set(0, 0, 0);
         }
