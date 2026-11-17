@@ -16,8 +16,8 @@ import java.util.List;
 public final class Messages {
 
     /** The GenPvP prefix: default of every plugin's {@code prefix}. */
-    public static final String DEFAULT_PREFIX = "&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ";
-    private static final java.util.Set<String> OLD_PREFIXES = java.util.Set.of("&8(&#FFB86BGenPvP&8) ",
+    public static final String DEFAULT_PREFIX = "&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) ";
+    private static final java.util.Set<String> OLD_PREFIXES = java.util.Set.of("&8(&#FFB86BGenPvP&8) ", "&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ",
             "&8(&#FF8A8ASự kiện&8) ", "&8(&#FFD166Level&8) ");
 
     private final Cfg cfg;
@@ -27,7 +27,8 @@ public final class Messages {
     public Messages(Cfg cfg) {
         this.cfg = cfg;
         String p = cfg.str("prefix", DEFAULT_PREFIX);
-        // the own tag of an older jar (GenCore, GenEvents, GenLevel), untouched: the GenPvP prefix
+        // the own tag of an older jar (GenCore, GenEvents, GenLevel, GenShop) or the lower-case GenPvP, untouched:
+        // the GenPvP prefix
         this.prefix = OLD_PREFIXES.contains(p) ? DEFAULT_PREFIX : p;
         this.noPrefix = cfg.list("no-prefix");
     }
