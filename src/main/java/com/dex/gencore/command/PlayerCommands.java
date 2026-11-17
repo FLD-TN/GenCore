@@ -56,9 +56,11 @@ public final class PlayerCommands implements TabExecutor {
         Cubes.Claim claim = plugin.cubes().claim(cube);
         int gens = plugin.gens().countIn(cube);
         if (claim == null) {
-            String why = plugin.rules().cubeNearSpawn(cube) ? "cube-info-spawn"
+            com.dex.gencore.config.MapArea.Area area = plugin.rules().cubeNearArea(cube);
+            String why = plugin.rules().cubeNearSpawn(cube) ? "cube-info-spawn" : area != null ? "cube-info-area"
                     : !plugin.rules().cubeInsideMap(cube) ? "cube-info-border" : "cube-info-free";
-            plugin.messages().send(p, why, "x", cube.minX(), "y", cube.minY(), "z", cube.minZ(), "gens", gens);
+            plugin.messages().send(p, why, "x", cube.minX(), "y", cube.minY(), "z", cube.minZ(), "gens", gens,
+                    "name", area == null ? "" : area.name());
             return;
         }
         plugin.messages().send(p, "cube-info-claimed", "x", cube.minX(), "y", cube.minY(), "z", cube.minZ(),

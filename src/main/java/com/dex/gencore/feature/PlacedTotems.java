@@ -76,6 +76,12 @@ public final class PlacedTotems {
             plugin.messages().send(p, "totem-near-spawn");
             return false;
         }
+        // nor into a no-build area (KOTH...)
+        com.dex.gencore.config.MapArea.Area area = plugin.rules().areaAt(pos, (int) Math.ceil(t.radius()));
+        if (area != null) {
+            plugin.messages().send(p, "area-protected", "name", area.name());
+            return false;
+        }
         if (!plugin.rules().isBaseWorld(pos.world())) {
             plugin.messages().send(p, "only-base-world");
             return false;

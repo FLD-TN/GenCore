@@ -79,6 +79,19 @@ public final class BuildListener implements Listener {
                 || plugin.turrets().at(pos) != null || plugin.bombs().mineAt(pos) != null;
     }
 
+    /** Spawn or a no-build area (KOTH...): tells the player and returns true (admins in creative build anyway). */
+    private boolean noBuild(Player p, BlockPos pos) {
+        if (bypass(p)) return false;
+        if (plugin.rules().inSpawn(pos)) {
+            deny(p, "spawn-protected");
+            return true;
+        }
+        com.dex.gencore.config.MapArea.Area a = plugin.rules().areaAt(pos);
+        if (a == null) return false;
+        deny(p, "area-protected", "name", a.name());
+        return true;
+    }
+
     private UUID clanOf(Player p) {
         return plugin.clans().clanOf(p.getUniqueId());
     }
@@ -116,9 +129,8 @@ public final class BuildListener implements Listener {
             return;
         }
         if (bypass(p) && kind == null) return;
-        if (plugin.rules().inSpawn(pos) && !bypass(p)) {
+        if (noBuild(p, pos)) {
             event.setCancelled(true);
-            deny(p, "spawn-protected");
             return;
         }
         boolean base = plugin.rules().isBaseWorld(pos.world());
@@ -210,11 +222,15 @@ public final class BuildListener implements Listener {
         CubeService.ClaimResult r = plugin.cubeService().check(p, block);
         if (r == CubeService.ClaimResult.OK) return;
         event.setCancelled(true);
-        claimDenied(p, r, clan);
+        claimDenied(p, r, clan, block);
     }
 
-    private void claimDenied(Player p, CubeService.ClaimResult r, UUID clan) {
+    private void claimDenied(Player p, CubeService.ClaimResult r, UUID clan, Block block) {
         switch (r) {
+            case NEAR_AREA -> {
+                com.dex.gencore.config.MapArea.Area a = plugin.rules().cubeNearArea(BlockPos.of(block).cube());
+                deny(p, "cube-near-area", "name", a == null ? "" : a.name());
+            }
             case WRONG_WORLD -> deny(p, "only-base-world");
             case NO_CLAN -> deny(p, "need-clan");
             case TAKEN -> deny(p, "cube-taken");
@@ -252,7 +268,7 @@ public final class BuildListener implements Listener {
         }
         // changed between the check and now (should not happen in one tick): the core is not placed
         event.setCancelled(true);
-        claimDenied(p, r, clan);
+        claimDenied(p, r, clan, block);
     }
 
     /** Whether a block within {@code r} blocks (a cube of side 2r+1, itself excluded) matches. */
@@ -420,9 +436,8 @@ public final class BuildListener implements Listener {
             event.setCancelled(true);
             return;
         }
-        if (plugin.rules().inSpawn(pos) && !bypass(p)) {
+        if (noBuild(p, pos)) {
             event.setCancelled(true);
-            deny(p, "spawn-protected");
             return;
         }
         Cubes.Claim core = plugin.cubes().coreAt(pos);
@@ -818,7 +833,7 @@ public final class BuildListener implements Listener {
         BlockPos pos = BlockPos.of(b);
         if (registered(pos)) return true;
         if (!plugin.rules().isBaseWorld(pos.world())) return false;
-        if (plugin.rules().inSpawn(pos)) return true;
+        if (plugin.rules().noBuild(pos)) return true;
         UUID owner = plugin.cubes().owner(pos);
         return owner != null && plugin.raidGate().blocked(owner) != null;
     }

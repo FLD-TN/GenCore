@@ -54,6 +54,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private static volatile GenCorePlugin instance;
 
     private volatile Settings settings;
+    private volatile com.dex.gencore.config.MapArea map;
     private volatile Types types;
     private volatile Messages messages;
     private volatile Cfg gui;
@@ -203,9 +204,10 @@ public final class GenCorePlugin extends JavaPlugin {
             return;
         }
         getLogger().info("Loaded " + cubes.all().size() + " cube(s), " + gens.all().size() + " generator(s)");
+        checkGrid();
 
         hookMoney();
-        rules = new Rules(this::settings, this::clans, cubes);
+        rules = new Rules(this::settings, this::map, this::clans, cubes);
         genService = new GenService(this);
         cubeService = new CubeService(this);
         raidGate = new com.dex.gencore.defense.RaidGate(this);
@@ -247,6 +249,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
         pm.registerEvents(new com.dex.gencore.listener.ContainerReach(this), this);
+        pm.registerEvents(new com.dex.gencore.listener.MapGuard(this), this);
         pm.registerEvents(menuCommands, this);
         pm.registerEvents(new com.dex.gencore.season.RestoreSpawn(this,
                 com.dex.gencore.season.ResetService.lastRestore(getDataFolder())), this);
@@ -379,6 +382,30 @@ public final class GenCorePlugin extends JavaPlugin {
         instance = null;
     }
 
+    /**
+     * data/grid-offset.txt keeps the grid the cubes were claimed on: a different grid with claimed cubes is told in the
+     * console (the cubes are now somewhere else of the map).
+     */
+    private void checkGrid() {
+        java.io.File f = new java.io.File(getDataFolder(), "data/grid-offset.txt");
+        String now = com.dex.gencore.util.Grid.x() + " " + com.dex.gencore.util.Grid.y() + " "
+                + com.dex.gencore.util.Grid.z();
+        try {
+            if (f.isFile()) {
+                String was = java.nio.file.Files.readString(f.toPath()).trim();
+                if (!was.equals(now) && !cubes.all().isEmpty()) {
+                    getLogger().severe("world.grid-offset is " + now + " but the " + cubes.all().size()
+                            + " claimed cube(s) were made on " + was + ": put the old offset back or reset the map");
+                    return;
+                }
+            }
+            java.nio.file.Files.createDirectories(f.getParentFile().toPath());
+            java.nio.file.Files.writeString(f.toPath(), now);
+        } catch (java.io.IOException ex) {
+            getLogger().warning("Cannot write data/grid-offset.txt: " + ex.getMessage());
+        }
+    }
+
     /** Reads every file; on an error the previous configuration stays. */
     public boolean loadConfigs() {
         try {
@@ -406,8 +433,17 @@ public final class GenCorePlugin extends JavaPlugin {
                     Cfg.load(this, com.dex.gencore.config.ConfigLayout.TACTICAL), config,
                     getLogger());
             com.dex.gencore.config.MoreSettings newMore = com.dex.gencore.config.MoreSettings.from(config);
+            com.dex.gencore.config.MapArea newMap = com.dex.gencore.config.MapArea.from(config, newSettings.baseWorld());
+            // a new grid while cubes are claimed would move every cube: kept until the next start
+            if (map != null && cubes != null && !cubes.all().isEmpty() && !newMap.sameGrid(map)) {
+                getLogger().warning("world.grid-offset changed while cubes are claimed: the old grid stays until"
+                        + " the server restarts (do it on the weekly reset)");
+                newMap = newMap.withGrid(map);
+            }
             com.dex.gencore.season.Season newSeason = com.dex.gencore.season.Season.from(season, newWeek);
             settings = newSettings;
+            map = newMap;
+            com.dex.gencore.util.Grid.set(newMap.gridX(), newMap.gridY(), newMap.gridZ());
             types = newTypes;
             messages = newMessages;
             gui = newGui;
@@ -436,6 +472,7 @@ public final class GenCorePlugin extends JavaPlugin {
         if (ok) {
             menus.rebuild();
             menuCommands.register();
+            com.dex.gencore.listener.MapGuard.applyBorder(this);
             if (settings.dropInterval() != oldInterval) startTasks();
         }
         return ok;
@@ -679,6 +716,11 @@ public final class GenCorePlugin extends JavaPlugin {
         } else {
             db.wipeMap();
         }
+    }
+
+    /** Play area, grid offset, no-build areas, border and portals of the base world. */
+    public com.dex.gencore.config.MapArea map() {
+        return map;
     }
 
     public Settings settings() {

@@ -11,24 +11,51 @@
 #   player/         loadout.yml (Player Vaults), playtime.yml (quà thời gian chơi), souls.yml (kiếm soul)
 #   data/           gencore.db, totems-active.yml: plugin tự ghi, KHÔNG sửa tay
 #   template/       world mẫu cho reset map (xem GHI_CHU_VAN_HANH)
+#   data/grid-offset.txt  lưới cube lúc chiếm cube (plugin tự ghi để báo khi lưới bị đổi)
 
+# Giá trị mặc định theo map Main (33 x 33 cube, lưới lệch x 9 / y 4 / z 1)
 world:
   # World xây base (cube, máy, block thủ chỉ có tác dụng ở đây)
-  base: genpvp_base
-  # Tâm map và kích thước (45 x 45 chunk = 720 x 720 block)
-  center-x: 0
-  center-z: 0
-  size-chunks: 45
-  # Không đặt lõi ở cube cách viền map ít hơn số cube này
+  base: Main
+  # Lưới cube 16x16x16 bắt đầu từ toạ độ này (rồi cứ cách 16): phải khớp với vỏ cube của map.
+  # Map Main: cube đầu tiên x 9..24, y 4..19, z 1..16 nên lệch 9 / 4 / 1. Map dựng theo chunk thì để 0 0 0.
+  # Chỉ đổi lúc reset map: đổi khi còn cube đang chiếm thì cube của mọi clan bị lệch chỗ.
+  grid-offset: { x: 9, y: 4, z: 1 }
+  # Khu chơi (toạ độ block): cube phải nằm trọn trong đây mới chiếm được.
+  # Map Main: 33 x 33 cube = 528 x 528 block. min-y / max-y: tầng cube thấp nhất / cao nhất chiếm được
+  # (mặt đất y 83, 8 tầng cube y 84 tới 211).
+  area:
+    min: { x: -263, z: -255 }
+    max: { x: 264, z: 272 }
+    min-y: 84
+    max-y: 211
+  # Không đặt lõi ở cube cách viền khu chơi ít hơn số cube này
   border-margin-cubes: 1
+  # World border tự đặt quanh khu chơi (+ padding block mỗi bên), không ai đi ra ngoài map
+  border:
+    enabled: true
+    padding: 4
+  # Cổng nether / end không hoạt động trong base world: không ai đi qua, cổng không sinh zombified piglin
+  # (cổng trang trí ở spawn vẫn giữ nguyên hình)
+  block-portals: true
 
 spawn:
-  # Hộp spawn: không xây / phá (luật PvP ở spawn: GenCombat)
-  world: genpvp_base
-  min: { x: -48, y: -64, z: -48 }
-  max: { x: 48, y: 320, z: 48 }
-  # Vành đệm quanh spawn (block): không đặt lõi cube trong vùng này
-  buffer: 32
+  # Hộp spawn: không xây / phá (luật PvP ở spawn: GenCombat). Map Main: 3 x 3 cube giữa map.
+  world: Main
+  min: { x: -23, y: -64, z: -15 }
+  max: { x: 24, y: 320, z: 32 }
+  # Vành đệm quanh spawn (block): không đặt lõi cube trong vùng này (16 = 1 vòng cube)
+  buffer: 16
+
+# Khu cấm xây: không đặt / phá block, bom không phá, không đặt totem, không chiếm cube chạm khu (nới thêm buffer
+# block mỗi bên). PvP vẫn bình thường (luật PvP: GenCombat). min / max: toạ độ block, world bỏ trống = world base.
+# Vùng tính điểm KOTH vẫn tạo bên GenEvents (/ge pos1, /ge pos2, /ge zone create <id> KOTH).
+no-build-areas:
+  koth:
+    name: 'KOTH'
+    min: { x: -23, y: -64, z: -111 }
+    max: { x: 24, y: 320, z: -64 }
+    buffer: 16
 
 cube:
   # Phải có clan mới đặt được lõi (bỏ qua khi chưa cài GenClans)

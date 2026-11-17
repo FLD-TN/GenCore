@@ -209,7 +209,7 @@ public final class BombService {
     boolean hitBlock(Block b, UUID bomber, String bomberName, Player online, int damage, boolean normal,
                      Map<CubePos, Boolean> allowed) {
         BlockPos pos = BlockPos.of(b);
-        if (plugin.rules().inSpawn(pos)) return false;
+        if (plugin.rules().noBuild(pos)) return false;
         if (b.getType().getHardness() < 0) return false;
         UUID owner = plugin.cubes().owner(pos);
         if (owner != null) {

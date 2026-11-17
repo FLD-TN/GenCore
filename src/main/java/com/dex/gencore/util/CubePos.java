@@ -3,7 +3,9 @@ package com.dex.gencore.util;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 
-/** A 16x16x16 cube: block coordinates divided by 16 (rounded down), per world. */
+/**
+ * A 16x16x16 cube, per world: block coordinates minus the grid offset ({@link Grid}), divided by 16 (rounded down).
+ */
 public record CubePos(String world, int x, int y, int z) {
 
     public static CubePos of(Block block) {
@@ -15,21 +17,21 @@ public record CubePos(String world, int x, int y, int z) {
     }
 
     public int minX() {
-        return x * 16;
+        return x * 16 + Grid.x();
     }
 
     public int minY() {
-        return y * 16;
+        return y * 16 + Grid.y();
     }
 
     public int minZ() {
-        return z * 16;
+        return z * 16 + Grid.z();
     }
 
     /** Whether the block is inside this cube. */
     public boolean contains(BlockPos b) {
-        return b.world().equals(world) && Math.floorDiv(b.x(), 16) == x && Math.floorDiv(b.y(), 16) == y
-                && Math.floorDiv(b.z(), 16) == z;
+        return b.world().equals(world) && Grid.cubeX(b.x()) == x && Grid.cubeY(b.y()) == y
+                && Grid.cubeZ(b.z()) == z;
     }
 
     /** "x y z" of the cube's lowest corner, for messages. */

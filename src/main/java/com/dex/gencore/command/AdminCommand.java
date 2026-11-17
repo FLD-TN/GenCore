@@ -356,8 +356,11 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&7⬩ Chủ: &f" + (claim == null ? "chưa có" : plugin.clans().name(claim.clan())));
         if (claim != null) say(s, "&7⬩ Lõi: &f" + claim.core().text());
         say(s, "&7⬩ Máy: &f" + plugin.gens().countIn(cube) + "&7/&f" + plugin.settings().gensPerCube());
+        com.dex.gencore.config.MapArea.Area area = plugin.rules().cubeNearArea(cube);
         say(s, "&7⬩ Gần spawn: &f" + plugin.rules().cubeNearSpawn(cube) + " &7- Trong map: &f"
-                + plugin.rules().cubeInsideMap(cube));
+                + plugin.rules().cubeInsideMap(cube) + " &7- Khu cấm xây: &f" + (area == null ? "không" : area.name()));
+        say(s, "&7⬩ Cube: &f" + cube.minX() + " " + cube.minY() + " " + cube.minZ() + " &7đến &f" + (cube.minX() + 15)
+                + " " + (cube.minY() + 15) + " " + (cube.minZ() + 15));
     }
 
     private void week(CommandSender s, String[] a) {

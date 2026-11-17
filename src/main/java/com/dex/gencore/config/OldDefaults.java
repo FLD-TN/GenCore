@@ -37,26 +37,38 @@ final class OldDefaults {
                     Map.entry("bombs.landmine.damage", 1000),
                     Map.entry("bombs.landmine.cooldown", 5),
                     Map.entry("bombs.landmine.lore", List.of("&8[&#7CFC9AĐặt xuống, địch giẫm là nổ&8]"))),
-            "config.yml", Map.of(
+            "config.yml", Map.ofEntries(
                     // Item Library: own menu group instead of the Shop group (14/11/2026)
-                    "library.group", "shop",
+                    Map.entry("library.group", "shop"),
                     // unpicked generator drops are lost with the map (16/11/2026)
-                    "weekly-reset.sell-piles", true,
+                    Map.entry("weekly-reset.sell-piles", true),
                     // HOPPER / CHEST removed (B79)
-                    "cube.place-anywhere", List.of("LADDER", "SCAFFOLDING", "CHEST", "HOPPER", "OAK_SIGN"),
+                    Map.entry("cube.place-anywhere", List.of("LADDER", "SCAFFOLDING", "CHEST", "HOPPER", "OAK_SIGN")),
                     // enchant levels of Pika (14/11/2026)
-                    "enchant.items.sword", Map.of("sharpness", 6, "fire_aspect", 2, "knockback", 2, "unbreaking", 6,
-                            "vanishing_curse", 1),
-                    "enchant.items.axe", Map.of("sharpness", 6, "efficiency", 5, "unbreaking", 6, "vanishing_curse", 1),
-                    "enchant.items.pickaxe", Map.of("efficiency", 6, "unbreaking", 6, "fortune", 3, "vanishing_curse", 1),
-                    "enchant.items.spear", Map.of("sharpness", 6, "unbreaking", 6, "knockback", 2, "vanishing_curse", 1),
-                    "enchant.items.bow", Map.of("power", 6, "punch", 2, "flame", 1, "infinity", 1, "unbreaking", 6,
-                            "vanishing_curse", 1),
-                    "enchant.items.crossbow", Map.of("quick_charge", 3, "multishot", 1, "piercing", 4, "unbreaking", 6,
+                    Map.entry("enchant.items.sword", Map.of("sharpness", 6, "fire_aspect", 2, "knockback", 2, "unbreaking", 6,
                             "vanishing_curse", 1)),
+                    Map.entry("enchant.items.axe", Map.of("sharpness", 6, "efficiency", 5, "unbreaking", 6, "vanishing_curse", 1)),
+                    Map.entry("enchant.items.pickaxe", Map.of("efficiency", 6, "unbreaking", 6, "fortune", 3, "vanishing_curse", 1)),
+                    Map.entry("enchant.items.spear", Map.of("sharpness", 6, "unbreaking", 6, "knockback", 2, "vanishing_curse", 1)),
+                    Map.entry("enchant.items.bow", Map.of("power", 6, "punch", 2, "flame", 1, "infinity", 1, "unbreaking", 6,
+                            "vanishing_curse", 1)),
+                    Map.entry("enchant.items.crossbow", Map.of("quick_charge", 3, "multishot", 1, "piercing", 4, "unbreaking", 6,
+                            "vanishing_curse", 1)),
+                    // map Main: base world, spawn of 3 x 3 cubes (17/11/2026)
+                    Map.entry("world.base", "genpvp_base"),
+                    Map.entry("spawn.world", "genpvp_base"),
+                    Map.entry("spawn.min.x", -48),
+                    Map.entry("spawn.min.z", -48),
+                    Map.entry("spawn.max.x", 48),
+                    Map.entry("spawn.max.z", 48),
+                    Map.entry("spawn.buffer", 32)),
             // weekly reset removes placed generators (Pika, 16/11/2026)
             "messages.yml", Map.of("reset-warning",
-                    "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy"),
+                    "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy",
+                    // no-build areas, play area with heights (17/11/2026)
+                    "no-prefix", List.of("cube-info-claimed", "cube-info-free", "cube-info-spawn", "cube-info-border"),
+                    "cube-outside-map", "&#FF6B6B✘ Không chiếm cube sát viền map được",
+                    "cube-info-border", "&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát viền map, không chiếm được"),
             "gui.yml", Map.of(
                     "tabs.gen-storage.lore", List.of("&#BFC7D5Máy được trả về khi reset map", "", "&#FFD166Thông tin:",
                             "&7⬩ Trong kho: &f%count%", "", "&8[&#7CFC9AChuột trái để mở&8]"),

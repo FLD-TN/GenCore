@@ -1,7 +1,7 @@
 # GenCore - messages.yml. Chuỗi rỗng '' = không gửi. Placeholder ghi cạnh từng dòng.
 prefix: '&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) '
 # Các khoá không có prefix
-no-prefix: [cube-info-claimed, cube-info-free, cube-info-spawn, cube-info-border]
+no-prefix: [cube-info-claimed, cube-info-free, cube-info-spawn, cube-info-border, cube-info-area]
 
 player-only: '&#FF6B6BLệnh này chỉ dùng trong game'
 no-permission: '&#FF6B6B✘ Bạn không có quyền làm việc này'
@@ -14,13 +14,17 @@ shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
 
 # ---------------------------------------------------------------- cube, lõi
 spawn-protected: '&#FF6B6B✘ Không xây / phá được ở spawn'
+# khu cấm xây trong config.yml no-build-areas (KOTH...). %name%
+area-protected: '&#FF6B6B✘ Không xây / phá được ở khu &f%name%'
 only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map base'
 need-clan: '&#FF6B6B✘ Cần có clan mới đặt được lõi &7(/clan create)'
 # %x% %y% %z% (góc thấp nhất của cube)
 cube-claimed: '&#7CFC9A✔ Clan đã chiếm cube tại &f%x% %y% %z%'
 cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
 cube-near-spawn: '&#FF6B6B✘ Không chiếm cube sát spawn được'
-cube-outside-map: '&#FF6B6B✘ Không chiếm cube sát viền map được'
+cube-outside-map: '&#FF6B6B✘ Cube này nằm ngoài vùng chiếm được (sát viền map, quá cao hoặc quá thấp)'
+# %name%: tên khu cấm xây
+cube-near-area: '&#FF6B6B✘ Cube này sát khu &f%name%&#FF6B6B, không chiếm được'
 # %fee% %balance%
 core-fee: '&#FF6B6B✘ Lõi thứ này tốn thêm &a%fee% &#FF6B6Bkhi đặt, bạn có &a%balance%'
 core-own: '&#FFD166(!) Muốn bỏ cube thì chuột phải vào lõi &7(Bỏ chiếm cube)'
@@ -44,7 +48,8 @@ cube-not-yours: '&#FF6B6B✘ Cube của clan %clan%&#FF6B6B, không đặt block
 cube-info-world: '&#FF6B6B✘ Bạn không ở map base'
 cube-info-free: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5chưa có chủ &7(đặt lõi để chiếm)'
 cube-info-spawn: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát spawn, không chiếm được'
-cube-info-border: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát viền map, không chiếm được'
+cube-info-border: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5nằm ngoài vùng chiếm được, không chiếm được'
+cube-info-area: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát khu &f%name%&#BFC7D5, không chiếm được'
 cube-info-claimed:
   - '&#FFD166Cube &f%x% %y% %z%'
   - '&7⬩ Chủ: %clan%'

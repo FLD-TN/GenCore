@@ -39,7 +39,7 @@ public record BlockPos(String world, int x, int y, int z) {
 
     /** The cube this block belongs to. */
     public CubePos cube() {
-        return new CubePos(world, Math.floorDiv(x, 16), Math.floorDiv(y, 16), Math.floorDiv(z, 16));
+        return new CubePos(world, Grid.cubeX(x), Grid.cubeY(y), Grid.cubeZ(z));
     }
 
     /** Whether the two blocks share a face. */

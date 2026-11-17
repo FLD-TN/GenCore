@@ -23,7 +23,7 @@ import java.util.UUID;
 /** Claiming cubes with a core, losing them, and the name floating over each core. Main thread. */
 public final class CubeService {
 
-    public enum ClaimResult { OK, WRONG_WORLD, NO_CLAN, TAKEN, NEAR_SPAWN, OUTSIDE_MAP, NO_MONEY, CORE_BLOCKED, UNBREAKABLE }
+    public enum ClaimResult { OK, WRONG_WORLD, NO_CLAN, TAKEN, NEAR_SPAWN, NEAR_AREA, OUTSIDE_MAP, NO_MONEY, CORE_BLOCKED, UNBREAKABLE }
 
     private final GenCorePlugin plugin;
     private final Map<CubePos, UUID> holograms = new HashMap<>();
@@ -54,6 +54,7 @@ public final class CubeService {
         CubePos cube = pos.cube();
         if (plugin.cubes().claim(cube) != null) return ClaimResult.TAKEN;
         if (plugin.rules().cubeNearSpawn(cube)) return ClaimResult.NEAR_SPAWN;
+        if (plugin.rules().cubeNearArea(cube) != null) return ClaimResult.NEAR_AREA;
         if (!plugin.rules().cubeInsideMap(cube)) return ClaimResult.OUTSIDE_MAP;
         if (coreWalledIn(pos)) return ClaimResult.CORE_BLOCKED;
         if (plugin.cfg().bool("core.deny-unbreakable-cubes", true) && hasUnbreakable(cube)) return ClaimResult.UNBREAKABLE;

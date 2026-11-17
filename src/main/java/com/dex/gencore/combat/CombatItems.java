@@ -160,6 +160,11 @@ public final class CombatItems implements Listener {
             plugin.messages().send(p, "spawn-protected");
             return;
         }
+        com.dex.gencore.config.MapArea.Area area = builds ? plugin.rules().areaAt(BlockPos.of(p.getLocation())) : null;
+        if (area != null) {
+            plugin.messages().send(p, "area-protected", "name", area.name());
+            return;
+        }
         if (t.kind() == Extras.TacticalKind.RECALL_BEACON) {
             recallBeacon(p, t);
             return;
@@ -282,7 +287,7 @@ public final class CombatItems implements Listener {
         List<Block> placed = new ArrayList<>();
         for (Block b : blocks) {
             if (!b.getType().isAir()) continue;
-            if (plugin.rules().inSpawn(BlockPos.of(b))) continue;
+            if (plugin.rules().noBuild(BlockPos.of(b))) continue;
             // no walls / bunkers trapping people inside other teams' cubes while they cannot be raided
             if (protectedFrom(owner, BlockPos.of(b))) continue;
             b.setType(material, false);

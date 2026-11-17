@@ -150,24 +150,67 @@ class CoreLogicTest {
     }
 
     @Test
+    void shiftedGrid() {
+        // map Main: cubes start at x 9, y 4, z 1
+        com.dex.gencore.util.Grid.set(9, 4, 1);
+        try {
+            CubePos c = new BlockPos("w", 9, 84, 1).cube();
+            assertEquals(new CubePos("w", 0, 5, 0), c);
+            assertEquals(9, c.minX());
+            assertEquals(84, c.minY());
+            assertEquals(1, c.minZ());
+            assertEquals(c, new BlockPos("w", 24, 99, 16).cube(), "last block of the same cube");
+            assertEquals(new CubePos("w", -1, 4, -1), new BlockPos("w", 8, 83, 0).cube());
+            assertTrue(c.contains(new BlockPos("w", 24, 99, 16)));
+            assertFalse(c.contains(new BlockPos("w", 25, 99, 16)));
+        } finally {
+            com.dex.gencore.util.Grid.set(0, 0, 0);
+        }
+    }
+
+    @Test
     void spawnBorderAndRelations() {
         Settings s = Settings.from(bundled("config.yml"), LOG);
+        com.dex.gencore.config.MapArea m = com.dex.gencore.config.MapArea.from(bundled("config.yml"), s.baseWorld());
+        assertEquals("Main", s.baseWorld());
         Cubes cubes = new Cubes(null);
-        Rules rules = new Rules(() -> s, SoloBridge::new, cubes);
-        assertTrue(rules.inSpawn(new BlockPos("genpvp_base", 0, 70, 0)));
-        assertFalse(rules.inSpawn(new BlockPos("genpvp_base", 200, 70, 0)));
-        assertTrue(rules.cubeNearSpawn(new CubePos("genpvp_base", 4, 4, 0)), "x 64..79 is within the 32 buffer");
-        assertFalse(rules.cubeNearSpawn(new CubePos("genpvp_base", 6, 4, 0)), "x 96.. is outside");
-        assertTrue(rules.cubeInsideMap(new CubePos("genpvp_base", 20, 4, 20)));
-        assertFalse(rules.cubeInsideMap(new CubePos("genpvp_base", 22, 4, 0)), "touches the 360 border");
+        Rules rules = new Rules(() -> s, () -> m, SoloBridge::new, cubes);
+        com.dex.gencore.util.Grid.set(m.gridX(), m.gridY(), m.gridZ());
+        try {
+            assertTrue(rules.inSpawn(new BlockPos("Main", 1, 92, 15)));
+            assertFalse(rules.inSpawn(new BlockPos("Main", 200, 92, 0)));
+            // spawn x -23..24 = cubes -2..0; the 16 buffer reaches cube 1 (x 25..40), not cube 2
+            assertTrue(rules.cubeNearSpawn(new CubePos("Main", 1, 5, 0)));
+            assertFalse(rules.cubeNearSpawn(new CubePos("Main", 2, 5, 0)));
+            // 33 x 33 cubes, 1 cube of margin; cube layers y 84..211
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 14, 5, 14)), "x 233..248, z 225..240");
+            assertFalse(rules.cubeInsideMap(new CubePos("Main", 15, 5, 0)), "edge cube x 249..264");
+            assertFalse(rules.cubeInsideMap(new CubePos("Main", -17, 5, 0)), "edge cube x -263..-248");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", -16, 5, 0)), "x -247..-232");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", -15, 5, -15)));
+            assertFalse(rules.cubeInsideMap(new CubePos("Main", 3, 4, 3)), "ground layer y 68..83");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 12, 3)), "top layer y 196..211");
+            assertFalse(rules.cubeInsideMap(new CubePos("Main", 3, 13, 3)), "above the map");
+            // KOTH x -23..24, z -111..-64, buffer 16
+            assertEquals("KOTH", rules.areaAt(new BlockPos("Main", 0, 90, -80)).name());
+            assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -80)));
+            assertFalse(rules.noBuild(new BlockPos("Main", 0, 90, -40)));
+            assertNotNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -4)), "z -63..-48 touches the buffer");
+            assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -3)), "z -47..-32 is outside");
+            assertEquals(1.0, m.centerX());
+            assertEquals(9.0, m.centerZ());
+            assertEquals(536.0, m.borderSize());
+        } finally {
+            com.dex.gencore.util.Grid.set(0, 0, 0);
+        }
 
         UUID alice = UUID.randomUUID();
         UUID bob = UUID.randomUUID();
-        BlockPos core = new BlockPos("genpvp_base", 160, 70, 160);
+        BlockPos core = new BlockPos("Main", 160, 70, 160);
         cubes.add(core.cube(), alice, core, 1);
         assertEquals(Rules.Relation.OWNER, rules.relation(alice, core.offset(1, 0, 0)));
         assertEquals(Rules.Relation.OUTSIDER, rules.relation(bob, core.offset(1, 0, 0)));
-        assertEquals(Rules.Relation.UNCLAIMED, rules.relation(bob, new BlockPos("genpvp_base", 300, 70, 300)));
+        assertEquals(Rules.Relation.UNCLAIMED, rules.relation(bob, new BlockPos("Main", 300, 70, 300)));
         assertTrue(rules.active(core.offset(2, 2, 2), alice));
         assertFalse(rules.active(core.offset(2, 2, 2), bob));
         cubes.remove(core.cube());
