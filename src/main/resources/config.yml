@@ -42,11 +42,12 @@ world:
   block-portals: true
 
 spawn:
-  # Hộp spawn: không xây / phá (luật PvP ở spawn: GenCombat). Map Main: 5 x 5 cube giữa map (sàn đặc biệt).
+  # Hộp spawn: không xây / phá, an toàn (luật PvP ở spawn: GenCombat). Map Main: 3 x 3 cube giữa map.
+  # Vòng 16 cube sàn xanh bao quanh là no-build-areas.spawn-ring (PvP vẫn có, như đường).
   world: Main
-  min: { x: -39, y: -64, z: -31 }
-  max: { x: 40, y: 320, z: 48 }
-  # Vành đệm quanh spawn (block): không đặt lõi cube trong vùng này (16 = 1 vòng cube)
+  min: { x: -23, y: -64, z: -15 }
+  max: { x: 24, y: 320, z: 32 }
+  # Vành đệm quanh spawn (block): không đặt lõi cube, không ném bom, totem không chạm tới (16 = đúng vòng sàn xanh)
   buffer: 16
 
 # Khu cấm xây: không đặt / phá block, bom không phá, không đặt totem, không chiếm cube chạm khu (nới thêm buffer
@@ -54,6 +55,12 @@ spawn:
 # Vùng tính điểm KOTH vẫn tạo bên GenEvents (/ge pos1, /ge pos2, /ge zone create <id> KOTH).
 # name hiện trong tin nhắn: "Không xây / phá được ở <name>".
 no-build-areas:
+  # Map Main: vòng 16 cube sàn len / bê tông xanh quanh spawn (ngăn spawn với khu base, có kiosk kính).
+  # Không xây / phá, không chiếm; PvP vẫn có, chết vẫn rơi đồ (như Pika dùng WorldGuard).
+  spawn-ring:
+    name: 'khu quanh spawn'
+    min: { x: -39, y: -64, z: -31 }
+    max: { x: 40, y: 320, z: 48 }
   koth:
     name: 'khu KOTH'
     min: { x: -23, y: -64, z: -111 }

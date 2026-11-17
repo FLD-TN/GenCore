@@ -179,9 +179,15 @@ class CoreLogicTest {
         try {
             assertTrue(rules.inSpawn(new BlockPos("Main", 1, 92, 15)));
             assertFalse(rules.inSpawn(new BlockPos("Main", 200, 92, 0)));
-            // spawn x -39..40 = cubes -3..1; the 16 buffer reaches cube 2 (x 41..56), not cube 3
-            assertTrue(rules.cubeNearSpawn(new CubePos("Main", 2, 5, 0)));
-            assertFalse(rules.cubeNearSpawn(new CubePos("Main", 3, 5, 0)));
+            // spawn x -23..24 = cubes -2..0; the 16 buffer = the blue ring (cube 1, x 25..40), not cube 2
+            assertTrue(rules.cubeNearSpawn(new CubePos("Main", 1, 5, 0)));
+            assertFalse(rules.cubeNearSpawn(new CubePos("Main", 2, 5, 0)));
+            // the ring: no building, but not spawn (PvP there)
+            assertFalse(rules.inSpawn(new BlockPos("Main", 30, 90, 0)));
+            assertEquals("khu quanh spawn", rules.areaAt(new BlockPos("Main", 30, 90, 0)).name());
+            assertNotNull(rules.cubeNearArea(new CubePos("Main", 1, 5, 0)));
+            assertNull(rules.cubeNearArea(new CubePos("Main", 2, 5, 1)), "first base cube outside the ring, beside the east road");
+            assertNotNull(rules.cubeNearArea(new CubePos("Main", 2, 5, 0)), "x 41..56 z 1..16 is the east road");
             // 33 x 33 cubes, edge cubes too (margin 0); cube layers y 68..211 (sunken cubes of the ground layer)
             assertTrue(rules.cubeInsideMap(new CubePos("Main", 14, 5, 14)), "x 233..248, z 225..240");
             assertTrue(rules.cubeInsideMap(new CubePos("Main", 15, 5, 0)), "edge cube x 249..264");

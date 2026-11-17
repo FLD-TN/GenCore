@@ -64,9 +64,10 @@ final class OldDefaults {
                     // map Main: base world, spawn of 3 x 3 cubes (17/11/2026)
                     Map.entry("world.base", "genpvp_base"),
                     Map.entry("spawn.world", "genpvp_base"),
-                    Map.entry("spawn.min.x", -48),
-                    Map.entry("spawn.min.z", -48),
-                    Map.entry("spawn.max.x", 48),
+                    // spawn 3 x 3 cubes, the ring around it is no-build-areas.spawn-ring (owner, 17/11/2026)
+                    Map.entry("spawn.min.x", Any.of(-48, -39)),
+                    Map.entry("spawn.min.z", Any.of(-48, -31)),
+                    Map.entry("spawn.max.x", Any.of(48, 40)),
                     Map.entry("spawn.max.z", 48),
                     Map.entry("spawn.buffer", 32),
                     // border flush with the last cubes like the map's own border (17/11/2026)
