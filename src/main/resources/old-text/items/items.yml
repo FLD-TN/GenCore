@@ -35,3 +35,24 @@ offline-upgrade:
   - '&fits earnings for you to claim later.'
   - ''
   - '&e▸ Right Click to apply to a generator!'
+drop:
+  lore:
+  - '&#BFC7D5Đồ máy rơi ra'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Giá bán: &a%value% &7/ món'
+  - ''
+  - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
+  - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
+tactical:
+  lore-bottom:
+  - ''
+  - '&7⬩ Tồn tại: &f%seconds% giây'
+  - '&7⬩ Hồi chiêu: &f%cooldown% giây'
+  - ''
+  - '&8[&#7CFC9AChuột phải để dùng&8]'
+offline-token:
+  lore:
+  - '&#BFC7D5Tăng % thu nhập offline miễn phí'
+  - ''
+  - '&8[&#7CFC9AChuột phải để dùng&8]'

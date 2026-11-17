@@ -79,3 +79,9 @@ bombs:
     - '&c⬩ &fCooldown: 20s'
     - ''
     - '&e▸ Place it and walk away'
+  mortar:
+    lore:
+    - '&8[&#7CFC9AChuột phải vào cube địch để phá hết turret&8]'
+  airstrike:
+    lore:
+    - '&8[&#7CFC9AChuột phải vào cube địch để gọi oanh tạc&8]'

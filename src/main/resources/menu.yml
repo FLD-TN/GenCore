@@ -124,7 +124,7 @@ tab-icons:
       - '&#FFD24C⬩ &fMở khoá & giảm giá theo tuần'
       - '&#FFD24C⬩ &fĐộ bền 3/3'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   shop-utility-turrets:
     title: 'Tiện ích'
     material: DISPENSER
@@ -139,7 +139,7 @@ tab-icons:
       - '&#FFD24C⬩ &fBlock tiện ích & di chuyển'
       - '&#FFD24C⬩ &fLõi cube & beacon'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   shop-protection:
     title: 'Block thủ'
     material: CRYING_OBSIDIAN
@@ -153,7 +153,7 @@ tab-icons:
       - '&#FFD24C⬩ &fCấp càng cao giá càng cao'
       - '&#FFD24C⬩ &fĐặt trong cube 16x16x16'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   shop-tools-combat:
     title: 'Chiến đấu & công cụ'
     material: IRON_SWORD
@@ -167,7 +167,7 @@ tab-icons:
       - '&#FFD24C⬩ &fCúp & tiện ích'
       - '&#FFD24C⬩ &fĐồ ăn & đạn'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   my-gens:
     title: 'Máy của tôi'
     material: FURNACE
@@ -176,7 +176,7 @@ tab-icons:
       - '&fXem mọi máy gens bạn đã đặt'
       - '&fvà vị trí của chúng.'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   repair:
     title: 'Sửa máy'
     material: ANVIL
@@ -185,7 +185,7 @@ tab-icons:
       - '&fHồi độ bền cho các máy'
       - '&ftrong túi đồ của bạn.'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   shop-potions:
     title: 'Thuốc'
     material: POTION
@@ -199,7 +199,7 @@ tab-icons:
       - '&#FFD24C⬩ &fThuốc tiện ích'
       - '&#FFD24C⬩ &fThuốc ném'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   enchant:
     material: ENCHANTED_BOOK
     name: '&#B57BFFPhù phép'
@@ -212,7 +212,7 @@ tab-icons:
       - '&#FFD24C⬩ &fPhù phép giáp'
       - '&#FFD24C⬩ &fPhù phép công cụ'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   kits:
     title: 'Menu kit'
     material: DIAMOND_SWORD
@@ -250,7 +250,7 @@ tab-icons:
       - '&fMáy gens được trả về khi'
       - '&fmap làm mới hằng tuần nằm ở đây.'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   xushop-ranks:
     title: 'Shop Xu - Rank'
     material: GOLD_INGOT
@@ -259,7 +259,7 @@ tab-icons:
       - '&fDùng Xu mua rank với'
       - '&fquyền lợi và trang trí riêng.'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   xushop-classes:
     title: 'Class'
     material: CHEST_MINECART
@@ -300,7 +300,7 @@ tab-icons:
     lore:
       - '&fKey crate, pass và nhiều thứ khác.'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
 
 # Bố cục shop theo ô (0-53). slots = các ô điền lần lượt, hết thì sang trang sau.
 # pages = mỗi trang 1 bảng ô: id món (id máy / turret / block thủ / mục trong shop.yml). Món không ghi thì không hiện.
@@ -446,7 +446,7 @@ tab-info:
       - ''
       - '&fMỗi Class nhận 1 lần mỗi ngày.'
       - ''
-      - '&7Chuột phải vào Class để xem trước'
+      - '&#FFD24C▸ &eChuột phải vào Class để xem trước'
   kits:
     material: BOOK
     name: '&#57FA56Thông tin kit'
@@ -458,7 +458,7 @@ tab-info:
       - '&fBạn nhận kit của rank mình'
       - '&fvà mọi rank thấp hơn.'
       - ''
-      - '&7Chuột phải vào kit để xem trước'
+      - '&#FFD24C▸ &eChuột phải vào kit để xem trước'
   shop-utility-turrets:
     material: ENCHANTED_BOOK
     name: '&fThông tin turret & tiện ích'
@@ -549,16 +549,16 @@ command-tabs:
     material: GOLD_INGOT
     command: 'ah'
     lore:
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   crates:
     name: '&#FF5555Crate'
     material: TRIPWIRE_HOOK
     command: 'warp crates'
     lore:
-      - '&eChuột trái để dịch chuyển'
+      - '&#FFD24C▸ &eChuột trái để dịch chuyển'
   spawn:
     name: '&#55FFFFSpawn'
     material: COMPASS
     command: 'spawn'
     lore:
-      - '&eChuột trái để dịch chuyển'
+      - '&#FFD24C▸ &eChuột trái để dịch chuyển'

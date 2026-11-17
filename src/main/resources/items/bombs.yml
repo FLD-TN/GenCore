@@ -112,7 +112,7 @@ bombs:
     fuse-seconds: 3
     cooldown: 60
     lore:
-      - '&8[&#7CFC9AChuột phải vào cube địch để phá hết turret&8]'
+      - '&#FFD24C▸ &eChuột phải vào cube địch để phá hết turret'
   airstrike:
     name: '&#9FD8FFAirstrike'
     material: FEATHER
@@ -123,7 +123,7 @@ bombs:
     steps: 8
     cooldown: 120
     lore:
-      - '&8[&#7CFC9AChuột phải vào cube địch để gọi oanh tạc&8]'
+      - '&#FFD24C▸ &eChuột phải vào cube địch để gọi oanh tạc'
   # Pika: Throwable, 60 damage total spread over the run, radius 3 per level, burrows 6 blocks over 5s, cooldown 15s
   drill:
     name: '&#55FFFF&lDrill'

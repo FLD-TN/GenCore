@@ -40,7 +40,7 @@ tabs:
       - '&#FFD166Thông tin:'
       - '&7⬩ Trong kho: &f%count%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FFD24C▸ &eChuột trái để mở'
   my-gens:
     title: 'Máy của tôi'
     material: FURNACE
@@ -52,7 +52,7 @@ tabs:
       - '&#FFD166Thông tin:'
       - '&7⬩ Đã đặt: &f%count%&7/&f%limit%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FFD24C▸ &eChuột trái để mở'
   repair:
     title: 'Sửa máy'
     material: ANVIL
@@ -64,7 +64,7 @@ tabs:
       - '&#FFD166Thông tin:'
       - '&7⬩ +1 độ bền: &f%percent%% &7giá gốc'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FFD24C▸ &eChuột trái để mở'
   clan:
     title: 'Bang hội'
     material: WHITE_BANNER
@@ -72,7 +72,7 @@ tabs:
     lore:
       - '&#BFC7D5Clan, liên minh, slot thành viên'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FFD24C▸ &eChuột trái để mở'
 
 # Lore món trong shop (kiểu Pika): tên, nhãn xám, dòng thông tin, "⬩ Cost: giá cũ gạch  giá mới", "▸ Click to purchase".
 # Màu theo tier (Pika): tên món trong shop, chấm đầu dòng lore, tên đồ sau khi enchant. default = đồ không có tier.
@@ -115,12 +115,12 @@ my-gens:
       - '&fHồi độ bền cho các máy'
       - '&ftrong túi đồ của bạn.'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   back:
     material: ARROW
     name: '&#FFB86BMáy của tôi'
     lore:
-      - '&eChuột trái để quay lại'
+      - '&#FFD24C▸ &eChuột trái để quay lại'
   empty:
     material: BARRIER
     name: '&#FF8A8AChưa đặt máy nào'
@@ -164,7 +164,7 @@ repair:
     - '&7⬩ Độ bền: &e%durability% &7(thiếu %missing%)'
     - '&7⬩ Giá sửa: &a%cost%'
     - ''
-    - '&8[&#7CFC9AChuột trái để sửa&8]'
+    - '&#FFD24C▸ &eChuột trái để sửa'
   # %cost% %count%
   all:
     material: ANVIL
@@ -174,7 +174,7 @@ repair:
       - '&7⬩ Máy cần sửa: &f%count%'
       - '&7⬩ Tổng giá: &a%cost%'
       - ''
-      - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
+      - '&#FFD24C▸ &eShift + chuột trái 2 lần để sửa'
 
 clan:
   # Tab: I thông tin clan, A đồng minh, S số chỗ, C chat
@@ -191,7 +191,7 @@ clan:
       - '&#BFC7D5Tạo hoặc vào 1 clan để'
       - '&#BFC7D5chiếm cube và đặt máy'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+      - '&#FFD24C▸ &eChuột trái để mở menu clan'
   # %clan% %leader% %members% %slots% %allies% %cubes% %points%
   info:
     material: WHITE_BANNER
@@ -203,7 +203,7 @@ clan:
       - '&7⬩ Đồng minh: &f%allies%'
       - '&7⬩ Cube: &f%cubes%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+      - '&#FFD24C▸ &eChuột trái để mở menu clan'
   allies:
     material: TOTEM_OF_UNDYING
     name: '&#7FDBFFLiên minh'
@@ -213,14 +213,14 @@ clan:
       - ''
       - '&7⬩ Đồng minh: &f%allies%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&#FFD24C▸ &eChuột trái để mở'
   slots:
     material: EXPERIENCE_BOTTLE
     name: '&#FFB86BNâng slot thành viên'
     lore:
       - '&7⬩ Slot hiện tại: &f%slots%'
       - ''
-      - '&8[&#7CFC9AChuột trái để nâng&8]'
+      - '&#FFD24C▸ &eChuột trái để nâng'
   chat:
     material: WRITABLE_BOOK
     name: '&#C3A6FFChat'
@@ -256,7 +256,7 @@ gen-menu:
       - '&7⬩ Thu nhập mới: &a%income%/giây'
       - '&7⬩ Giá: &a%cost%'
       - ''
-      - '&8[&#7CFC9AChuột trái để nâng&8]'
+      - '&#FFD24C▸ &eChuột trái để nâng'
   upgrade-locked:
     material: GRAY_DYE
     name: '&#FF8A8ANâng cấp'
@@ -275,7 +275,7 @@ gen-menu:
       - '&7⬩ Lên: %next%'
       - '&7⬩ Giá: &a%cost%'
       - ''
-      - '&8[&#7CFC9AChuột trái để nâng&8]'
+      - '&#FFD24C▸ &eChuột trái để nâng'
   # %cost% %durability% %max_durability%
   repair:
     material: ANVIL
@@ -284,7 +284,7 @@ gen-menu:
       - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
       - '&7⬩ Giá: &a%cost%'
       - ''
-      - '&8[&#7CFC9AChuột trái để sửa&8]'
+      - '&#FFD24C▸ &eChuột trái để sửa'
   repair-full:
     material: LIME_DYE
     name: '&#7CFC9AĐủ độ bền'
@@ -315,14 +315,14 @@ cube-menu:
       - ''
       - '&7⬩ Mua lại sau: &f%cooldown%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mua&8]'
+      - '&#FFD24C▸ &eChuột trái để mua'
   shield-on:
     material: SHIELD
     name: '&#7CFC9AShield đang bật'
     lore:
       - '&7⬩ Còn: &f%time%'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem&8]'
+      - '&#FFD24C▸ &eChuột trái để xem'
   # %count% %max%
   generators:
     material: FURNACE
@@ -330,7 +330,7 @@ cube-menu:
     lore:
       - '&7⬩ Máy: &f%count%&7/&f%max%'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem&8]'
+      - '&#FFD24C▸ &eChuột trái để xem'
   # %count% %hits% %max_hits%
   protection:
     material: CRYING_OBSIDIAN
@@ -355,7 +355,7 @@ cube-menu:
       - '&#FFD166Lưu ý:'
       - '&7⬩ Máy trong cube sẽ ngừng chạy'
       - ''
-      - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
+      - '&#FF7575▸ &cShift + chuột trái 2 lần để bỏ'
   # %income% %durability% %max_durability% %owner% %x% %y% %z%
   gen-lore:
     - '&#FFD166Thông tin:'
@@ -392,7 +392,7 @@ gen-storage:
     - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
     - '&7⬩ Số lượng: &fx%count%'
     - ''
-    - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
+    - '&#FFD24C▸ &eChuột trái để lấy 1 máy'
 
 shield-menu:
   # S mua shield
@@ -466,7 +466,7 @@ offline:
     lore:
       - '&7⬩ Nhận: &a%money%'
       - ''
-      - '&8[&#7CFC9AChuột trái để nhận&8]'
+      - '&#FFD24C▸ &eChuột trái để nhận'
   # %cost% %money% %time%
   gold:
     material: GOLD_INGOT
@@ -475,7 +475,7 @@ offline:
       - '&7⬩ Nhận: &a%money%'
       - '&7⬩ Giá: &e%cost% Xu'
       - ''
-      - '&8[&#7CFC9AChuột trái để trả Xu&8]'
+      - '&#FFD24C▸ &eChuột trái để trả Xu'
 
 phase-names:
   peace: "Hoà bình"
@@ -555,7 +555,7 @@ playtime:
       - '&#FFD24C⬩ &fQuà theo mốc giờ chơi'
       - '&#FFD24C⬩ &fThưởng giờ chơi theo mùa'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   name: '&#59AEEE&l%name%'
   # %need% %have%
   lore:
@@ -636,7 +636,7 @@ mail:
       - ''
       - '&#FF9F43Đang chờ: &f%count%'
       - ''
-      - '&eChuột trái để mở hộp thư'
+      - '&#FFD24C▸ &eChuột trái để mở hộp thư'
   empty:
     material: MINECART
     name: '&cKhông có thư'
@@ -652,7 +652,7 @@ mail:
   more: '&7... và %more% món khác'
   entry-click:
     - ''
-    - '&eChuột trái để nhận'
+    - '&#FFD24C▸ &eChuột trái để nhận'
   send:
     material: CAKE
     name: '&#FF9F43Gửi quà'
@@ -662,10 +662,10 @@ mail:
       - ''
       - '&7Người offline: &f/mail send <tên>'
       - ''
-      - '&eChuột trái để chọn người nhận'
+      - '&#FFD24C▸ &eChuột trái để chọn người nhận'
   pick-name: '&#FF9F43%player%'
   pick-lore:
-    - '&eChuột trái để bỏ quà vào hộp'
+    - '&#FFD24C▸ &eChuột trái để bỏ quà vào hộp'
   pick-info:
     material: OAK_SIGN
     name: '&#FF9F43Cách gửi'
@@ -709,16 +709,16 @@ vaults:
       - ''
       - '&fMở bằng &e/pv %n%'
       - ''
-      - '&7▪ &eChuột trái để mở'
-      - '&7▪ &eChuột phải để đổi biểu tượng'
-      - '&7▪ &eShift + chuột phải để đổi tên'
+      - '&#FFD24C▸ &eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột phải để đổi biểu tượng'
+      - '&#FFD24C▸ &eShift + chuột phải để đổi tên'
     # sau khi chuột phải: bấm 1 món trong túi để lấy làm icon
     picking-lore:
       - ''
       - '&fBấm một món trong túi đồ'
       - '&fđể làm biểu tượng.'
       - ''
-      - '&7▪ &eChuột phải để huỷ'
+      - '&#FF7575▸ &cChuột phải để huỷ'
   # %n% %rank%
   locked:
     name: '&#FF5555Rương #%n%'
@@ -889,7 +889,7 @@ library:
         - ''
         - '&fVật phẩm dùng có nhiều'
         - '&fkỹ năng và hiệu ứng đặc biệt.'
-        - '&fChuột phải để dùng!'
+        - '&#FFD24C▸ &eChuột phải để dùng'
         - ''
         - '&7Có trong Crate và Box.'
         - ''

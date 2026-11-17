@@ -28,8 +28,8 @@ drop:
     - '&#FFD166Thông tin:'
     - '&7⬩ Giá bán: &a%value% &7/ món'
     - ''
-    - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
-    - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
+    - '&#FFD24C▸ &eChuột phải để bán cả stack'
+    - '&#FFD24C▸ &eShift + chuột phải để bán hết'
 
 # Cúp phá máy: mua về giống cúp vanilla (Pika). Enchant rồi mới có tên màu + lore (gui.yml enchanted-item).
 pickaxe:
@@ -89,7 +89,7 @@ menu:
     - ''
     - '&7Tắt món này trong /settings'
     - ''
-    - '&#F9FA6AChuột phải để mở'
+    - '&#FFD24C▸ &eChuột phải để mở'
 
 turret:
   name: '%name%'
@@ -123,7 +123,7 @@ tactical:
     - '&7⬩ Tồn tại: &f%seconds% giây'
     - '&7⬩ Hồi chiêu: &f%cooldown% giây'
     - ''
-    - '&8[&#7CFC9AChuột phải để dùng&8]'
+    - '&#FFD24C▸ &eChuột phải để dùng'
 
 # Pika "Offline Generator Upgrade" (rơi từ boss, bán được ở chợ): chuột phải vào 1 máy của clan = máy đó có thu nhập
 # offline. Máy giữ nâng cấp khi nhấc lên / bị trộm / đặt lại; reset tuần thì mất cùng máy (weekly-reset.keep-generators: true
@@ -146,5 +146,5 @@ offline-token:
   lore:
     - '&#BFC7D5Tăng % thu nhập offline miễn phí'
     - ''
-    - '&8[&#7CFC9AChuột phải để dùng&8]'
+    - '&#FFD24C▸ &eChuột phải để dùng'
 
