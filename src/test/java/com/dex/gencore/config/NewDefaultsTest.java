@@ -53,8 +53,8 @@ class NewDefaultsTest {
         assertEquals(List.of("koth", "spawn-ring", "road-north", "road-south", "road-west", "road-east",
                 "road-north-far"), m.areas().stream().map(MapArea.Area::id).toList());
         MapArea.Area far = m.areas().get(6);
-        assertEquals(-255, far.minZ());
-        assertEquals(99, far.maxY());
+        assertEquals(-256, far.minZ());
+        assertEquals(95, far.maxY());
         assertEquals("KOTH", m.areas().get(0).name(), "the server's own value stays");
     }
 

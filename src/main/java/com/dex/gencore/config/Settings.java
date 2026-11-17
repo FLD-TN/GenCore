@@ -24,8 +24,8 @@ public record Settings(
         return new Settings(
                 c.str("world.base", "Main"),
                 c.str("spawn.world", c.str("world.base", "Main")),
-                c.integer("spawn.min.x", -23), c.integer("spawn.min.y", -64), c.integer("spawn.min.z", -15),
-                c.integer("spawn.max.x", 24), c.integer("spawn.max.y", 320), c.integer("spawn.max.z", 32),
+                c.integer("spawn.min.x", -32), c.integer("spawn.min.y", -64), c.integer("spawn.min.z", -16),
+                c.integer("spawn.max.x", 15), c.integer("spawn.max.y", 320), c.integer("spawn.max.z", 31),
                 Math.max(0, c.integer("spawn.buffer", 16)), c.bool("spawn.no-pvp", true),
                 c.bool("cube.require-clan", true), c.bool("cube.outsider-break-normal-blocks", true),
                 c.bool("cube.outsider-place", false),

@@ -151,7 +151,7 @@ class CoreLogicTest {
 
     @Test
     void shiftedGrid() {
-        // map Main: cubes start at x 9, y 4, z 1
+        // a map whose cubes start at x 9, y 4, z 1 (map Main before it was moved onto chunks)
         com.dex.gencore.util.Grid.set(9, 4, 1);
         try {
             CubePos c = new BlockPos("w", 9, 84, 1).cube();
@@ -177,9 +177,10 @@ class CoreLogicTest {
         Rules rules = new Rules(() -> s, () -> m, SoloBridge::new, cubes);
         com.dex.gencore.util.Grid.set(m.gridX(), m.gridY(), m.gridZ());
         try {
+            assertEquals(0, m.gridX(), "cubes on chunks");
             assertTrue(rules.inSpawn(new BlockPos("Main", 1, 92, 15)));
             assertFalse(rules.inSpawn(new BlockPos("Main", 200, 92, 0)));
-            // spawn x -23..24 = cubes -2..0; the 16 buffer = the blue ring (cube 1, x 25..40), not cube 2
+            // spawn x -32..15 = cubes -2..0; the 16 buffer = the blue ring (cube 1, x 16..31), not cube 2
             assertTrue(rules.cubeNearSpawn(new CubePos("Main", 1, 5, 0)));
             assertFalse(rules.cubeNearSpawn(new CubePos("Main", 2, 5, 0)));
             // the ring: no building, but not spawn (PvP there)
@@ -187,36 +188,37 @@ class CoreLogicTest {
             assertEquals("khu quanh spawn", rules.areaAt(new BlockPos("Main", 30, 90, 0)).name());
             assertNotNull(rules.cubeNearArea(new CubePos("Main", 1, 5, 0)));
             assertNull(rules.cubeNearArea(new CubePos("Main", 2, 5, 1)), "first base cube outside the ring, beside the east road");
-            assertNotNull(rules.cubeNearArea(new CubePos("Main", 2, 5, 0)), "x 41..56 z 1..16 is the east road");
-            // 33 x 33 cubes, edge cubes too (margin 0); cube layers y 68..211 (sunken cubes of the ground layer)
-            assertTrue(rules.cubeInsideMap(new CubePos("Main", 14, 5, 14)), "x 233..248, z 225..240");
-            assertTrue(rules.cubeInsideMap(new CubePos("Main", 15, 5, 0)), "edge cube x 249..264");
-            assertTrue(rules.cubeInsideMap(new CubePos("Main", -17, 5, -16)), "corner cube x -263.., z -255..");
-            assertEquals("border", rules.outsideReason(new CubePos("Main", 16, 5, 0)), "x 265.. is past the edge");
+            assertNotNull(rules.cubeNearArea(new CubePos("Main", 2, 5, 0)), "x 32..47 z 0..15 is the east road");
+            // 33 x 33 cubes, edge cubes too (margin 0); cube layers y 64..207 (sunken cubes of the ground layer)
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 14, 5, 14)), "x 224..239, z 224..239");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 15, 5, 0)), "edge cube x 240..255");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", -17, 5, -16)), "corner cube x -272.., z -256..");
+            assertEquals("border", rules.outsideReason(new CubePos("Main", 16, 5, 0)), "x 256.. is past the edge");
             assertEquals("border", rules.outsideReason(new CubePos("Main", 0, 5, -17)));
-            assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 4, 3)), "ground layer y 68..83 (sunken cubes)");
-            assertEquals("low", rules.outsideReason(new CubePos("Main", 3, 3, 3)), "y 52..67");
-            assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 12, 3)), "top layer y 196..211");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 4, 3)), "ground layer y 64..79 (sunken cubes)");
+            assertEquals("low", rules.outsideReason(new CubePos("Main", 3, 3, 3)), "y 48..63");
+            assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 12, 3)), "top layer y 192..207");
             assertEquals("high", rules.outsideReason(new CubePos("Main", 3, 13, 3)), "above the map");
-            // KOTH x -23..24, z -111..-64, buffer 16
+            // KOTH x -32..15, z -112..-65, buffer 16
             assertEquals("khu KOTH", rules.areaAt(new BlockPos("Main", 0, 90, -80)).name());
-            // roads: ground + the corridor y 84..99 only; cubes beside and above stay claimable
-            assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, 150)), "south road corridor");
-            assertTrue(rules.noBuild(new BlockPos("Main", 200, 83, 8)), "east road surface");
-            assertFalse(rules.noBuild(new BlockPos("Main", 0, 100, 150)), "cube floor above the road");
+            // roads x -16..-1: ground + the corridor y 80..95 only; cubes beside and above stay claimable
+            assertTrue(rules.noBuild(new BlockPos("Main", -8, 90, 150)), "south road corridor");
+            assertTrue(rules.noBuild(new BlockPos("Main", 200, 79, 8)), "east road surface");
+            assertFalse(rules.noBuild(new BlockPos("Main", -8, 96, 150)), "cube floor above the road");
+            assertFalse(rules.noBuild(new BlockPos("Main", 0, 90, 150)), "cube beside the road");
             assertNotNull(rules.cubeNearArea(new CubePos("Main", -1, 5, 8)), "the road cube itself");
             assertNull(rules.cubeNearArea(new CubePos("Main", -1, 6, 8)), "cube above the road");
             assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, 8)), "cube beside the road");
             assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -80)));
-            assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -40)), "north road between spawn and KOTH");
-            assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -200)), "north road behind KOTH to the edge");
-            assertFalse(rules.noBuild(new BlockPos("Main", 0, 116, -200)), "cubes above it stay");
+            assertTrue(rules.noBuild(new BlockPos("Main", -8, 90, -40)), "north road between spawn and KOTH");
+            assertTrue(rules.noBuild(new BlockPos("Main", -8, 90, -200)), "north road behind KOTH to the edge");
+            assertFalse(rules.noBuild(new BlockPos("Main", -8, 100, -200)), "cubes above it stay");
             assertFalse(rules.noBuild(new BlockPos("Main", 100, 90, -40)));
-            assertNotNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -4)), "z -63..-48 touches the buffer");
-            assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -3)), "z -47..-32 is outside");
-            assertEquals(1.0, m.centerX());
-            assertEquals(9.0, m.centerZ());
-            assertEquals(528.0, m.borderSize(), "flush with the outer cubes x -263..264");
+            assertNotNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -4)), "z -64..-49 touches the buffer");
+            assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -3)), "z -48..-33 is outside");
+            assertEquals(-8.0, m.centerX());
+            assertEquals(8.0, m.centerZ());
+            assertEquals(528.0, m.borderSize(), "flush with the outer cubes x -272..255");
         } finally {
             com.dex.gencore.util.Grid.set(0, 0, 0);
         }

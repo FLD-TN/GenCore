@@ -13,23 +13,23 @@
 #   template/       world mẫu cho reset map (xem GHI_CHU_VAN_HANH)
 #   data/grid-offset.txt  lưới cube lúc chiếm cube (plugin tự ghi để báo khi lưới bị đổi)
 
-# Giá trị mặc định theo map Main (33 x 33 cube, lưới lệch x 9 / y 4 / z 1)
+# Giá trị mặc định theo map Main (33 x 33 cube, mỗi cube trùng 1 chunk: map đã dời x -9, y -4, z -1 ngày 17/11)
 world:
   # World xây base (cube, máy, block thủ chỉ có tác dụng ở đây)
   base: Main
   # Lưới cube 16x16x16 bắt đầu từ toạ độ này (rồi cứ cách 16): phải khớp với vỏ cube của map.
-  # Map Main: cube đầu tiên x 9..24, y 4..19, z 1..16 nên lệch 9 / 4 / 1. Map dựng theo chunk thì để 0 0 0.
+  # 0 0 0 = cube trùng chunk (F3 + G thấy đúng viền cube). Map lệch thì ghi chỗ cube đầu tiên bắt đầu.
   # Chỉ đổi lúc reset map: đổi khi còn cube đang chiếm thì cube của mọi clan bị lệch chỗ.
-  grid-offset: { x: 9, y: 4, z: 1 }
+  grid-offset: { x: 0, y: 0, z: 0 }
   # Khu chơi (toạ độ block): cube phải nằm trọn trong đây mới chiếm được.
-  # Map Main: 33 x 33 cube = 528 x 528 block. min-y / max-y: tầng cube thấp nhất / cao nhất chiếm được.
-  # Mặt đất y 83, 8 tầng cube y 84 tới 211. min-y 68: tầng đất (y 68..83) chiếm được ở 18 cube hầm khoét sâu
-  # (đứng ở y 69); các cube tầng đất còn lại đầy bedrock nên luật core.deny-unbreakable-cubes vẫn chặn.
+  # Map Main: 33 x 33 cube = 528 x 528 block (chunk -17..15 / -16..16). min-y / max-y: tầng cube thấp nhất / cao
+  # nhất chiếm được. Mặt đất y 79, 8 tầng cube y 80 tới 207. min-y 64: tầng đất (y 64..79) chiếm được ở 18 cube hầm
+  # khoét sâu (đứng ở y 65); các cube tầng đất còn lại đầy bedrock nên luật core.deny-unbreakable-cubes vẫn chặn.
   area:
-    min: { x: -263, z: -255 }
-    max: { x: 264, z: 272 }
-    min-y: 68
-    max-y: 211
+    min: { x: -272, z: -256 }
+    max: { x: 255, z: 271 }
+    min-y: 64
+    max-y: 207
   # Không đặt lõi ở cube cách viền khu chơi ít hơn số cube này (0 = cube sát border chiếm được)
   border-margin-cubes: 0
   # World border tự đặt quanh khu chơi, sát mặt ngoài của cube cuối (padding: chừa thêm bấy nhiêu block mỗi bên).
@@ -45,8 +45,8 @@ spawn:
   # Hộp spawn: không xây / phá, an toàn (luật PvP ở spawn: GenCombat). Map Main: 3 x 3 cube giữa map.
   # Vòng 16 cube sàn xanh bao quanh là no-build-areas.spawn-ring (PvP vẫn có, như đường).
   world: Main
-  min: { x: -23, y: -64, z: -15 }
-  max: { x: 24, y: 320, z: 32 }
+  min: { x: -32, y: -64, z: -16 }
+  max: { x: 15, y: 320, z: 31 }
   # Vành đệm quanh spawn (block): không đặt lõi cube, không ném bom, totem không chạm tới (16 = đúng vòng sàn xanh)
   buffer: 16
 
@@ -59,36 +59,36 @@ no-build-areas:
   # Không xây / phá, không chiếm; PvP vẫn có, chết vẫn rơi đồ (như Pika dùng WorldGuard).
   spawn-ring:
     name: 'khu quanh spawn'
-    min: { x: -39, y: -64, z: -31 }
-    max: { x: 40, y: 320, z: 48 }
+    min: { x: -48, y: -64, z: -32 }
+    max: { x: 31, y: 320, z: 47 }
   koth:
     name: 'khu KOTH'
-    min: { x: -23, y: -64, z: -111 }
-    max: { x: 24, y: 320, z: -64 }
+    min: { x: -32, y: -64, z: -112 }
+    max: { x: 15, y: 320, z: -65 }
     buffer: 16
-  # Map Main: 4 đường từ spawn (mặt đường y 83 lát len / bê tông xanh, lòng đường 1 tầng cube y 84..99).
-  # Chỉ cấm tới y 99: cube bắc ngang phía trên đường (từ y 100) và cube hai bên đường vẫn chiếm được.
+  # Map Main: 5 đoạn đường từ spawn (mặt đường y 79 lát len / bê tông xanh, lòng đường 1 tầng cube y 80..95).
+  # Chỉ cấm tới y 95: cube bắc ngang phía trên đường (từ y 96) và cube hai bên đường vẫn chiếm được.
   road-north:
     name: 'đường chính'
-    min: { x: -7, y: -64, z: -63 }
-    max: { x: 8, y: 99, z: -32 }
+    min: { x: -16, y: -64, z: -64 }
+    max: { x: -1, y: 95, z: -33 }
   # Đường bắc nối tiếp sau KOTH ra tới viền (chủ server nối bằng /clone + //stack, xem GHI_CHU_VAN_HANH)
   road-north-far:
     name: 'đường chính'
-    min: { x: -7, y: -64, z: -255 }
-    max: { x: 8, y: 99, z: -112 }
+    min: { x: -16, y: -64, z: -256 }
+    max: { x: -1, y: 95, z: -113 }
   road-south:
     name: 'đường chính'
-    min: { x: -7, y: -64, z: 49 }
-    max: { x: 8, y: 99, z: 272 }
+    min: { x: -16, y: -64, z: 48 }
+    max: { x: -1, y: 95, z: 271 }
   road-west:
     name: 'đường chính'
-    min: { x: -263, y: -64, z: 1 }
-    max: { x: -40, y: 99, z: 16 }
+    min: { x: -272, y: -64, z: 0 }
+    max: { x: -49, y: 95, z: 15 }
   road-east:
     name: 'đường chính'
-    min: { x: 41, y: -64, z: 1 }
-    max: { x: 264, y: 99, z: 16 }
+    min: { x: 32, y: -64, z: 0 }
+    max: { x: 255, y: 95, z: 15 }
 
 cube:
   # Phải có clan mới đặt được lõi (bỏ qua khi chưa cài GenClans)

@@ -33,10 +33,40 @@ class OldDefaultsTest {
                 + "raid:\n  bombs-break-wild-blocks: true\n");
         Cfg c = new Cfg(server, bundled("config.yml"));
         c.dropOldDefaults(OldDefaults.of("config.yml"));
-        assertEquals(68, c.integer("world.area.min-y", -1));
+        assertEquals(64, c.integer("world.area.min-y", -1));
         assertEquals(0, c.integer("world.border-margin-cubes", -1));
         assertEquals(0, c.integer("world.border.padding", -1));
         assertEquals(false, c.bool("raid.bombs-break-wild-blocks", true));
+    }
+
+    @Test
+    void mapMainMovedOntoChunks() throws Exception {
+        // config.yml of the jar before the move (grid 9 4 1)
+        var server = yaml("world:\n  grid-offset: {x: 9, y: 4, z: 1}\n  area:\n    min: {x: -263, z: -255}\n"
+                + "    max: {x: 264, z: 272}\n    min-y: 68\n    max-y: 211\n"
+                + "spawn:\n  min: {x: -23, y: -64, z: -15}\n  max: {x: 24, y: 320, z: 32}\n"
+                + "no-build-areas:\n  koth:\n    name: 'khu KOTH'\n    min: {x: -23, y: -64, z: -111}\n"
+                + "    max: {x: 24, y: 320, z: -64}\n    buffer: 16\n"
+                + "  road-west:\n    name: 'đường chính'\n    min: {x: -263, y: -64, z: 1}\n    max: {x: -40, y: 99, z: 16}\n");
+        Cfg c = new Cfg(server, bundled("config.yml"));
+        c.dropOldDefaults(OldDefaults.of("config.yml"));
+        MapArea m = MapArea.from(c, "Main");
+        assertEquals(0, m.gridX());
+        assertEquals(0, m.gridY());
+        assertEquals(0, m.gridZ());
+        assertEquals(-8.0, m.centerX());
+        assertEquals(8.0, m.centerZ());
+        assertEquals(64, c.integer("world.area.min-y", -1));
+        assertEquals(207, c.integer("world.area.max-y", -1));
+        assertEquals(-32, c.integer("spawn.min.x", 0));
+        assertEquals(31, c.integer("spawn.max.z", 0));
+        MapArea.Area koth = m.areas().stream().filter(x -> x.id().equals("koth")).findFirst().orElseThrow();
+        assertEquals(-32, koth.minX());
+        assertEquals(-65, koth.maxZ());
+        MapArea.Area west = m.areas().stream().filter(x -> x.id().equals("road-west")).findFirst().orElseThrow();
+        assertEquals(-272, west.minX());
+        assertEquals(0, west.minZ());
+        assertEquals(95, west.maxY());
     }
 
     @Test
