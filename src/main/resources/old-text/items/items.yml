@@ -1,0 +1,37 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+generator:
+  offline-lore:
+  - '&#55FFFF⬩ &fOffline Generation'
+  lore:
+  - '&#BFC7D5Generator'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Thu nhập: &a%income%/giây'
+  - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'
+  - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
+menu:
+  name: '&#84EFF5Menu &f(Right Click)'
+  lore:
+  - '&fView most of the genpvp'
+  - '&fcommands your progress and'
+  - '&fand more, by clicking this!'
+  - ''
+  - '&7Disable it within /settings'
+  - ''
+  - '&#F9FA6AClick to open!'
+totem:
+  lore-bottom:
+  - ''
+  - '&e▸ Place to activate!'
+offline-upgrade:
+  lore:
+  - '&7Generator Upgrade'
+  - ''
+  - '&fEnables &#55FFFFoffline generation &fon a'
+  - '&fgenerator. While you are offline it stores'
+  - '&fits earnings for you to claim later.'
+  - ''
+  - '&e▸ Right Click to apply to a generator!'

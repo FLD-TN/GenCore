@@ -1,0 +1,94 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+items:
+  christmas-cookie:
+    lore:
+    - '&7Consumable Item'
+    - ''
+    - '&fChristmasy baked goods, really'
+    - '&fgood to get away from most trouble'
+    - ''
+    - '&fConsuming this item will give'
+    - '&fyou the following effects:'
+    - ''
+    - '&e⬩ &fResistance II &e(5s)'
+    - '&d⬩ &fRegeneration II &e(5s)'
+    - '&c⬩ &fSpeed IV &e(5s)'
+    - ''
+    - '&fCooldown: &a1 minute'
+    - ''
+    - '&e▸ Click to consume'
+  block-strength-bomb:
+    lore:
+    - ''
+    - '&fA powerful relic of strength.'
+    - '&fOpen for instant protection.'
+    - ''
+    - '&fIncreases the level of all'
+    - '&fprotection blocks inside the'
+    - '&fchunk cube by &#5555FF+1 tier&f!'
+    - ''
+    - '&e▸ Right Click to use!'
+  generator-upgrade-token:
+    lore:
+    - ''
+    - '&fIncreases the level of'
+    - '&fa generator by &a+1 Tier&f!'
+    - ''
+    - '&e▸ Right Click a generator to use!'
+  instant-enchantment-rune:
+    lore:
+    - ''
+    - '&fA powerful relic of magic.'
+    - '&fOpen for an instant upgrade.'
+    - ''
+    - '&fIncreases the level of any'
+    - '&fenchantment by &#B57BFF+1 level&f!'
+    - ''
+    - '&e▸ Right Click to use!'
+  repair-all:
+    lore:
+    - ''
+    - '&fRepairs all items in your'
+    - '&finventory based on their value'
+    - '&fand enchantment levels.'
+    - ''
+    - '&e▸ Shift Right Click to use!'
+  escape-tower:
+    lore:
+    - ''
+    - '&fA tactical relic of escape.'
+    - '&fOpen for instant elevation.'
+    - ''
+    - '&fCreates a &#A64DFF3x3x5 &fobsidian'
+    - '&ftower to evade nearby enemies,'
+    - '&flasting &#A64DFF%seconds% seconds&f!'
+    - ''
+    - '&fCooldown: &c%cooldown% seconds'
+    - ''
+    - '&e▸ Right Click to use!'
+  defence-wall:
+    lore:
+    - ''
+    - '&fA sturdy relic of protection.'
+    - '&fOpen for instant cover.'
+    - ''
+    - '&fCreates a &c7-block &fwide'
+    - '&fbrick wall behind you, protecting'
+    - '&fyou for &c%seconds% seconds&f!'
+    - ''
+    - '&fCooldown: &c%cooldown% seconds'
+    - ''
+    - '&e▸ Right Click to use!'
+  corner-bunker:
+    lore:
+    - ''
+    - '&fA reinforced relic of defense.'
+    - '&fOpen for instant shelter.'
+    - ''
+    - '&fCreates a &c7x7 &fL-shaped'
+    - '&fwall behind you to block enemies,'
+    - '&flasting &c%seconds% seconds&f!'
+    - ''
+    - '&fCooldown: &c%cooldown% seconds'
+    - ''
+    - '&e▸ Right Click to use!'

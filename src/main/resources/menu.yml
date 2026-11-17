@@ -26,38 +26,38 @@ frame:
 
 groups:
   progression:
-    name: 'Progression Menu'
+    name: 'Menu tiến trình'
     tabs: []
     # Pika: 0 Levels, 9 Killstreak, 18 Daily Kill Challenge, 27 Flips, 36 Bounties, 45 Profile
     order: [level, killstreak, daily-kill, flips, bounty, profile]
   team:
-    name: 'Team Menu'
+    name: 'Menu bang hội'
     tabs: []
     # Bố cục Pika: 0 Team Members, 9 Upgrades & Management, 18 Logs, (Cosmetics bỏ), Team Top, Payouts
     order: [team-members, team-manage, team-logs, team-top, team-payouts]
   shop:
-    name: 'Shop Menu'
+    name: 'Menu cửa hàng'
     tabs: [shop:generators, shop:utility+turrets, shop:protection]
   # Ô 0 Games & Events, 9 Combat & Tools, 18 Potions, 27 Enchantments, 36 Soul Shop, 45 Duels
   combat:
-    name: 'Combat Menu'
+    name: 'Menu chiến đấu'
     tabs: [shop:tools+combat, shop:potions, enchant, soul-shop]
     order: [events, shop:tools+combat, shop:potions, enchant, soul-shop, duels]
   # Pika: 0 Kits, 9 Classes, 18 Playtime Rewards, (Mail Delivery - bỏ, tránh dupe), 27 Player Vaults.
   loadout:
-    name: 'Loadout Menu'
+    name: 'Menu trang bị'
     tabs: [kits, classes, playtime, vaults]
   # GenCosmetic: tags, kill-messages, glow, join-messages; GenColor: colors (Rank Color đã bỏ)
   cosmetics:
-    name: 'Cosmetics Menu'
+    name: 'Menu trang trí'
     tabs: []
     order: [tags, colors, kill-messages, glow, join-messages]
   # Item Library (/items, GenCore tự thêm tab)
   library:
-    name: 'Item Library'
+    name: 'Thư viện vật phẩm'
     tabs: []
   goldshop:
-    name: 'Goldshop'
+    name: 'Shop Xu'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
     # Pika: 18 Passes, 27 Classes; ô 0 / 9 / 36 đoán là Ranks / Cosmetics / Items
     tabs: [xushop:ranks, cosmetic-shop, xushop:passes, xushop:classes, xushop:items]
@@ -112,195 +112,195 @@ shop-command-tab: shop:generators
 # Icon / tiêu đề thay cho icon gốc của tab (key = id tab, ':' và '+' đổi thành '-').
 tab-icons:
   shop-generators:
-    title: 'Generators'
+    title: 'Máy gens'
     material: HOPPER
-    name: '&#FFB86BGenerators'
+    name: '&#FFB86BMáy gens'
     lore:
-      - '&fBuy generators that produce drops'
-      - '&fautomatically on your claimed cubes.'
+      - '&fMua máy gens tự rơi đồ'
+      - '&ftrên các cube bạn đã chiếm.'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fAll generator tiers'
-      - '&#FFD24C⬩ &fWeekly unlocks & discounts'
-      - '&#FFD24C⬩ &fDurability 3/3'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fMáy gens mọi cấp'
+      - '&#FFD24C⬩ &fMở khoá & giảm giá theo tuần'
+      - '&#FFD24C⬩ &fĐộ bền 3/3'
       - ''
-      - '&eClick to open generators'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   shop-utility-turrets:
-    title: 'Utility'
+    title: 'Tiện ích'
     material: DISPENSER
-    name: '&#55FFFFTurrets & Utility'
+    name: '&#55FFFFTurret & tiện ích'
     lore:
-      - '&fAccess both automated defenses and'
-      - '&fessential utility blocks from one menu.'
+      - '&fMua cả turret phòng thủ lẫn'
+      - '&fblock tiện ích trong một menu.'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fAll turret types'
-      - '&#FFD24C⬩ &fHealth, tiers & limits'
-      - '&#FFD24C⬩ &fUtility blocks & movement'
-      - '&#FFD24C⬩ &fCube cores & beacons'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fMọi loại turret'
+      - '&#FFD24C⬩ &fMáu, cấp & giới hạn'
+      - '&#FFD24C⬩ &fBlock tiện ích & di chuyển'
+      - '&#FFD24C⬩ &fLõi cube & beacon'
       - ''
-      - '&eClick to open turrets & utility'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   shop-protection:
-    title: 'Protection Blocks'
+    title: 'Block thủ'
     material: CRYING_OBSIDIAN
-    name: '&#B57BFFProtection Blocks'
+    name: '&#B57BFFBlock thủ'
     lore:
-      - '&fPlace protection blocks to add'
-      - '&fdurability-based area protection.'
+      - '&fĐặt block thủ để bảo vệ'
+      - '&fkhu vực theo độ bền.'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fDurability tiers'
-      - '&#FFD24C⬩ &fCost scales with tier'
-      - '&#FFD24C⬩ &f16x16x16 placement zone'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fNhiều cấp độ bền'
+      - '&#FFD24C⬩ &fCấp càng cao giá càng cao'
+      - '&#FFD24C⬩ &fĐặt trong cube 16x16x16'
       - ''
-      - '&eClick to open protection blocks'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   shop-tools-combat:
-    title: 'Combat & Tools'
+    title: 'Chiến đấu & công cụ'
     material: IRON_SWORD
-    name: '&#FF5555Combat & Tools'
+    name: '&#FF5555Chiến đấu & công cụ'
     lore:
-      - '&fBrowse and purchase combat gear,'
-      - '&fweapons, tools, and equipment.'
+      - '&fMua đồ chiến đấu: vũ khí,'
+      - '&fcông cụ và trang bị.'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fArmor & Weapons'
-      - '&#FFD24C⬩ &fPickaxes & Utilities'
-      - '&#FFD24C⬩ &fFood & Projectiles'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fGiáp & vũ khí'
+      - '&#FFD24C⬩ &fCúp & tiện ích'
+      - '&#FFD24C⬩ &fĐồ ăn & đạn'
       - ''
-      - '&eClick to open Combat & Tools'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   my-gens:
-    title: 'My Generators'
+    title: 'Máy của tôi'
     material: FURNACE
-    name: '&#FFB86BMy Generators'
+    name: '&#FFB86BMáy của tôi'
     lore:
-      - '&fSee every generator you placed'
-      - '&fand where it is.'
+      - '&fXem mọi máy gens bạn đã đặt'
+      - '&fvà vị trí của chúng.'
       - ''
-      - '&eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   repair:
-    title: 'Repair Generators'
+    title: 'Sửa máy'
     material: ANVIL
-    name: '&#55FFFFRepair Generators'
+    name: '&#55FFFFSửa máy'
     lore:
-      - '&fRestore the durability of the'
-      - '&fgenerators in your inventory.'
+      - '&fHồi độ bền cho các máy'
+      - '&ftrong túi đồ của bạn.'
       - ''
-      - '&eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   shop-potions:
-    title: 'Potions'
+    title: 'Thuốc'
     material: POTION
-    name: '&#FF7EB6Potions'
+    name: '&#FF7EB6Thuốc'
     lore:
-      - '&fStock up on potions to gain an edge'
-      - '&fin combat and survival.'
+      - '&fMua thuốc để chiếm lợi thế'
+      - '&fkhi đánh nhau và sinh tồn.'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fCombat Potions'
-      - '&#FFD24C⬩ &fUtility Potions'
-      - '&#FFD24C⬩ &fSplash Potions'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fThuốc chiến đấu'
+      - '&#FFD24C⬩ &fThuốc tiện ích'
+      - '&#FFD24C⬩ &fThuốc ném'
       - ''
-      - '&eClick to open potions'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   enchant:
     material: ENCHANTED_BOOK
-    name: '&#B57BFFEnchantments'
+    name: '&#B57BFFPhù phép'
     lore:
-      - '&fPurchase enchantments to power up'
-      - '&fyour gear and weapons.'
+      - '&fMua phù phép để cường hoá'
+      - '&ftrang bị và vũ khí.'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fWeapon Enchants'
-      - '&#FFD24C⬩ &fArmor Enchants'
-      - '&#FFD24C⬩ &fTool Enchants'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fPhù phép vũ khí'
+      - '&#FFD24C⬩ &fPhù phép giáp'
+      - '&#FFD24C⬩ &fPhù phép công cụ'
       - ''
-      - '&eClick to open enchantments'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   kits:
-    title: 'Kit Menu'
+    title: 'Menu kit'
     material: DIAMOND_SWORD
-    name: '&#57FA56Kits'
+    name: '&#57FA56Kit'
     lore:
       - ''
-      - '&fEquip pre-built PvP kits containing'
-      - '&farmor, weapons, potions, and tools.'
+      - '&fNhận kit PvP dựng sẵn gồm'
+      - '&fgiáp, vũ khí, thuốc và công cụ.'
       - ''
-      - '&#57FA56Features:'
-      - '&#57FA56⬩ &fDonator Kits'
-      - '&#57FA56⬩ &fStandard Kits'
+      - '&#57FA56Gồm có:'
+      - '&#57FA56⬩ &fKit rank'
+      - '&#57FA56⬩ &fKit thường'
       - ''
-      - '&#F9FA6A▸ Click to open kits'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   classes:
-    title: 'Classes'
+    title: 'Class'
     material: CHEST_MINECART
-    name: '&#57FA56Classes'
+    name: '&#57FA56Class'
     lore:
       - ''
-      - '&fUnlock powerful combat &#57FA56Classes'
-      - '&fwith unique abilities and rewards.'
+      - '&fMở khoá các &#57FA56Class &fchiến đấu'
+      - '&fvới kỹ năng và phần thưởng riêng.'
       - ''
-      - '&#57FA56Features:'
-      - '&#57FA56⬩ &fPvP-focused Classes'
-      - '&#57FA56⬩ &fUtility & Resource Classes'
-      - '&#57FA56⬩ &fSpecial Classes'
+      - '&#57FA56Gồm có:'
+      - '&#57FA56⬩ &fClass PvP'
+      - '&#57FA56⬩ &fClass tiện ích & tài nguyên'
+      - '&#57FA56⬩ &fClass đặc biệt'
       - ''
-      - '&#F9FA6A▸ Click to open classes menu'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   gen-storage:
-    title: 'Generator Storage'
+    title: 'Kho máy'
     material: BARREL
-    name: '&#C8A27AGenerator Storage'
+    name: '&#C8A27AKho máy'
     lore:
-      - '&fGenerators returned to you by the'
-      - '&fweekly map reset wait here.'
+      - '&fMáy gens được trả về khi'
+      - '&fmap làm mới hằng tuần nằm ở đây.'
       - ''
-      - '&eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   xushop-ranks:
-    title: 'Goldshop - Ranks'
+    title: 'Shop Xu - Rank'
     material: GOLD_INGOT
-    name: '&#FFD24CRanks'
+    name: '&#FFD24CRank'
     lore:
-      - '&fSpend Xu to purchase ranks with'
-      - '&fexclusive perks and cosmetics.'
+      - '&fDùng Xu mua rank với'
+      - '&fquyền lợi và trang trí riêng.'
       - ''
-      - '&eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   xushop-classes:
-    title: 'Classes'
+    title: 'Class'
     material: CHEST_MINECART
-    name: '&a&lClasses'
+    name: '&aClass'
     lore:
       - ''
-      - '&fUnlock powerful combat Classes'
-      - '&fwith unique abilities and boosts.'
+      - '&fMở khoá các Class chiến đấu'
+      - '&fvới kỹ năng và buff riêng.'
       - ''
-      - '&e&lAvailable Classes:'
-      - ' &7⬩ &aPvP Classes'
-      - ' &7⬩ &aUtility Classes'
-      - ' &7⬩ &cSpecial Classes'
+      - '&eCác Class:'
+      - ' &7⬩ &aClass PvP'
+      - ' &7⬩ &aClass tiện ích'
+      - ' &7⬩ &cClass đặc biệt'
       - ''
-      - '&e▸ Click to browse Classes!'
+      - '&8[&#7CFC9AChuột trái để xem Class&8]'
   xushop-passes:
-    title: 'Passes'
+    title: 'Pass'
     material: PAPER
-    name: '&b&lPasses'
+    name: '&bPass'
     lore:
       - ''
-      - '&fUnlock season-long reward tracks and'
-      - '&fbonus challenges to boost progression.'
+      - '&fMở chuỗi quà cả mùa và'
+      - '&fthử thách thêm để lên cấp nhanh.'
       - ''
-      - '&b&lIncludes:'
-      - ' &7⬩ &ePremium Milestone Pass'
-      - ' &7⬩ &aSeason Pass Tracks'
-      - ' &7⬩ &dBonus Challenges & Tiers'
+      - '&bGồm có:'
+      - ' &7⬩ &ePass mốc Premium'
+      - ' &7⬩ &aChuỗi quà Battle Pass'
+      - ' &7⬩ &dThử thách & cấp thưởng thêm'
       - ''
-      - '&c⌛ &fPass progress is seasonal; some rewards'
-      - '&fmay not carry over between resets.'
+      - '&c⌛ &fTiến độ Pass tính theo mùa; một số quà'
+      - '&fcó thể không giữ qua lần reset.'
       - ''
-      - '&e▸ Click to browse all Passes!'
+      - '&8[&#7CFC9AChuột trái để xem các Pass&8]'
   xushop-items:
-    title: 'Goldshop - Items'
+    title: 'Shop Xu - Vật phẩm'
     material: CHEST
-    name: '&#FFD24CItems'
+    name: '&#FFD24CVật phẩm'
     lore:
-      - '&fCrate keys, passes and more.'
+      - '&fKey crate, pass và nhiều thứ khác.'
       - ''
-      - '&eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Bố cục shop theo ô (0-53). slots = các ô điền lần lượt, hết thì sang trang sau.
 # pages = mỗi trang 1 bảng ô: id món (id máy / turret / block thủ / mục trong shop.yml). Món không ghi thì không hiện.
@@ -438,127 +438,127 @@ quantity-tabs: [shop-generators, shop-utility-turrets, shop-protection]
 tab-info:
   classes:
     material: BOOK
-    name: '&#57FA56Class Information'
+    name: '&#57FA56Thông tin Class'
     lore:
       - ''
-      - '&fClasses are kits you unlock forever'
-      - '&fin the &6Goldshop&f.'
+      - '&fClass là kit mở khoá vĩnh viễn'
+      - '&ftrong &6Shop Xu&f.'
       - ''
-      - '&fClaim each class once a day.'
+      - '&fMỗi Class nhận 1 lần mỗi ngày.'
       - ''
-      - '&7Right Click a class to preview it.'
+      - '&8[&#7FDBFFChuột phải vào Class để xem trước&8]'
   kits:
     material: BOOK
-    name: '&#57FA56Kit Information'
+    name: '&#57FA56Thông tin kit'
     lore:
       - ''
-      - '&fRank kits can be claimed once a day,'
-      - '&fOnce kits one time every season.'
+      - '&fKit rank nhận 1 lần mỗi ngày,'
+      - '&fkit Once nhận 1 lần mỗi mùa.'
       - ''
-      - '&fYou get the kits of your rank'
-      - '&fand every rank below it.'
+      - '&fBạn nhận kit của rank mình'
+      - '&fvà mọi rank thấp hơn.'
       - ''
-      - '&7Right Click a kit to preview it.'
+      - '&8[&#7FDBFFChuột phải vào kit để xem trước&8]'
   shop-utility-turrets:
     material: ENCHANTED_BOOK
-    name: '&fTurrets & Utility Information'
+    name: '&fThông tin turret & tiện ích'
     lore:
       - ''
-      - '&fThis menu includes both automated'
-      - '&fdefenses and essential utility blocks.'
+      - '&fMenu này có cả turret'
+      - '&fphòng thủ và block tiện ích.'
       - ''
-      - '&#57FA56Turrets:'
-      - '&fAutomatically defend your area.'
-      - '&fUpgrading boosts &#FF5555Health&f,'
-      - '&freduces &#55AAFFShoot Delay&f, and'
-      - '&fincreases &#FF55FFTargets&f.'
+      - '&#57FA56Turret:'
+      - '&fTự bảo vệ khu của bạn.'
+      - '&fNâng cấp tăng &#FF5555Máu&f,'
+      - '&fgiảm &#55AAFFNhịp bắn&f, và'
+      - '&ftăng &#FF55FFSố mục tiêu&f.'
       - ''
-      - '&#57FA56Utility:'
-      - '&fVarious blocks that help navigate,'
-      - '&fstore items, and support your base.'
+      - '&#57FA56Tiện ích:'
+      - '&fCác block giúp di chuyển,'
+      - '&fcất đồ và hỗ trợ base.'
       - ''
-      - '&fPlace on solid ground to activate.'
-      - '&fLimits apply per &#FF55FF16x16x16 &fcube.'
+      - '&fĐặt trên nền cứng để hoạt động.'
+      - '&fGiới hạn tính theo mỗi cube &#FF55FF16x16x16&f.'
   shop-generators:
     material: BOOK
-    name: '&#FFB86BGenerator Information'
+    name: '&#FFB86BThông tin máy gens'
     lore:
-      - '&fThese generators are essential for'
-      - '&fgrowing income. Place them on your'
-      - '&fcubes and they produce drops.'
+      - '&fMáy gens là nguồn'
+      - '&fthu nhập chính. Đặt máy lên'
+      - '&fcube của bạn để máy rơi đồ.'
       - ''
-      - '&fDurability is how many times you can'
-      - '&fbreak and place a generator. Each one'
-      - '&fhas 3 uses to prevent abuse during'
-      - '&fraids or movement.'
+      - '&fĐộ bền là số lần bạn được'
+      - '&fphá và đặt lại máy. Mỗi máy'
+      - '&fcó 3 lần để tránh lạm dụng'
+      - '&fkhi bị raid hay khi dời máy.'
       - ''
-      - '&7Hold drops and right click to sell.'
+      - '&7Cầm đồ rơi và chuột phải để bán.'
   shop-tools-combat:
     material: BOOK
-    name: '&#FF5555Combat & Tools Information'
+    name: '&#FF5555Thông tin chiến đấu & công cụ'
     lore:
-      - '&fGear bought here is vanilla gear.'
-      - '&fEnchant it in the Enchantments tab.'
+      - '&fĐồ mua ở đây là đồ thường.'
+      - '&fPhù phép ở tab Phù phép.'
       - ''
-      - '&fPickaxes break generators: the higher'
-      - '&fthe tier, the stronger the generators'
-      - '&fit can break.'
+      - '&fCúp dùng để phá máy: cúp'
+      - '&fcàng cao cấp thì phá được'
+      - '&fmáy càng mạnh.'
   shop-protection:
     material: BOOK
-    name: '&#B57BFFProtection Information'
+    name: '&#B57BFFThông tin block thủ'
     lore:
-      - '&fEnemies must break protection blocks'
-      - '&fmany times. Gates and doors only open'
-      - '&ffor you and your team.'
+      - '&fKẻ địch phải đập block thủ'
+      - '&fnhiều lần. Cổng và cửa chỉ mở'
+      - '&fcho bạn và bang hội.'
   shop-potions:
     material: BOOK
-    name: '&#FF7EB6Potion Information'
+    name: '&#FF7EB6Thông tin thuốc'
     lore:
-      - '&fSplash potions affect everyone in'
-      - '&ftheir splash radius, enemies or'
-      - '&fteammates.'
+      - '&fThuốc ném tác động mọi người'
+      - '&ftrong vùng nổ, kể cả kẻ địch'
+      - '&flẫn đồng đội.'
       - ''
-      - '&fAll potions have a cooldown of'
-      - '&f2 minutes before using again.'
+      - '&fMọi loại thuốc phải chờ'
+      - '&f2 phút mới dùng lại được.'
 
 # Ô thêm của một tab (key = id tab): ô -> item; open-tab = bấm vào mở tab đó. Ảnh Pika không có tooltip các ô này.
 tab-extras:
   classes:
     49:
       material: ENCHANTED_BOOK
-      name: '&#57FA56Class Previews'
+      name: '&#57FA56Xem trước Class'
       lore:
         - ''
-        - '&fRight Click a class to see'
-        - '&fevery item it gives.'
+        - '&fChuột phải vào Class để xem'
+        - '&fmọi món nó cho.'
     51:
       material: GOLD_INGOT
-      name: '&6Goldshop'
+      name: '&6Shop Xu'
       open-tab: 'xushop:classes'
       lore:
         - ''
-        - '&fBuy classes in the Goldshop.'
+        - '&fMua Class trong Shop Xu.'
         - ''
-        - '&e▸ Click to open'
+        - '&8[&#7CFC9AChuột trái để mở&8]'
 
 # Tab gọi lệnh của plugin khác: bấm vào là đóng menu và chạy lệnh (as-console: true = chạy bằng console,
 # %player% = tên người chơi). Lệnh không có trên server thì báo lỗi của server.
 command-tabs:
   auction:
-    name: '&#FFD24CAuction House'
+    name: '&#FFD24CChợ đấu giá'
     material: GOLD_INGOT
     command: 'ah'
     lore:
-      - '&eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   crates:
-    name: '&#FF5555Crates'
+    name: '&#FF5555Crate'
     material: TRIPWIRE_HOOK
     command: 'warp crates'
     lore:
-      - '&eClick to warp'
+      - '&8[&#7CFC9AChuột trái để dịch chuyển&8]'
   spawn:
     name: '&#55FFFFSpawn'
     material: COMPASS
     command: 'spawn'
     lore:
-      - '&eClick to warp'
+      - '&8[&#7CFC9AChuột trái để dịch chuyển&8]'

@@ -1,0 +1,56 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+rewards:
+  5m:
+    name: 5 Minutes Playtime
+  15m:
+    name: 15 Minutes Playtime
+  30m:
+    name: 30 Minutes Playtime
+  1h:
+    name: 1 Hour Playtime
+  2h:
+    name: 2 Hours Playtime
+  3h:
+    name: 3 Hours Playtime
+  5h:
+    name: 5 Hours Playtime
+  7h:
+    name: 7 Hours Playtime
+  10h:
+    name: 10 Hours Playtime
+  12h:
+    name: 12 Hours Playtime
+  15h:
+    name: 15 Hours Playtime
+  20h:
+    name: 20 Hours Playtime
+  24h:
+    name: 24 Hours Playtime
+  30h:
+    name: 30 Hours Playtime
+  36h:
+    name: 36 Hours Playtime
+  42h:
+    name: 42 Hours Playtime
+  48h:
+    name: 48 Hours Playtime
+  54h:
+    name: 54 Hours Playtime
+  60h:
+    name: 60 Hours Playtime
+  66h:
+    name: 66 Hours Playtime
+  72h:
+    name: 72 Hours Playtime
+  80h:
+    name: 80 Hours Playtime
+  100h:
+    name: 100 Hours Playtime
+    rewards:
+    - '&f1x &b&lDiamond Block Generator'
+    - '&fx16 &dPurple Concrete Blocks'
+    - '&e1x &fInstant &d&lEnchantment Rune'
+    - '&f1x &b&lHeart of the Sea Generator'
+    - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
+    - '&f2x &#3EF0B0&lRecall Beacon'
+    - '&f1x &d&lWild Armor Trim Voucher &7(Seasonal)'

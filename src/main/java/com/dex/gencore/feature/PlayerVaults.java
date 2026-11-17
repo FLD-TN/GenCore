@@ -98,7 +98,7 @@ public final class PlayerVaults implements Listener, TabExecutor {
                 again = new Holder(owner, n);
                 int rows = Math.max(1, Math.min(6, cfg().integer("player-vaults.rows", 6)));
                 again.inventory = Bukkit.createInventory(again, rows * 9, Text.color(Text.fill(
-                        plugin.gui().str("vaults.vault-title", "Vault #%n%"), "n", n)));
+                        plugin.gui().str("vaults.vault-title", "Rương #%n%"), "n", n)));
                 try {
                     if (data != null) {
                         ItemStack[] items = ItemStack.deserializeItemsFromBytes(data);
@@ -195,7 +195,7 @@ public final class PlayerVaults implements Listener, TabExecutor {
 
     public String name(UUID owner, int n) {
         String v = com.dex.gencore.api.GenMenuApi.profile(owner, "pv.name." + n);
-        return v == null || v.isBlank() ? Text.fill(plugin.gui().str("vaults.default-name", "Vault #%n%"), "n", n) : v;
+        return v == null || v.isBlank() ? Text.fill(plugin.gui().str("vaults.default-name", "Rương #%n%"), "n", n) : v;
     }
 
     private Material vaultIcon(UUID owner, int n) {
@@ -256,7 +256,7 @@ public final class PlayerVaults implements Listener, TabExecutor {
 
             @Override
             public String title(Player viewer) {
-                return plugin.gui().str("vaults.title", "Player Vaults");
+                return plugin.gui().str("vaults.title", "Rương riêng");
             }
 
             @Override
@@ -300,7 +300,7 @@ public final class PlayerVaults implements Listener, TabExecutor {
                         List<String> lore = Text.fill(plugin.gui().list(rank.isBlank() ? "vaults.locked.lore-no-rank"
                                 : "vaults.locked.lore"), "n", vault, "rank", rank);
                         pane.content(cells[i], Icons.of(Material.RED_STAINED_GLASS_PANE, Text.fill(plugin.gui().str(
-                                "vaults.locked.name", "&#FF5555&lVault #%n%"), "n", vault), lore), click ->
+                                "vaults.locked.name", "&#FF5555Rương #%n%"), "n", vault), lore), click ->
                                 pane.openTab(plugin.gui().str("vaults.ranks.tab", "xushop:ranks")));
                     }
                 }

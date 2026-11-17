@@ -54,8 +54,29 @@ public final class Cfg {
         Cfg c = load(f, plugin.getResource(name), plugin.getLogger());
         String file = f.getName();
         c.dropOldDefaults(OldDefaults.of(file));
+        c.dropOldDefaults(oldText(plugin.getResource("old-text/" + name), plugin.getLogger()));
         c.addNewDefaults(NewDefaults.of(file));
         return c;
+    }
+
+    /**
+     * The jar's {@code old-text/<file>}: texts a jar update replaced (the English menus translated to Vietnamese), by
+     * path. A server line still holding one of them reads the jar's new text; lines changed by hand stay.
+     */
+    static java.util.Map<String, Object> oldText(InputStream in, Logger logger) {
+        if (in == null) return java.util.Map.of();
+        YamlConfiguration y = new YamlConfiguration();
+        try (InputStreamReader r = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+            y.load(r);
+        } catch (IOException | InvalidConfigurationException ex) {
+            logger.log(Level.WARNING, "Bundled old-text file is broken", ex);
+            return java.util.Map.of();
+        }
+        java.util.Map<String, Object> out = new java.util.LinkedHashMap<>();
+        for (String k : y.getKeys(true)) {
+            if (!y.isConfigurationSection(k)) out.put(k, y.get(k));
+        }
+        return out;
     }
 
     /**

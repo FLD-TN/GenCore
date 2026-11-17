@@ -120,7 +120,7 @@ public final class Mailbox implements Listener {
         String name = receiver.getName() == null ? "?" : receiver.getName();
         GiftBox box = new GiftBox(receiver.getUniqueId(), name);
         box.inventory = Bukkit.createInventory(box, 27, Text.color(Text.fill(
-                plugin.gui().str("mail.box-title", "Send to %player%"), "player", name)));
+                plugin.gui().str("mail.box-title", "Gửi cho %player%"), "player", name)));
         sender.openInventory(box.inventory);
         plugin.messages().send(sender, "mail-box-hint", "player", name);
     }
@@ -204,7 +204,7 @@ public final class Mailbox implements Listener {
 
             @Override
             public String title(Player viewer) {
-                return plugin.gui().str("mail.title", "Your Deliveries");
+                return plugin.gui().str("mail.title", "Thư của bạn");
             }
 
             @Override
@@ -234,7 +234,7 @@ public final class Mailbox implements Listener {
                     for (ItemStack it : m.items()) {
                         if (it == null) continue;
                         if (shown++ >= 6) {
-                            lore.add(Text.fill(plugin.gui().str("mail.more", "&7... and %more% more"), "more",
+                            lore.add(Text.fill(plugin.gui().str("mail.more", "&7... và %more% món khác"), "more",
                                     m.items().length - 6));
                             break;
                         }
@@ -243,7 +243,7 @@ public final class Mailbox implements Listener {
                     }
                     lore.addAll(plugin.gui().list("mail.entry-click"));
                     pane.content(cells[i++], Icons.of(Material.CHEST_MINECART, Text.fill(plugin.gui().str("mail.entry-name",
-                            "&eDelivery from %player%"), "player", m.senderName()), lore), click -> {
+                            "&eThư từ %player%"), "player", m.senderName()), lore), click -> {
                         if (click == ClickType.LEFT) {
                             collect(viewer, m);
                             pane.redraw();
@@ -286,7 +286,7 @@ public final class Mailbox implements Listener {
 
         @Override
         protected String title() {
-            return plugin.gui().str("mail.pick-title", "Send Gift - Pick a player");
+            return plugin.gui().str("mail.pick-title", "Gửi quà - Chọn người nhận");
         }
 
         @Override

@@ -1,0 +1,543 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+menu:
+  page-suffix: ' (Page %page%/%pages%)'
+  prev:
+    name: '&a◀ Previous Page'
+  next:
+    name: '&aNext Page ▶'
+  switch:
+    name: '&#FFD24CSwitch Menus'
+    lore-top:
+    - ''
+    - '&#FFD24CSwitch Between:'
+    line-selected: '&#FFD24C⬩ &a%name% &a← Selected'
+    lore-bottom:
+    - ''
+    - '&#FFD24C» &eLeft Click to open next menu'
+    - '&#FFD24C» &eRight Click to open previous menu'
+tabs:
+  clan:
+    title: Clan
+    name: '&#7FDBFFClan'
+enchanted-item:
+  lore-top:
+  - ''
+  - '&#8A9BB0| &#C9D3E0Enchants'
+  lore-pickaxe:
+  - ''
+  - '&#C9D3E0Durability: %durability%/%max%'
+my-gens:
+  repair:
+    name: '&#55FFFFRepair Generators'
+    lore:
+    - '&fRestore the durability of the'
+    - '&fgenerators in your inventory.'
+    - ''
+    - '&eClick to open'
+  back:
+    name: '&#FFB86BMy Generators'
+    lore:
+    - '&eClick to go back'
+clan:
+  chat:
+    lore:
+    - '&7⬩ Chat clan: &f/cc <tin nhắn>'
+    - '&7⬩ Chat liên minh: &f/ac <tin nhắn>'
+cube-menu:
+  shield:
+    name: '&#7FDBFFShield'
+shield-menu:
+  title: Raid Shield
+  none: None
+  active: '&a&lACTIVE'
+  inactive: '&c&lINACTIVE'
+  hour: hour
+  hours: hours
+  confirm-item: '&aRaid Shield &f(%hours%h)'
+  purchase:
+    name: '&a&lPurchase Shield'
+    lore:
+    - ''
+    - ' &7▪ &fShield Remaining: &a%remaining%'
+    - ' &7▪ &fShield Status: %status%'
+    - ''
+    - '&aPurchase more:'
+    - ' &7▪ &fAmount: &a%amount%'
+    - ' &7▪ &fCost: &a%price%'
+    - ''
+    - '&e▸ Click to purchase!'
+  purchase-poor:
+    name: '&c&lPurchase Shield'
+    lore:
+    - ''
+    - ' &7▪ &fShield Remaining: &a%remaining%'
+    - ' &7▪ &fShield Status: %status%'
+    - ''
+    - '&cPurchase more:'
+    - ' &7▪ &fAmount: &e%amount%'
+    - ' &7▪ &fCost: &a%price%'
+    - ''
+    - '&c▸ You cannot afford this!'
+  no-team:
+    name: '&cYou are not in a team'
+    lore:
+    - '&fJoin or create a team first.'
+phase-names:
+  eotw: End of the Week
+turret-menu:
+  title: Manage Turret
+  upgrade:
+    name: '&a&lUpgrade Turret'
+    lore:
+    - ''
+    - '&a⬩ &fUpgrade: %from% &7➡ %to%'
+    - '&a⬩ &fCost: &a%cost%'
+    - ''
+    - '&aUpgrade Stats'
+    - '&a⬩ &fDurability: &c%health% &7➡ &c%next_health%'
+    - '&a⬩ &fShoot Delay: &b%delay%s &7➡ &b%next_delay%s'
+    - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
+    - ''
+    - '&e▸ Click to upgrade!'
+  upgrade-poor:
+    name: '&a&lUpgrade Turret'
+    lore:
+    - ''
+    - '&a⬩ &fUpgrade: %from% &7➡ %to%'
+    - '&a⬩ &fCost: &a%cost%'
+    - ''
+    - '&aUpgrade Stats'
+    - '&a⬩ &fDurability: &c%health% &7➡ &c%next_health%'
+    - '&a⬩ &fShoot Delay: &b%delay%s &7➡ &b%next_delay%s'
+    - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
+    - ''
+    - '&c▸ You cannot afford this!'
+  max:
+    name: '&a&lMax Level'
+    lore:
+    - ''
+    - '&fThis turret is already'
+    - '&fat the highest tier: %name%'
+  pickup:
+    name: '&c&lPick Up'
+    lore:
+    - ''
+    - '&fPick up the turret allowing'
+    - '&fyou to move it to a new location.'
+    - ''
+    - '&e▸ Click to pickup!'
+playtime:
+  title: Playtime Rewards
+  tab:
+    name: '&#59AEEEPlaytime Rewards'
+    lore:
+    - '&fEarn exclusive rewards just by'
+    - '&fstaying active and playing longer!'
+    - ''
+    - '&#FFD24CPlaytime: &f%time%'
+    - '&#FFD24CReady to claim: &a%ready%'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fHourly Milestone Prizes'
+    - '&#FFD24C⬩ &fSeason Time Bonuses'
+    - ''
+    - '&eClick to open playtime rewards'
+  lore:
+  - '&fYou can claim free rewards'
+  - '&fby just &aplaying&f!'
+  - ''
+  - '&e&lRequirements:'
+  - '&7▪ &fPlaytime Required: &#59AEEE%need%'
+  - '&7▪ &fYou Have: %have%'
+  - ''
+  - '&e&lRewards:'
+  claimed: '&e▸ You already claimed this!'
+  ready: '&a▸ Click here to claim!'
+  previous: '&a▸ Claim previous reward first!'
+  locked: '&c▸ Play more to unlock!'
+  info:
+    name: '&e&lInformation'
+    all-claimed: All rewards claimed!
+    unclaimed: Unclaimed Reward!
+    lore:
+    - '&8GenPvP Playtime Information'
+    - ''
+    - '&fEarn rewards for playing on'
+    - '&eGenPvP&f! These rewards can'
+    - '&fbe claimed by reaching'
+    - '&fcertain milestones!'
+    - ''
+    - '&fNext reward in: &#7FDBFF%next%'
+  units:
+    day: day
+    days: days
+    hour: hour
+    hours: hours
+    minute: minute
+    minutes: minutes
+    second: second
+    seconds: seconds
+mail:
+  title: Your Deliveries
+  box-title: Send to %player%
+  pick-title: Send Gift - Pick a player
+  tab:
+    name: '&#FF9F43Mail Delivery'
+    lore:
+    - '&fSend items to other players even'
+    - '&fif they''re offline. Collect all'
+    - '&fmail in one place.'
+    - ''
+    - '&#FF9F43Waiting: &f%count%'
+    - ''
+    - '&eClick to open mail'
+  empty:
+    name: '&cNo Deliveries'
+    lore:
+    - '&7Nothing is waiting for you.'
+  entry-name: '&#FF9F43Delivery from %player%'
+  entry-lore:
+  - '&7Sent: &f%time%'
+  - ''
+  - '&#FF6EC7Items:'
+  more: '&7... and %more% more'
+  entry-click:
+  - ''
+  - '&eClick to collect!'
+  send:
+    name: '&#FF9F43Send Gift'
+    lore:
+    - '&fSend items to other players within'
+    - '&fa single click!'
+    - ''
+    - '&7Offline players: &f/mail send <name>'
+    - ''
+    - '&eClick to pick a player'
+  pick-lore:
+  - '&eClick to fill a gift box'
+  pick-info:
+    name: '&#FF9F43How it works'
+    lore:
+    - '&fPick a player, put the items in'
+    - '&fthe box and close it to send.'
+vaults:
+  title: Player Vaults
+  vault-title: 'Vault #%n%'
+  tab:
+    name: '&#AC8AFFPlayer Vaults'
+    lore:
+    - ''
+    - '&fSecure your &#AC8AFFitems &finside'
+    - '&fprivate, persistent &#AC8AFFstorage spaces&f.'
+    - '&fLike extra inventory anywhere!'
+    - ''
+    - ' &fVaults Owned: &#AC8AFF%owned%'
+    - ''
+    - '&#AC8AFFFeatures:'
+    - '&#AC8AFF⬩ &fAccess unlocked vaults'
+    - '&#AC8AFF⬩ &fUp to %max% vaults with ranks'
+    - ''
+    - '&#F9FA6A▸ Click to open Vaults'
+  default-name: 'Vault #%n%'
+  owned:
+    lore:
+    - ''
+    - '&fOpen using &e/pv %n%'
+    - ''
+    - '&7▪ &eLeft Click &fto open.'
+    - '&7▪ &eRight Click &fto edit icon.'
+    - '&7▪ &eShift Right Click &fto rename.'
+    picking-lore:
+    - ''
+    - '&fClick an item in your inventory'
+    - '&fto use it as the icon.'
+    - ''
+    - '&7▪ &eRight Click &fto cancel.'
+  locked:
+    name: '&#FF5555&lVault #%n%'
+    lore:
+    - ''
+    - '&fYou do not have access'
+    - '&fto this player vault yet.'
+    - ''
+    - '&fYou can unlock this vault'
+    - '&fby upgrading your rank'
+    - '&fto &7<%rank%&7>'
+    - ''
+    - '&e▸ Click view the gold shop!'
+    lore-no-rank:
+    - ''
+    - '&fYou do not have access'
+    - '&fto this player vault yet.'
+    - ''
+    - '&e▸ Click view the gold shop!'
+  info:
+    name: '&#55FFFF&lInformation'
+    lore:
+    - ''
+    - '&fPlayer vaults are safe storages'
+    - '&fwhere you can securely keep'
+    - '&fyour valuable items.'
+    - '&fIt''s like having extra convenient'
+    - '&finventory space with a simple'
+    - '&fcommand!'
+    - ''
+    - '&fYou can personalize your vaults'
+    - '&fby changing their names or icons.'
+  ranks:
+    name: '&6Goldshop'
+    lore:
+    - ''
+    - '&fNeed more vaults? Higher ranks'
+    - '&fcome with extra vaults.'
+    - ''
+    - '&e▸ Click to view the gold shop!'
+library:
+  title: Item Library
+  enemy: Enemy
+  enemies: Enemies
+  page-suffix: ' (Page %page%/%pages%)'
+  tab:
+    name: '&#55FFFFItem Library'
+    lore:
+    - '&fBrowse every generator, protection'
+    - '&fblock, turret, bomb, totem, pet and'
+    - '&fconsumable of GenPvP.'
+    - ''
+    - '&e▸ Click to open'
+  categories:
+    protection:
+      name: '&a&lProtection Blocks'
+      lore:
+      - '&7Item Category'
+      - ''
+      - '&fProtection Blocks are used to create'
+      - '&fbases which enemies can raid. Use higher'
+      - '&ftier blocks to have increased protection'
+      - '&ffrom enemies.'
+      - ''
+      - '&7Purchase in /genshop'
+      - ''
+      - '&e▸ Click to view protection blocks'
+    generators:
+      name: '&a&lGenerators'
+      lore:
+      - '&7Item Category'
+      - ''
+      - '&fGenerators drop items every second'
+      - '&fwhich can be sold for money. Use the'
+      - '&fmoney generated to upgrade your base,'
+      - '&for invest in more combat gear.'
+      - ''
+      - '&7Purchase in /genshop'
+      - ''
+      - '&e▸ Click to view generators'
+    turrets:
+      name: '&a&lTurrets'
+      lore:
+      - '&7Item Category'
+      - ''
+      - '&fTurrets shoot nearby enemies,'
+      - '&ftemporarily delaying incoming raids.'
+      - '&fUse higher tiered turrets to shoot'
+      - '&fmore targets.'
+      - ''
+      - '&7Purchase in /genshop'
+      - ''
+      - '&e▸ Click to view turrets'
+    bombs:
+      name: '&a&lBombs'
+      lore:
+      - '&7Item Category'
+      - ''
+      - '&fBombs have a range of uses, from'
+      - '&fdamaging protection blocks, turrets'
+      - '&fand even enemies! Bigger bombs make'
+      - '&fa bigger blast!'
+      - ''
+      - '&7Obtain from Crates and Boxes.'
+      - ''
+      - '&e▸ Click to view bombs'
+    totems:
+      name: '&a&lTotems'
+      title: Radius Totems
+      lore:
+      - '&7Item Category'
+      - ''
+      - '&fTotems give area-based effects'
+      - '&fto either your team mates, or'
+      - '&fnegative effects to enemies.'
+      - ''
+      - '&7Obtain from Crates and Boxes.'
+      - ''
+      - '&e▸ Click to view totems'
+    pets:
+      name: '&a&lInventory Pets'
+      lore:
+      - '&7Item Category'
+      - ''
+      - '&fInventory Pets are used from'
+      - '&fyour inventory and can give'
+      - '&fyou passive or active boosts.'
+      - ''
+      - '&7Obtain from Pet Boxes.'
+      - ''
+      - '&e▸ Click to view inventory pets'
+    consumables:
+      name: '&a&lConsumables'
+      lore:
+      - '&7Item Category'
+      - ''
+      - '&fConsumables have a range of special'
+      - '&fabilities and effects which can be'
+      - '&fapplied! Just right-click to use them!'
+      - ''
+      - '&7Obtain from Crates and Boxes.'
+      - ''
+      - '&e▸ Click to view consumables'
+  protection-lore:
+  - '&7Protection Block'
+  - ''
+  - '&f⬩ Durability: &c%hits%/%hits%'
+  - '&f⬩ Cost: &a%cost%'
+  protection-lore-no-durability:
+  - '&7Protection Block'
+  - ''
+  - '&f⬩ Cost: &a%cost%'
+  generator-lore:
+  - '&7Generator'
+  - ''
+  - '&d⬩ &fGenerates: &a%income% / sec'
+  - '&d⬩ &fDurability: &6%durability%/%durability%'
+  - '&d⬩ &fCost: &a%cost%'
+  generator-week:
+  - '&d⬩ &fRequired Week: &dWeek %week%'
+  turret-lore:
+  - '&7Turret Information'
+  - ''
+  - '&e⬩ &fHealth: &c%health% ❤'
+  - '&e⬩ &fSpeed: &b%speed%s'
+  - '&e⬩ &fDamage: &c%damage% ❤'
+  - '&e⬩ &fTargets: &d%targets% %enemies%'
+  empty:
+    name: '&cComing soon'
+    lore:
+    - '&7Nothing here yet.'
+  prev:
+    name: '&a◀ Previous Page'
+  next:
+    name: '&aNext Page ▶'
+rune:
+  title-pick: Select an item...
+  title-choose: Select an enchantment...
+  info:
+    lore:
+    - '&fClick an enchanted item in your'
+    - '&finventory to upgrade one of its'
+    - '&fenchantments by +1 level.'
+  entry:
+    lore:
+    - ''
+    - '&e▸ Click to upgrade'
+confirm:
+  title: Are you sure?
+  'yes':
+    name: '&a✔ Confirm'
+    lore:
+    - ''
+    - '&7▪ &fItem: &7%item%'
+    - '&7▪ &fCost: &a%cost%'
+    - ''
+    - '&#FFD24C▸ &eClick to purchase!'
+  info:
+    name: '&eAre you sure?'
+    lore:
+    - '&7Are you sure you want'
+    - '&7to buy this item?'
+  'no':
+    name: '&c✘ Cancel'
+    lore:
+    - ''
+    - '&7You can use &f/settings &7to'
+    - '&7disable confirmation prompts.'
+    - ''
+    - '&#FFD24C▸ &eClick to cancel.'
+  upgrade:
+    'yes':
+      name: '&a✔ Confirm'
+      lore:
+      - ''
+      - '&7▪ &fUpgrade: %item%'
+      - '&7▪ &fCost: &a%cost%'
+      - ''
+      - '&#FFD24C▸ &eClick to upgrade!'
+    info:
+      name: '&eAre you sure?'
+      lore:
+      - '&7Are you sure you want'
+      - '&7to upgrade this?'
+  remove:
+    'yes':
+      name: '&a✔ Confirm'
+      lore:
+      - ''
+      - '&7▪ &fRemove one level of: %item%'
+      - '&7▪ &fRefund: &a%cost%'
+      - ''
+      - '&#FFD24C▸ &eClick to remove!'
+    info:
+      name: '&eAre you sure?'
+      lore:
+      - '&7Are you sure you want'
+      - '&7to remove this?'
+  clan:
+    'yes':
+      name: '&a✔ Confirm'
+      lore:
+      - ''
+      - '&7▪ &f%item%'
+      - '&7▪ &f%cost%'
+      - ''
+      - '&#FFD24C▸ &eClick to confirm!'
+    info:
+      name: '&eAre you sure?'
+  pickup:
+    'yes':
+      name: '&a✔ Confirm'
+      lore:
+      - ''
+      - '&7▪ &fPick up: %item%'
+      - ''
+      - '&#FFD24C▸ &eClick to pick it up!'
+    info:
+      name: '&eAre you sure?'
+      lore:
+      - '&7Are you sure you want'
+      - '&7to pick this up?'
+settings:
+  title: Settings
+  confirm-on:
+    name: '&#7CFC9AConfirmation Prompts &a(ON)'
+    lore:
+    - '&7Ask "Are you sure?" before buying,'
+    - '&7selling or removing.'
+    - ''
+    - '&#FFD24C▸ &eClick to turn off'
+  confirm-off:
+    name: '&#7CFC9AConfirmation Prompts &c(OFF)'
+    lore:
+    - '&7Purchases happen with one click.'
+    - ''
+    - '&#FFD24C▸ &eClick to turn on'
+  menu-item-on:
+    name: '&#FFD24CMenu Item &a(ON)'
+    lore:
+    - '&7The menu item in your hotbar.'
+    - ''
+    - '&#FFD24C▸ &eClick to turn off'
+  menu-item-off:
+    name: '&#FFD24CMenu Item &c(OFF)'
+    lore:
+    - '&7Open the menu with &f/menu&7.'
+    - ''
+    - '&#FFD24C▸ &eClick to turn on'

@@ -1,0 +1,81 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+bombs:
+  tnt:
+    lore:
+    - '&7Explosive'
+    - ''
+    - '&6⬩ &fType: Placement'
+    - '&6⬩ &fDamage: &a10 &fto blocks'
+    - '&6⬩ &fArea: 5x5x5 (radius 5)'
+    - '&6⬩ &fCooldown: 15s'
+    - ''
+    - '&e▸ Place to detonate'
+  c4:
+    lore:
+    - '&7Explosive'
+    - ''
+    - '&c⬩ &fType: Placement'
+    - '&c⬩ &fDamage: &a500 &fto touched blocks'
+    - '&c⬩ &fArea: Contact (radius 1)'
+    - '&c⬩ &fCooldown: 15s'
+    - ''
+    - '&e▸ Place on a protected block to detonate'
+  rpg:
+    lore:
+    - '&7Explosive'
+    - ''
+    - '&9⬩ &fType: Throwable'
+    - '&9⬩ &fDamage: &a250 &fto turrets'
+    - '&9⬩ &fArea: Single-target (radius 1)'
+    - '&9⬩ &fCooldown: 15s'
+    - ''
+    - '&e▸ Throw to fire at a turret'
+  grenade:
+    lore:
+    - '&7Explosive'
+    - ''
+    - '&6⬩ &fType: Throwable'
+    - '&6⬩ &fDamage: &aUp to 10 &f(closer = more)'
+    - '&6⬩ &fArea: Radius 10 (players)'
+    - '&6⬩ &fCooldown: 15s'
+    - ''
+    - '&e▸ Throw to damage nearby non-teammates'
+  nuke:
+    lore:
+    - '&7Explosive'
+    - ''
+    - '&c⬩ &fType: Placement'
+    - '&c⬩ &fDamage: &a500 &fto blocks'
+    - '&c⬩ &fArea: 5x5x5 (radius 5)'
+    - '&c⬩ &fCooldown: 15s'
+    - ''
+    - '&e▸ Place to unleash a massive blast'
+  instant-breaker:
+    lore:
+    - ''
+    - '&fInstantly break &c1 protection'
+    - '&cblock &fplaced by an enemy!'
+    - ''
+    - '&e▸ Click a block to use!'
+  drill:
+    lore:
+    - '&7Explosive'
+    - ''
+    - '&b⬩ &fType: Throwable'
+    - '&b⬩ &fDamage: &a60 &ftotal, spread over the run'
+    - '&b⬩ &fArea: Radius 3 &7(per level)'
+    - '&b⬩ &fBurrows: 6 blocks over 5s'
+    - '&b⬩ &fCooldown: 15s'
+    - ''
+    - '&e▸ Throw to burrow down through protection blocks'
+  landmine:
+    lore:
+    - '&7Explosive'
+    - ''
+    - '&c⬩ &fType: Placement'
+    - '&c⬩ &fDamage: &aUp to 6'
+    - '&c⬩ &fTrigger: 2 Block Radius'
+    - '&c⬩ &fArmed for: 30s'
+    - '&c⬩ &fCooldown: 20s'
+    - ''
+    - '&e▸ Place it and walk away'

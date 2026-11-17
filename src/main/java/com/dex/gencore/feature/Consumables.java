@@ -203,7 +203,7 @@ public final class Consumables {
 
         @Override
         protected String title() {
-            return plugin.gui().str("rune.title-pick", "Select an item...");
+            return plugin.gui().str("rune.title-pick", "Chọn vật phẩm...");
         }
 
         @Override
@@ -242,7 +242,7 @@ public final class Consumables {
 
         @Override
         protected String title() {
-            return plugin.gui().str("rune.title-choose", "Select an enchantment...");
+            return plugin.gui().str("rune.title-choose", "Chọn phù phép...");
         }
 
         @Override

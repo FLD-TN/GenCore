@@ -33,7 +33,7 @@ public final class SettingsMenu extends Gui {
 
     @Override
     protected String title() {
-        return gui().str("settings.title", "Settings");
+        return gui().str("settings.title", "Cài đặt");
     }
 
     private boolean on(String key) {

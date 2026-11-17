@@ -6,14 +6,14 @@
 
 rewards:
   5m:
-    name: '5 Minutes Playtime'
+    name: '5 phút online'
     minutes: 5
     rewards:
       - '&7Stone Blocks &7(x4)'
     commands:
       - 'genadmin give %player% block stone 4'
   15m:
-    name: '15 Minutes Playtime'
+    name: '15 phút online'
     minutes: 15
     rewards:
       - '&7Cobblestone Blocks &7(x8)'
@@ -22,7 +22,7 @@ rewards:
       - 'genadmin give %player% block cobblestone 8'
       - 'genadmin give %player% bomb tnt 1'
   30m:
-    name: '30 Minutes Playtime'
+    name: '30 phút online'
     minutes: 30
     rewards:
       - '&8&lCoal Generator &7(x1)'
@@ -31,14 +31,14 @@ rewards:
       - 'genadmin give %player% gen coal 1'
       - 'genadmin give %player% tactical smoke-bomb 1'
   1h:
-    name: '1 Hour Playtime'
+    name: '1 giờ online'
     minutes: 60
     rewards:
       - '&7Stone Brick Blocks &7(x16)'
     commands:
       - 'genadmin give %player% block stone_bricks 16'
   2h:
-    name: '2 Hours Playtime'
+    name: '2 giờ online'
     minutes: 120
     rewards:
       - '&8&lCoal Block Generator &7(x1)'
@@ -49,7 +49,7 @@ rewards:
       - 'genadmin give %player% bomb tnt 2'
       - 'genadmin give %player% tactical defence-wall 1'
   3h:
-    name: '3 Hours Playtime'
+    name: '3 giờ online'
     minutes: 180
     rewards:
       - '&7Cobbled Deepslate Blocks &7(x8)'
@@ -60,21 +60,21 @@ rewards:
       - 'minecraft:give %player% chainmail_boots 1'
       - 'genadmin give %player% tactical escape-tower 1'
   5h:
-    name: '5 Hours Playtime'
+    name: '5 giờ online'
     minutes: 300
     rewards:
       - '&f&lIron Generator &7(x1)'
     commands:
       - 'genadmin give %player% gen iron 1'
   7h:
-    name: '7 Hours Playtime'
+    name: '7 giờ online'
     minutes: 420
     rewards:
       - '&6Mining &fTotem &7(x1)'
     commands:
       - 'genadmin give %player% totem mining 1'
   10h:
-    name: '10 Hours Playtime'
+    name: '10 giờ online'
     minutes: 600
     rewards:
       - '&6&lGold Generator &7(x1)'
@@ -85,7 +85,7 @@ rewards:
       - 'genadmin give %player% pickaxe stone'
       - 'genadmin give %player% tactical corner-bunker 3'
   12h:
-    name: '12 Hours Playtime'
+    name: '12 giờ online'
     minutes: 720
     rewards:
       - '&cRed Concrete Blocks &7(x16)'
@@ -94,14 +94,14 @@ rewards:
       - 'genadmin give %player% block red_concrete 16'
       - 'genadmin give %player% bomb rpg 1'
   15h:
-    name: '15 Hours Playtime'
+    name: '15 giờ online'
     minutes: 900
     rewards:
       - '&c&lRedstone Generator &7(x1)'
     commands:
       - 'genadmin give %player% gen redstone 1'
   20h:
-    name: '20 Hours Playtime'
+    name: '20 giờ online'
     minutes: 1200
     rewards:
       - '&#9AB8E0Weakness &fTotem &7(x1)'
@@ -112,7 +112,7 @@ rewards:
       - 'minecraft:give %player% iron_helmet 1'
       - 'genadmin give %player% tactical smoke-bomb 1'
   24h:
-    name: '24 Hours Playtime'
+    name: '24 giờ online'
     minutes: 1440
     rewards:
       - '&9&lLapis Generator &7(x1)'
@@ -121,7 +121,7 @@ rewards:
       - 'genadmin give %player% gen lapis 1'
       - 'genadmin give %player% block yellow_concrete 8'
   30h:
-    name: '30 Hours Playtime'
+    name: '30 giờ online'
     minutes: 1800
     rewards:
       - '&b&lDiamond Generator &7(x1)'
@@ -130,13 +130,13 @@ rewards:
       - 'genadmin give %player% gen diamond 1'
       - 'genadmin give %player% tactical defence-wall 1'
   36h:
-    name: '36 Hours Playtime'
+    name: '36 giờ online'
     minutes: 2160
     rewards:
       - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
     commands: []
   42h:
-    name: '42 Hours Playtime'
+    name: '42 giờ online'
     minutes: 2520
     rewards:
       - '&f1x &a&lEmerald Generator'
@@ -147,7 +147,7 @@ rewards:
       - 'genadmin give %player% block light_blue_concrete 16'
       - 'genadmin give %player% tactical escape-tower 1'
   48h:
-    name: '48 Hours Playtime'
+    name: '48 giờ online'
     minutes: 2880
     rewards:
       - '&f1x &cStrength &fTotem'
@@ -156,14 +156,14 @@ rewards:
       - 'genadmin give %player% totem strength 1'
       - 'genadmin give %player% pickaxe iron'
   54h:
-    name: '54 Hours Playtime'
+    name: '54 giờ online'
     minutes: 3240
     rewards:
       - '&f&lQuartz Generator &7(x1)'
     commands:
       - 'genadmin give %player% gen quartz 1'
   60h:
-    name: '60 Hours Playtime'
+    name: '60 giờ online'
     minutes: 3600
     rewards:
       - '&f1x &dRegeneration &fTotem'
@@ -174,7 +174,7 @@ rewards:
       - 'genadmin give %player% bomb c4 2'
       - 'genadmin give %player% tactical corner-bunker 3'
   66h:
-    name: '66 Hours Playtime'
+    name: '66 giờ online'
     minutes: 3960
     rewards:
       - '&f&lQuartz Generator &7(x1)'
@@ -183,7 +183,7 @@ rewards:
       - 'genadmin give %player% gen quartz 1'
       - 'genadmin give %player% tactical smoke-bomb 1'
   72h:
-    name: '72 Hours Playtime'
+    name: '72 giờ online'
     minutes: 4320
     rewards:
       - '&f1x &#D2A060Wooden Turret'
@@ -194,7 +194,7 @@ rewards:
       - 'genadmin give %player% block light_blue_concrete 8'
       - 'genadmin give %player% tactical defence-wall 1'
   80h:
-    name: '80 Hours Playtime'
+    name: '80 giờ online'
     minutes: 4800
     rewards:
       - '&f1x &#F2EDC4&lQuartz Block Generator'
@@ -203,7 +203,7 @@ rewards:
       - 'genadmin give %player% gen quartz_block 1'
       - 'genadmin give %player% totem money 1'
   100h:
-    name: '100 Hours Playtime'
+    name: '100 giờ online'
     minutes: 6000
     rewards:
       - '&f1x &b&lDiamond Block Generator'
@@ -212,7 +212,7 @@ rewards:
       - '&f1x &b&lHeart of the Sea Generator'
       - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
       - '&f2x &#3EF0B0&lRecall Beacon'
-      - '&f1x &d&lWild Armor Trim Voucher &7(Seasonal)'
+      - '&f1x &d&lWild Armor Trim Voucher &7(theo mùa)'
     commands:
       - 'genadmin give %player% gen diamond_block 1'
       - 'genadmin give %player% block purple_concrete 16'

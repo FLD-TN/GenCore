@@ -4,12 +4,12 @@
 generator:
   # dòng thêm khi máy có Offline Generator Upgrade
   offline-lore:
-    - '&#55FFFF⬩ &fOffline Generation'
+    - '&#55FFFF⬩ &fChạy cả khi offline'
   # %name% = tên máy (generators.yml)
   name: '%name%'
   # %income% %durability% %max_durability% %week% %drop_value%
   lore:
-    - '&#BFC7D5Generator'
+    - '&#BFC7D5Máy gens'
     - ''
     - '&#FFD166Thông tin:'
     - '&7⬩ Thu nhập: &a%income%/giây'
@@ -81,15 +81,15 @@ menu:
   material: CLOCK
   # Ô trên thanh công cụ: 0-8 (8 = ô thứ 9)
   slot: 8
-  name: '&#84EFF5Menu &f(Right Click)'
+  name: '&#84EFF5Menu &f(Chuột phải)'
   lore:
-    - '&fView most of the genpvp'
-    - '&fcommands your progress and'
-    - '&fand more, by clicking this!'
+    - '&fXem hầu hết lệnh GenPvP,'
+    - '&ftiến trình của bạn và'
+    - '&fnhiều thứ khác ở đây!'
     - ''
-    - '&7Disable it within /settings'
+    - '&7Tắt món này trong /settings'
     - ''
-    - '&#F9FA6AClick to open!'
+    - '&8[&#7CFC9AChuột phải để mở&8]'
 
 turret:
   name: '%name%'
@@ -114,7 +114,7 @@ totem:
   # %cooldown%
   lore-bottom:
     - ''
-    - '&e▸ Place to activate!'
+    - '&8[&#7CFC9AĐặt xuống để kích hoạt&8]'
 
 tactical:
   # %seconds% %cooldown%
@@ -132,13 +132,13 @@ offline-upgrade:
   material: CLOCK
   name: '&#55FFFF&lOffline Generator &fUpgrade'
   lore:
-    - '&7Generator Upgrade'
+    - '&7Nâng cấp máy'
     - ''
-    - '&fEnables &#55FFFFoffline generation &fon a'
-    - '&fgenerator. While you are offline it stores'
-    - '&fits earnings for you to claim later.'
+    - '&fCho máy gens &#55FFFFchạy cả khi offline&f.'
+    - '&fKhi bạn offline, máy vẫn tích'
+    - '&ftiền để bạn nhận sau.'
     - ''
-    - '&e▸ Right Click to apply to a generator!'
+    - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
 
 offline-token:
   material: CLOCK

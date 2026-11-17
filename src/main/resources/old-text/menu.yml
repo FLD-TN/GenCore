@@ -1,0 +1,299 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+groups:
+  progression:
+    name: Progression Menu
+  team:
+    name: Team Menu
+  shop:
+    name: Shop Menu
+  combat:
+    name: Combat Menu
+  loadout:
+    name: Loadout Menu
+  cosmetics:
+    name: Cosmetics Menu
+  library:
+    name: Item Library
+  goldshop:
+    name: Goldshop
+tab-icons:
+  shop-generators:
+    title: Generators
+    name: '&#FFB86BGenerators'
+    lore:
+    - '&fBuy generators that produce drops'
+    - '&fautomatically on your claimed cubes.'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fAll generator tiers'
+    - '&#FFD24C⬩ &fWeekly unlocks & discounts'
+    - '&#FFD24C⬩ &fDurability 3/3'
+    - ''
+    - '&eClick to open generators'
+  shop-utility-turrets:
+    title: Utility
+    name: '&#55FFFFTurrets & Utility'
+    lore:
+    - '&fAccess both automated defenses and'
+    - '&fessential utility blocks from one menu.'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fAll turret types'
+    - '&#FFD24C⬩ &fHealth, tiers & limits'
+    - '&#FFD24C⬩ &fUtility blocks & movement'
+    - '&#FFD24C⬩ &fCube cores & beacons'
+    - ''
+    - '&eClick to open turrets & utility'
+  shop-protection:
+    title: Protection Blocks
+    name: '&#B57BFFProtection Blocks'
+    lore:
+    - '&fPlace protection blocks to add'
+    - '&fdurability-based area protection.'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fDurability tiers'
+    - '&#FFD24C⬩ &fCost scales with tier'
+    - '&#FFD24C⬩ &f16x16x16 placement zone'
+    - ''
+    - '&eClick to open protection blocks'
+  shop-tools-combat:
+    title: Combat & Tools
+    name: '&#FF5555Combat & Tools'
+    lore:
+    - '&fBrowse and purchase combat gear,'
+    - '&fweapons, tools, and equipment.'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fArmor & Weapons'
+    - '&#FFD24C⬩ &fPickaxes & Utilities'
+    - '&#FFD24C⬩ &fFood & Projectiles'
+    - ''
+    - '&eClick to open Combat & Tools'
+  my-gens:
+    title: My Generators
+    name: '&#FFB86BMy Generators'
+    lore:
+    - '&fSee every generator you placed'
+    - '&fand where it is.'
+    - ''
+    - '&eClick to open'
+  repair:
+    title: Repair Generators
+    name: '&#55FFFFRepair Generators'
+    lore:
+    - '&fRestore the durability of the'
+    - '&fgenerators in your inventory.'
+    - ''
+    - '&eClick to open'
+  shop-potions:
+    title: Potions
+    name: '&#FF7EB6Potions'
+    lore:
+    - '&fStock up on potions to gain an edge'
+    - '&fin combat and survival.'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fCombat Potions'
+    - '&#FFD24C⬩ &fUtility Potions'
+    - '&#FFD24C⬩ &fSplash Potions'
+    - ''
+    - '&eClick to open potions'
+  enchant:
+    name: '&#B57BFFEnchantments'
+    lore:
+    - '&fPurchase enchantments to power up'
+    - '&fyour gear and weapons.'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fWeapon Enchants'
+    - '&#FFD24C⬩ &fArmor Enchants'
+    - '&#FFD24C⬩ &fTool Enchants'
+    - ''
+    - '&eClick to open enchantments'
+  kits:
+    title: Kit Menu
+    name: '&#57FA56Kits'
+    lore:
+    - ''
+    - '&fEquip pre-built PvP kits containing'
+    - '&farmor, weapons, potions, and tools.'
+    - ''
+    - '&#57FA56Features:'
+    - '&#57FA56⬩ &fDonator Kits'
+    - '&#57FA56⬩ &fStandard Kits'
+    - ''
+    - '&#F9FA6A▸ Click to open kits'
+  classes:
+    title: Classes
+    name: '&#57FA56Classes'
+    lore:
+    - ''
+    - '&fUnlock powerful combat &#57FA56Classes'
+    - '&fwith unique abilities and rewards.'
+    - ''
+    - '&#57FA56Features:'
+    - '&#57FA56⬩ &fPvP-focused Classes'
+    - '&#57FA56⬩ &fUtility & Resource Classes'
+    - '&#57FA56⬩ &fSpecial Classes'
+    - ''
+    - '&#F9FA6A▸ Click to open classes menu'
+  gen-storage:
+    title: Generator Storage
+    name: '&#C8A27AGenerator Storage'
+    lore:
+    - '&fGenerators returned to you by the'
+    - '&fweekly map reset wait here.'
+    - ''
+    - '&eClick to open'
+  xushop-ranks:
+    title: Goldshop - Ranks
+    name: '&#FFD24CRanks'
+    lore:
+    - '&fSpend Xu to purchase ranks with'
+    - '&fexclusive perks and cosmetics.'
+    - ''
+    - '&eClick to open'
+  xushop-classes:
+    title: Classes
+    name: '&a&lClasses'
+    lore:
+    - ''
+    - '&fUnlock powerful combat Classes'
+    - '&fwith unique abilities and boosts.'
+    - ''
+    - '&e&lAvailable Classes:'
+    - ' &7⬩ &aPvP Classes'
+    - ' &7⬩ &aUtility Classes'
+    - ' &7⬩ &cSpecial Classes'
+    - ''
+    - '&e▸ Click to browse Classes!'
+  xushop-passes:
+    title: Passes
+    name: '&b&lPasses'
+    lore:
+    - ''
+    - '&fUnlock season-long reward tracks and'
+    - '&fbonus challenges to boost progression.'
+    - ''
+    - '&b&lIncludes:'
+    - ' &7⬩ &ePremium Milestone Pass'
+    - ' &7⬩ &aSeason Pass Tracks'
+    - ' &7⬩ &dBonus Challenges & Tiers'
+    - ''
+    - '&c⌛ &fPass progress is seasonal; some rewards'
+    - '&fmay not carry over between resets.'
+    - ''
+    - '&e▸ Click to browse all Passes!'
+  xushop-items:
+    title: Goldshop - Items
+    name: '&#FFD24CItems'
+    lore:
+    - '&fCrate keys, passes and more.'
+    - ''
+    - '&eClick to open'
+tab-info:
+  classes:
+    name: '&#57FA56Class Information'
+    lore:
+    - ''
+    - '&fClasses are kits you unlock forever'
+    - '&fin the &6Goldshop&f.'
+    - ''
+    - '&fClaim each class once a day.'
+    - ''
+    - '&7Right Click a class to preview it.'
+  kits:
+    name: '&#57FA56Kit Information'
+    lore:
+    - ''
+    - '&fRank kits can be claimed once a day,'
+    - '&fOnce kits one time every season.'
+    - ''
+    - '&fYou get the kits of your rank'
+    - '&fand every rank below it.'
+    - ''
+    - '&7Right Click a kit to preview it.'
+  shop-utility-turrets:
+    name: '&fTurrets & Utility Information'
+    lore:
+    - ''
+    - '&fThis menu includes both automated'
+    - '&fdefenses and essential utility blocks.'
+    - ''
+    - '&#57FA56Turrets:'
+    - '&fAutomatically defend your area.'
+    - '&fUpgrading boosts &#FF5555Health&f,'
+    - '&freduces &#55AAFFShoot Delay&f, and'
+    - '&fincreases &#FF55FFTargets&f.'
+    - ''
+    - '&#57FA56Utility:'
+    - '&fVarious blocks that help navigate,'
+    - '&fstore items, and support your base.'
+    - ''
+    - '&fPlace on solid ground to activate.'
+    - '&fLimits apply per &#FF55FF16x16x16 &fcube.'
+  shop-generators:
+    name: '&#FFB86BGenerator Information'
+    lore:
+    - '&fThese generators are essential for'
+    - '&fgrowing income. Place them on your'
+    - '&fcubes and they produce drops.'
+    - ''
+    - '&fDurability is how many times you can'
+    - '&fbreak and place a generator. Each one'
+    - '&fhas 3 uses to prevent abuse during'
+    - '&fraids or movement.'
+    - ''
+    - '&7Hold drops and right click to sell.'
+  shop-tools-combat:
+    name: '&#FF5555Combat & Tools Information'
+    lore:
+    - '&fGear bought here is vanilla gear.'
+    - '&fEnchant it in the Enchantments tab.'
+    - ''
+    - '&fPickaxes break generators: the higher'
+    - '&fthe tier, the stronger the generators'
+    - '&fit can break.'
+  shop-protection:
+    name: '&#B57BFFProtection Information'
+    lore:
+    - '&fEnemies must break protection blocks'
+    - '&fmany times. Gates and doors only open'
+    - '&ffor you and your team.'
+  shop-potions:
+    name: '&#FF7EB6Potion Information'
+    lore:
+    - '&fSplash potions affect everyone in'
+    - '&ftheir splash radius, enemies or'
+    - '&fteammates.'
+    - ''
+    - '&fAll potions have a cooldown of'
+    - '&f2 minutes before using again.'
+tab-extras:
+  classes:
+    49:
+      name: '&#57FA56Class Previews'
+      lore:
+      - ''
+      - '&fRight Click a class to see'
+      - '&fevery item it gives.'
+    51:
+      name: '&6Goldshop'
+      lore:
+      - ''
+      - '&fBuy classes in the Goldshop.'
+      - ''
+      - '&e▸ Click to open'
+command-tabs:
+  auction:
+    name: '&#FFD24CAuction House'
+    lore:
+    - '&eClick to open'
+  crates:
+    name: '&#FF5555Crates'
+    lore:
+    - '&eClick to warp'
+  spawn:
+    lore:
+    - '&eClick to warp'

@@ -86,7 +86,7 @@ public final class Playtime {
 
             @Override
             public String title(Player viewer) {
-                return plugin.gui().str("playtime.title", "Playtime Rewards");
+                return plugin.gui().str("playtime.title", "Quà online");
             }
 
             @Override
@@ -132,8 +132,8 @@ public final class Playtime {
                 }
                 // slot 50: Information with the time to the next reward
                 String next;
-                if (claimed >= ids.size()) next = plugin.gui().str("playtime.info.all-claimed", "All rewards claimed!");
-                else if (have >= need(ids.get(claimed))) next = plugin.gui().str("playtime.info.unclaimed", "Unclaimed Reward!");
+                if (claimed >= ids.size()) next = plugin.gui().str("playtime.info.all-claimed", "Đã nhận hết quà!");
+                else if (have >= need(ids.get(claimed))) next = plugin.gui().str("playtime.info.unclaimed", "Có quà chưa nhận!");
                 else next = longDuration(need(ids.get(claimed)) - have);
                 pane.slot(50, Icons.of(plugin.gui(), "playtime.info", Material.BOOK, "next", next), null);
             }
@@ -163,14 +163,15 @@ public final class Playtime {
         long[] v = {seconds / 86400, seconds % 86400 / 3600, seconds % 3600 / 60, seconds % 60};
         String[] one = {"day", "hour", "minute", "second"};
         String[] many = {"days", "hours", "minutes", "seconds"};
+        String[] vi = {"ngày", "giờ", "phút", "giây"};
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < v.length; i++) {
             if (v[i] == 0) continue;
             if (sb.length() > 0) sb.append(' ');
             sb.append(v[i]).append(' ').append(plugin.gui().str("playtime.units." + (v[i] == 1 ? one[i] : many[i]),
-                    v[i] == 1 ? one[i] : many[i]));
+                    vi[i]));
         }
-        return sb.length() == 0 ? "0 " + plugin.gui().str("playtime.units.seconds", "seconds") : sb.toString();
+        return sb.length() == 0 ? "0 " + plugin.gui().str("playtime.units.seconds", "giây") : sb.toString();
     }
 
     private void claim(Player p, int index, MenuTab.Pane pane) {

@@ -10,7 +10,7 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Pika "Are you sure?" (a hopper): 0 confirm, 2 information, 4 cancel, 1 / 3 gray panes. Used before buying, selling
+ * Pika "Bạn chắc chứ?" (a hopper): 0 confirm, 2 information, 4 cancel, 1 / 3 gray panes. Used before buying, selling
  * or removing. {@code type} picks the texts ({@code gui.yml confirm.<type>}: buy, upgrade, remove...). Players can turn
  * the prompts off in /settings, then the action runs at once ({@link #ask}).
  */
@@ -69,7 +69,7 @@ public final class ConfirmMenu extends Gui {
 
     @Override
     protected String title() {
-        return gui().str("confirm.title", "Are you sure?");
+        return gui().str("confirm.title", "Bạn chắc chứ?");
     }
 
     /**

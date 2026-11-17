@@ -20,14 +20,14 @@ bombs:
     fuse-seconds: 3
     cooldown: 15
     lore:
-      - '&7Explosive'
+      - '&7Chất nổ'
       - ''
-      - '&6⬩ &fType: Placement'
-      - '&6⬩ &fDamage: &a10 &fto blocks'
-      - '&6⬩ &fArea: 5x5x5 (radius 5)'
-      - '&6⬩ &fCooldown: 15s'
+      - '&6⬩ &fLoại: Đặt xuống'
+      - '&6⬩ &fSát thương: &a10 &flên block'
+      - '&6⬩ &fVùng nổ: 5x5x5 (bán kính 5)'
+      - '&6⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&e▸ Place to detonate'
+      - '&8[&#7CFC9AĐặt xuống để kích nổ&8]'
   c4:
     name: '&c&lC4'
     material: TNT
@@ -37,14 +37,14 @@ bombs:
     fuse-seconds: 3
     cooldown: 15
     lore:
-      - '&7Explosive'
+      - '&7Chất nổ'
       - ''
-      - '&c⬩ &fType: Placement'
-      - '&c⬩ &fDamage: &a500 &fto touched blocks'
-      - '&c⬩ &fArea: Contact (radius 1)'
-      - '&c⬩ &fCooldown: 15s'
+      - '&c⬩ &fLoại: Đặt xuống'
+      - '&c⬩ &fSát thương: &a500 &flên block chạm vào'
+      - '&c⬩ &fVùng nổ: Chỗ chạm (bán kính 1)'
+      - '&c⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&e▸ Place on a protected block to detonate'
+      - '&8[&#7CFC9AĐặt lên block thủ để kích nổ&8]'
   rpg:
     name: '&9&lRPG'
     material: TNT
@@ -53,14 +53,14 @@ bombs:
     radius: 1
     cooldown: 15
     lore:
-      - '&7Explosive'
+      - '&7Chất nổ'
       - ''
-      - '&9⬩ &fType: Throwable'
-      - '&9⬩ &fDamage: &a250 &fto turrets'
-      - '&9⬩ &fArea: Single-target (radius 1)'
-      - '&9⬩ &fCooldown: 15s'
+      - '&9⬩ &fLoại: Ném'
+      - '&9⬩ &fSát thương: &a250 &flên turret'
+      - '&9⬩ &fVùng nổ: 1 mục tiêu (bán kính 1)'
+      - '&9⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&e▸ Throw to fire at a turret'
+      - '&8[&#7CFC9ANém về phía turret để bắn&8]'
   grenade:
     name: '&6&lGrenade'
     material: TNT
@@ -69,14 +69,14 @@ bombs:
     radius: 10
     cooldown: 15
     lore:
-      - '&7Explosive'
+      - '&7Chất nổ'
       - ''
-      - '&6⬩ &fType: Throwable'
-      - '&6⬩ &fDamage: &aUp to 10 &f(closer = more)'
-      - '&6⬩ &fArea: Radius 10 (players)'
-      - '&6⬩ &fCooldown: 15s'
+      - '&6⬩ &fLoại: Ném'
+      - '&6⬩ &fSát thương: &atới 10 &f(càng gần càng đau)'
+      - '&6⬩ &fVùng nổ: Bán kính 10 (người chơi)'
+      - '&6⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&e▸ Throw to damage nearby non-teammates'
+      - '&8[&#7CFC9ANém để gây sát thương người ngoài bang&8]'
   nuke:
     name: '&c&lNuke'
     material: TNT
@@ -86,14 +86,14 @@ bombs:
     fuse-seconds: 10
     cooldown: 15
     lore:
-      - '&7Explosive'
+      - '&7Chất nổ'
       - ''
-      - '&c⬩ &fType: Placement'
-      - '&c⬩ &fDamage: &a500 &fto blocks'
-      - '&c⬩ &fArea: 5x5x5 (radius 5)'
-      - '&c⬩ &fCooldown: 15s'
+      - '&c⬩ &fLoại: Đặt xuống'
+      - '&c⬩ &fSát thương: &a500 &flên block'
+      - '&c⬩ &fVùng nổ: 5x5x5 (bán kính 5)'
+      - '&c⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&e▸ Place to unleash a massive blast'
+      - '&8[&#7CFC9AĐặt xuống để tạo vụ nổ cực lớn&8]'
   instant-breaker:
     name: '&fInstant &c&lBlock Breaker'
     material: END_CRYSTAL
@@ -101,10 +101,10 @@ bombs:
     cooldown: 5
     lore:
       - ''
-      - '&fInstantly break &c1 protection'
-      - '&cblock &fplaced by an enemy!'
+      - '&fPhá ngay &c1 block thủ'
+      - '&fdo kẻ địch đặt!'
       - ''
-      - '&e▸ Click a block to use!'
+      - '&8[&#7CFC9ABấm vào block để dùng&8]'
   mortar:
     name: '&#A8E063Mortar'
     material: TNT
@@ -135,15 +135,15 @@ bombs:
     fuse-seconds: 5
     cooldown: 15
     lore:
-      - '&7Explosive'
+      - '&7Chất nổ'
       - ''
-      - '&b⬩ &fType: Throwable'
-      - '&b⬩ &fDamage: &a60 &ftotal, spread over the run'
-      - '&b⬩ &fArea: Radius 3 &7(per level)'
-      - '&b⬩ &fBurrows: 6 blocks over 5s'
-      - '&b⬩ &fCooldown: 15s'
+      - '&b⬩ &fLoại: Ném'
+      - '&b⬩ &fSát thương: &a60 &ftổng, chia đều khi khoan'
+      - '&b⬩ &fVùng: Bán kính 3 &7(mỗi tầng)'
+      - '&b⬩ &fKhoan sâu: 6 block trong 5 giây'
+      - '&b⬩ &fHồi chiêu: 15 giây'
       - ''
-      - '&e▸ Throw to burrow down through protection blocks'
+      - '&8[&#7CFC9ANém để khoan xuyên block thủ&8]'
   # Pika: Placement, damage up to 6, trigger 2 block radius, armed for 30s, cooldown 20s
   landmine:
     name: '&#FF5555&lLandmine'
@@ -154,12 +154,12 @@ bombs:
     fuse-seconds: 30
     cooldown: 20
     lore:
-      - '&7Explosive'
+      - '&7Chất nổ'
       - ''
-      - '&c⬩ &fType: Placement'
-      - '&c⬩ &fDamage: &aUp to 6'
-      - '&c⬩ &fTrigger: 2 Block Radius'
-      - '&c⬩ &fArmed for: 30s'
-      - '&c⬩ &fCooldown: 20s'
+      - '&c⬩ &fLoại: Đặt xuống'
+      - '&c⬩ &fSát thương: &atới 6'
+      - '&c⬩ &fKích nổ: bán kính 2 block'
+      - '&c⬩ &fTồn tại: 30 giây'
+      - '&c⬩ &fHồi chiêu: 20 giây'
       - ''
-      - '&e▸ Place it and walk away'
+      - '&8[&#7CFC9AĐặt xuống rồi tránh xa&8]'

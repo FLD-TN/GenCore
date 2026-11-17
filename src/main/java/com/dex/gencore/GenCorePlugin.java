@@ -587,7 +587,7 @@ public final class GenCorePlugin extends JavaPlugin {
         }
         Player p = Bukkit.getPlayer(player);
         if (!back.isEmpty()) {
-            mailbox.send(player, null, gui.str("gens-return.mail-sender", "Generators"), back);
+            mailbox.send(player, null, gui.str("gens-return.mail-sender", "Kho máy"), back);
             if (p != null) mailbox.deliver(p);
         }
         if (p != null && stored > 0) messages.send(p, toStorage ? "gens-to-storage-left" : "gens-to-inventory-left",

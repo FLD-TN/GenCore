@@ -42,7 +42,7 @@ public final class ShieldMenu extends Gui {
 
     @Override
     protected String title() {
-        return gui().str("shield-menu.title", "Raid Shield");
+        return gui().str("shield-menu.title", "Khiên chống raid");
     }
 
     private int hours() {
@@ -89,8 +89,8 @@ public final class ShieldMenu extends Gui {
         set(com.dex.gencore.gui.Layout.menu(gui(), "shield-menu").slot('S'), Icons.of(gui(), afford ? "shield-menu.purchase" : "shield-menu.purchase-poor",
                 afford ? Material.PAPER : Material.FIRE_CORAL,
                 "remaining", active > 0 ? hms(active) : gui().str("shield-menu.none", "None"),
-                "status", gui().str(active > 0 ? "shield-menu.active" : "shield-menu.inactive", active > 0 ? "&a&lACTIVE" : "&c&lINACTIVE"),
-                "amount", h + " " + gui().str(h == 1 ? "shield-menu.hour" : "shield-menu.hours", h == 1 ? "hour" : "hours"),
+                "status", gui().str(active > 0 ? "shield-menu.active" : "shield-menu.inactive", active > 0 ? "&aĐang bật" : "&cĐang tắt"),
+                "amount", h + " " + gui().str(h == 1 ? "shield-menu.hour" : "shield-menu.hours", "giờ"),
                 "price", Numbers.money(price)), click -> {
             if (afford) {
                 ask(clan, h, price);
@@ -103,7 +103,7 @@ public final class ShieldMenu extends Gui {
     }
 
     private void ask(UUID clan, int hours, double price) {
-        String name = gui().str("shield-menu.confirm-item", "&aRaid Shield &f(%hours%h)").replace("%hours%", String.valueOf(hours));
+        String name = gui().str("shield-menu.confirm-item", "&aKhiên chống raid &f(%hours% giờ)").replace("%hours%", String.valueOf(hours));
         ConfirmMenu.ask(plugin, viewer, "buy", name, Numbers.money(price), () -> buy(clan, hours, price),
                 () -> new ShieldMenu(plugin, viewer).open(), null);
     }

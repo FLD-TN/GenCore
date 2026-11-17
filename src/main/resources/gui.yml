@@ -1,32 +1,32 @@
 # GenCore - gui.yml: chữ của các menu. Item: material, name, lore. Placeholder ghi cạnh từng mục.
 
 menu:
-  page-suffix: ' (Page %page%/%pages%)'
+  page-suffix: ' (Trang %page%/%pages%)'
   separator: GRAY_STAINED_GLASS_PANE
   separator-selected: LIME_STAINED_GLASS_PANE
   # ô 49
   prev:
     material: ARROW
-    name: '&a◀ Previous Page'
+    name: '&a◀ Trang trước'
     lore: []
   # ô 51
   next:
     material: ARROW
-    name: '&aNext Page ▶'
+    name: '&aTrang sau ▶'
     lore: []
   # Kiểu Pika: "Switch Menus" (chữ tạm tiếng Anh, sửa tự do)
   switch:
     material: CLOCK
-    name: '&#FFD24CSwitch Menus'
+    name: '&#FFD24CĐổi menu'
     lore-top:
       - ''
-      - '&#FFD24CSwitch Between:'
+      - '&#FFD24CCác menu:'
     line: '&#FFD24C⬩ &7%name%'
-    line-selected: '&#FFD24C⬩ &a%name% &a← Selected'
+    line-selected: '&#FFD24C⬩ &a%name% &8(đang mở)'
     lore-bottom:
       - ''
-      - '&#FFD24C» &eLeft Click to open next menu'
-      - '&#FFD24C» &eRight Click to open previous menu'
+      - '&8[&#7CFC9AChuột trái để mở menu sau&8]'
+      - '&8[&#7FDBFFChuột phải để mở menu trước&8]'
 
 tabs:
   gen-storage:
@@ -66,9 +66,9 @@ tabs:
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   clan:
-    title: 'Clan'
+    title: 'Bang hội'
     material: WHITE_BANNER
-    name: '&#7FDBFFClan'
+    name: '&#7FDBFFBang hội'
     lore:
       - '&#BFC7D5Clan, liên minh, slot thành viên'
       - ''
@@ -92,12 +92,12 @@ enchanted-item:
   name: '%color%%name%'
   lore-top:
     - ''
-    - '&#8A9BB0| &#C9D3E0Enchants'
+    - '&#8A9BB0| &#C9D3E0Phù phép'
   line: '&#8A9BB0| %ecolor%%enchant% %level%'
   lore-bottom: []
   lore-pickaxe:
     - ''
-    - '&#C9D3E0Durability: %durability%/%max%'
+    - '&#C9D3E0Độ bền: %durability%/%max%'
 
 my-gens:
   # Tab: O = máy
@@ -110,17 +110,17 @@ my-gens:
   # nút chuyển qua lại với Sửa máy (ô 47)
   repair:
     material: ANVIL
-    name: '&#55FFFFRepair Generators'
+    name: '&#55FFFFSửa máy'
     lore:
-      - '&fRestore the durability of the'
-      - '&fgenerators in your inventory.'
+      - '&fHồi độ bền cho các máy'
+      - '&ftrong túi đồ của bạn.'
       - ''
-      - '&eClick to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   back:
     material: ARROW
-    name: '&#FFB86BMy Generators'
+    name: '&#FFB86BMáy của tôi'
     lore:
-      - '&eClick to go back'
+      - '&8[&#7FDBFFChuột trái để quay lại&8]'
   empty:
     material: BARRIER
     name: '&#FF8A8AChưa đặt máy nào'
@@ -225,7 +225,7 @@ clan:
     material: WRITABLE_BOOK
     name: '&#C3A6FFChat'
     lore:
-      - '&7⬩ Chat clan: &f/cc <tin nhắn>'
+      - '&7⬩ Chat bang hội: &f/cc <tin nhắn>'
       - '&7⬩ Chat liên minh: &f/ac <tin nhắn>'
 
 gen-menu:
@@ -309,7 +309,7 @@ cube-menu:
   # %time% %cooldown%
   shield:
     material: SHIELD
-    name: '&#7FDBFFShield'
+    name: '&#7FDBFFKhiên'
     lore:
       - '&#BFC7D5Chặn raid trong 1 khoảng thời gian'
       - ''
@@ -400,47 +400,47 @@ shield-menu:
     - '.........'
     - '....S....'
     - '.........'
-  title: 'Raid Shield'
-  none: 'None'
-  active: '&a&lACTIVE'
-  inactive: '&c&lINACTIVE'
-  hour: 'hour'
-  hours: 'hours'
+  title: 'Khiên chống raid'
+  none: 'Không có'
+  active: '&aĐang bật'
+  inactive: '&cĐang tắt'
+  hour: 'giờ'
+  hours: 'giờ'
   # tên món trong hộp xác nhận (%hours%)
-  confirm-item: '&aRaid Shield &f(%hours%h)'
+  confirm-item: '&aKhiên chống raid &f(%hours% giờ)'
   # ô 13. %remaining% %status% %amount% %price%
   purchase:
     material: PAPER
-    name: '&a&lPurchase Shield'
+    name: '&aMua khiên'
     lore:
       - ''
-      - ' &7▪ &fShield Remaining: &a%remaining%'
-      - ' &7▪ &fShield Status: %status%'
+      - ' &7▪ &fKhiên còn: &a%remaining%'
+      - ' &7▪ &fTrạng thái: %status%'
       - ''
-      - '&aPurchase more:'
-      - ' &7▪ &fAmount: &a%amount%'
-      - ' &7▪ &fCost: &a%price%'
+      - '&aMua thêm:'
+      - ' &7▪ &fThời gian: &a%amount%'
+      - ' &7▪ &fGiá: &a%price%'
       - ''
-      - '&e▸ Click to purchase!'
+      - '&8[&#7CFC9AChuột trái để mua&8]'
   # không đủ tiền (Pika: chữ đỏ, icon đỏ)
   purchase-poor:
     material: FIRE_CORAL
-    name: '&c&lPurchase Shield'
+    name: '&cMua khiên'
     lore:
       - ''
-      - ' &7▪ &fShield Remaining: &a%remaining%'
-      - ' &7▪ &fShield Status: %status%'
+      - ' &7▪ &fKhiên còn: &a%remaining%'
+      - ' &7▪ &fTrạng thái: %status%'
       - ''
-      - '&cPurchase more:'
-      - ' &7▪ &fAmount: &e%amount%'
-      - ' &7▪ &fCost: &a%price%'
+      - '&cMua thêm:'
+      - ' &7▪ &fThời gian: &e%amount%'
+      - ' &7▪ &fGiá: &a%price%'
       - ''
-      - '&c▸ You cannot afford this!'
+      - '&#FF6B6B✘ Bạn không đủ tiền'
   no-team:
     material: BARRIER
-    name: '&cYou are not in a team'
+    name: '&cBạn chưa có bang hội'
     lore:
-      - '&fJoin or create a team first.'
+      - '&fHãy vào hoặc lập bang hội trước.'
 
 offline:
   # F nhận miễn phí, I thông tin, G trả Xu
@@ -480,7 +480,7 @@ offline:
 phase-names:
   peace: "Hoà bình"
   pvp: "PvP"
-  eotw: "End of the Week"
+  eotw: 'Cuối tuần'
   ended: "Kết thúc mùa"
 
 tabs-extra: {}
@@ -490,89 +490,89 @@ turret-menu:
   # U nâng cấp, P nhặt turret
   layout:
     - '...U.P...'
-  title: 'Manage Turret'
+  title: 'Quản lý turret'
   # %from% %to% %cost% %health% %next_health% %delay% %next_delay% %targets% %next_targets% %range% %next_range%
   upgrade:
     material: SLIME_BALL
-    name: '&a&lUpgrade Turret'
+    name: '&aNâng cấp turret'
     lore:
       - ''
-      - '&a⬩ &fUpgrade: %from% &7➡ %to%'
-      - '&a⬩ &fCost: &a%cost%'
+      - '&a⬩ &fNâng: %from% &7➡ %to%'
+      - '&a⬩ &fGiá: &a%cost%'
       - ''
-      - '&aUpgrade Stats'
-      - '&a⬩ &fDurability: &c%health% &7➡ &c%next_health%'
-      - '&a⬩ &fShoot Delay: &b%delay%s &7➡ &b%next_delay%s'
-      - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
+      - '&aChỉ số sau khi nâng'
+      - '&a⬩ &fĐộ bền: &c%health% &7➡ &c%next_health%'
+      - '&a⬩ &fNhịp bắn: &b%delay%s &7➡ &b%next_delay%s'
+      - '&a⬩ &fSố mục tiêu: &d%targets% &7➡ &d%next_targets%'
       - ''
-      - '&e▸ Click to upgrade!'
+      - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
   upgrade-poor:
     material: SLIME_BALL
-    name: '&a&lUpgrade Turret'
+    name: '&aNâng cấp turret'
     lore:
       - ''
-      - '&a⬩ &fUpgrade: %from% &7➡ %to%'
-      - '&a⬩ &fCost: &a%cost%'
+      - '&a⬩ &fNâng: %from% &7➡ %to%'
+      - '&a⬩ &fGiá: &a%cost%'
       - ''
-      - '&aUpgrade Stats'
-      - '&a⬩ &fDurability: &c%health% &7➡ &c%next_health%'
-      - '&a⬩ &fShoot Delay: &b%delay%s &7➡ &b%next_delay%s'
-      - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
+      - '&aChỉ số sau khi nâng'
+      - '&a⬩ &fĐộ bền: &c%health% &7➡ &c%next_health%'
+      - '&a⬩ &fNhịp bắn: &b%delay%s &7➡ &b%next_delay%s'
+      - '&a⬩ &fSố mục tiêu: &d%targets% &7➡ &d%next_targets%'
       - ''
-      - '&c▸ You cannot afford this!'
+      - '&#FF6B6B✘ Bạn không đủ tiền'
   max:
     material: NETHER_STAR
-    name: '&a&lMax Level'
+    name: '&aCấp tối đa'
     lore:
       - ''
-      - '&fThis turret is already'
-      - '&fat the highest tier: %name%'
+      - '&fTurret này đã ở'
+      - '&fcấp cao nhất: %name%'
   # %health% %max%
   pickup:
     material: FIRE_CORAL
-    name: '&c&lPick Up'
+    name: '&cThu hồi'
     lore:
       - ''
-      - '&fPick up the turret allowing'
-      - '&fyou to move it to a new location.'
+      - '&fThu hồi turret về túi đồ'
+      - '&fđể đặt lại ở chỗ khác.'
       - ''
-      - '&e▸ Click to pickup!'
+      - '&8[&#7CFC9AChuột trái để thu hồi&8]'
 
 playtime:
-  title: 'Playtime Rewards'
+  title: 'Quà online'
   # %time% %ready%
   tab:
     material: CLOCK
-    name: '&#59AEEEPlaytime Rewards'
+    name: '&#59AEEEQuà online'
     lore:
-      - '&fEarn exclusive rewards just by'
-      - '&fstaying active and playing longer!'
+      - '&fNhận quà riêng chỉ cần'
+      - '&fonline và chơi lâu hơn!'
       - ''
-      - '&#FFD24CPlaytime: &f%time%'
-      - '&#FFD24CReady to claim: &a%ready%'
+      - '&#FFD24CĐã online: &f%time%'
+      - '&#FFD24CChờ nhận: &a%ready%'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fHourly Milestone Prizes'
-      - '&#FFD24C⬩ &fSeason Time Bonuses'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fQuà theo mốc giờ chơi'
+      - '&#FFD24C⬩ &fThưởng giờ chơi theo mùa'
       - ''
-      - '&eClick to open playtime rewards'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   name: '&#59AEEE&l%name%'
   # %need% %have%
   lore:
-    - '&fYou can claim free rewards'
-    - '&fby just &aplaying&f!'
+    - '&fNhận quà miễn phí'
+    - '&fchỉ cần &achơi&f!'
     - ''
-    - '&e&lRequirements:'
-    - '&7▪ &fPlaytime Required: &#59AEEE%need%'
-    - '&7▪ &fYou Have: %have%'
+    - '&eYêu cầu:'
+    - '&7▪ &fCần online: &#59AEEE%need%'
+    - '&7▪ &fBạn đã có: %have%'
     - ''
-    - '&e&lRewards:'
+    - '&ePhần thưởng:'
   # mỗi dòng thưởng (%reward%)
   reward-line: '&7▪ %reward%'
-  claimed: '&e▸ You already claimed this!'
-  ready: '&a▸ Click here to claim!'
-  previous: '&a▸ Claim previous reward first!'
-  locked: '&c▸ Play more to unlock!'
+  claimed: '&#7CFC9A✔ Đã nhận'
+  ready: '&8[&#7CFC9AChuột trái để nhận&8]'
+  previous: '&#FFD166(!) Nhận mốc trước đó trước'
+  locked: '&#FF6B6B✘ Chưa đủ giờ chơi'
   material-claimed: MINECART
   material-ready: CHEST_MINECART
   material-previous: CHEST_MINECART
@@ -582,27 +582,27 @@ playtime:
   # ô 50. %next% = thời gian tới mốc kế
   info:
     material: BOOK
-    name: '&e&lInformation'
-    all-claimed: 'All rewards claimed!'
-    unclaimed: 'Unclaimed Reward!'
+    name: '&eThông tin'
+    all-claimed: 'Đã nhận hết quà!'
+    unclaimed: 'Có quà chưa nhận!'
     lore:
-      - '&8GenPvP Playtime Information'
+      - '&8Quà online GenPvP'
       - ''
-      - '&fEarn rewards for playing on'
-      - '&eGenPvP&f! These rewards can'
-      - '&fbe claimed by reaching'
-      - '&fcertain milestones!'
+      - '&fNhận quà khi chơi ở'
+      - '&eGenPvP&f! Quà được nhận'
+      - '&fkhi bạn đạt tới'
+      - '&fcác mốc giờ chơi!'
       - ''
-      - '&fNext reward in: &#7FDBFF%next%'
+      - '&fQuà kế tiếp sau: &#7FDBFF%next%'
   units:
-    day: 'day'
-    days: 'days'
-    hour: 'hour'
-    hours: 'hours'
-    minute: 'minute'
-    minutes: 'minutes'
-    second: 'second'
-    seconds: 'seconds'
+    day: 'ngày'
+    days: 'ngày'
+    hour: 'giờ'
+    hours: 'giờ'
+    minute: 'phút'
+    minutes: 'phút'
+    second: 'giây'
+    seconds: 'giây'
 
 mail:
   # Tab (7 chữ / hàng, 5 hàng = vùng nội dung): O = thư
@@ -621,57 +621,57 @@ mail:
       - 'OOOOOOOOO'
       - 'OOOOOOOOO'
       - '<...I...>'
-  title: 'Your Deliveries'
-  box-title: 'Send to %player%'
-  pick-title: 'Send Gift - Pick a player'
+  title: 'Thư của bạn'
+  box-title: 'Gửi cho %player%'
+  pick-title: 'Gửi quà - Chọn người nhận'
   time-format: 'dd/MM/yyyy HH:mm'
   # %count%
   tab:
     material: ENDER_CHEST
-    name: '&#FF9F43Mail Delivery'
+    name: '&#FF9F43Hộp thư'
     lore:
-      - '&fSend items to other players even'
-      - '&fif they''re offline. Collect all'
-      - '&fmail in one place.'
+      - '&fGửi đồ cho người khác kể cả'
+      - '&fkhi họ offline. Nhận mọi thư'
+      - '&ftại một chỗ.'
       - ''
-      - '&#FF9F43Waiting: &f%count%'
+      - '&#FF9F43Đang chờ: &f%count%'
       - ''
-      - '&eClick to open mail'
+      - '&8[&#7CFC9AChuột trái để mở hộp thư&8]'
   empty:
     material: MINECART
-    name: '&cNo Deliveries'
+    name: '&cKhông có thư'
     lore:
-      - '&7Nothing is waiting for you.'
-  entry-name: '&#FF9F43Delivery from %player%'
+      - '&7Chưa có thư nào gửi bạn.'
+  entry-name: '&#FF9F43Thư từ %player%'
   # %player% %time% %count%
   entry-lore:
-    - '&7Sent: &f%time%'
+    - '&7Gửi lúc: &f%time%'
     - ''
-    - '&#FF6EC7Items:'
+    - '&#FF6EC7Vật phẩm:'
   item-line: '&#FFD24C⬩ &fx%amount% %item%'
-  more: '&7... and %more% more'
+  more: '&7... và %more% món khác'
   entry-click:
     - ''
-    - '&eClick to collect!'
+    - '&8[&#7CFC9AChuột trái để nhận&8]'
   send:
     material: CAKE
-    name: '&#FF9F43Send Gift'
+    name: '&#FF9F43Gửi quà'
     lore:
-      - '&fSend items to other players within'
-      - '&fa single click!'
+      - '&fGửi đồ cho người khác'
+      - '&fchỉ với một lần bấm!'
       - ''
-      - '&7Offline players: &f/mail send <name>'
+      - '&7Người offline: &f/mail send <tên>'
       - ''
-      - '&eClick to pick a player'
+      - '&8[&#7CFC9AChuột trái để chọn người nhận&8]'
   pick-name: '&#FF9F43%player%'
   pick-lore:
-    - '&eClick to fill a gift box'
+    - '&8[&#7CFC9AChuột trái để bỏ quà vào hộp&8]'
   pick-info:
     material: OAK_SIGN
-    name: '&#FF9F43How it works'
+    name: '&#FF9F43Cách gửi'
     lore:
-      - '&fPick a player, put the items in'
-      - '&fthe box and close it to send.'
+      - '&fChọn người nhận, bỏ đồ vào'
+      - '&fhộp rồi đóng hộp để gửi.'
 
 vaults:
   # Tab: V = mỗi ô một kho (theo thứ tự)
@@ -681,63 +681,63 @@ vaults:
     - '.VVVVV.'
     - '.VVVVV.'
     - '.......'
-  title: 'Player Vaults'
-  vault-title: 'Vault #%n%'
+  title: 'Rương riêng'
+  vault-title: 'Rương #%n%'
   # %owned% %max%
   tab:
     material: ENDER_CHEST
-    name: '&#AC8AFFPlayer Vaults'
+    name: '&#AC8AFFRương riêng'
     lore:
       - ''
-      - '&fSecure your &#AC8AFFitems &finside'
-      - '&fprivate, persistent &#AC8AFFstorage spaces&f.'
-      - '&fLike extra inventory anywhere!'
+      - '&fCất &#AC8AFFđồ &fan toàn trong'
+      - '&fcác &#AC8AFFrương riêng&f, không mất.'
+      - '&fNhư thêm túi đồ ở mọi nơi!'
       - ''
-      - ' &fVaults Owned: &#AC8AFF%owned%'
+      - ' &fSố rương: &#AC8AFF%owned%'
       - ''
-      - '&#AC8AFFFeatures:'
-      - '&#AC8AFF⬩ &fAccess unlocked vaults'
-      - '&#AC8AFF⬩ &fUp to %max% vaults with ranks'
+      - '&#AC8AFFGồm có:'
+      - '&#AC8AFF⬩ &fMở các rương đã có'
+      - '&#AC8AFF⬩ &fTối đa %max% rương theo rank'
       - ''
-      - '&#F9FA6A▸ Click to open Vaults'
-  default-name: 'Vault #%n%'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+  default-name: 'Rương #%n%'
   # %name% %n%
   owned:
     material: CHEST
     name: '&#FFA800&l%name%'
     lore:
       - ''
-      - '&fOpen using &e/pv %n%'
+      - '&fMở bằng &e/pv %n%'
       - ''
-      - '&7▪ &eLeft Click &fto open.'
-      - '&7▪ &eRight Click &fto edit icon.'
-      - '&7▪ &eShift Right Click &fto rename.'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
+      - '&8[&#7FDBFFChuột phải để đổi biểu tượng&8]'
+      - '&8[&#7FDBFFShift + chuột phải để đổi tên&8]'
     # sau khi chuột phải: bấm 1 món trong túi để lấy làm icon
     picking-lore:
       - ''
-      - '&fClick an item in your inventory'
-      - '&fto use it as the icon.'
+      - '&fBấm một món trong túi đồ'
+      - '&fđể làm biểu tượng.'
       - ''
-      - '&7▪ &eRight Click &fto cancel.'
+      - '&8[&#FF8A8AChuột phải để huỷ&8]'
   # %n% %rank%
   locked:
-    name: '&#FF5555&lVault #%n%'
+    name: '&#FF5555Rương #%n%'
     lore:
       - ''
-      - '&fYou do not have access'
-      - '&fto this player vault yet.'
+      - '&fBạn chưa mở'
+      - '&frương này.'
       - ''
-      - '&fYou can unlock this vault'
-      - '&fby upgrading your rank'
+      - '&fRương này mở được'
+      - '&fkhi lên rank cao hơn'
       - '&fto &7<%rank%&7>'
       - ''
-      - '&e▸ Click view the gold shop!'
+      - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
     lore-no-rank:
       - ''
-      - '&fYou do not have access'
-      - '&fto this player vault yet.'
+      - '&fBạn chưa mở'
+      - '&frương này.'
       - ''
-      - '&e▸ Click view the gold shop!'
+      - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
   # rank mở kho thứ n (prefix rank của server; số kho mỗi rank = quyền genpvp.vaults.<n>)
   unlock-ranks:
     2: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
@@ -747,28 +747,28 @@ vaults:
     6: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ'
   info:
     material: BOOK
-    name: '&#55FFFF&lInformation'
+    name: '&#55FFFFThông tin'
     lore:
       - ''
-      - '&fPlayer vaults are safe storages'
-      - '&fwhere you can securely keep'
-      - '&fyour valuable items.'
-      - '&fIt''s like having extra convenient'
-      - '&finventory space with a simple'
-      - '&fcommand!'
+      - '&fRương riêng là chỗ cất đồ'
+      - '&fan toàn cho những món'
+      - '&fgiá trị của bạn.'
+      - '&fGiống như có thêm túi đồ'
+      - '&fmở bằng một lệnh'
+      - '&fđơn giản!'
       - ''
-      - '&fYou can personalize your vaults'
-      - '&fby changing their names or icons.'
+      - '&fBạn có thể đổi tên'
+      - '&fvà biểu tượng của rương.'
   # kho khoá: bấm vào mở tab này
   ranks:
     material: GOLD_INGOT
-    name: '&6Goldshop'
+    name: '&6Shop Xu'
     lore:
       - ''
-      - '&fNeed more vaults? Higher ranks'
-      - '&fcome with extra vaults.'
+      - '&fCần thêm rương? Rank cao hơn'
+      - '&fcó thêm rương.'
       - ''
-      - '&e▸ Click to view the gold shop!'
+      - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
     tab: 'xushop:ranks'
 
 
@@ -782,153 +782,153 @@ library:
     - '.OOOOO.'
     - '<OOOOO>'
     - '.OOOOO.'
-  title: 'Item Library'
-  enemy: 'Enemy'
-  enemies: 'Enemies'
-  page-suffix: ' (Page %page%/%pages%)'
+  title: 'Thư viện vật phẩm'
+  enemy: 'kẻ địch'
+  enemies: 'kẻ địch'
+  page-suffix: ' (Trang %page%/%pages%)'
   potion-category: potions
   tab:
     material: ENDER_CHEST
-    name: '&#55FFFFItem Library'
+    name: '&#55FFFFThư viện vật phẩm'
     lore:
-      - '&fBrowse every generator, protection'
-      - '&fblock, turret, bomb, totem, pet and'
-      - '&fconsumable of GenPvP.'
+      - '&fXem mọi máy gens, block thủ,'
+      - '&fturret, bom, totem, pet và'
+      - '&fvật phẩm dùng của GenPvP.'
       - ''
-      - '&e▸ Click to open'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   categories:
     protection:
       material: OBSIDIAN
-      name: '&a&lProtection Blocks'
+      name: '&aBlock thủ'
       lore:
-        - '&7Item Category'
+        - '&7Loại vật phẩm'
         - ''
-        - '&fProtection Blocks are used to create'
-        - '&fbases which enemies can raid. Use higher'
-        - '&ftier blocks to have increased protection'
-        - '&ffrom enemies.'
+        - '&fBlock thủ dùng để xây base'
+        - '&fmà kẻ địch có thể raid. Block'
+        - '&fcấp cao hơn chống kẻ địch'
+        - '&ftốt hơn.'
         - ''
-        - '&7Purchase in /genshop'
+        - '&7Mua ở /genshop'
         - ''
-        - '&e▸ Click to view protection blocks'
+        - '&8[&#7CFC9AChuột trái để xem block thủ&8]'
     generators:
       material: DIAMOND_BLOCK
-      name: '&a&lGenerators'
+      name: '&aMáy gens'
       lore:
-        - '&7Item Category'
+        - '&7Loại vật phẩm'
         - ''
-        - '&fGenerators drop items every second'
-        - '&fwhich can be sold for money. Use the'
-        - '&fmoney generated to upgrade your base,'
-        - '&for invest in more combat gear.'
+        - '&fMáy gens rơi đồ mỗi giây,'
+        - '&fbán đồ để lấy tiền. Dùng'
+        - '&ftiền đó nâng cấp base'
+        - '&fhoặc sắm thêm đồ chiến đấu.'
         - ''
-        - '&7Purchase in /genshop'
+        - '&7Mua ở /genshop'
         - ''
-        - '&e▸ Click to view generators'
+        - '&8[&#7CFC9AChuột trái để xem máy gens&8]'
     turrets:
       material: ARROW
-      name: '&a&lTurrets'
+      name: '&aTurret'
       lore:
-        - '&7Item Category'
+        - '&7Loại vật phẩm'
         - ''
-        - '&fTurrets shoot nearby enemies,'
-        - '&ftemporarily delaying incoming raids.'
-        - '&fUse higher tiered turrets to shoot'
-        - '&fmore targets.'
+        - '&fTurret bắn kẻ địch ở gần,'
+        - '&fcầm chân các đợt raid.'
+        - '&fTurret cấp cao hơn bắn'
+        - '&fđược nhiều mục tiêu hơn.'
         - ''
-        - '&7Purchase in /genshop'
+        - '&7Mua ở /genshop'
         - ''
-        - '&e▸ Click to view turrets'
+        - '&8[&#7CFC9AChuột trái để xem turret&8]'
     bombs:
       material: TNT
-      name: '&a&lBombs'
+      name: '&aBom'
       lore:
-        - '&7Item Category'
+        - '&7Loại vật phẩm'
         - ''
-        - '&fBombs have a range of uses, from'
-        - '&fdamaging protection blocks, turrets'
-        - '&fand even enemies! Bigger bombs make'
-        - '&fa bigger blast!'
+        - '&fBom có nhiều công dụng: phá'
+        - '&fblock thủ, turret và cả'
+        - '&fkẻ địch! Bom càng lớn'
+        - '&fnổ càng mạnh!'
         - ''
-        - '&7Obtain from Crates and Boxes.'
+        - '&7Có trong Crate và Box.'
         - ''
-        - '&e▸ Click to view bombs'
+        - '&8[&#7CFC9AChuột trái để xem bom&8]'
     totems:
       material: TOTEM_OF_UNDYING
-      name: '&a&lTotems'
-      title: 'Radius Totems'
+      name: '&aTotem'
+      title: 'Totem vùng'
       lore:
-        - '&7Item Category'
+        - '&7Loại vật phẩm'
         - ''
-        - '&fTotems give area-based effects'
-        - '&fto either your team mates, or'
-        - '&fnegative effects to enemies.'
+        - '&fTotem tạo hiệu ứng theo vùng:'
+        - '&fbuff cho đồng đội, hoặc'
+        - '&fdebuff lên kẻ địch.'
         - ''
-        - '&7Obtain from Crates and Boxes.'
+        - '&7Có trong Crate và Box.'
         - ''
-        - '&e▸ Click to view totems'
+        - '&8[&#7CFC9AChuột trái để xem totem&8]'
     pets:
       material: EGG
-      name: '&a&lInventory Pets'
+      name: '&aPet túi đồ'
       title: 'Pets'
       lore:
-        - '&7Item Category'
+        - '&7Loại vật phẩm'
         - ''
-        - '&fInventory Pets are used from'
-        - '&fyour inventory and can give'
-        - '&fyou passive or active boosts.'
+        - '&fPet túi đồ dùng ngay'
+        - '&ftrong túi đồ, cho bạn'
+        - '&fbuff bị động hoặc chủ động.'
         - ''
-        - '&7Obtain from Pet Boxes.'
+        - '&7Có trong Pet Box.'
         - ''
-        - '&e▸ Click to view inventory pets'
+        - '&8[&#7CFC9AChuột trái để xem pet&8]'
     consumables:
       material: GOLDEN_APPLE
-      name: '&a&lConsumables'
+      name: '&aVật phẩm dùng'
       lore:
-        - '&7Item Category'
+        - '&7Loại vật phẩm'
         - ''
-        - '&fConsumables have a range of special'
-        - '&fabilities and effects which can be'
-        - '&fapplied! Just right-click to use them!'
+        - '&fVật phẩm dùng có nhiều'
+        - '&fkỹ năng và hiệu ứng đặc biệt.'
+        - '&fChuột phải để dùng!'
         - ''
-        - '&7Obtain from Crates and Boxes.'
+        - '&7Có trong Crate và Box.'
         - ''
-        - '&e▸ Click to view consumables'
+        - '&8[&#7CFC9AChuột trái để xem vật phẩm dùng&8]'
   protection-lore:
-    - '&7Protection Block'
+    - '&7Block thủ'
     - ''
-    - '&f⬩ Durability: &c%hits%/%hits%'
-    - '&f⬩ Cost: &a%cost%'
+    - '&f⬩ Độ bền: &c%hits%/%hits%'
+    - '&f⬩ Giá: &a%cost%'
   protection-lore-no-durability:
-    - '&7Protection Block'
+    - '&7Block thủ'
     - ''
-    - '&f⬩ Cost: &a%cost%'
+    - '&f⬩ Giá: &a%cost%'
   generator-lore:
-    - '&7Generator'
+    - '&7Máy gens'
     - ''
-    - '&d⬩ &fGenerates: &a%income% / sec'
-    - '&d⬩ &fDurability: &6%durability%/%durability%'
-    - '&d⬩ &fCost: &a%cost%'
+    - '&d⬩ &fSinh ra: &a%income% / giây'
+    - '&d⬩ &fĐộ bền: &6%durability%/%durability%'
+    - '&d⬩ &fGiá: &a%cost%'
   generator-week:
-    - '&d⬩ &fRequired Week: &dWeek %week%'
+    - '&d⬩ &fMở từ: &dTuần %week%'
   turret-lore:
-    - '&7Turret Information'
+    - '&7Thông tin turret'
     - ''
-    - '&e⬩ &fHealth: &c%health% ❤'
-    - '&e⬩ &fSpeed: &b%speed%s'
-    - '&e⬩ &fDamage: &c%damage% ❤'
-    - '&e⬩ &fTargets: &d%targets% %enemies%'
+    - '&e⬩ &fMáu: &c%health% ❤'
+    - '&e⬩ &fNhịp bắn: &b%speed%s'
+    - '&e⬩ &fSát thương: &c%damage% ❤'
+    - '&e⬩ &fMục tiêu: &d%targets% %enemies%'
   empty:
     material: BARRIER
-    name: '&cComing soon'
+    name: '&cSắp ra mắt'
     lore:
-      - '&7Nothing here yet.'
+      - '&7Chưa có gì ở đây.'
   prev:
     material: ARROW
-    name: '&a◀ Previous Page'
+    name: '&a◀ Trang trước'
   next:
     material: ARROW
-    name: '&aNext Page ▶'
+    name: '&aTrang sau ▶'
 
 # Instant Enchantment Rune: bấm 1 món đồ trong túi, rồi 1 enchant (+1 level). %name% %color% %from% %to%
 rune:
@@ -944,21 +944,21 @@ rune:
       - '....I....'
       - '.OOOOOOO.'
       - '.OOOOOOO.'
-  title-pick: 'Select an item...'
-  title-choose: 'Select an enchantment...'
+  title-pick: 'Chọn vật phẩm...'
+  title-choose: 'Chọn phù phép...'
   info:
     material: ENCHANTED_BOOK
     name: '&#B57BFFInstant Enchantment Rune'
     lore:
-      - '&fClick an enchanted item in your'
-      - '&finventory to upgrade one of its'
-      - '&fenchantments by +1 level.'
+      - '&fBấm một món đã phù phép trong'
+      - '&ftúi đồ để nâng một phù phép'
+      - '&fcủa nó thêm +1 cấp.'
   entry:
     material: ENCHANTED_BOOK
     name: '%color%%name% &f%from% &7-> &a%to%'
     lore:
       - ''
-      - '&e▸ Click to upgrade'
+      - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
 
 # Hộp xác nhận "Are you sure?" (phễu 5 ô: 0 đồng ý, 2 thông tin, 4 huỷ) trước khi mua / bán / xoá.
 # texture = base64 đầu người chơi (trống = dùng material). Từng loại (buy, upgrade, remove, pickup) có thể ghi đè
@@ -968,100 +968,100 @@ confirm:
   # Hộp 5 ô: Y đồng ý, I thông tin, N huỷ
   layout:
     - 'Y.I.N'
-  title: 'Are you sure?'
+  title: 'Bạn chắc chứ?'
   filler: GRAY_STAINED_GLASS_PANE
   'yes':
     material: LIME_CONCRETE
     # đầu có texture bị mất chữ trên một số client (ViaVersion): dùng bê tông
     texture: ''
-    name: '&a✔ Confirm'
+    name: '&a✔ Xác nhận'
     lore:
       - ''
-      - '&7▪ &fItem: &7%item%'
-      - '&7▪ &fCost: &a%cost%'
+      - '&7▪ &fVật phẩm: &7%item%'
+      - '&7▪ &fGiá: &a%cost%'
       - ''
-      - '&#FFD24C▸ &eClick to purchase!'
+      - '&8[&#7CFC9AChuột trái để mua&8]'
   info:
     material: YELLOW_CONCRETE
     texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzE4MDc5ZDU4NDc0MTZhYmY0NGU4YzJmZWMyY2NkNDRmMDhkNzM2Y2E4ZTUxZjk1YTQzNmQ4NWY2NDNmYmMifX19'
-    name: '&eAre you sure?'
+    name: '&eBạn chắc chứ?'
     lore:
-      - '&7Are you sure you want'
-      - '&7to buy this item?'
+      - '&7Bạn chắc chắn muốn'
+      - '&7mua món này?'
   'no':
     material: RED_CONCRETE
     # đầu có texture bị mất chữ trên một số client (ViaVersion): dùng bê tông
     texture: ''
-    name: '&c✘ Cancel'
+    name: '&c✘ Huỷ'
     lore:
       - ''
-      - '&7You can use &f/settings &7to'
-      - '&7disable confirmation prompts.'
+      - '&7Dùng &f/settings &7để'
+      - '&7tắt bước xác nhận.'
       - ''
-      - '&#FFD24C▸ &eClick to cancel.'
+      - '&8[&#FF8A8AChuột trái để huỷ&8]'
   upgrade:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Confirm'
+      name: '&a✔ Xác nhận'
       lore:
         - ''
-        - '&7▪ &fUpgrade: %item%'
-        - '&7▪ &fCost: &a%cost%'
+        - '&7▪ &fNâng cấp: %item%'
+        - '&7▪ &fGiá: &a%cost%'
         - ''
-        - '&#FFD24C▸ &eClick to upgrade!'
+        - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
     info:
       material: YELLOW_CONCRETE
-      name: '&eAre you sure?'
+      name: '&eBạn chắc chứ?'
       lore:
-        - '&7Are you sure you want'
-        - '&7to upgrade this?'
+        - '&7Bạn chắc chắn muốn'
+        - '&7nâng cấp món này?'
   remove:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Confirm'
+      name: '&a✔ Xác nhận'
       lore:
         - ''
-        - '&7▪ &fRemove one level of: %item%'
-        - '&7▪ &fRefund: &a%cost%'
+        - '&7▪ &fGỡ 1 cấp của: %item%'
+        - '&7▪ &fHoàn lại: &a%cost%'
         - ''
-        - '&#FFD24C▸ &eClick to remove!'
+        - '&8[&#7CFC9AChuột trái để gỡ&8]'
     info:
       material: YELLOW_CONCRETE
-      name: '&eAre you sure?'
+      name: '&eBạn chắc chứ?'
       lore:
-        - '&7Are you sure you want'
-        - '&7to remove this?'
+        - '&7Bạn chắc chắn muốn'
+        - '&7gỡ món này?'
   # GenClans: %item% = việc (Giải tán bang hội, Kick thành viên...), %cost% = người / clan
   clan:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Confirm'
+      name: '&a✔ Xác nhận'
       lore:
         - ''
         - '&7▪ &f%item%'
         - '&7▪ &f%cost%'
         - ''
-        - '&#FFD24C▸ &eClick to confirm!'
+        - '&8[&#7CFC9AChuột trái để xác nhận&8]'
     info:
       material: YELLOW_CONCRETE
-      name: '&eAre you sure?'
+      name: '&eBạn chắc chứ?'
       lore:
         - '&7%item%: &f%cost%'
   pickup:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Confirm'
+      name: '&a✔ Xác nhận'
       lore:
         - ''
-        - '&7▪ &fPick up: %item%'
+        - '&7▪ &fThu hồi: %item%'
         - ''
-        - '&#FFD24C▸ &eClick to pick it up!'
+        - '&8[&#7CFC9AChuột trái để thu hồi&8]'
     info:
       material: YELLOW_CONCRETE
-      name: '&eAre you sure?'
+      name: '&eBạn chắc chứ?'
       lore:
-        - '&7Are you sure you want'
-        - '&7to pick this up?'
+        - '&7Bạn chắc chắn muốn'
+        - '&7thu hồi món này?'
 
 # /settings
 settings:
@@ -1070,36 +1070,36 @@ settings:
     - '.........'
     - '..C...M..'
     - '.........'
-  title: 'Settings'
+  title: 'Cài đặt'
   confirm-on:
     material: LIME_DYE
-    name: '&#7CFC9AConfirmation Prompts &a(ON)'
+    name: '&#7CFC9AHỏi xác nhận &a(Bật)'
     lore:
-      - '&7Ask "Are you sure?" before buying,'
-      - '&7selling or removing.'
+      - '&7Hỏi "Bạn chắc chứ?" trước khi'
+      - '&7mua, bán hoặc gỡ.'
       - ''
-      - '&#FFD24C▸ &eClick to turn off'
+      - '&8[&#FF8A8AChuột trái để tắt&8]'
   confirm-off:
     material: GRAY_DYE
-    name: '&#7CFC9AConfirmation Prompts &c(OFF)'
+    name: '&#7CFC9AHỏi xác nhận &c(Tắt)'
     lore:
-      - '&7Purchases happen with one click.'
+      - '&7Mua ngay với một lần bấm.'
       - ''
-      - '&#FFD24C▸ &eClick to turn on'
+      - '&8[&#7CFC9AChuột trái để bật&8]'
   menu-item-on:
     material: CLOCK
-    name: '&#FFD24CMenu Item &a(ON)'
+    name: '&#FFD24CVật phẩm menu &a(Bật)'
     lore:
-      - '&7The menu item in your hotbar.'
+      - '&7Vật phẩm mở menu trên thanh nóng.'
       - ''
-      - '&#FFD24C▸ &eClick to turn off'
+      - '&8[&#FF8A8AChuột trái để tắt&8]'
   menu-item-off:
     material: GRAY_DYE
-    name: '&#FFD24CMenu Item &c(OFF)'
+    name: '&#FFD24CVật phẩm menu &c(Tắt)'
     lore:
-      - '&7Open the menu with &f/menu&7.'
+      - '&7Mở menu bằng &f/menu&7.'
       - ''
-      - '&#FFD24C▸ &eClick to turn on'
+      - '&8[&#7CFC9AChuột trái để bật&8]'
 
 # Chữ nổi trên totem đã đặt. %name% %time%
 totem-label: '%name%\n&f%time%'

@@ -1,0 +1,37 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+totems:
+  money:
+    lore:
+    - ''
+    - '&a⬩ &fEffect: x3 Generator Drops'
+    - '&a⬩ &fRadius: Chunk Cube'
+    - '&a⬩ &fDuration: 30m'
+    - '&a⬩ &fTarget: Personal Totem'
+  mining:
+    lore:
+    - ''
+    - '&6⬩ &fEffect: Haste III'
+    - '&6⬩ &fRadius: 16x16 blocks'
+    - '&6⬩ &fDuration: 30m'
+    - '&6⬩ &fTarget: Personal Totem'
+  strength:
+    lore:
+    - ''
+    - '&c⬩ &fEffect: Strength I'
+    - '&c⬩ &fRadius: 32x32 blocks'
+    - '&c⬩ &fDuration: 30m'
+    - '&c⬩ &fTarget: Personal Totem'
+  regen:
+    lore:
+    - ''
+    - '&d⬩ &fEffect: Regeneration I'
+    - '&d⬩ &fRadius: 32x32 blocks'
+    - '&d⬩ &fDuration: 30m'
+    - '&d⬩ &fTarget: Personal Totem'
+  weakness:
+    lore:
+    - ''
+    - '&#9AB8E0⬩ &fEffect: Weakness I'
+    - '&#9AB8E0⬩ &fRadius: 32x32 blocks'
+    - '&#9AB8E0⬩ &fDuration: 30m'
+    - '&#9AB8E0⬩ &fTarget: Personal Totem'

@@ -13,21 +13,21 @@ items:
     effects: ['resistance 2 5', 'regeneration 2 5', 'speed 4 5']
     full-lore: true
     lore:
-      - '&7Consumable Item'
+      - '&7Vật phẩm dùng'
       - ''
-      - '&fChristmasy baked goods, really'
-      - '&fgood to get away from most trouble'
+      - '&fBánh Giáng Sinh, rất hợp'
+      - '&fđể thoát khỏi rắc rối'
       - ''
-      - '&fConsuming this item will give'
-      - '&fyou the following effects:'
+      - '&fĂn món này sẽ nhận'
+      - '&fcác hiệu ứng sau:'
       - ''
-      - '&e⬩ &fResistance II &e(5s)'
-      - '&d⬩ &fRegeneration II &e(5s)'
-      - '&c⬩ &fSpeed IV &e(5s)'
+      - '&e⬩ &fKháng cự II &e(5 giây)'
+      - '&d⬩ &fHồi máu II &e(5 giây)'
+      - '&c⬩ &fTốc độ IV &e(5 giây)'
       - ''
-      - '&fCooldown: &a1 minute'
+      - '&fHồi chiêu: &a1 phút'
       - ''
-      - '&e▸ Click to consume'
+      - '&8[&#7CFC9AChuột phải để ăn&8]'
   # Pika Block Strength Bomb: mọi block thủ (khối đặc) của clan trong cube đang đứng lên 1 tier
   block-strength-bomb:
     name: '&#5555FFBlock Strength &fBomb'
@@ -37,14 +37,14 @@ items:
     full-lore: true
     lore:
       - ''
-      - '&fA powerful relic of strength.'
-      - '&fOpen for instant protection.'
+      - '&fBảo vật gia cố base.'
+      - '&fDùng để tăng phòng thủ ngay.'
       - ''
-      - '&fIncreases the level of all'
-      - '&fprotection blocks inside the'
-      - '&fchunk cube by &#5555FF+1 tier&f!'
+      - '&fTăng cấp cho mọi'
+      - '&fblock thủ trong'
+      - '&fcube này thêm &#5555FF+1 cấp&f!'
       - ''
-      - '&e▸ Right Click to use!'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   # Pika Generator Upgrade Token: chuột phải vào 1 máy của clan = lên 1 tier (miễn phí, vẫn theo tuần mở khoá)
   generator-upgrade-token:
     name: '&#55FF55Generator Upgrade &fToken'
@@ -54,10 +54,10 @@ items:
     full-lore: true
     lore:
       - ''
-      - '&fIncreases the level of'
-      - '&fa generator by &a+1 Tier&f!'
+      - '&fTăng cấp cho'
+      - '&f1 máy gens thêm &a+1 cấp&f!'
       - ''
-      - '&e▸ Right Click a generator to use!'
+      - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
   # Pika Instant Enchantment Rune: chọn 1 món đồ rồi 1 enchant, +1 level (tối đa theo enchant.items)
   instant-enchantment-rune:
     name: '&fInstant &#B57BFFEnchantment Rune'
@@ -67,13 +67,13 @@ items:
     full-lore: true
     lore:
       - ''
-      - '&fA powerful relic of magic.'
-      - '&fOpen for an instant upgrade.'
+      - '&fBảo vật phù phép.'
+      - '&fDùng để nâng cấp ngay.'
       - ''
-      - '&fIncreases the level of any'
-      - '&fenchantment by &#B57BFF+1 level&f!'
+      - '&fTăng cấp cho một'
+      - '&fphù phép bất kỳ thêm &#B57BFF+1 cấp&f!'
       - ''
-      - '&e▸ Right Click to use!'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   # Pika Repair All: shift + chuột phải = sửa mọi món đồ trong túi (miễn phí, mất item)
   repair-all:
     name: '&#FFAA00Repair &fAll'
@@ -83,11 +83,11 @@ items:
     full-lore: true
     lore:
       - ''
-      - '&fRepairs all items in your'
-      - '&finventory based on their value'
-      - '&fand enchantment levels.'
+      - '&fSửa mọi món trong túi đồ'
+      - '&ftheo giá trị và'
+      - '&fcấp phù phép của chúng.'
       - ''
-      - '&e▸ Shift Right Click to use!'
+      - '&8[&#7CFC9AShift + chuột phải để dùng&8]'
   # Escape Tower / Defense Wall / Corner Bunker: lore + số liệu theo Pika (full-lore = không thêm lore-bottom
   # của items.yml). Icon Pika đoán theo ảnh (obsidian / gạch / gạch đá).
   escape-tower:
@@ -101,16 +101,16 @@ items:
     full-lore: true
     lore:
       - ''
-      - '&fA tactical relic of escape.'
-      - '&fOpen for instant elevation.'
+      - '&fBảo vật giúp thoát thân.'
+      - '&fDùng để lên cao ngay.'
       - ''
-      - '&fCreates a &#A64DFF3x3x5 &fobsidian'
-      - '&ftower to evade nearby enemies,'
-      - '&flasting &#A64DFF%seconds% seconds&f!'
+      - '&fDựng tháp obsidian &#A64DFF3x3x5'
+      - '&fđể né kẻ địch ở gần,'
+      - '&ftồn tại &#A64DFF%seconds% giây&f!'
       - ''
-      - '&fCooldown: &c%cooldown% seconds'
+      - '&fHồi chiêu: &c%cooldown% giây'
       - ''
-      - '&e▸ Right Click to use!'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   defence-wall:
     name: '&cDefense &fWall'
     material: BRICKS
@@ -122,16 +122,16 @@ items:
     full-lore: true
     lore:
       - ''
-      - '&fA sturdy relic of protection.'
-      - '&fOpen for instant cover.'
+      - '&fBảo vật che chắn vững chắc.'
+      - '&fDùng để có chỗ nấp ngay.'
       - ''
-      - '&fCreates a &c7-block &fwide'
-      - '&fbrick wall behind you, protecting'
-      - '&fyou for &c%seconds% seconds&f!'
+      - '&fDựng tường gạch rộng &c7 block'
+      - '&fsau lưng bạn, che chắn'
+      - '&ftrong &c%seconds% giây&f!'
       - ''
-      - '&fCooldown: &c%cooldown% seconds'
+      - '&fHồi chiêu: &c%cooldown% giây'
       - ''
-      - '&e▸ Right Click to use!'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   corner-bunker:
     name: '&cCorner &fBunker'
     material: STONE_BRICKS
@@ -143,16 +143,16 @@ items:
     full-lore: true
     lore:
       - ''
-      - '&fA reinforced relic of defense.'
-      - '&fOpen for instant shelter.'
+      - '&fBảo vật phòng thủ kiên cố.'
+      - '&fDùng để có chỗ trú ngay.'
       - ''
-      - '&fCreates a &c7x7 &fL-shaped'
-      - '&fwall behind you to block enemies,'
-      - '&flasting &c%seconds% seconds&f!'
+      - '&fDựng tường hình chữ L &c7x7'
+      - '&fsau lưng để chặn kẻ địch,'
+      - '&ftồn tại &c%seconds% giây&f!'
       - ''
-      - '&fCooldown: &c%cooldown% seconds'
+      - '&fHồi chiêu: &c%cooldown% giây'
       - ''
-      - '&e▸ Right Click to use!'
+      - '&8[&#7CFC9AChuột phải để dùng&8]'
   smoke-bomb:
     name: '&#BFC7D5Smoke Bomb'
     material: SNOWBALL
