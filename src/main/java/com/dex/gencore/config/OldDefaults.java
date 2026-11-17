@@ -119,7 +119,9 @@ final class OldDefaults {
                     Map.entry("no-build-areas.road-east.max.x", 264),
                     Map.entry("no-build-areas.road-east.max.z", 16),
                     Map.entry("no-build-areas.road-east.max.y", 99),
-                    Map.entry("no-build-areas.koth.name", "KOTH")),
+                    Map.entry("no-build-areas.koth.name", "KOTH"),
+                    // map Main: KOTH is just its 3 x 3 cubes, the cubes around it are claimable (owner, 17/11/2026)
+                    Map.entry("no-build-areas.koth.buffer", 16)),
             // weekly reset removes placed generators (Pika, 16/11/2026)
             "messages.yml", Map.of("reset-warning",
                     "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy",

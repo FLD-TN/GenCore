@@ -65,7 +65,8 @@ no-build-areas:
     name: 'khu KOTH'
     min: { x: -32, y: -64, z: -112 }
     max: { x: 15, y: 320, z: -65 }
-    buffer: 16
+    # Map Main: KOTH chỉ 3 x 3 cube, cube sát KOTH chiếm được (0 = không có vành cấm chiếm quanh khu)
+    buffer: 0
   # Map Main: 5 đoạn đường từ spawn (mặt đường y 79 lát len / bê tông xanh, lòng đường 1 tầng cube y 80..95).
   # Chỉ cấm tới y 95: cube bắc ngang phía trên đường (từ y 96) và cube hai bên đường vẫn chiếm được.
   road-north:

@@ -63,6 +63,7 @@ class OldDefaultsTest {
         MapArea.Area koth = m.areas().stream().filter(x -> x.id().equals("koth")).findFirst().orElseThrow();
         assertEquals(-32, koth.minX());
         assertEquals(-65, koth.maxZ());
+        assertEquals(0, koth.buffer(), "KOTH has no ring, cubes around it are claimable");
         MapArea.Area west = m.areas().stream().filter(x -> x.id().equals("road-west")).findFirst().orElseThrow();
         assertEquals(-272, west.minX());
         assertEquals(0, west.minZ());

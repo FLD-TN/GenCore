@@ -199,7 +199,7 @@ class CoreLogicTest {
             assertEquals("low", rules.outsideReason(new CubePos("Main", 3, 3, 3)), "y 48..63");
             assertTrue(rules.cubeInsideMap(new CubePos("Main", 3, 12, 3)), "top layer y 192..207");
             assertEquals("high", rules.outsideReason(new CubePos("Main", 3, 13, 3)), "above the map");
-            // KOTH x -32..15, z -112..-65, buffer 16
+            // KOTH x -32..15, z -112..-65, no buffer: the cubes around it are claimable
             assertEquals("khu KOTH", rules.areaAt(new BlockPos("Main", 0, 90, -80)).name());
             // roads x -16..-1: ground + the corridor y 80..95 only; cubes beside and above stay claimable
             assertTrue(rules.noBuild(new BlockPos("Main", -8, 90, 150)), "south road corridor");
@@ -214,8 +214,11 @@ class CoreLogicTest {
             assertTrue(rules.noBuild(new BlockPos("Main", -8, 90, -200)), "north road behind KOTH to the edge");
             assertFalse(rules.noBuild(new BlockPos("Main", -8, 100, -200)), "cubes above it stay");
             assertFalse(rules.noBuild(new BlockPos("Main", 100, 90, -40)));
-            assertNotNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -4)), "z -64..-49 touches the buffer");
-            assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -3)), "z -48..-33 is outside");
+            assertNotNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -5)), "the KOTH cube itself");
+            assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -4)), "cube just south of KOTH");
+            assertNull(rules.cubeNearArea(new CubePos("Main", 1, 5, -6)), "cube just east of KOTH");
+            assertNull(rules.cubeNearArea(new CubePos("Main", -3, 5, -6)), "cube just west of KOTH");
+            assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -8)), "cube just north of KOTH");
             assertEquals(-8.0, m.centerX());
             assertEquals(8.0, m.centerZ());
             assertEquals(528.0, m.borderSize(), "flush with the outer cubes x -272..255");
