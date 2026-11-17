@@ -38,6 +38,27 @@ class NewDefaultsTest {
     }
 
     @Test
+    void roadsReachAServerFileWithOnlyKoth() throws Exception {
+        // config.yml written by the first map-Main jar: no-build-areas had koth only
+        var server = yaml("no-build-areas:\n  koth:\n    name: KOTH\n    min: {x: -23, y: -64, z: -111}\n"
+                + "    max: {x: 24, y: 320, z: -64}\n    buffer: 16\n");
+        var bundled = new YamlConfiguration();
+        try (var in = new java.io.InputStreamReader(NewDefaultsTest.class.getClassLoader()
+                .getResourceAsStream("config.yml"), java.nio.charset.StandardCharsets.UTF_8)) {
+            bundled.load(in);
+        }
+        Cfg c = new Cfg(server, bundled);
+        c.addNewDefaults(NewDefaults.of("config.yml"));
+        MapArea m = MapArea.from(c, "Main");
+        assertEquals(List.of("koth", "road-north", "road-south", "road-west", "road-east", "road-north-far"),
+                m.areas().stream().map(MapArea.Area::id).toList());
+        MapArea.Area far = m.areas().get(5);
+        assertEquals(-255, far.minZ());
+        assertEquals(99, far.maxY());
+        assertEquals("KOTH", m.areas().get(0).name(), "the server's own value stays");
+    }
+
+    @Test
     void nestedSectionKeepsTheAddition() throws Exception {
         var server = yaml("categories:\n  items:\n    entries:\n      totem:\n        price: 1\n");
         var bundled = yaml("categories:\n  items:\n    entries:\n      totem:\n        price: 2\n      pet-box:\n        price: 200\n");

@@ -202,6 +202,8 @@ class CoreLogicTest {
             assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, 8)), "cube beside the road");
             assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -80)));
             assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -40)), "north road between spawn and KOTH");
+            assertTrue(rules.noBuild(new BlockPos("Main", 0, 90, -200)), "north road behind KOTH to the edge");
+            assertFalse(rules.noBuild(new BlockPos("Main", 0, 116, -200)), "cubes above it stay");
             assertFalse(rules.noBuild(new BlockPos("Main", 100, 90, -40)));
             assertNotNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -4)), "z -63..-48 touches the buffer");
             assertNull(rules.cubeNearArea(new CubePos("Main", 0, 5, -3)), "z -47..-32 is outside");

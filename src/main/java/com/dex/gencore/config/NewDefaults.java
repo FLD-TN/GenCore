@@ -20,7 +20,10 @@ final class NewDefaults {
             "tactical.yml", List.of("items.christmas-cookie", "items.block-strength-bomb",
                     "items.generator-upgrade-token", "items.instant-enchantment-rune", "items.repair-all"),
             // Random Pet Box of GenPets in the Xu shop (14/11/2026)
-            "xushop.yml", List.of("categories.items.entries.pet-box"));
+            "xushop.yml", List.of("categories.items.entries.pet-box"),
+            // map Main roads, the north road continued behind KOTH to the edge (17/11/2026)
+            "config.yml", List.of("no-build-areas.road-north", "no-build-areas.road-south",
+                    "no-build-areas.road-west", "no-build-areas.road-east", "no-build-areas.road-north-far"));
 
     static List<String> of(String file) {
         return ALL.getOrDefault(file, List.of());

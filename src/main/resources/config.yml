@@ -64,6 +64,11 @@ no-build-areas:
     name: 'đường chính'
     min: { x: -7, y: -64, z: -63 }
     max: { x: 8, y: 99, z: -32 }
+  # Đường bắc nối tiếp sau KOTH ra tới viền (chủ server nối bằng /clone + //stack, xem GHI_CHU_VAN_HANH)
+  road-north-far:
+    name: 'đường chính'
+    min: { x: -7, y: -64, z: -255 }
+    max: { x: 8, y: 99, z: -112 }
   road-south:
     name: 'đường chính'
     min: { x: -7, y: -64, z: 49 }
