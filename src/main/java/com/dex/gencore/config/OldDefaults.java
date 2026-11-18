@@ -22,6 +22,14 @@ final class OldDefaults {
 
     /** file name -> path -> old default (a list, a map of a section's values, or a single value). */
     static final Map<String, Map<String, Object>> ALL = Map.of(
+            // turret damage of Pika (owner, 19/11/2026)
+            "turrets.yml", Map.of(
+                    "turrets.wooden.damage", 2,
+                    "turrets.stone.damage", 3,
+                    "turrets.iron.damage", 3,
+                    "turrets.golden.damage", 4,
+                    "turrets.netherite.damage", 3,
+                    "turrets.flamethrower.damage", 5),
             // Pika item looks (14/11/2026)
             "tactical.yml", Map.of(
                     "items.block-strength-bomb.material", "AMETHYST_SHARD",

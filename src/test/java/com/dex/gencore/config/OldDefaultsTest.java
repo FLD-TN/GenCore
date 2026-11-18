@@ -27,6 +27,19 @@ class OldDefaultsTest {
     }
 
     @Test
+    void oldTurretDamageReadsPikaDamage() throws Exception {
+        // turrets.yml of the last jar; diamond was changed by hand
+        var server = yaml("turrets:\n  wooden: {damage: 2}\n  netherite: {damage: 3}\n  flamethrower: {damage: 5}\n"
+                + "  diamond: {damage: 6}\n");
+        Cfg c = new Cfg(server, bundled("defense/turrets.yml"));
+        c.dropOldDefaults(OldDefaults.of("turrets.yml"));
+        assertEquals(2.25, c.num("turrets.wooden.damage", -1));
+        assertEquals(4.0, c.num("turrets.netherite.damage", -1));
+        assertEquals(1.0, c.num("turrets.flamethrower.damage", -1));
+        assertEquals(6.0, c.num("turrets.diamond.damage", -1));
+    }
+
+    @Test
     void firstMapMainJarValuesReadAsNewDefaults() throws Exception {
         // config.yml as the first map-Main jar wrote it
         var server = yaml("world:\n  base: Main\n  area:\n    min-y: 84\n  border-margin-cubes: 1\n  border:\n    padding: 4\n"
