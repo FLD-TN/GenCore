@@ -88,6 +88,11 @@ public final class GenClansBridge implements ClanBridge, Listener {
     }
 
     @Override
+    public boolean can(UUID player, String permission) {
+        return service.hasPermission(player, permission);
+    }
+
+    @Override
     public boolean manages(UUID player) {
         Optional<ClanRole> role = service.roleOf(player);
         return role.isPresent() && (role.get() == ClanRole.LEADER || role.get() == ClanRole.VICE);

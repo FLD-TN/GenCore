@@ -1,5 +1,6 @@
 package com.dex.gencore.gui;
 
+import com.dex.gencore.util.CubePos;
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Cfg;
 import com.dex.gencore.config.Types;
@@ -83,17 +84,13 @@ public final class CubeMenu extends Gui {
         var turrets = plugin.turrets().in(claim.cube());
         set(l.slot('T'), Icons.of(gui(), "cube-menu.turrets", Material.DISPENSER, "count", turrets.size(),
                 "max", plugin.more().turretsPerCube()), null);
-        if (plugin.clans().manages(viewer.getUniqueId())) {
+        if (plugin.clans().can(viewer.getUniqueId(), "BREAK_CORE")) {
             set(l.slot('U'), Icons.of(gui(), "cube-menu.unclaim", Material.BARRIER), click -> {
                 if (click != ClickType.SHIFT_LEFT) return;
-                long now = System.currentTimeMillis();
-                if (confirmUntil < now) {
-                    confirmUntil = now + 5000;
-                    plugin.messages().send(viewer, "unclaim-confirm");
-                    return;
-                }
-                viewer.closeInventory();
-                plugin.cubeService().unclaimByOwner(viewer, claim);
+                CubePos c = claim.cube();
+                ConfirmMenu.ask(plugin, viewer, "break-core", plugin.items().coreName(),
+                        c.minX() + " " + c.minY() + " " + c.minZ(),
+                        () -> plugin.cubeService().unclaimByOwner(viewer, claim), null, null);
             });
         }
     }

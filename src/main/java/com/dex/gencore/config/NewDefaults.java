@@ -21,6 +21,9 @@ final class NewDefaults {
                     "items.generator-upgrade-token", "items.instant-enchantment-rune", "items.repair-all"),
             // Random Pet Box of GenPets in the Xu shop (14/11/2026)
             "xushop.yml", List.of("categories.items.entries.pet-box"),
+            // GenClans Team Permissions: home and cube core permissions (19/11/2026)
+            "team-menu.yml", List.of("permissions.list.USE_HOME", "permissions.list.SET_HOME",
+                    "permissions.list.PLACE_CORE", "permissions.list.BREAK_CORE"),
             // pets tab out of Loadout into a hidden group (/pets only) (19/11/2026)
             "menu.yml", List.of("groups.pets"),
             // map Main roads, the north road continued behind KOTH to the edge (17/11/2026)

@@ -21,17 +21,23 @@ need-clan: '&#FF6B6B✘ Cần có clan mới đặt được lõi &7(/clan creat
 # %x% %y% %z% (góc thấp nhất của cube)
 cube-claimed: '&#7CFC9A✔ Clan đã chiếm cube tại &f%x% %y% %z%'
 cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
-cube-near-spawn: '&#FF6B6B✘ Không chiếm cube sát spawn được'
-cube-outside-map: '&#FF6B6B✘ Cube này nằm ngoài khu chơi của map, không chiếm được'
+cube-near-spawn: '&#FF6B6B✘ Không thể đặt cube ở khu vực này!'
+cube-outside-map: '&#FF6B6B✘ Không thể đặt cube ở khu vực này!'
 # %y%: tầng thấp nhất / cao nhất chiếm được (config.yml world.area)
-cube-too-low: '&#FF6B6B✘ Cube này thấp quá, chỉ chiếm được cube từ y &f%y% &#FF6B6Btrở lên'
-cube-too-high: '&#FF6B6B✘ Cube này cao quá, chỉ chiếm được cube tới y &f%y%'
+cube-too-low: '&#FF6B6B✘ Không thể đặt cube ở khu vực này!'
+cube-too-high: '&#FF6B6B✘ Không thể đặt cube ở khu vực này!'
 # %name%: tên khu cấm xây
 cube-unclaimed-place: '&#FF6B6B✘ Cube chưa có chủ, chỉ đặt được đồ Utility (thang, giàn giáo, biển) hoặc lõi để chiếm'
 cube-unclaimed-break: '&#FF6B6B✘ Cube chưa có chủ, không phá được block của map'
-cube-near-area: '&#FF6B6B✘ Cube này sát &f%name%&#FF6B6B, không chiếm được'
+cube-near-area: '&#FF6B6B✘ Không thể đặt cube ở khu vực này!'
 # %fee% %balance%
 core-fee: '&#FF6B6B✘ Lõi thứ này tốn thêm &a%fee% &#FF6B6Bkhi đặt, bạn có &a%balance%'
+# đặt / phá lõi của bang (quyền PLACE_CORE / BREAK_CORE của GenClans), báo cho cả bang. %player% %x% %y% %z%
+core-placed-clan: '&#7CFC9A(!) &f%player% &#7CFC9Ađã đặt lõi, bang chiếm cube tại &f%x% %y% %z%'
+cube-unclaimed-clan: '&#FFD166(!) &f%player% &#FFD166đã phá lõi, bang bỏ chiếm cube tại &f%x% %y% %z%'
+core-no-place-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền đặt lõi cube'
+core-no-break-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền phá lõi cube'
+core-place-gone: '&#FF6B6B✘ Không đặt được lõi ở chỗ đó nữa, hãy đặt lại'
 core-own: '&#FFD166(!) Muốn bỏ cube thì chuột phải vào lõi &7(Bỏ chiếm cube)'
 # %clan%
 core-of: '&#BFC7D5Lõi cube của clan %clan%'
@@ -264,7 +270,7 @@ combat-blocked: '&#FF6B6B✘ Không dùng được khi đang combat. Thử lại
 # ---------------------------------------------------------------- chống base không raid được / nhốt người
 place-anywhere-peace: '&#FF6B6B✘ Cube của clan khác chưa raid được (Peace / shield), không đặt được block ở đây'
 core-walled-in: '&#FF6B6B✘ Lõi không được đặt sát máy, turret hoặc block không phá được'
-cube-unbreakable: '&#FF6B6B✘ Cube này có block không phá được của map, không chiếm được'
+cube-unbreakable: '&#FF6B6B✘ Không thể đặt cube ở khu vực này!'
 # %max% %name%
 protection-cube-limit: '&#FF6B6B✘ Mỗi cube tối đa &f%max% %name%'
 # action bar

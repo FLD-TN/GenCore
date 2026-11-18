@@ -23,6 +23,11 @@ public interface ClanBridge {
     /** Minh Chủ or Phó Bang of their clan. */
     boolean manages(UUID player);
 
+    /** A clan permission of GenClans (roles.yml + Team Permissions), e.g. PLACE_CORE. The leader has every one. */
+    default boolean can(UUID player, String permission) {
+        return manages(player);
+    }
+
     /** Members / slots / allies for the Clan tab, {@code null} without a clan. */
     default ClanInfo info(UUID clan) {
         return null;

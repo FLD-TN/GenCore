@@ -118,18 +118,31 @@ public final class CubeService {
         return Numbers.money(extraFee(clan));
     }
 
-    /** Minh Chủ / Phó Bang gives a cube up: the core comes back as an item. */
+    /** A member with the BREAK_CORE clan permission gives a cube up: the core comes back as an item. */
     public void unclaimByOwner(Player p, Cubes.Claim claim) {
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
-        if (clan == null || !clan.equals(claim.clan()) || !plugin.clans().manages(p.getUniqueId())) {
+        if (clan == null || !clan.equals(claim.clan())) {
             plugin.messages().send(p, "no-permission");
             return;
         }
+        if (!plugin.clans().can(p.getUniqueId(), "BREAK_CORE")) {
+            plugin.messages().send(p, "core-no-break-permission");
+            return;
+        }
+        if (plugin.cubes().claim(claim.cube()) != claim) return; // gone meanwhile
         remove(claim, true);
         p.getInventory().addItem(plugin.items().core()).values()
                 .forEach(left -> p.getWorld().dropItemNaturally(p.getLocation(), left));
-        plugin.messages().send(p, "cube-unclaimed", "x", claim.cube().minX(), "y", claim.cube().minY(),
-                "z", claim.cube().minZ());
+        tellClan(clan, "cube-unclaimed-clan", p.getName(), claim.cube());
+    }
+
+    /** A message to every online member of a clan (%player% %x% %y% %z% of the cube). */
+    public void tellClan(UUID clan, String key, String player, CubePos cube) {
+        for (UUID m : plugin.clans().members(clan)) {
+            Player p = Bukkit.getPlayer(m);
+            if (p != null) plugin.messages().send(p, key, "player", player, "x", cube.minX(), "y", cube.minY(),
+                    "z", cube.minZ());
+        }
     }
 
     /** An outsider broke a core: the cube is lost, the clan is warned. */

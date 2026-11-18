@@ -1031,6 +1031,38 @@ confirm:
       lore:
         - '&7Bạn chắc chắn muốn'
         - '&7gỡ món này?'
+  # Đặt lõi cube: %item% = tên lõi, %cost% = toạ độ cube
+  place-core:
+    'yes':
+      material: LIME_CONCRETE
+      name: '&a✔ Đặt lõi'
+      lore:
+        - ''
+        - '&7▪ &fCube tại: &f%cost%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để đặt&8]'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eĐặt lõi cube?'
+      lore:
+        - '&7Bang hội sẽ chiếm'
+        - '&7cube này.'
+  # Phá lõi của bang (bỏ chiếm cube): %item% = tên lõi, %cost% = toạ độ cube
+  break-core:
+    'yes':
+      material: LIME_CONCRETE
+      name: '&a✔ Phá lõi'
+      lore:
+        - ''
+        - '&7▪ &fCube tại: &f%cost%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để phá&8]'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eBỏ chiếm cube?'
+      lore:
+        - '&7Lõi về túi đồ, bang hội'
+        - '&7mất cube này.'
   # GenClans: %item% = việc (Giải tán bang hội, Kick thành viên...), %cost% = người / clan
   clan:
     'yes':

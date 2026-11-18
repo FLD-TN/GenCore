@@ -1,3 +1,9 @@
 # Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
 phase-eotw-title:
   title: '&#E056FDEnd of the Week'
+cube-near-spawn: '&#FF6B6B✘ Không chiếm cube sát spawn được'
+cube-near-area: '&#FF6B6B✘ Cube này sát &f%name%&#FF6B6B, không chiếm được'
+cube-outside-map: '&#FF6B6B✘ Cube này nằm ngoài khu chơi của map, không chiếm được'
+cube-too-low: '&#FF6B6B✘ Cube này thấp quá, chỉ chiếm được cube từ y &f%y% &#FF6B6Btrở lên'
+cube-too-high: '&#FF6B6B✘ Cube này cao quá, chỉ chiếm được cube tới y &f%y%'
+cube-unbreakable: '&#FF6B6B✘ Cube này có block không phá được của map, không chiếm được'

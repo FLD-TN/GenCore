@@ -43,4 +43,9 @@ public final class SoloBridge implements ClanBridge {
     public boolean manages(UUID player) {
         return true;
     }
+
+    @Override
+    public boolean can(UUID player, String permission) {
+        return true;
+    }
 }

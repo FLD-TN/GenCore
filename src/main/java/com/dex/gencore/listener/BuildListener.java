@@ -1,5 +1,6 @@
 package com.dex.gencore.listener;
 
+import com.dex.gencore.gui.ConfirmMenu;
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Settings;
 import com.dex.gencore.config.Types;
@@ -244,9 +245,64 @@ public final class BuildListener implements Listener {
             return;
         }
         CubeService.ClaimResult r = plugin.cubeService().check(p, block);
-        if (r == CubeService.ClaimResult.OK) return;
+        if (r != CubeService.ClaimResult.OK) {
+            event.setCancelled(true);
+            claimDenied(p, r, clan, block);
+            return;
+        }
+        if (!bypass(p) && !plugin.clans().can(p.getUniqueId(), "PLACE_CORE")) {
+            event.setCancelled(true);
+            deny(p, "core-no-place-permission");
+            return;
+        }
+        // the core is placed only after "Bạn chắc chứ?" (the event is cancelled, the block placed by hand then)
         event.setCancelled(true);
-        claimDenied(p, r, clan, block);
+        org.bukkit.inventory.EquipmentSlot hand = event.getHand();
+        org.bukkit.block.data.BlockData data = event.getBlockPlaced().getBlockData().clone();
+        org.bukkit.Location at = block.getLocation();
+        CubePos c = BlockPos.of(block).cube();
+        ConfirmMenu.ask(plugin, p, "place-core", plugin.items().coreName(), c.minX() + " " + c.minY() + " " + c.minZ(),
+                () -> placeConfirmed(p, at, hand, data), null, null);
+    }
+
+    /** "Bạn chắc chứ?" said yes: every check again (things may have changed), then the core is placed. */
+    private void placeConfirmed(Player p, org.bukkit.Location at, org.bukkit.inventory.EquipmentSlot hand,
+                                org.bukkit.block.data.BlockData data) {
+        if (!p.isOnline()) return;
+        Block block = at.getBlock();
+        ItemStack item = p.getInventory().getItem(hand);
+        if (!plugin.items().is(item, GenItems.Kind.CORE) || !(block.getType().isAir() || block.isReplaceable())
+                || p.getWorld() != at.getWorld() || p.getLocation().distanceSquared(at.clone().add(0.5, 0.5, 0.5)) > 100) {
+            deny(p, "core-place-gone");
+            return;
+        }
+        UUID clan = clanOf(p);
+        if (s().requireClan() && clan == null) {
+            deny(p, "need-clan");
+            return;
+        }
+        if (!bypass(p) && !plugin.clans().can(p.getUniqueId(), "PLACE_CORE")) {
+            deny(p, "core-no-place-permission");
+            return;
+        }
+        int gap = plugin.cfg().integer("core.protection-gap", 2);
+        if (gap > 0 && near(BlockPos.of(block), gap, q -> plugin.protections().at(q) != null)) {
+            deny(p, "core-near-protection", "blocks", gap);
+            return;
+        }
+        org.bukkit.block.data.BlockData before = block.getBlockData();
+        block.setBlockData(data, false);
+        CubeService.ClaimResult r = plugin.cubeService().claim(p, block);
+        if (r != CubeService.ClaimResult.OK) {
+            block.setBlockData(before, false);
+            claimDenied(p, r, clan, block);
+            return;
+        }
+        if (p.getGameMode() != org.bukkit.GameMode.CREATIVE) item.setAmount(item.getAmount() - 1);
+        CubePos c = BlockPos.of(block).cube();
+        if (clan != null) plugin.cubeService().tellClan(clan, "core-placed-clan", p.getName(), c);
+        else plugin.messages().send(p, "cube-claimed", "x", c.minX(), "y", c.minY(), "z", c.minZ());
+        plugin.sounds().success(p);
     }
 
     private void claimDenied(Player p, CubeService.ClaimResult r, UUID clan, Block block) {
@@ -567,8 +623,15 @@ public final class BuildListener implements Listener {
         }
         Rules.Relation rel = plugin.rules().relationTo(p.getUniqueId(), claim.clan());
         if (rel == Rules.Relation.OWNER) {
+            // own core: give the cube up after "Bạn chắc chứ?" (BREAK_CORE clan permission)
             event.setCancelled(true);
-            deny(p, "core-own");
+            if (!plugin.clans().can(p.getUniqueId(), "BREAK_CORE")) {
+                deny(p, "core-no-break-permission");
+                return;
+            }
+            CubePos c = claim.cube();
+            ConfirmMenu.ask(plugin, p, "break-core", plugin.items().coreName(), c.minX() + " " + c.minY() + " " + c.minZ(),
+                    () -> plugin.cubeService().unclaimByOwner(p, claim), null, null);
             return;
         }
         if (rel == Rules.Relation.ALLY) {
