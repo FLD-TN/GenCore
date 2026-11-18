@@ -143,7 +143,7 @@ public final class BombService {
             return false;
         }
         if (plugin.rules().inSpawn(BlockPos.of(where), plugin.settings().spawnBuffer())) {
-            plugin.messages().send(p, "bomb-spawn");
+            plugin.messages().send(p, "item-not-here");
             return false;
         }
         String phaseBlock = plugin.raidGate().blocked(null);

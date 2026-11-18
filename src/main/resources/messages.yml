@@ -13,6 +13,11 @@ not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, b�
 shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
 
 # ---------------------------------------------------------------- cube, lõi
+# spawn, KOTH, đường chính (không nói tên khu để người chơi không dò được ranh giới)
+no-place-here: '&#FF6B6B✘ Không thể đặt ở đây.'
+no-break-here: '&#FF6B6B✘ Không thể phá khối này.'
+# bom, totem, vật phẩm chiến thuật dùng ở spawn / khu cấm
+item-not-here: '&#FF6B6B✘ Không thể sử dụng vật phẩm này tại đây.'
 spawn-protected: '&#FF6B6B✘ Không xây / phá được ở spawn'
 # khu cấm xây trong config.yml no-build-areas (KOTH...). %name%
 area-protected: '&#FF6B6B✘ Không xây / phá được ở &f%name%'

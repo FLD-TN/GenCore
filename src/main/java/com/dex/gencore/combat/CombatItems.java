@@ -156,13 +156,9 @@ public final class CombatItems implements Listener {
             case ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON, BLOCK_STRENGTH -> true;
             default -> false;
         };
-        if (builds && plugin.rules().inSpawn(BlockPos.of(p.getLocation()))) {
-            plugin.messages().send(p, "spawn-protected");
-            return;
-        }
-        com.dex.gencore.config.MapArea.Area area = builds ? plugin.rules().areaAt(BlockPos.of(p.getLocation())) : null;
-        if (area != null) {
-            plugin.messages().send(p, "area-protected", "name", area.name());
+        if (builds && (plugin.rules().inSpawn(BlockPos.of(p.getLocation()))
+                || plugin.rules().areaAt(BlockPos.of(p.getLocation())) != null)) {
+            plugin.messages().send(p, "item-not-here");
             return;
         }
         if (t.kind() == Extras.TacticalKind.RECALL_BEACON) {
@@ -432,6 +428,8 @@ public final class CombatItems implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
+        // WorldGuard (or another plugin) already denied using the item here: its message is enough
+        if (event.useItemInHand() == org.bukkit.event.Event.Result.DENY) return;
         Action a = event.getAction();
         if (a != Action.RIGHT_CLICK_AIR && a != Action.RIGHT_CLICK_BLOCK) return;
         ItemStack item = event.getItem();

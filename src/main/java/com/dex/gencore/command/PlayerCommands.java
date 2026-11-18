@@ -35,7 +35,6 @@ public final class PlayerCommands implements TabExecutor {
                 String first = plugin.menuCfg().str("shop-command-tab", "shop:generators");
                 if (!plugin.menus().openTab(p, first)) plugin.menus().open(p);
             }
-            case "cube" -> cube(p);
             case "offline" -> {
                 if (!plugin.offline().open(p)) plugin.messages().send(p, "offline-none");
             }

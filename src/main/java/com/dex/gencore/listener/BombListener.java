@@ -62,6 +62,9 @@ public final class BombListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
+        // WorldGuard (or another plugin) already denied using the item here: its message is enough
+        if (event.useItemInHand() == org.bukkit.event.Event.Result.DENY
+                && event.getAction() != org.bukkit.event.block.Action.PHYSICAL) return;
         Player p = event.getPlayer();
         if (event.getAction() == Action.PHYSICAL) {
             if (event.getClickedBlock() != null) bombs().stepped(p, event.getClickedBlock());

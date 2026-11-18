@@ -15,9 +15,6 @@ commands:
     description: Cửa hàng GenPvP
     usage: /genshop
     aliases: [shop]
-  cube:
-    description: Thông tin cube bạn đang đứng
-    usage: /cube
   items:
     description: Thư viện vật phẩm (Item Library)
     usage: /items

@@ -73,13 +73,13 @@ public final class PlacedTotems {
         BlockPos pos = BlockPos.of(at);
         // the area of the totem must not reach into spawn either
         if (plugin.rules().inSpawn(pos, (int) Math.ceil(t.radius()) + plugin.settings().spawnBuffer())) {
-            plugin.messages().send(p, "totem-near-spawn");
+            plugin.messages().send(p, "item-not-here");
             return false;
         }
         // nor into a no-build area (KOTH...)
         com.dex.gencore.config.MapArea.Area area = plugin.rules().areaAt(pos, (int) Math.ceil(t.radius()));
         if (area != null) {
-            plugin.messages().send(p, "area-protected", "name", area.name());
+            plugin.messages().send(p, "item-not-here");
             return false;
         }
         if (!plugin.rules().isBaseWorld(pos.world())) {

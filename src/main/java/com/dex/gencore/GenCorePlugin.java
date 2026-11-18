@@ -259,7 +259,7 @@ public final class GenCorePlugin extends JavaPlugin {
         menus.register(cfg().str("library.group", "library"), new com.dex.gencore.menu.LibraryTab(this));
 
         PlayerCommands player = new PlayerCommands(this);
-        for (String c : List.of("menu", "genshop", "cube", "offline", "items")) command(c, player);
+        for (String c : List.of("menu", "genshop", "offline", "items")) command(c, player);
         command("genadmin", new AdminCommand(this));
         command("mail", new com.dex.gencore.feature.MailCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));

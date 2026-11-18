@@ -94,15 +94,11 @@ public final class BuildListener implements Listener {
     }
 
     /** Spawn or a no-build area (KOTH...): tells the player and returns true (admins in creative build anyway). */
-    private boolean noBuild(Player p, BlockPos pos) {
+    /** Spawn / KOTH / roads: nothing placed or broken. Short texts that do not tell where the areas end. */
+    private boolean noBuild(Player p, BlockPos pos, boolean place) {
         if (bypass(p)) return false;
-        if (plugin.rules().inSpawn(pos)) {
-            deny(p, "spawn-protected");
-            return true;
-        }
-        com.dex.gencore.config.MapArea.Area a = plugin.rules().areaAt(pos);
-        if (a == null) return false;
-        deny(p, "area-protected", "name", a.name());
+        if (!plugin.rules().inSpawn(pos) && plugin.rules().areaAt(pos) == null) return false;
+        deny(p, place ? "no-place-here" : "no-break-here");
         return true;
     }
 
@@ -143,7 +139,7 @@ public final class BuildListener implements Listener {
             return;
         }
         if (bypass(p) && kind == null) return;
-        if (noBuild(p, pos)) {
+        if (noBuild(p, pos, true)) {
             event.setCancelled(true);
             return;
         }
@@ -520,7 +516,7 @@ public final class BuildListener implements Listener {
             event.setCancelled(true);
             return;
         }
-        if (noBuild(p, pos)) {
+        if (noBuild(p, pos, false)) {
             event.setCancelled(true);
             return;
         }
