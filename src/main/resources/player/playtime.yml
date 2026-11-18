@@ -4,6 +4,10 @@
 # Random Pet Box (GenPets), Instant Enchantment Rune (tactical), Wild Armor Trim (khuôn rèn vanilla, đặt tên khi phát) đều có lệnh phát.
 # Dòng rewards = đúng tên và màu món nhận được (sửa lệnh thì sửa cả dòng). Số lượng gấp đôi bản Pika (19/11/2026).
 
+# true = tính cả lúc AFK. false = lúc EssentialsX báo AFK (gõ /afk, hoặc đứng yên quá auto-afk giây trong config
+# Essentials, mặc định 300) thì không cộng giờ; di chuyển / bấm / chat là tính lại. Không có Essentials = luôn tính.
+count-afk: false
+
 rewards:
   5m:
     name: '5 phút online'

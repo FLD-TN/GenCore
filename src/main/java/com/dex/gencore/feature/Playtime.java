@@ -20,7 +20,8 @@ import java.util.UUID;
 
 /**
  * Playtime rewards ({@code playtime.yml}): free rewards at play time milestones of the season, claimed in order.
- * Time is counted every minute for online players (season: player data; lifetime: stats).
+ * Time is counted every minute for online players (season: player data; lifetime: stats), not while EssentialsX
+ * says the player is AFK ({@code /afk} or its auto-afk after idling) unless {@code count-afk: true}.
  */
 public final class Playtime {
 
@@ -39,10 +40,24 @@ public final class Playtime {
 
     /** Every minute. */
     public void tick() {
+        boolean countAfk = cfg().bool("count-afk", false);
         for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!countAfk && afk(p)) continue;
             UUID u = p.getUniqueId();
             plugin.playerData().set(u, SECONDS, seconds(u) + 60);
             plugin.stats().add(u, Stats.PLAYTIME, 60);
+        }
+    }
+
+    /** EssentialsX AFK ({@code /afk}, or idle longer than its auto-afk); false without EssentialsX. */
+    public static boolean afk(Player p) {
+        org.bukkit.plugin.Plugin ess = Bukkit.getPluginManager().getPlugin("Essentials");
+        if (ess == null || !ess.isEnabled()) return false;
+        try {
+            Object user = ess.getClass().getMethod("getUser", Player.class).invoke(ess, p);
+            return user != null && Boolean.TRUE.equals(user.getClass().getMethod("isAfk").invoke(user));
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            return false;
         }
     }
 
