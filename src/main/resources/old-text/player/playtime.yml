@@ -38,6 +38,7 @@ rewards:
     name: 30 Hours Playtime
   36h:
     name: 36 Hours Playtime
+    commands: []
   42h:
     name: 42 Hours Playtime
   48h:
@@ -62,3 +63,8 @@ rewards:
     - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
     - '&f2x &#3EF0B0&lRecall Beacon'
     - '&f1x &d&lWild Armor Trim Voucher &7(Seasonal)'
+    commands:
+    - genadmin give %player% gen diamond_block 1
+    - genadmin give %player% block purple_concrete 16
+    - genadmin give %player% gen heart_of_the_sea 1
+    - genadmin give %player% tactical recall-beacon 2

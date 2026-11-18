@@ -1,8 +1,7 @@
 # GenCore - player/playtime.yml: thưởng theo thời gian chơi trong mùa (Loadout > Playtime Rewards). Mốc + lore y như Pika.
 # Nhận theo thứ tự. minutes = số phút chơi cần có. rewards = dòng hiện trong lore; commands chạy bằng console (%player%).
 # Thời gian chơi tính mỗi phút khi online, reset theo mùa. Ô trong menu: gui.yml playtime.slots (đường rắn như Pika).
-# Random Pet Box, Instant Enchantment Rune, Wild Armor Trim Voucher: lore giữ như Pika nhưng server chưa có món này
-# nên chưa có lệnh phát - thêm lệnh vào commands khi có plugin / item.
+# Random Pet Box (GenPets), Instant Enchantment Rune (tactical), Wild Armor Trim Voucher (khuôn rèn vanilla) đều có lệnh phát.
 
 rewards:
   5m:
@@ -134,7 +133,8 @@ rewards:
     minutes: 2160
     rewards:
       - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
-    commands: []
+    commands:
+      - 'genpets box %player% random 1'
   42h:
     name: '42 giờ online'
     minutes: 2520
@@ -218,3 +218,6 @@ rewards:
       - 'genadmin give %player% block purple_concrete 16'
       - 'genadmin give %player% gen heart_of_the_sea 1'
       - 'genadmin give %player% tactical recall-beacon 2'
+      - 'genpets box %player% random 1'
+      - 'genadmin give %player% tactical instant-enchantment-rune 1'
+      - 'minecraft:give %player% wild_armor_trim_smithing_template 1'
