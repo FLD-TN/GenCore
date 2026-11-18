@@ -92,7 +92,7 @@ public final class AdminCommand implements TabExecutor {
 
     private void help(CommandSender s, String label) {
         say(s, "&#FFD166GenCore &7- lệnh quản trị");
-        say(s, "&e/" + label + " give <người> gen <id> [độ bền] &7- phát máy");
+        say(s, "&e/" + label + " give <người> gen <id> [số lượng] [độ bền] &7- phát máy");
         say(s, "&e/" + label + " give <người> pickaxe <id> &7| &ecore &7| &ebeacon <personal|clan>");
         say(s, "&e/" + label + " give <người> block <id> [số] &7| &edrop <id máy> [số]");
         say(s, "&e/" + label + " cube info &7| &ecube unclaim &7- cube đang đứng");
@@ -264,7 +264,9 @@ public final class AdminCommand implements TabExecutor {
         ItemStack item = switch (what) {
             case "gen" -> {
                 Types.Generator g = plugin.types().generator(id);
-                yield g == null ? null : plugin.items().generator(g, a.length > 4 ? n : g.durability());
+                // gen <id> [amount] [durability]: the number after the id is how many (rewards: "gen coal 2")
+                yield g == null ? null : plugin.items().generator(g,
+                        a.length > 5 ? Math.max(1, Math.min(g.durability(), parse(a[5], g.durability()))) : g.durability());
             }
             case "pickaxe" -> {
                 Types.Pickaxe p = plugin.types().pickaxe(id);
@@ -304,10 +306,18 @@ public final class AdminCommand implements TabExecutor {
             say(s, "&#FF6B6B✘ Không có vật phẩm đó (kiểm tra id trong file yml)");
             return;
         }
-        for (ItemStack left : target.getInventory().addItem(item).values()) {
-            target.getWorld().dropItemNaturally(target.getLocation(), left);
+        // one-piece items (generators, turrets, pickaxes, cores, beacons): the amount is a number of copies
+        int copies = switch (what) {
+            case "gen", "turret", "pickaxe", "core", "beacon" -> Math.max(1, Math.min(64, n));
+            default -> 1;
+        };
+        for (int i = 0; i < copies; i++) {
+            for (ItemStack left : target.getInventory().addItem(item.clone()).values()) {
+                target.getWorld().dropItemNaturally(target.getLocation(), left);
+            }
         }
-        say(s, "&#7CFC9A✔ Đã phát &f" + what + (id == null ? "" : " " + id) + " &#7CFC9Acho &f" + target.getName());
+        say(s, "&#7CFC9A✔ Đã phát &f" + (copies > 1 ? copies + "x " : "") + what + (id == null ? "" : " " + id)
+                + " &#7CFC9Acho &f" + target.getName());
     }
 
     private void shield(CommandSender s, String[] a) {
