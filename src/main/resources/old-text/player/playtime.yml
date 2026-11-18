@@ -2,57 +2,189 @@
 rewards:
   5m:
     name: 5 Minutes Playtime
+    rewards:
+    - '&7Stone Blocks &7(x4)'
+    commands:
+    - genadmin give %player% block stone 4
   15m:
     name: 15 Minutes Playtime
+    rewards:
+    - '&7Cobblestone Blocks &7(x8)'
+    - '&#FFAA00&lTNT Bomb &7(x1)'
+    commands:
+    - genadmin give %player% block cobblestone 8
+    - genadmin give %player% bomb tnt 1
   30m:
     name: 30 Minutes Playtime
+    rewards:
+    - '&8&lCoal Generator &7(x1)'
+    - '&7Smoke Bomb &7(x1)'
+    commands:
+    - genadmin give %player% gen coal 1
+    - genadmin give %player% tactical smoke-bomb 1
   1h:
     name: 1 Hour Playtime
+    rewards:
+    - '&7Stone Brick Blocks &7(x16)'
+    commands:
+    - genadmin give %player% block stone_bricks 16
   2h:
     name: 2 Hours Playtime
+    rewards:
+    - '&8&lCoal Block Generator &7(x1)'
+    - '&#FFAA00&lTNT Bomb &7(x2)'
+    - '&#FF5555&lDefense Wall &7(x1)'
+    commands:
+    - genadmin give %player% gen coal_block 1
+    - genadmin give %player% bomb tnt 2
+    - genadmin give %player% tactical defence-wall 1
   3h:
     name: 3 Hours Playtime
     commands:
     - genadmin give %player% block deepslate 8
     - minecraft:give %player% chainmail_boots 1
     - genadmin give %player% tactical escape-tower 1
+    rewards:
+    - '&7Cobbled Deepslate Blocks &7(x8)'
+    - '&7Chainmail Boots &7(x1)'
+    - '&#C38BFF&lEscape Tower &7(x1)'
+    commands~2:
+    - genadmin give %player% block deepslate 8
+    - gi give ARMOR chainmail_boots %player% 1 source:playtime
+    - genadmin give %player% tactical escape-tower 1
   5h:
     name: 5 Hours Playtime
+    rewards:
+    - '&f&lIron Generator &7(x1)'
+    commands:
+    - genadmin give %player% gen iron 1
   7h:
     name: 7 Hours Playtime
+    rewards:
+    - '&6Mining &fTotem &7(x1)'
+    commands:
+    - genadmin give %player% totem mining 1
   10h:
     name: 10 Hours Playtime
+    rewards:
+    - '&6&lGold Generator &7(x1)'
+    - '&7Stone Pickaxe &7(x1)'
+    - '&#FF7A8A&lCorner Bunker &7(x3)'
+    commands:
+    - genadmin give %player% gen gold 1
+    - genadmin give %player% pickaxe stone
+    - genadmin give %player% tactical corner-bunker 3
   12h:
     name: 12 Hours Playtime
+    rewards:
+    - '&cRed Concrete Blocks &7(x16)'
+    - '&#55AAFF&lRPG Bomb &7(x1)'
+    commands:
+    - genadmin give %player% block red_concrete 16
+    - genadmin give %player% bomb rpg 1
   15h:
     name: 15 Hours Playtime
+    rewards:
+    - '&c&lRedstone Generator &7(x1)'
+    commands:
+    - genadmin give %player% gen redstone 1
   20h:
     name: 20 Hours Playtime
     commands:
     - genadmin give %player% totem weakness 1
     - minecraft:give %player% iron_helmet 1
     - genadmin give %player% tactical smoke-bomb 1
+    rewards:
+    - '&#9AB8E0Weakness &fTotem &7(x1)'
+    - '&7Iron Helmet &7(x1)'
+    - '&7Smoke Bomb &7(x1)'
+    commands~2:
+    - genadmin give %player% totem weakness 1
+    - gi give ARMOR iron_helmet %player% 1 source:playtime
+    - genadmin give %player% tactical smoke-bomb 1
   24h:
     name: 24 Hours Playtime
+    rewards:
+    - '&9&lLapis Generator &7(x1)'
+    - '&eYellow Concrete Blocks &7(x8)'
+    commands:
+    - genadmin give %player% gen lapis 1
+    - genadmin give %player% block yellow_concrete 8
   30h:
     name: 30 Hours Playtime
+    rewards:
+    - '&b&lDiamond Generator &7(x1)'
+    - '&#FF5555&lDefense Wall &7(x1)'
+    commands:
+    - genadmin give %player% gen diamond 1
+    - genadmin give %player% tactical defence-wall 1
   36h:
     name: 36 Hours Playtime
     commands: []
+    rewards:
+    - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
+    commands~2:
+    - genpets box %player% random 1
   42h:
     name: 42 Hours Playtime
+    rewards:
+    - '&f1x &a&lEmerald Generator'
+    - '&fx16 &#55E6FFLight Blue Concrete'
+    - '&#C38BFF&lEscape Tower &7(x1)'
+    commands:
+    - genadmin give %player% gen emerald 1
+    - genadmin give %player% block light_blue_concrete 16
+    - genadmin give %player% tactical escape-tower 1
   48h:
     name: 48 Hours Playtime
+    rewards:
+    - '&f1x &cStrength &fTotem'
+    - '&f1x &7Iron Pickaxe'
+    commands:
+    - genadmin give %player% totem strength 1
+    - genadmin give %player% pickaxe iron
   54h:
     name: 54 Hours Playtime
+    rewards:
+    - '&f&lQuartz Generator &7(x1)'
+    commands:
+    - genadmin give %player% gen quartz 1
   60h:
     name: 60 Hours Playtime
+    rewards:
+    - '&f1x &dRegeneration &fTotem'
+    - '&fx2 &c&lC4 Bomb'
+    - '&#FF7A8A&lCorner Bunker &7(x3)'
+    commands:
+    - genadmin give %player% totem regen 1
+    - genadmin give %player% bomb c4 2
+    - genadmin give %player% tactical corner-bunker 3
   66h:
     name: 66 Hours Playtime
+    rewards:
+    - '&f&lQuartz Generator &7(x1)'
+    - '&7Smoke Bomb &7(x1)'
+    commands:
+    - genadmin give %player% gen quartz 1
+    - genadmin give %player% tactical smoke-bomb 1
   72h:
     name: 72 Hours Playtime
+    rewards:
+    - '&f1x &#D2A060Wooden Turret'
+    - '&fx8 &#55E6FFLight Blue Concrete'
+    - '&#FF5555&lDefense Wall &7(x1)'
+    commands:
+    - genadmin give %player% turret wooden 1
+    - genadmin give %player% block light_blue_concrete 8
+    - genadmin give %player% tactical defence-wall 1
   80h:
     name: 80 Hours Playtime
+    rewards:
+    - '&f1x &#F2EDC4&lQuartz Block Generator'
+    - '&f1x &aMoney &fTotem'
+    commands:
+    - genadmin give %player% gen quartz_block 1
+    - genadmin give %player% totem money 1
   100h:
     name: 100 Hours Playtime
     rewards:
@@ -68,3 +200,19 @@ rewards:
     - genadmin give %player% block purple_concrete 16
     - genadmin give %player% gen heart_of_the_sea 1
     - genadmin give %player% tactical recall-beacon 2
+    rewards~2:
+    - '&f1x &b&lDiamond Block Generator'
+    - '&fx16 &dPurple Concrete Blocks'
+    - '&e1x &fInstant &d&lEnchantment Rune'
+    - '&f1x &b&lHeart of the Sea Generator'
+    - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
+    - '&f2x &#3EF0B0&lRecall Beacon'
+    - '&f1x &d&lWild Armor Trim Voucher &7(theo mùa)'
+    commands~2:
+    - genadmin give %player% gen diamond_block 1
+    - genadmin give %player% block purple_concrete 16
+    - genadmin give %player% gen heart_of_the_sea 1
+    - genadmin give %player% tactical recall-beacon 2
+    - genpets box %player% random 1
+    - genadmin give %player% tactical instant-enchantment-rune 1
+    - minecraft:give %player% wild_armor_trim_smithing_template 1

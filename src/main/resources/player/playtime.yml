@@ -1,223 +1,224 @@
-# GenCore - player/playtime.yml: thưởng theo thời gian chơi trong mùa (Loadout > Playtime Rewards). Mốc + lore y như Pika.
+# GenCore - player/playtime.yml: thưởng theo thời gian chơi trong mùa (Tiến Trình > Playtime Rewards). Mốc như Pika.
 # Nhận theo thứ tự. minutes = số phút chơi cần có. rewards = dòng hiện trong lore; commands chạy bằng console (%player%).
 # Thời gian chơi tính mỗi phút khi online, reset theo mùa. Ô trong menu: gui.yml playtime.slots (đường rắn như Pika).
-# Random Pet Box (GenPets), Instant Enchantment Rune (tactical), Wild Armor Trim Voucher (khuôn rèn vanilla) đều có lệnh phát.
+# Random Pet Box (GenPets), Instant Enchantment Rune (tactical), Wild Armor Trim (khuôn rèn vanilla, đặt tên khi phát) đều có lệnh phát.
+# Dòng rewards = đúng tên và màu món nhận được (sửa lệnh thì sửa cả dòng). Số lượng gấp đôi bản Pika (19/11/2026).
 
 rewards:
   5m:
     name: '5 phút online'
     minutes: 5
     rewards:
-      - '&7Stone Blocks &7(x4)'
+      - '&fx8 &7Stone'
     commands:
-      - 'genadmin give %player% block stone 4'
+      - 'genadmin give %player% block stone 8'
   15m:
     name: '15 phút online'
     minutes: 15
     rewards:
-      - '&7Cobblestone Blocks &7(x8)'
-      - '&#FFAA00&lTNT Bomb &7(x1)'
+      - '&fx16 &7Cobblestone'
+      - '&fx2 &6&lTNT'
     commands:
-      - 'genadmin give %player% block cobblestone 8'
-      - 'genadmin give %player% bomb tnt 1'
+      - 'genadmin give %player% block cobblestone 16'
+      - 'genadmin give %player% bomb tnt 2'
   30m:
     name: '30 phút online'
     minutes: 30
     rewards:
-      - '&8&lCoal Generator &7(x1)'
-      - '&7Smoke Bomb &7(x1)'
+      - '&fx2 &8Coal Generator'
+      - '&fx2 &#BFC7D5Smoke Bomb'
     commands:
-      - 'genadmin give %player% gen coal 1'
-      - 'genadmin give %player% tactical smoke-bomb 1'
+      - 'genadmin give %player% gen coal 2'
+      - 'genadmin give %player% tactical smoke-bomb 2'
   1h:
     name: '1 giờ online'
     minutes: 60
     rewards:
-      - '&7Stone Brick Blocks &7(x16)'
+      - '&fx32 &7Stone Bricks'
     commands:
-      - 'genadmin give %player% block stone_bricks 16'
+      - 'genadmin give %player% block stone_bricks 32'
   2h:
     name: '2 giờ online'
     minutes: 120
     rewards:
-      - '&8&lCoal Block Generator &7(x1)'
-      - '&#FFAA00&lTNT Bomb &7(x2)'
-      - '&#FF5555&lDefense Wall &7(x1)'
+      - '&fx2 &8Coal Block Generator'
+      - '&fx4 &6&lTNT'
+      - '&fx2 &cDefense &fWall'
     commands:
-      - 'genadmin give %player% gen coal_block 1'
-      - 'genadmin give %player% bomb tnt 2'
-      - 'genadmin give %player% tactical defence-wall 1'
+      - 'genadmin give %player% gen coal_block 2'
+      - 'genadmin give %player% bomb tnt 4'
+      - 'genadmin give %player% tactical defence-wall 2'
   3h:
     name: '3 giờ online'
     minutes: 180
     rewards:
-      - '&7Cobbled Deepslate Blocks &7(x8)'
-      - '&7Chainmail Boots &7(x1)'
-      - '&#C38BFF&lEscape Tower &7(x1)'
+      - '&fx16 &8Reinforced Deepslate'
+      - '&fx2 &#B4B4B4Chainmail Boots'
+      - '&fx2 &#A64DFFEscape &fTower'
     commands:
-      - 'genadmin give %player% block deepslate 8'
-      - 'gi give ARMOR chainmail_boots %player% 1 source:playtime'
-      - 'genadmin give %player% tactical escape-tower 1'
+      - 'genadmin give %player% block reinforced_deepslate 16'
+      - 'gi give ARMOR chainmail_boots %player% 2 source:playtime'
+      - 'genadmin give %player% tactical escape-tower 2'
   5h:
     name: '5 giờ online'
     minutes: 300
     rewards:
-      - '&f&lIron Generator &7(x1)'
+      - '&fx2 &#D8D8D8Iron Generator'
     commands:
-      - 'genadmin give %player% gen iron 1'
+      - 'genadmin give %player% gen iron 2'
   7h:
     name: '7 giờ online'
     minutes: 420
     rewards:
-      - '&6Mining &fTotem &7(x1)'
+      - '&fx2 &6Mining &fTotem'
     commands:
-      - 'genadmin give %player% totem mining 1'
+      - 'genadmin give %player% totem mining 2'
   10h:
     name: '10 giờ online'
     minutes: 600
     rewards:
-      - '&6&lGold Generator &7(x1)'
-      - '&7Stone Pickaxe &7(x1)'
-      - '&#FF7A8A&lCorner Bunker &7(x3)'
+      - '&fx2 &#FFD166Gold Generator'
+      - '&fx2 &#B4B4B4Stone Pickaxe'
+      - '&fx6 &cCorner &fBunker'
     commands:
-      - 'genadmin give %player% gen gold 1'
-      - 'genadmin give %player% pickaxe stone'
-      - 'genadmin give %player% tactical corner-bunker 3'
+      - 'genadmin give %player% gen gold 2'
+      - 'gi give PICKAXE stone %player% 2 source:playtime'
+      - 'genadmin give %player% tactical corner-bunker 6'
   12h:
     name: '12 giờ online'
     minutes: 720
     rewards:
-      - '&cRed Concrete Blocks &7(x16)'
-      - '&#55AAFF&lRPG Bomb &7(x1)'
+      - '&fx32 &#FF6B6BRed Concrete'
+      - '&fx2 &9&lRPG'
     commands:
-      - 'genadmin give %player% block red_concrete 16'
-      - 'genadmin give %player% bomb rpg 1'
+      - 'genadmin give %player% block red_concrete 32'
+      - 'genadmin give %player% bomb rpg 2'
   15h:
     name: '15 giờ online'
     minutes: 900
     rewards:
-      - '&c&lRedstone Generator &7(x1)'
+      - '&fx2 &#FF8A8ARedstone Generator'
     commands:
-      - 'genadmin give %player% gen redstone 1'
+      - 'genadmin give %player% gen redstone 2'
   20h:
     name: '20 giờ online'
     minutes: 1200
     rewards:
-      - '&#9AB8E0Weakness &fTotem &7(x1)'
-      - '&7Iron Helmet &7(x1)'
-      - '&7Smoke Bomb &7(x1)'
+      - '&fx2 &#9AB8E0Weakness &fTotem'
+      - '&fx2 &#E8E8E8Iron Helmet'
+      - '&fx2 &#BFC7D5Smoke Bomb'
     commands:
-      - 'genadmin give %player% totem weakness 1'
-      - 'gi give ARMOR iron_helmet %player% 1 source:playtime'
-      - 'genadmin give %player% tactical smoke-bomb 1'
+      - 'genadmin give %player% totem weakness 2'
+      - 'gi give ARMOR iron_helmet %player% 2 source:playtime'
+      - 'genadmin give %player% tactical smoke-bomb 2'
   24h:
     name: '24 giờ online'
     minutes: 1440
     rewards:
-      - '&9&lLapis Generator &7(x1)'
-      - '&eYellow Concrete Blocks &7(x8)'
+      - '&fx2 &#7A9CFFLapis Generator'
+      - '&fx16 &#FFD166Yellow Concrete'
     commands:
-      - 'genadmin give %player% gen lapis 1'
-      - 'genadmin give %player% block yellow_concrete 8'
+      - 'genadmin give %player% gen lapis 2'
+      - 'genadmin give %player% block yellow_concrete 16'
   30h:
     name: '30 giờ online'
     minutes: 1800
     rewards:
-      - '&b&lDiamond Generator &7(x1)'
-      - '&#FF5555&lDefense Wall &7(x1)'
+      - '&fx2 &#7FDBFFDiamond Generator'
+      - '&fx2 &cDefense &fWall'
     commands:
-      - 'genadmin give %player% gen diamond 1'
-      - 'genadmin give %player% tactical defence-wall 1'
+      - 'genadmin give %player% gen diamond 2'
+      - 'genadmin give %player% tactical defence-wall 2'
   36h:
     name: '36 giờ online'
     minutes: 2160
     rewards:
-      - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
+      - '&fx2 &#FFB3C1&lRandom Pet Box'
     commands:
-      - 'genpets box %player% random 1'
+      - 'genpets box %player% random 2'
   42h:
     name: '42 giờ online'
     minutes: 2520
     rewards:
-      - '&f1x &a&lEmerald Generator'
-      - '&fx16 &#55E6FFLight Blue Concrete'
-      - '&#C38BFF&lEscape Tower &7(x1)'
+      - '&fx2 &#7CFC9AEmerald Generator'
+      - '&fx32 &#7FDBFFLight Blue Concrete'
+      - '&fx2 &#A64DFFEscape &fTower'
     commands:
-      - 'genadmin give %player% gen emerald 1'
-      - 'genadmin give %player% block light_blue_concrete 16'
-      - 'genadmin give %player% tactical escape-tower 1'
+      - 'genadmin give %player% gen emerald 2'
+      - 'genadmin give %player% block light_blue_concrete 32'
+      - 'genadmin give %player% tactical escape-tower 2'
   48h:
     name: '48 giờ online'
     minutes: 2880
     rewards:
-      - '&f1x &cStrength &fTotem'
-      - '&f1x &7Iron Pickaxe'
+      - '&fx2 &cStrength &fTotem'
+      - '&fx2 &#E8E8E8Iron Pickaxe'
     commands:
-      - 'genadmin give %player% totem strength 1'
-      - 'genadmin give %player% pickaxe iron'
+      - 'genadmin give %player% totem strength 2'
+      - 'gi give PICKAXE iron %player% 2 source:playtime'
   54h:
     name: '54 giờ online'
     minutes: 3240
     rewards:
-      - '&f&lQuartz Generator &7(x1)'
+      - '&fx2 &#F2EDE4Quartz Generator'
     commands:
-      - 'genadmin give %player% gen quartz 1'
+      - 'genadmin give %player% gen quartz 2'
   60h:
     name: '60 giờ online'
     minutes: 3600
     rewards:
-      - '&f1x &dRegeneration &fTotem'
-      - '&fx2 &c&lC4 Bomb'
-      - '&#FF7A8A&lCorner Bunker &7(x3)'
+      - '&fx2 &dRegeneration &fTotem'
+      - '&fx4 &c&lC4'
+      - '&fx6 &cCorner &fBunker'
     commands:
-      - 'genadmin give %player% totem regen 1'
-      - 'genadmin give %player% bomb c4 2'
-      - 'genadmin give %player% tactical corner-bunker 3'
+      - 'genadmin give %player% totem regen 2'
+      - 'genadmin give %player% bomb c4 4'
+      - 'genadmin give %player% tactical corner-bunker 6'
   66h:
     name: '66 giờ online'
     minutes: 3960
     rewards:
-      - '&f&lQuartz Generator &7(x1)'
-      - '&7Smoke Bomb &7(x1)'
+      - '&fx2 &#F2EDE4Quartz Generator'
+      - '&fx2 &#BFC7D5Smoke Bomb'
     commands:
-      - 'genadmin give %player% gen quartz 1'
-      - 'genadmin give %player% tactical smoke-bomb 1'
+      - 'genadmin give %player% gen quartz 2'
+      - 'genadmin give %player% tactical smoke-bomb 2'
   72h:
     name: '72 giờ online'
     minutes: 4320
     rewards:
-      - '&f1x &#D2A060Wooden Turret'
-      - '&fx8 &#55E6FFLight Blue Concrete'
-      - '&#FF5555&lDefense Wall &7(x1)'
+      - '&fx2 &#D2804BWooden Turret'
+      - '&fx16 &#7FDBFFLight Blue Concrete'
+      - '&fx2 &cDefense &fWall'
     commands:
-      - 'genadmin give %player% turret wooden 1'
-      - 'genadmin give %player% block light_blue_concrete 8'
-      - 'genadmin give %player% tactical defence-wall 1'
+      - 'genadmin give %player% turret wooden 2'
+      - 'genadmin give %player% block light_blue_concrete 16'
+      - 'genadmin give %player% tactical defence-wall 2'
   80h:
     name: '80 giờ online'
     minutes: 4800
     rewards:
-      - '&f1x &#F2EDC4&lQuartz Block Generator'
-      - '&f1x &aMoney &fTotem'
+      - '&fx2 &#F2EDE4Quartz Block Generator'
+      - '&fx2 &aMoney &fTotem'
     commands:
-      - 'genadmin give %player% gen quartz_block 1'
-      - 'genadmin give %player% totem money 1'
+      - 'genadmin give %player% gen quartz_block 2'
+      - 'genadmin give %player% totem money 2'
   100h:
     name: '100 giờ online'
     minutes: 6000
     rewards:
-      - '&f1x &b&lDiamond Block Generator'
-      - '&fx16 &dPurple Concrete Blocks'
-      - '&e1x &fInstant &d&lEnchantment Rune'
-      - '&f1x &b&lHeart of the Sea Generator'
-      - '&f1x &#FFB3C1R&#FFC9A8a&#FFE0A0n&#F6F0A0d&#D6F5A8o&#B8F0C0m &#A8E6E0P&#B0D8F0e&#C8C8F8t &#E0B8F0Box'
-      - '&f2x &#3EF0B0&lRecall Beacon'
-      - '&f1x &d&lWild Armor Trim Voucher &7(theo mùa)'
+      - '&fx2 &#7FDBFFDiamond Block Generator'
+      - '&fx32 &#C3A6FFPurple Concrete'
+      - '&fx2 &#6FE3E3Heart of the Sea Generator'
+      - '&fx4 &#C3A6FFRecall Beacon'
+      - '&fx2 &#FFB3C1&lRandom Pet Box'
+      - '&fx2 &fInstant &#B57BFFEnchantment Rune'
+      - '&fx2 &dWild Armor Trim'
     commands:
-      - 'genadmin give %player% gen diamond_block 1'
-      - 'genadmin give %player% block purple_concrete 16'
-      - 'genadmin give %player% gen heart_of_the_sea 1'
-      - 'genadmin give %player% tactical recall-beacon 2'
-      - 'genpets box %player% random 1'
-      - 'genadmin give %player% tactical instant-enchantment-rune 1'
-      - 'minecraft:give %player% wild_armor_trim_smithing_template 1'
+      - 'genadmin give %player% gen diamond_block 2'
+      - 'genadmin give %player% block purple_concrete 32'
+      - 'genadmin give %player% gen heart_of_the_sea 2'
+      - 'genadmin give %player% tactical recall-beacon 4'
+      - 'genpets box %player% random 2'
+      - 'genadmin give %player% tactical instant-enchantment-rune 2'
+      - 'minecraft:give %player% wild_armor_trim_smithing_template[custom_name={text:"Wild Armor Trim",color:"light_purple",italic:false}] 2'
