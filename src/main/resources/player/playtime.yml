@@ -57,7 +57,7 @@ rewards:
       - '&#C38BFF&lEscape Tower &7(x1)'
     commands:
       - 'genadmin give %player% block deepslate 8'
-      - 'minecraft:give %player% chainmail_boots 1'
+      - 'gi give ARMOR chainmail_boots %player% 1 source:playtime'
       - 'genadmin give %player% tactical escape-tower 1'
   5h:
     name: '5 giờ online'
@@ -109,7 +109,7 @@ rewards:
       - '&7Smoke Bomb &7(x1)'
     commands:
       - 'genadmin give %player% totem weakness 1'
-      - 'minecraft:give %player% iron_helmet 1'
+      - 'gi give ARMOR iron_helmet %player% 1 source:playtime'
       - 'genadmin give %player% tactical smoke-bomb 1'
   24h:
     name: '24 giờ online'

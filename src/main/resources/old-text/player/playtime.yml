@@ -12,6 +12,10 @@ rewards:
     name: 2 Hours Playtime
   3h:
     name: 3 Hours Playtime
+    commands:
+    - genadmin give %player% block deepslate 8
+    - minecraft:give %player% chainmail_boots 1
+    - genadmin give %player% tactical escape-tower 1
   5h:
     name: 5 Hours Playtime
   7h:
@@ -24,6 +28,10 @@ rewards:
     name: 15 Hours Playtime
   20h:
     name: 20 Hours Playtime
+    commands:
+    - genadmin give %player% totem weakness 1
+    - minecraft:give %player% iron_helmet 1
+    - genadmin give %player% tactical smoke-bomb 1
   24h:
     name: 24 Hours Playtime
   30h:
