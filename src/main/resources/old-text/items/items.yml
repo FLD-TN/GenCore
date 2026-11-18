@@ -12,6 +12,16 @@ generator:
   - '&#FFD166Lưu ý:'
   - '&7⬩ Đặt trong cube của clan'
   - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
+  lore~2:
+  - '&#BFC7D5Generators'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Thu nhập: &a%income%/giây'
+  - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'
+  - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
 menu:
   name: '&#84EFF5Menu &f(Right Click)'
   lore:
@@ -56,3 +66,40 @@ offline-token:
   - '&#BFC7D5Tăng % thu nhập offline miễn phí'
   - ''
   - '&#FFD24C▸ &eChuột phải để dùng'
+protection:
+  name: '%name% &7(block thủ)'
+  lore:
+  - '&#BFC7D5Block thủ'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Độ bền: &e%hits% &7lần đào'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Chỉ có tác dụng trong cube của clan'
+core:
+  lore:
+  - '&#BFC7D5Đặt xuống để chiếm cube 16x16x16'
+  - '&#BFC7D5cho clan, rồi đặt máy và xây base'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Mất lõi = máy trong cube ngừng chạy'
+  - '&7⬩ Hãy bọc lõi bằng block thủ'
+beacon-personal:
+  lore:
+  - '&#BFC7D5Hồi sinh tại beacon khi chết'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'
+  - '&7⬩ Mỗi người 1 beacon'
+turret:
+  lore:
+  - '&#BFC7D5Turret'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Máu: &c%health%&7/&c%max_health% ❤'
+  - '&7⬩ Bắn mỗi: &f%delay% giây'
+  - '&7⬩ Mục tiêu: &f%targets%'
+  - '&7⬩ Tầm bắn: &f%range% block'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'

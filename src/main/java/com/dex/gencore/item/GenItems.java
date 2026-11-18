@@ -99,6 +99,66 @@ public final class GenItems {
         return Text.fill(cfg.list(path), ph);
     }
 
+    /** A lore of items.yml with its block lines ({@code {stats}}, {@code {access}}, {@code {info}}) put in. */
+    private List<String> lore(String path, java.util.Map<String, List<String>> blocks, Object... ph) {
+        List<String> out = new ArrayList<>();
+        for (String line : cfg.list(path)) {
+            List<String> block = blocks.get(line.trim());
+            if (block != null) out.addAll(block);
+            else out.add(Text.fill(line, ph));
+        }
+        // an empty block ({access} of a plain block) must not leave two blank lines in a row
+        for (int i = out.size() - 1; i > 0; i--) {
+            if (out.get(i).isBlank() && out.get(i - 1).isBlank()) out.remove(i);
+        }
+        return out;
+    }
+
+    /** Colour of the bullets of an item: the {@code &#RRGGBB} its name starts with, else grey. */
+    public static String accent(String name) {
+        return name != null && name.matches("(?i)^&#[0-9a-f]{6}.*") ? name.substring(0, 8) : "&7";
+    }
+
+    // ------------------------------------------------------------------ stat lines (shared with the shop)
+
+    /** The stat lines of a generator (GenShop shows the same lines, with full durability). */
+    public List<String> generatorStats(Types.Generator g, int durability) {
+        return Text.fill(cfg.list("generator.stats"), "color", accent(g.name()), "income", Numbers.money(g.income()),
+                "durability", durability, "max_durability", g.durability(), "drop_value", Numbers.money(dropValue(g)));
+    }
+
+    /** The stat lines of a protection block (none for buttons / pressure plates). */
+    public List<String> protectionStats(Types.Protection p) {
+        return Text.fill(cfg.list(p.showHits() ? "protection.stats" : "protection.stats-no-durability"),
+                "hits", p.hits());
+    }
+
+    /** "Only you and your team can open it" of a door / gate / trapdoor / button / pressure plate. */
+    public List<String> protectionAccess(Types.Protection p) {
+        return p.accessible() ? cfg.list("protection.access") : List.of();
+    }
+
+    /** The stat lines of a turret; {@code health} below the max shows as 300/500. */
+    public List<String> turretStats(com.dex.gencore.config.Extras.Turret t, int health) {
+        String hp = health >= t.health() ? Numbers.grouped(t.health())
+                : Numbers.grouped(health) + "/" + Numbers.grouped(t.health());
+        return Text.fill(cfg.list("turret.stats"), "color", accent(t.name()), "health", hp,
+                "max_health", Numbers.grouped(t.health()), "delay", Numbers.format(t.delayTicks() / 20.0),
+                "damage", Numbers.format(t.damage()), "targets", t.targets(),
+                "enemies", cfg.str(t.targets() == 1 ? "turret.enemy" : "turret.enemies", "kẻ địch"),
+                "range", Numbers.format(t.range()));
+    }
+
+    /** The description lines of the cube core (shop and item). */
+    public List<String> coreInfo() {
+        return cfg.list("core.info");
+    }
+
+    /** The description lines of the personal respawn beacon (shop and item). */
+    public List<String> personalBeaconInfo() {
+        return cfg.list("beacon-personal.info");
+    }
+
     public ItemStack generator(Types.Generator g, int durability) {
         return generator(g, durability, false);
     }
@@ -106,7 +166,8 @@ public final class GenItems {
     /** {@code offline}: the generator carries its Offline Generator Upgrade (picked up / stolen / placed again). */
     public ItemStack generator(Types.Generator g, int durability, boolean offline) {
         int d = Math.max(1, Math.min(durability, g.durability()));
-        List<String> lore = new ArrayList<>(lore("generator.lore", "income", Numbers.money(g.income()),
+        List<String> lore = new ArrayList<>(lore("generator.lore", java.util.Map.of("{stats}", generatorStats(g, d)),
+                "income", Numbers.money(g.income()),
                 "durability", d, "max_durability", g.durability(), "week", g.unlockWeek(),
                 "drop_value", Numbers.money(dropValue(g))));
         if (offline) lore.addAll(lore("generator.offline-lore"));
@@ -170,18 +231,20 @@ public final class GenItems {
 
     public ItemStack core() {
         return build(settings.coreMaterial(), 1, Kind.CORE, null, cfg.str("core.name", "&#7FDBFFLõi Cube"),
-                lore("core.lore"));
+                lore("core.lore", java.util.Map.of("{info}", coreInfo())));
     }
 
     public ItemStack personalBeacon() {
         return build(settings.personalBeaconMaterial(), 1, Kind.BEACON_PERSONAL, null,
-                cfg.str("beacon-personal.name", "&#C3A6FFRespawn Beacon cá nhân"), lore("beacon-personal.lore"));
+                cfg.str("beacon-personal.name", "&#C3A6FFRespawn Beacon cá nhân"),
+                lore("beacon-personal.lore", java.util.Map.of("{info}", personalBeaconInfo())));
     }
 
     public ItemStack protection(Types.Protection p, int amount) {
         return build(p.material(), amount, Kind.PROTECTION, p.id(),
                 Text.fill(cfg.str("protection.name", "%name%"), "name", p.name()),
-                lore("protection.lore", "hits", Numbers.grouped(p.hits())));
+                lore("protection.lore", java.util.Map.of("{stats}", protectionStats(p), "{access}", protectionAccess(p)),
+                        "hits", p.hits()));
     }
 
     public ItemStack menuItem() {
@@ -200,7 +263,8 @@ public final class GenItems {
         ItemStack head = com.dex.gencore.util.Heads.head(t.headTexture(), t.material());
         ItemStack item = build(head.getType(), 1, Kind.TURRET, t.id(),
                 Text.fill(cfg.str("turret.name", "%name%"), "name", t.name()),
-                lore("turret.lore", "health", Numbers.grouped(hp), "max_health", Numbers.grouped(t.health()),
+                lore("turret.lore", java.util.Map.of("{stats}", turretStats(t, hp)),
+                        "health", Numbers.grouped(hp), "max_health", Numbers.grouped(t.health()),
                         "delay", Numbers.format(t.delayTicks() / 20.0), "targets", t.targets(),
                         "range", Numbers.format(t.range()), "damage", Numbers.format(t.damage())));
         com.dex.gencore.util.Heads.copyTexture(head, item);

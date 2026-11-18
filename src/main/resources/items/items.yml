@@ -7,13 +7,16 @@ generator:
     - '&#55FFFF⬩ &fChạy cả khi offline'
   # %name% = tên máy (generators.yml)
   name: '%name%'
-  # %income% %durability% %max_durability% %week% %drop_value%
+  # Dòng chỉ số: shop (GenShop {stats}) và máy trong túi dùng chung, nên mua về giống hệt shop.
+  # %color% = màu tên máy, %income% %durability% %max_durability% %drop_value%
+  stats:
+    - '%color%⬩ &fThu nhập: &a%income% / giây'
+    - '%color%⬩ &fĐộ bền: &e%durability%/%max_durability%'
+  # {stats} = các dòng trên. %week% %drop_value%
   lore:
-    - '&#BFC7D5Generators'
+    - '&7Generators'
     - ''
-    - '&#FFD166Thông tin:'
-    - '&7⬩ Thu nhập: &a%income%/giây'
-    - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+    - '{stats}'
     - ''
     - '&#FFD166Lưu ý:'
     - '&7⬩ Đặt trong cube của clan'
@@ -39,9 +42,16 @@ pickaxe:
 
 core:
   name: '&#E02A2ACube Core'
+  # Dòng mô tả dùng chung với shop (GenShop {info})
+  info:
+    - '&fChiếm 1 cube (16x16x16)'
+    - '&fcho &#FF55FFbang hội&f, để'
+    - '&fđặt Generators và xây'
+    - '&fbase của bạn!'
   lore:
-    - '&#BFC7D5Đặt xuống để chiếm cube 16x16x16'
-    - '&#BFC7D5cho clan, rồi đặt máy và xây base'
+    - '&7Vật phẩm'
+    - ''
+    - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
     - '&7⬩ Mất lõi = máy trong cube ngừng chạy'
@@ -49,24 +59,43 @@ core:
 
 beacon-personal:
   name: '&#6F8BFFPersonal &fRespawn Beacon'
+  # Dòng mô tả dùng chung với shop (GenShop {info})
+  info:
+    - '&fĐặt điểm hồi sinh'
+    - '&ftại chỗ này.'
+    - ''
+    - '&fKhi chết bạn sẽ hồi sinh'
+    - '&ftại chỗ đặt beacon.'
   lore:
-    - '&#BFC7D5Hồi sinh tại beacon khi chết'
+    - '&7Vật phẩm'
+    - ''
+    - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
     - '&7⬩ Đặt trong cube của clan'
     - '&7⬩ Mỗi người 1 beacon'
 
 protection:
-  name: '%name% &7(block thủ)'
-  # %hits%
-  lore:
-    - '&#BFC7D5Block thủ'
+  name: '%name%'
+  # Dòng chỉ số dùng chung với shop. %hits% = số lần người ngoài phải đào
+  stats:
+    - '&7⬩ &fĐộ bền: &#FF5555%hits%/%hits%'
+  # nút / tấm áp suất (show-durability: false): không hiện độ bền (Pika)
+  stats-no-durability: []
+  # cửa / cổng / cửa sập / nút / tấm áp suất: chỉ clan dùng được
+  access:
     - ''
-    - '&#FFD166Thông tin:'
-    - '&7⬩ Độ bền: &e%hits% &7lần đào'
+    - '&7Chỉ bạn và thành viên'
+    - '&7bang hội mở được.'
+  # {stats} {access} = các dòng trên
+  lore:
+    - '&7Block thủ'
+    - ''
+    - '{stats}'
+    - '{access}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Chỉ có tác dụng trong cube của clan'
+    - '&7⬩ Đặt trong cube của clan'
 
 menu:
   material: CLOCK
@@ -84,15 +113,22 @@ menu:
 
 turret:
   name: '%name%'
-  # %health% %delay% %targets% %range% %damage%
+  # Dòng chỉ số dùng chung với shop (GenShop {stats}), nên mua về giống hệt shop. Tầm bắn không hiện.
+  # %color% = màu tên turret, %health% = máu (turret bị đánh rồi nhấc lên: 300/500), %max_health% %delay% %damage%
+  # %targets% %enemies% %range%
+  stats:
+    - '%color%⬩ &fMáu: &#FF5555%health% ❤'
+    - '%color%⬩ &fNhịp bắn: &#55AAFF%delay%s'
+    - '%color%⬩ &fSát thương: &#FF5555%damage% ❤'
+    - '%color%⬩ &fMục tiêu: &#FF55FF%targets% %enemies%'
+  # chữ của %enemies%: 1 mục tiêu / nhiều mục tiêu
+  enemy: 'kẻ địch'
+  enemies: 'kẻ địch'
+  # {stats} = các dòng trên
   lore:
-    - '&#BFC7D5Turret'
+    - '&7Thông tin turret'
     - ''
-    - '&#FFD166Thông tin:'
-    - '&7⬩ Máu: &c%health%&7/&c%max_health% ❤'
-    - '&7⬩ Bắn mỗi: &f%delay% giây'
-    - '&7⬩ Mục tiêu: &f%targets%'
-    - '&7⬩ Tầm bắn: &f%range% block'
+    - '{stats}'
     - ''
     - '&#FFD166Lưu ý:'
     - '&7⬩ Đặt trong cube của clan'

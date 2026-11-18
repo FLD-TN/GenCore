@@ -43,6 +43,23 @@ class OldTextTest {
     }
 
     @Test
+    void anyOfSeveralOldTextsReadsTheNewText() throws Exception {
+        // generator.lore changed twice: old-text has generator.lore and generator.lore~2
+        var old = Cfg.oldText(OldTextTest.class.getClassLoader().getResourceAsStream("old-text/items/items.yml"),
+                Logger.getAnonymousLogger());
+        YamlConfiguration first = res("old-text/items/items.yml");
+        for (String key : List.of("generator.lore", "generator.lore~2")) {
+            YamlConfiguration server = new YamlConfiguration();
+            server.set("generator.lore", first.getList(key));
+            server.set("turret.name", "&cDo tay");
+            Cfg c = new Cfg(server, res("items/items.yml"));
+            c.dropOldDefaults(old);
+            assertEquals(res("items/items.yml").getStringList("generator.lore"), c.list("generator.lore"), key);
+            assertEquals("&cDo tay", c.str("turret.name", ""));
+        }
+    }
+
+    @Test
     void everyOldTextFileReadsAndNoBundledTextIsStillOld() throws Exception {
         for (String f : List.of("gui.yml", "menu.yml", "messages.yml", "player/playtime.yml", "items/items.yml",
                 "items/totems.yml", "items/bombs.yml", "items/tactical.yml")) {
@@ -51,8 +68,11 @@ class OldTextTest {
             assertFalse(old.isEmpty(), f);
             YamlConfiguration now = res(f);
             for (var e : old.entrySet()) {
-                assertFalse(String.valueOf(now.get(e.getKey())).equals(String.valueOf(e.getValue())),
-                        f + " " + e.getKey() + " still holds the old text");
+                List<?> values = e.getValue() instanceof OldDefaults.Any any ? any.values() : List.of(e.getValue());
+                for (Object v : values) {
+                    assertFalse(String.valueOf(now.get(e.getKey())).equals(String.valueOf(v)),
+                            f + " " + e.getKey() + " still holds the old text");
+                }
             }
         }
     }

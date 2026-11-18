@@ -72,10 +72,15 @@ public final class Cfg {
             logger.log(Level.WARNING, "Bundled old-text file is broken", ex);
             return java.util.Map.of();
         }
-        java.util.Map<String, Object> out = new java.util.LinkedHashMap<>();
+        // "path~2", "path~3"...: more old texts of one path (the text changed again after a release)
+        java.util.Map<String, List<Object>> all = new java.util.LinkedHashMap<>();
         for (String k : y.getKeys(true)) {
-            if (!y.isConfigurationSection(k)) out.put(k, y.get(k));
+            if (y.isConfigurationSection(k)) continue;
+            String path = k.replaceFirst("~\\d+$", "");
+            all.computeIfAbsent(path, x -> new java.util.ArrayList<>()).add(y.get(k));
         }
+        java.util.Map<String, Object> out = new java.util.LinkedHashMap<>();
+        all.forEach((k, v) -> out.put(k, v.size() == 1 ? v.get(0) : new OldDefaults.Any(List.copyOf(v))));
         return out;
     }
 
