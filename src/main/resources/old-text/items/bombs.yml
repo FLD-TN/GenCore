@@ -82,6 +82,3 @@ bombs:
   mortar:
     lore:
     - '&#FFD24C▸ &eChuột phải vào cube địch để phá hết turret'
-  airstrike:
-    lore:
-    - '&#FFD24C▸ &eChuột phải vào cube địch để gọi oanh tạc'
