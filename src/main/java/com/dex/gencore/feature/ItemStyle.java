@@ -49,6 +49,12 @@ public final class ItemStyle implements Listener {
     /** {@code damage} = the damage to show ({@code -1} = the item's own). */
     public void restyle(ItemStack item, int damage) {
         if (item == null || item.getType().isAir()) return;
+        // GenItems draws gear when it is installed (one look for every source of gear)
+        var styler = com.dex.gencore.api.GenMenuApi.gearStyler();
+        if (styler != null) {
+            styler.restyle(item);
+            return;
+        }
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return;
         Map<Enchantment, Integer> enchants = meta.getEnchants();
@@ -97,6 +103,7 @@ public final class ItemStyle implements Listener {
     /** The durability line of a styled pickaxe follows its use. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDamage(PlayerItemDamageEvent event) {
+        if (com.dex.gencore.api.GenMenuApi.gearStyler() != null) return; // GenItems keeps the durability line
         ItemStack item = event.getItem();
         if (!item.hasItemMeta() || !item.getItemMeta().getPersistentDataContainer().has(styledKey)) return;
         if (!plugin.items().is(item, GenItems.Kind.PICKAXE)) return;

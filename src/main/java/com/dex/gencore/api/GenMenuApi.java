@@ -179,6 +179,48 @@ public final class GenMenuApi {
         return enchantRules;
     }
 
+    /**
+     * GenItems: the one standard of gear (armor, weapons, tools). Every plugin that hands gear to a player passes it
+     * through {@link #gear}; GenCore's own enchant look ({@code ItemStyle}) is drawn by it as well.
+     */
+    public interface GearStyler {
+        /** Redraws the name / lore of a gear item from its enchantments (keeps its tracking tags). */
+        void restyle(org.bukkit.inventory.ItemStack item);
+
+        /** The standard copy of a gear item: style + tracking tags (id, source, owner, time); others unchanged. */
+        org.bukkit.inventory.ItemStack standard(org.bukkit.inventory.ItemStack item, String source,
+                                                java.util.UUID owner);
+    }
+
+    private static volatile GearStyler gearStyler;
+
+    public static void setGearStyler(GearStyler styler) {
+        gearStyler = styler;
+    }
+
+    public static GearStyler gearStyler() {
+        return gearStyler;
+    }
+
+    /**
+     * The gear item as GenItems hands it out (style + tracking, {@code source} like "shop" or "kit:hero"); the item
+     * itself when GenItems is missing or it is not gear.
+     */
+    public static org.bukkit.inventory.ItemStack gear(org.bukkit.inventory.ItemStack item, String source,
+                                                      java.util.UUID owner) {
+        GearStyler s = gearStyler;
+        return s == null || item == null ? item : s.standard(item, source, owner);
+    }
+
+    /** A styled copy for menus (previews): no tracking tags. */
+    public static org.bukkit.inventory.ItemStack gearLook(org.bukkit.inventory.ItemStack item) {
+        GearStyler s = gearStyler;
+        if (s == null || item == null) return item;
+        org.bukkit.inventory.ItemStack copy = item.clone();
+        s.restyle(copy);
+        return copy;
+    }
+
     /** The combat plugin (GenCombat) registers itself here; null when it is disabled. */
     public static void setCombatProvider(CombatProvider provider) {
         combatProvider = provider;
