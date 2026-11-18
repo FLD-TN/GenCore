@@ -7,8 +7,9 @@
 # head-scale: cỡ đầu (1 = cỡ đầu người chơi), fence: loại hàng rào, arrow-speed: tốc độ mũi tên
 # health = máu (người ngoài đánh 1 lần trừ turrets.hit-damage, RPG trừ theo bombs.yml)
 # shoot-delay = giây giữa 2 lần bắn, targets = số người bắn cùng lúc, range = tầm (block), damage = sát thương mỗi phát
-# Giá + máu / tốc bắn / sát thương / số mục tiêu theo Pika (11/2026). Mũi tên bị giáp giảm như đòn thường;
+# Giá + máu / tốc bắn / số mục tiêu theo Pika (11/2026), sát thương do chủ server đặt. Mũi tên bị giáp giảm như đòn thường;
 # Flamethrower (flame: true) phun lửa, không né được: mỗi đòn và lửa cháy 3 giây đều bỏ qua điểm giáp.
+# for-sale: false = không bán ở shop và không nâng cấp lên được (turret đã đặt / phát bằng lệnh vẫn chạy)
 # unlock-week = tuần map mới mua được (Pika: Netherite #2, Flamethrower #3).
 turrets:
   wooden:
@@ -25,7 +26,7 @@ turrets:
     shoot-delay: 2.5
     targets: 1
     range: 10
-    damage: 2.25
+    damage: 1.75
   stone:
     name: '&#B4B4B4Stone Turret'
     material: DISPENSER
@@ -38,7 +39,7 @@ turrets:
     shoot-delay: 2
     targets: 1
     range: 12
-    damage: 2.5
+    damage: 2.25
   iron:
     name: '&#E8E8E8Iron Turret'
     material: DROPPER
@@ -51,7 +52,7 @@ turrets:
     shoot-delay: 1.75
     targets: 1
     range: 14
-    damage: 2.85
+    damage: 2.75
   golden:
     name: '&#F5C542Golden Turret'
     material: GILDED_BLACKSTONE
@@ -64,7 +65,7 @@ turrets:
     shoot-delay: 1
     targets: 3
     range: 16
-    damage: 3.5
+    damage: 3.25
   diamond:
     name: '&#4EE2ECDiamond Turret'
     material: CHISELED_QUARTZ_BLOCK
@@ -90,7 +91,7 @@ turrets:
     shoot-delay: 0.2
     targets: 8
     range: 20
-    damage: 4
+    damage: 5
     unlock-week: 2
   flamethrower:
     name: '&#FF7A59Flamethrower Turret'
@@ -106,4 +107,6 @@ turrets:
     range: 10
     damage: 1
     flame: true
+    # gỡ khỏi shop (chủ server, 19/11/2026)
+    for-sale: false
     unlock-week: 3

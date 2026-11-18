@@ -27,16 +27,32 @@ class OldDefaultsTest {
     }
 
     @Test
-    void oldTurretDamageReadsPikaDamage() throws Exception {
-        // turrets.yml of the last jar; diamond was changed by hand
+    void oldTurretDamageReadsTheOwnersDamage() throws Exception {
+        // turrets.yml of the first jar (wooden, netherite, flamethrower), of the Pika-damage jar (stone, iron);
+        // diamond was changed by hand
         var server = yaml("turrets:\n  wooden: {damage: 2}\n  netherite: {damage: 3}\n  flamethrower: {damage: 5}\n"
-                + "  diamond: {damage: 6}\n");
+                + "  stone: {damage: 2.5}\n  iron: {damage: 2.85}\n  diamond: {damage: 6}\n");
         Cfg c = new Cfg(server, bundled("defense/turrets.yml"));
         c.dropOldDefaults(OldDefaults.of("turrets.yml"));
-        assertEquals(2.25, c.num("turrets.wooden.damage", -1));
-        assertEquals(4.0, c.num("turrets.netherite.damage", -1));
+        assertEquals(1.75, c.num("turrets.wooden.damage", -1));
+        assertEquals(2.25, c.num("turrets.stone.damage", -1));
+        assertEquals(2.75, c.num("turrets.iron.damage", -1));
+        assertEquals(5.0, c.num("turrets.netherite.damage", -1));
         assertEquals(1.0, c.num("turrets.flamethrower.damage", -1));
         assertEquals(6.0, c.num("turrets.diamond.damage", -1));
+        assertEquals(false, c.bool("turrets.flamethrower.for-sale", true));
+    }
+
+    @Test
+    void oldTurretShopLayoutReadsTheLayoutWithoutFlamethrower() throws Exception {
+        var server = yaml("shop-layouts:\n  shop-utility-turrets:\n    pages:\n      1:\n        12: wooden\n"
+                + "        13: stone\n        14: iron\n        15: golden\n        16: diamond\n        22: netherite\n"
+                + "        24: flamethrower\n        30: chest\n        31: hopper\n        32: scaffolding\n"
+                + "        33: ladder\n        34: sign\n        40: core\n        41: beacon-personal\n");
+        Cfg c = new Cfg(server, bundled("menu.yml"));
+        c.dropOldDefaults(OldDefaults.of("menu.yml"));
+        assertEquals("netherite", c.str("shop-layouts.shop-utility-turrets.pages.1.23", ""));
+        assertEquals("", c.str("shop-layouts.shop-utility-turrets.pages.1.24", ""));
     }
 
     @Test

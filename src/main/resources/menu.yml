@@ -315,8 +315,7 @@ shop-layouts:
         14: iron
         15: golden
         16: diamond
-        22: netherite
-        24: flamethrower
+        23: netherite
         30: chest
         31: hopper
         32: scaffolding

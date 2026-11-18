@@ -22,13 +22,13 @@ final class OldDefaults {
 
     /** file name -> path -> old default (a list, a map of a section's values, or a single value). */
     static final Map<String, Map<String, Object>> ALL = Map.of(
-            // turret damage of Pika (owner, 19/11/2026)
+            // turret damage set by the owner (19/11/2026); the jar before had Pika's numbers for a short while
             "turrets.yml", Map.of(
-                    "turrets.wooden.damage", 2,
-                    "turrets.stone.damage", 3,
-                    "turrets.iron.damage", 3,
-                    "turrets.golden.damage", 4,
-                    "turrets.netherite.damage", 3,
+                    "turrets.wooden.damage", Any.of(2, 2.25),
+                    "turrets.stone.damage", Any.of(3, 2.5),
+                    "turrets.iron.damage", Any.of(3, 2.85),
+                    "turrets.golden.damage", Any.of(4, 3.5),
+                    "turrets.netherite.damage", Any.of(3, 4),
                     "turrets.flamethrower.damage", 5),
             // Pika item looks (14/11/2026)
             "tactical.yml", Map.of(
@@ -156,6 +156,13 @@ final class OldDefaults {
                             "&fRefunds %refund%% of the level cost.", "", "&#FFD24C▸ &eClick to select")),
             // hidden "My Generators" group and the commands of hidden tabs removed (16/11/2026)
             "menu.yml", Map.of(
+                    // Flamethrower out of the shop, Netherite in the middle of its row (owner, 19/11/2026)
+                    "shop-layouts.shop-utility-turrets.pages.1", Map.ofEntries(Map.entry("12", "wooden"),
+                            Map.entry("13", "stone"), Map.entry("14", "iron"), Map.entry("15", "golden"),
+                            Map.entry("16", "diamond"), Map.entry("22", "netherite"), Map.entry("24", "flamethrower"),
+                            Map.entry("30", "chest"), Map.entry("31", "hopper"), Map.entry("32", "scaffolding"),
+                            Map.entry("33", "ladder"), Map.entry("34", "sign"), Map.entry("40", "core"),
+                            Map.entry("41", "beacon-personal")),
                     "groups.generators", Map.of("name", "My Generators", "hidden", true,
                             "tabs", List.of("my-gens", "gen-storage")),
                     "commands.genstorage", "gen-storage",
