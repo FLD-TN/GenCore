@@ -212,6 +212,7 @@ public final class ResetService {
         plugin.getLogger().info((season ? "Season" : "Weekly") + " reset: " + stored + " generator(s) "
                 + (keepGens ? "moved to storage" : "removed"));
         if (season) {
+            com.dex.gencore.api.GenMenuApi.seasonEnded();
             for (String c : plugin.more().seasonEndCommands()) {
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), c);
             }

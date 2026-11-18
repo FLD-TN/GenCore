@@ -40,6 +40,8 @@ public final class Playtime {
 
     /** Every minute. */
     public void tick() {
+        // GenPlayTime counts play time now
+        if (com.dex.gencore.api.GenMenuApi.playtimeProvider() != null) return;
         boolean countAfk = cfg().bool("count-afk", false);
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (!countAfk && afk(p)) continue;

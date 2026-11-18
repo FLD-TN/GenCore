@@ -55,4 +55,14 @@ public final class PlayerData {
     public void clear() {
         data.clear();
     }
+
+    /** Every player with a value for {@code k} (copy). */
+    public Map<UUID, String> withKey(String k) {
+        Map<UUID, String> out = new HashMap<>();
+        for (Map.Entry<UUID, Map<String, String>> e : data.entrySet()) {
+            String v = e.getValue().get(k);
+            if (v != null) out.put(e.getKey(), v);
+        }
+        return out;
+    }
 }

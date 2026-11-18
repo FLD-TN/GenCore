@@ -299,6 +299,53 @@ public final class GenMenuApi {
         com.dex.gencore.menu.LibraryTab.extra(category, items);
     }
 
+    // ------------------------------------------------------------------ play time (GenPlayTime)
+
+    /** Play time of a plugin that counts it (GenPlayTime): seconds online this season (AFK too) / played (no AFK). */
+    public interface PlaytimeProvider {
+        long onlineSeconds(java.util.UUID player);
+
+        long playSeconds(java.util.UUID player);
+    }
+
+    private static volatile PlaytimeProvider playtimeProvider;
+
+    /** While set, GenCore stops counting its own play time (the provider owns it); {@code null} = GenCore counts. */
+    public static void setPlaytimeProvider(PlaytimeProvider provider) {
+        playtimeProvider = provider;
+    }
+
+    public static PlaytimeProvider playtimeProvider() {
+        return playtimeProvider;
+    }
+
+    /** Every player with a value for a season data key (wiped with the season), e.g. to import it. */
+    public static java.util.Map<java.util.UUID, String> playerDataWith(String key) {
+        return plugin().playerData().withKey(key);
+    }
+
+    private static final java.util.List<Runnable> seasonEndHooks = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Runs when GenCore ends the season ({@code /genadmin season end}), after its own data is wiped. */
+    public static void onSeasonEnd(Runnable hook) {
+        seasonEndHooks.add(hook);
+    }
+
+    public static void removeSeasonEndHook(Runnable hook) {
+        seasonEndHooks.remove(hook);
+    }
+
+    /** GenCore internal: the season ended. */
+    public static void seasonEnded() {
+        for (Runnable r : seasonEndHooks) {
+            try {
+                r.run();
+            } catch (RuntimeException ex) {
+                plugin().getLogger().warning("Season end hook failed: " + ex);
+            }
+        }
+    }
+
     public static void unregisterTab(String tabId) {
         plugin().menus().unregister(tabId);
     }

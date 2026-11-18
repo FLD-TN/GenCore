@@ -222,6 +222,10 @@ public final class AdminCommand implements TabExecutor {
     }
 
     private void playtime(CommandSender s, String[] a) {
+        if (com.dex.gencore.api.GenMenuApi.playtimeProvider() != null) {
+            say(s, "&#FFD166(!) Thời gian chơi do GenPlayTime quản lý: dùng &f/gpt check|set|add|take|reset <người>");
+            return;
+        }
         if (a.length < 2) {
             say(s, "&#FF6B6B✘ /genadmin playtime <người> [set|give|take] [phút]");
             return;

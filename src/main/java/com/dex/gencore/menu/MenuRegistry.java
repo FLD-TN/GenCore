@@ -145,9 +145,10 @@ public final class MenuRegistry {
             }
             java.util.Set<String> placed = new java.util.HashSet<>();
             for (String tid : tabIds) {
-                MenuTab t = make(tid);
-                // a tab another plugin registered under that id (GenKits "kits"...) takes this place
-                if (t == null) t = externalTab(tid);
+                // a tab another plugin registered under that id (GenKits "kits", GenPlayTime "playtime") takes
+                // this place, before GenCore's own tab of that id
+                MenuTab t = externalTab(tid);
+                if (t == null) t = make(tid);
                 if (t != null) {
                     tabs.add(t);
                     placed.add(t.id());
