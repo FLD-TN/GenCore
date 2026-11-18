@@ -4,7 +4,8 @@
 #   shop:<nhóm shop.yml> (shop:a+b = gộp 2 nhóm), xushop:<nhóm>,
 #   cmd:<id trong command-tabs>
 # Tab của plugin khác (tự thêm qua API):
-#   GenLevel: level, killstreak, flips, daily-kill, bounty, profile (nhóm progression)
+#   GenLevel: level, daily-kill, bounty, profile (nhóm progression)
+#   GenPets: pets (nhóm ẩn pets, chỉ mở bằng /pets)
 #   GenClans: team-members, team-manage, team-logs (nhóm team)
 #   GenEvents: events, duels (nhóm combat), team-top, team-payouts (nhóm team)
 # order = thứ tự tab (kể cả tab của plugin khác); tab không ghi thì xếp sau.
@@ -27,9 +28,11 @@ frame:
 groups:
   progression:
     name: 'Tiến Trình'
-    tabs: []
-    # Pika: 0 Levels, 9 Killstreak, 18 Daily Kill Challenge, 27 Flips, 36 Bounties, 45 Profile
-    order: [level, killstreak, daily-kill, flips, bounty, profile]
+    # Playtime Rewards chuyển từ Trang Bị sang (chủ server, 19/11/2026)
+    tabs: [playtime]
+    # Pika: Levels, Killstreak, Daily Kill Challenge, Flips, Bounties, Profile. Killstreak bỏ (19/11/2026):
+    # quà theo kill dễ bị farm bằng acc phụ, Playtime Rewards vào chỗ đó
+    order: [level, playtime, daily-kill, flips, bounty, profile]
   team:
     name: 'Bang Hội'
     tabs: []
@@ -44,9 +47,10 @@ groups:
     tabs: [shop:tools+combat, shop:potions, enchant, soul-shop]
     order: [events, shop:tools+combat, shop:potions, enchant, soul-shop, duels]
   # Pika: 0 Kits, 9 Classes, 18 Playtime Rewards, (Mail Delivery - bỏ, tránh dupe), 27 Player Vaults.
+  # Playtime Rewards đã sang Tiến Trình, Pet bỏ khỏi đây (Pika không có) (19/11/2026)
   loadout:
     name: 'Trang Bị'
-    tabs: [kits, classes, playtime, vaults]
+    tabs: [kits, classes, vaults]
   # GenCosmetic: tags, kill-messages, glow, join-messages; GenColor: colors (Rank Color đã bỏ)
   cosmetics:
     name: 'Trang Trí'
@@ -56,6 +60,11 @@ groups:
   library:
     name: 'Thư Viện Vật Phẩm'
     tabs: []
+  # Pet (GenPets): không hiện trong menu tổng (Pika không có), /pets vẫn mở riêng
+  pets:
+    name: 'Pet'
+    hidden: true
+    tabs: [pets]
   goldshop:
     name: 'Shop Xu'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)

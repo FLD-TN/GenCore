@@ -156,6 +156,8 @@ final class OldDefaults {
                             "&fRefunds %refund%% of the level cost.", "", "&#FFD24C▸ &eClick to select")),
             // hidden "My Generators" group and the commands of hidden tabs removed (16/11/2026)
             "menu.yml", Map.of(
+                    // Playtime Rewards moved from Loadout to Progression (owner, 19/11/2026)
+                    "groups.progression.tabs", List.of(),
                     // Flamethrower out of the shop, Netherite in the middle of its row (owner, 19/11/2026)
                     "shop-layouts.shop-utility-turrets.pages.1", Map.ofEntries(Map.entry("12", "wooden"),
                             Map.entry("13", "stone"), Map.entry("14", "iron"), Map.entry("15", "golden"),

@@ -40,14 +40,19 @@ public final class MenuRegistry {
             "my-gens");
     private static final List<String> LOADOUT_030 = List.of("kits", "classes", "playtime", "vaults", "my-gens",
             "gen-storage");
-    private static final List<String> LOADOUT = List.of("kits", "classes", "playtime", "vaults");
+    private static final List<String> LOADOUT_040 = List.of("kits", "classes", "playtime", "vaults");
+    /** Playtime Rewards moved to Progression, pets out of the menu (owner, 19/11/2026). */
+    private static final List<String> LOADOUT = List.of("kits", "classes", "vaults");
     /** Tabs that must stay reachable by command even when no group of menu.yml lists them. */
     private static final List<String> COMMAND_TABS = List.of("my-gens", "gen-storage");
 
     /** Pika Progression: Levels, Killstreak, Daily Kill Challenge, Flips, Bounties, Profile. */
     private static final List<String> OLD_PROGRESSION = List.of("level", "killstreak", "flips", "daily-kill", "bounty",
             "profile");
-    private static final List<String> PROGRESSION = List.of("level", "killstreak", "daily-kill", "flips", "bounty",
+    private static final List<String> PROGRESSION_040 = List.of("level", "killstreak", "daily-kill", "flips", "bounty",
+            "profile");
+    /** Killstreak removed (kill rewards get farmed with alts), Playtime Rewards in its place (owner, 19/11/2026). */
+    private static final List<String> PROGRESSION = List.of("level", "playtime", "daily-kill", "flips", "bounty",
             "profile");
 
     private static final List<String> OLD_GOLDSHOP = List.of("xushop:ranks", "xushop:classes", "xushop:items");
@@ -108,7 +113,7 @@ public final class MenuRegistry {
     /** Ids of tabs that come from other plugins (no warning when they are not installed). */
     private static java.util.Set<String> pluginTabIds() {
         return java.util.Set.of("kits", "classes", "enchant", "repair", "soul-shop", "playtime", "vaults",
-                "cosmetic-shop");
+                "cosmetic-shop", "pets");
     }
 
     /** Reads menu.yml again. */
@@ -129,10 +134,15 @@ public final class MenuRegistry {
             List<MenuTab> tabs = new ArrayList<>();
             List<String> order = g.list("order");
             if (gid.equals("team") && (order.equals(OLD_TEAM_ORDER) || order.equals(TEAM_ORDER_065))) order = TEAM_ORDER;
-            if (gid.equals("progression") && order.equals(OLD_PROGRESSION)) order = PROGRESSION;
+            if (gid.equals("progression") && (order.equals(OLD_PROGRESSION) || order.equals(PROGRESSION_040))) {
+                order = PROGRESSION;
+            }
             List<String> tabIds = g.list("tabs");
             if (gid.equals("goldshop") && (tabIds.equals(OLD_GOLDSHOP) || tabIds.equals(GOLDSHOP_064))) tabIds = GOLDSHOP;
-            if (gid.equals("loadout") && (tabIds.equals(OLD_LOADOUT) || tabIds.equals(LOADOUT_030))) tabIds = LOADOUT;
+            if (gid.equals("loadout") && (tabIds.equals(OLD_LOADOUT) || tabIds.equals(LOADOUT_030)
+                    || tabIds.equals(LOADOUT_040))) {
+                tabIds = LOADOUT;
+            }
             java.util.Set<String> placed = new java.util.HashSet<>();
             for (String tid : tabIds) {
                 MenuTab t = make(tid);

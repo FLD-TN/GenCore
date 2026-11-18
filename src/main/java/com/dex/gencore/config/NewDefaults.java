@@ -21,6 +21,8 @@ final class NewDefaults {
                     "items.generator-upgrade-token", "items.instant-enchantment-rune", "items.repair-all"),
             // Random Pet Box of GenPets in the Xu shop (14/11/2026)
             "xushop.yml", List.of("categories.items.entries.pet-box"),
+            // pets tab out of Loadout into a hidden group (/pets only) (19/11/2026)
+            "menu.yml", List.of("groups.pets"),
             // map Main roads, the north road continued behind KOTH to the edge (17/11/2026)
             "config.yml", List.of("no-build-areas.spawn-ring", "no-build-areas.road-north", "no-build-areas.road-south",
                     "no-build-areas.road-west", "no-build-areas.road-east", "no-build-areas.road-north-far"));
