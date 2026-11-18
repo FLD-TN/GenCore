@@ -49,14 +49,25 @@ public final class Playtime {
         }
     }
 
+    // EssentialsX methods, looked up once (the check runs once a minute per online player)
+    private static org.bukkit.plugin.Plugin essentials;
+    private static java.lang.reflect.Method getUser;
+    private static java.lang.reflect.Method isAfk;
+
     /** EssentialsX AFK ({@code /afk}, or idle longer than its auto-afk); false without EssentialsX. */
     public static boolean afk(Player p) {
         org.bukkit.plugin.Plugin ess = Bukkit.getPluginManager().getPlugin("Essentials");
         if (ess == null || !ess.isEnabled()) return false;
         try {
-            Object user = ess.getClass().getMethod("getUser", Player.class).invoke(ess, p);
-            return user != null && Boolean.TRUE.equals(user.getClass().getMethod("isAfk").invoke(user));
+            if (ess != essentials || getUser == null) {
+                getUser = ess.getClass().getMethod("getUser", Player.class);
+                isAfk = getUser.getReturnType().getMethod("isAfk");
+                essentials = ess;
+            }
+            Object user = getUser.invoke(ess, p);
+            return user != null && Boolean.TRUE.equals(isAfk.invoke(user));
         } catch (ReflectiveOperationException | RuntimeException ex) {
+            getUser = null;
             return false;
         }
     }
