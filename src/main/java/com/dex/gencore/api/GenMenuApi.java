@@ -167,6 +167,21 @@ public final class GenMenuApi {
 
         /** Coloured display name of an enchantment. */
         String displayName(String key);
+
+        /** GenEnchant's own enchantments (not vanilla), e.g. "strength". */
+        default java.util.List<String> customEnchants() {
+            return java.util.List.of();
+        }
+
+        /** Puts one of {@link #customEnchants()} on an item ({@code level} 0 removes it); false when unknown. */
+        default boolean applyCustom(org.bukkit.inventory.ItemStack item, String key, int level) {
+            return false;
+        }
+
+        /** The level of one of {@link #customEnchants()} on an item, 0 when none. */
+        default int customLevel(org.bukkit.inventory.ItemStack item, String key) {
+            return 0;
+        }
     }
 
     private static volatile EnchantRules enchantRules;
@@ -190,6 +205,11 @@ public final class GenMenuApi {
         /** The standard copy of a gear item: style + tracking tags (id, source, owner, time); others unchanged. */
         org.bukkit.inventory.ItemStack standard(org.bukkit.inventory.ItemStack item, String source,
                                                 java.util.UUID owner);
+
+        /** A new item from a GenItems template ({@code /gi give <type> <id>}), null when there is none. */
+        default org.bukkit.inventory.ItemStack template(String type, String id) {
+            return null;
+        }
     }
 
     private static volatile GearStyler gearStyler;
@@ -210,6 +230,12 @@ public final class GenMenuApi {
                                                       java.util.UUID owner) {
         GearStyler s = gearStyler;
         return s == null || item == null ? item : s.standard(item, source, owner);
+    }
+
+    /** The item of a GenItems template (type, id), null when GenItems or the template is missing. */
+    public static org.bukkit.inventory.ItemStack gearTemplate(String type, String id) {
+        GearStyler s = gearStyler;
+        return s == null ? null : s.template(type, id);
     }
 
     /** A styled copy for menus (previews): no tracking tags. */
