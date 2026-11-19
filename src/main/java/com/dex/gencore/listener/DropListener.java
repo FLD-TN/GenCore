@@ -87,11 +87,9 @@ public final class DropListener implements Listener {
         Piles.Pile pile = plugin.genService().pileOf(item);
         if (pile == null) return;
         Inventory inv = event.getInventory();
-        // only hoppers (and hopper minecarts) standing in a cube of the generator's clan
+        // any hopper (or hopper minecart) takes the drops, like vanilla (owner 19/11/2026)
         var anchor = plugin.gens().anchor(pile.key().cube(), pile.key().type());
-        org.bukkit.Location at = inv.getLocation();
-        java.util.UUID owner = at == null ? null : plugin.cubes().owner(com.dex.gencore.util.BlockPos.of(at));
-        if (anchor == null || owner == null || !owner.equals(anchor.clan())) return;
+        if (anchor == null) return;
         int room = room(inv, plugin.items().drop(plugin.types().generator(pile.key().type()), 1));
         ItemStack stack = plugin.genService().hopperTake(pile, room);
         if (stack != null) {

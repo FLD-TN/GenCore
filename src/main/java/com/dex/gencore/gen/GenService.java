@@ -84,7 +84,7 @@ public final class GenService {
         boolean loadedOnly = plugin.cfg().bool("drops.only-loaded-chunks", false);
         String stack = plugin.cfg().str("drops.boost-stack", "multiply").toLowerCase(java.util.Locale.ROOT);
         for (Generators.Placed g : plugin.gens().all()) {
-            if (!plugin.rules().active(g.pos(), g.clan())) continue;
+            // a generator keeps running when its cube is lost (core broken): it can be stolen then
             // the pile is only a number: it fills while the chunk is unloaded too (the clan may be at an event)
             if (loadedOnly && !g.pos().chunkLoaded()) continue;
             if (s.dropOnlyWhenOnline()
@@ -117,9 +117,7 @@ public final class GenService {
         if (p == null || p.count() <= 0) return;
         Generators.Placed anchor = plugin.gens().anchor(p.key().cube(), p.key().type());
         if (anchor == null || !anchor.pos().chunkLoaded()) return;
-        // only a hopper in a cube of the generator's own clan (no other team stealing the drops)
-        UUID hopperCube = plugin.cubes().owner(anchor.pos().offset(0, 1, 0));
-        if (hopperCube == null || !hopperCube.equals(anchor.clan())) return;
+        // any hopper on the generator takes the drops (vanilla behaviour, owner 19/11/2026)
         var above = anchor.pos().offset(0, 1, 0).block();
         if (above == null || above.getType() != org.bukkit.Material.HOPPER) return;
         if (!(above.getState(false) instanceof org.bukkit.block.Hopper hopper)) return;

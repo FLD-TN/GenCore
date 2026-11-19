@@ -85,7 +85,13 @@ public final class TurretListener implements Listener {
                 || plugin.turrets().at(pos) != null || plugin.turrets().at(pos.offset(0, -1, 0)) != null) {
             return deny(p, "turret-no-space");
         }
-        // a turret goes anywhere on the base map (own cube, another clan's cube, a free cube): only the limits count
+        // a turret goes anywhere on the base map (own cube, another clan's cube, a free cube): only the limits count,
+        // but not into the cube of a clan that cannot be raided now (peace, shield)
+        java.util.UUID owner = plugin.cubes().owner(pos);
+        java.util.UUID myClan = plugin.clans().clanOf(p.getUniqueId());
+        if (owner != null && !owner.equals(myClan) && plugin.raidGate().blocked(owner) != null) {
+            return deny(p, "turret-protected-cube");
+        }
         int gap = Math.max(0, plugin.cfg().integer("turrets.min-gap", 2));
         if (gap > 0 && turretNear(pos, gap)) return deny(p, "turret-too-close", "blocks", gap);
         int perPlayer = plugin.cfg().integer("turrets.per-player", 6);

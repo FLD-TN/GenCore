@@ -54,7 +54,7 @@ core:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Mất lõi = máy trong cube ngừng chạy'
+    - '&7⬩ Mất lõi = máy trong cube bị cướp được'
     - '&7⬩ Hãy bọc lõi bằng block thủ'
 
 beacon-personal:

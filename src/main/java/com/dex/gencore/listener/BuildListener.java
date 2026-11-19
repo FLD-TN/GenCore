@@ -106,6 +106,12 @@ public final class BuildListener implements Listener {
         return plugin.clans().clanOf(p.getUniqueId());
     }
 
+    /** A block of the utility list (cube.place-anywhere); wall signs count as signs. */
+    private boolean utilityBlock(Material m) {
+        String n = m.name().replace("_WALL_SIGN", "_SIGN");
+        return plugin.cfg().list("cube.place-anywhere").contains(n);
+    }
+
     /** In a cube of another clan: "this cube belongs to X"; elsewhere (no owner) the given rule. */
     private void denyNotOwn(Player p, BlockPos pos, String key) {
         UUID owner = plugin.cubes().owner(pos);
@@ -172,13 +178,7 @@ public final class BuildListener implements Listener {
         // Pika: utility items (ladder, scaffolding, chest...) can be placed in any cube, so players can build
         // up through other teams' cubes to claim the empty cubes above
         boolean utility = kind == null && plugin.cfg().list("cube.place-anywhere").contains(hand.getType().name());
-        // no climbing / trapping in other teams' cubes while they cannot be raided (peace, shield)
-        if (utility && rel == Rules.Relation.OUTSIDER && !bypass(p)
-                && plugin.raidGate().blocked(plugin.cubes().owner(pos)) != null) {
-            event.setCancelled(true);
-            deny(p, "place-anywhere-peace");
-            return;
-        }
+        // utility items go in any cube, during peace and shields too (owner 19/11/2026)
         // Pika: a cube nobody owns takes only utility items (and the core that claims it)
         if (kind == null && !utility && rel == Rules.Relation.UNCLAIMED && lockedWild(pos)) {
             event.setCancelled(true);
@@ -587,6 +587,8 @@ public final class BuildListener implements Listener {
             deny(p, "cube-unclaimed-break");
             return;
         }
+        // utility items (ladders, chests...) break anywhere, during peace and shields too (owner 19/11/2026)
+        if (rel == Rules.Relation.OUTSIDER && utilityBlock(event.getBlock().getType())) return;
         if (rel == Rules.Relation.ALLY) {
             event.setCancelled(true);
             deny(p, "ally-cube", "clan", plugin.clans().name(plugin.cubes().owner(pos)));

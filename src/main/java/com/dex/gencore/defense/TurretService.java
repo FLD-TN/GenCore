@@ -56,7 +56,8 @@ public final class TurretService {
     }
 
     private boolean working(Turrets.Turret t) {
-        return plugin.rules().active(t.pos(), t.clan()) && plugin.season().pvp() && plugin.season().defenses();
+        // wherever it stands and whether its cube still has a core (owner 19/11/2026)
+        return plugin.season().pvp() && plugin.season().defenses();
     }
 
     // ------------------------------------------------------------------ model
