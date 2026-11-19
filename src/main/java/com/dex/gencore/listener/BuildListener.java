@@ -106,6 +106,16 @@ public final class BuildListener implements Listener {
         return plugin.clans().clanOf(p.getUniqueId());
     }
 
+    /** In a cube of another clan: "this cube belongs to X"; elsewhere (no owner) the given rule. */
+    private void denyNotOwn(Player p, BlockPos pos, String key) {
+        UUID owner = plugin.cubes().owner(pos);
+        if (owner != null && !owner.equals(clanOf(p))) {
+            deny(p, "cube-not-yours", "clan", plugin.clans().name(owner));
+        } else {
+            deny(p, key);
+        }
+    }
+
     private void deny(Player p, String key, Object... ph) {
         plugin.messages().send(p, key, ph);
         plugin.sounds().error(p);
@@ -195,7 +205,7 @@ public final class BuildListener implements Listener {
             case BEACON_PERSONAL -> {
                 if (rel != Rules.Relation.OWNER) {
                     event.setCancelled(true);
-                    deny(p, "beacon-need-own-cube");
+                    denyNotOwn(p, pos, "beacon-need-own-cube");
                 }
             }
             case TURRET -> event.setCancelled(true);
@@ -384,7 +394,7 @@ public final class BuildListener implements Listener {
         }
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
-            deny(p, "gen-need-own-cube");
+            denyNotOwn(p, pos, "gen-need-own-cube");
             return;
         }
         CubePos cube = pos.cube();
@@ -433,7 +443,7 @@ public final class BuildListener implements Listener {
         }
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
-            deny(p, "protection-need-own-cube");
+            denyNotOwn(p, pos, "protection-need-own-cube");
             return;
         }
         int gap = plugin.cfg().integer("core.protection-gap", 2);
@@ -475,7 +485,7 @@ public final class BuildListener implements Listener {
         }
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
-            deny(p, "turret-need-own-cube");
+            denyNotOwn(p, pos, "turret-need-own-cube");
             return;
         }
         int max = plugin.more().turretsPerCube();
@@ -582,7 +592,7 @@ public final class BuildListener implements Listener {
             deny(p, "ally-cube", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
         } else if (rel == Rules.Relation.OUTSIDER && !s().outsiderBreakNormal()) {
             event.setCancelled(true);
-            deny(p, "cube-not-yours", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
+            deny(p, "cube-not-yours-break", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
         } else if (rel == Rules.Relation.OUTSIDER && !plugin.raidGate().allow(p, plugin.cubes().owner(pos))) {
             // peace / shield: other teams' cubes cannot be touched at all
             event.setCancelled(true);

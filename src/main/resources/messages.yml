@@ -52,7 +52,7 @@ core-own: '&#FFD166(!) Muốn bỏ cube thì chuột phải vào lõi &7(Bỏ ch
 # %clan%
 core-of: '&#BFC7D5Lõi cube của clan %clan%'
 # %clan%
-core-broken: '&#7CFC9A✔ Đã phá lõi cube của %clan%&#7CFC9A, máy trong cube giờ cướp được'
+core-broken: '&#7CFC9A✔ Đã phá lõi cube của %clan%&#7CFC9A!'
 # %x% %y% %z% %player%
 core-lost: '&#FF6B6B(!) Lõi cube tại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bphá'
 core-lost-title:
@@ -63,7 +63,8 @@ unclaim-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để bỏ chiếm
 cube-unclaimed: '&#7CFC9A✔ Đã bỏ chiếm cube tại &f%x% %y% %z%&#7CFC9A, lõi đã về túi đồ'
 # %clan%
 ally-cube: '&#FF6B6B✘ Cube của đồng minh %clan%&#FF6B6B, không xây / phá được'
-cube-not-yours: '&#FF6B6B✘ Cube của clan %clan%&#FF6B6B, không đặt block được'
+cube-not-yours: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, không thể đặt tại đây!'
+cube-not-yours-break: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, không thể phá tại đây!'
 
 # /cube. %x% %y% %z% %gens% %clan% %max% %core%
 cube-info-world: '&#FF6B6B✘ Bạn không ở map base'
