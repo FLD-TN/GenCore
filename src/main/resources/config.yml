@@ -206,6 +206,8 @@ turrets:
   per-cube: 4
   # Người ngoài đập turret 1 lần trừ bao nhiêu máu
   hit-damage: 10
+  # Không có ai trong tầm: đầu súng quay chậm bấy nhiêu độ mỗi 5 tick để canh gác (0 = đứng yên)
+  idle-turn-degrees: 4
 
 shield:
   # Pika: mỗi lần mua thêm amount-hours giờ, mua lúc shield đang bật thì cộng dồn thời gian.

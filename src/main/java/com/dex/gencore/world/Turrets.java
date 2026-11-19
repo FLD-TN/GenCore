@@ -22,9 +22,14 @@ public final class Turrets {
         private final UUID owner;
         long nextShot;
         UUID hologram;
-        UUID fence;
-        UUID head;
+        /** model entities that stand still / turn to the target / recoil on shots (barrels + muzzles) */
+        List<UUID> fixed = List.of();
+        List<UUID> turning = List.of();
+        List<UUID> barrels = List.of();
         UUID hitbox;
+        /** where the head looks (idle sweep goes on from here) */
+        float yaw;
+        float pitch;
 
         Turret(BlockPos pos, String type, int health, UUID clan, UUID owner) {
             this.pos = pos;
@@ -63,23 +68,41 @@ public final class Turrets {
             this.nextShot = tick;
         }
 
-        /** Model entities: fence display, head display, interaction hit box ({@code null} when not spawned). */
-        public UUID fence() {
-            return fence;
+        /** Model entities ({@code null} / empty when not spawned). */
+        public List<UUID> fixedParts() {
+            return fixed;
         }
 
-        public UUID head() {
-            return head;
+        public List<UUID> turningParts() {
+            return turning;
+        }
+
+        public List<UUID> barrelParts() {
+            return barrels;
         }
 
         public UUID hitbox() {
             return hitbox;
         }
 
-        public void model(UUID fence, UUID head, UUID hitbox) {
-            this.fence = fence;
-            this.head = head;
+        public void model(List<UUID> fixed, List<UUID> turning, List<UUID> barrels, UUID hitbox) {
+            this.fixed = fixed == null ? List.of() : List.copyOf(fixed);
+            this.turning = turning == null ? List.of() : List.copyOf(turning);
+            this.barrels = barrels == null ? List.of() : List.copyOf(barrels);
             this.hitbox = hitbox;
+        }
+
+        public float yaw() {
+            return yaw;
+        }
+
+        public float pitch() {
+            return pitch;
+        }
+
+        public void look(float yaw, float pitch) {
+            this.yaw = yaw;
+            this.pitch = pitch;
         }
 
         /** Health display entity, {@code null} when not shown. */

@@ -74,6 +74,7 @@ public final class TurretListener implements Listener {
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
         Turrets.Turret t = plugin.turrets().add(pos, type.id(), plugin.items().turretHealth(hand, type.health()),
                 clan, p.getUniqueId());
+        t.look(p.getLocation().getYaw(), 0f);
         plugin.turretService().showModel(t);
         plugin.messages().send(p, "turret-placed", "name", type.name());
         plugin.sounds().success(p);

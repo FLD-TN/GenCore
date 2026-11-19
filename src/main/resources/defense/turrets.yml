@@ -1,5 +1,23 @@
 # GenCore - defense/turrets.yml: turret, thứ tự từ yếu đến mạnh. Đặt trong cube của clan (tối đa turrets.per-cube mỗi cube).
-# Turret không phải block: là 1 hàng rào (fence) + 1 đầu người chơi phía trên, người chơi đi xuyên qua được.
+# Turret không phải block: là model ghép từ nhiều khối hiển thị (đế, trụ, đầu súng xoay theo mục tiêu, nòng giật khi bắn),
+# không cần resource pack, người chơi đi xuyên qua được. Mỗi bậc có sẵn bộ khối riêng trong plugin, muốn đổi thì thêm:
+#   model:
+#     style: BLOCKS        # BLOCKS = model khối (mặc định), CLASSIC = kiểu cũ hàng rào + đầu, ITEM = model từ resource pack
+#     barrels: 2           # số nòng 1-4 (mặc định: golden 2, diamond 3, netherite 4, còn lại 1)
+#     scale: 1.0           # cỡ cả model
+#     item-model: 'genpvp:turret_gold'   # chỉ dùng khi style: ITEM (item_model trong resource pack)
+#     parts:               # chỉ ghi phần muốn đổi, phần không ghi giữ mặc định của bậc
+#       base: polished_deepslate         # đế
+#       step: smooth_stone               # bậc trên đế
+#       pillar: iron_block               # trụ
+#       collar: chiseled_stone_bricks    # vòng đỡ đầu
+#       body: 'dispenser[facing=south]'  # thân đầu súng (facing=south = mặt trước quay theo nòng)
+#       cap: smooth_stone                # nắp trên đầu
+#       back: polished_deepslate         # hộp phía sau
+#       barrel: gray_concrete            # nòng
+#       muzzle: iron_block               # miệng nòng
+#       light: sea_lantern               # đèn cảm biến (luôn sáng)
+# head-texture / head-scale / fence: chỉ dùng cho style CLASSIC và icon vật phẩm.
 # Đặt: chuột phải vào mặt trên 1 block (cần 2 ô trống). Clan chuột phải vào turret: Nâng cấp / Nhấc lên (giữ máu).
 # Tự bắn MŨI TÊN vào người không cùng clan / đồng minh trong tầm (phải nhìn thấy), Flamethrower phun lửa.
 # Chỉ bắn khi đang PvP và không End of the Week.

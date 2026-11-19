@@ -20,7 +20,17 @@ public final class Extras {
      */
     public record Turret(String id, int tier, String name, Material material, double price, int health, int delayTicks,
                          int targets, double range, double damage, boolean flame, Material fence, String headTexture,
-                         float headScale, double arrowSpeed, double upgradeCost, int unlockWeek, boolean forSale) {
+                         float headScale, double arrowSpeed, double upgradeCost, int unlockWeek, boolean forSale,
+                         Model model) {
+    }
+
+    /**
+     * Look of a placed turret ({@code model:} in turrets.yml). {@code style}: BLOCKS = turret built from block
+     * displays (base, pillar, turning head with {@code barrels}), CLASSIC = old fence + player head, ITEM = one item
+     * display with {@code itemModel} from a resource pack. {@code parts}: role -> block data string
+     * (base, step, pillar, collar, body, cap, back, barrel, muzzle, light); missing roles use the defaults of the tier.
+     */
+    public record Model(String style, Map<String, String> parts, int barrels, String itemModel, float scale) {
     }
 
     public enum BombKind { TNT, NUKE, C4, RPG, GRENADE, INSTANT_BREAKER, MORTAR, AIRSTRIKE, DRILL, LANDMINE }
@@ -103,7 +113,7 @@ public final class Extras {
                     Types.material(s.str("fence", "OAK_FENCE"), Material.OAK_FENCE, log, "turrets.yml " + id),
                     s.str("head-texture", ""), (float) Math.max(0.1, s.num("head-scale", 1.0)),
                     Math.max(0.5, s.num("arrow-speed", 2.5)), s.num("upgrade-cost", -1),
-                    Math.max(1, s.integer("unlock-week", 1)), s.bool("for-sale", true)));
+                    Math.max(1, s.integer("unlock-week", 1)), s.bool("for-sale", true), model(s)));
         }
         List<Bomb> bombs = new ArrayList<>();
         for (String id : bombsYml.keys("bombs")) {
@@ -158,6 +168,17 @@ public final class Extras {
             }
         }
         return new Extras(turrets, bombs, totems, tactical, new Cooldowns(Collections.unmodifiableMap(cd)));
+    }
+
+    private static Model model(Cfg s) {
+        Map<String, String> parts = new LinkedHashMap<>();
+        for (String role : s.keys("model.parts")) {
+            String v = s.str("model.parts." + role, "");
+            if (!v.isBlank()) parts.put(role.toLowerCase(Locale.ROOT), v.trim());
+        }
+        return new Model(s.str("model.style", "BLOCKS").trim().toUpperCase(Locale.ROOT), Collections.unmodifiableMap(parts),
+                Math.max(0, Math.min(4, s.integer("model.barrels", 0))), s.str("model.item-model", "").trim(),
+                (float) Math.max(0.2, Math.min(3, s.num("model.scale", 1.0))));
     }
 
     private static int parseInt(String s, int fallback) {

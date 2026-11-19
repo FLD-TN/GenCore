@@ -3,7 +3,6 @@ package com.dex.gencore.defense;
 import com.dex.gencore.GenCorePlugin;
 import com.dex.gencore.config.Extras;
 import com.dex.gencore.util.BlockPos;
-import com.dex.gencore.util.Heads;
 import com.dex.gencore.util.Numbers;
 import com.dex.gencore.util.Text;
 import com.dex.gencore.world.Turrets;
@@ -16,19 +15,14 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Arrow;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Interaction;
-import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.RayTraceResult;
-import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
-import org.joml.AxisAngle4f;
-import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -38,8 +32,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Turrets are models, not blocks: a fence display with a textured player head on top and an invisible interaction
- * box to hit them, so players walk through. They shoot real arrows (fire for flamethrowers) at enemies in range
+ * Turrets are models, not blocks: a turret built from block displays ({@link TurretModel}: base, pillar and a
+ * turning head with barrels) and an invisible interaction box to hit them, so players walk through. They shoot real arrows (fire for flamethrowers) at enemies in range
  * and in sight, while their cube still belongs to their clan, PvP is on and defenses work. Main thread.
  */
 public final class TurretService {
@@ -49,12 +43,16 @@ public final class TurretService {
     private final NamespacedKey arrowKey;
     /** hit box entity -> turret position */
     private final Map<UUID, BlockPos> byHitbox = new HashMap<>();
+    /** barrels kicked back that still have to slide forward */
+    private final java.util.Set<UUID> recoiling = new java.util.HashSet<>();
+    private final TurretModel model;
     private long tick;
 
     public TurretService(GenCorePlugin plugin) {
         this.plugin = plugin;
         this.turretKey = new NamespacedKey(plugin, "turret");
         this.arrowKey = new NamespacedKey(plugin, "turret-arrow");
+        this.model = new TurretModel(plugin.getLogger());
     }
 
     private boolean working(Turrets.Turret t) {
@@ -82,42 +80,42 @@ public final class TurretService {
     public void showModel(Turrets.Turret t) {
         Extras.Turret type = plugin.items().extras().turret(t.type());
         if (type == null) return;
-        if (alive(t.fence()) && alive(t.head()) && alive(t.hitbox())) return;
+        if (modelAlive(t)) return;
         removeModel(t);
         World w = Bukkit.getWorld(t.pos().world());
         if (w == null) return;
         Location base = new Location(w, t.pos().x(), t.pos().y(), t.pos().z());
-        BlockDisplay fence = w.spawn(base, BlockDisplay.class, d -> {
-            d.setPersistent(false);
-            d.setBlock(type.fence().createBlockData());
-        });
-        float s = type.headScale();
-        ItemDisplay head = w.spawn(base.clone().add(0.5, 1.25, 0.5), ItemDisplay.class, d -> {
-            d.setPersistent(false);
-            d.setItemStack(Heads.head(type.headTexture(), type.material()));
-            d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.HEAD);
-            d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(s, s, s),
-                    new AxisAngle4f()));
-            d.setTeleportDuration(3);
-        });
+        TurretModel.Spawned parts = model.spawn(type, base, t.yaw(), t.pitch());
+        float s = type.model().scale();
         Interaction box = w.spawn(base.clone().add(0.5, 0, 0.5), Interaction.class, i -> {
             i.setPersistent(false);
-            i.setInteractionWidth(0.8f);
-            i.setInteractionHeight(1.6f);
+            i.setInteractionWidth(0.9f * Math.max(1f, s));
+            i.setInteractionHeight(1.6f * s);
             i.setResponsive(true);
             i.getPersistentDataContainer().set(turretKey, PersistentDataType.STRING, "1");
         });
-        t.model(fence.getUniqueId(), head.getUniqueId(), box.getUniqueId());
+        t.model(parts.fixed(), parts.turning(), parts.barrels(), box.getUniqueId());
         byHitbox.put(box.getUniqueId(), t.pos());
     }
 
+    private static boolean modelAlive(Turrets.Turret t) {
+        if (!alive(t.hitbox()) || t.turningParts().isEmpty()) return false;
+        for (UUID id : t.fixedParts()) if (!alive(id)) return false;
+        for (UUID id : t.turningParts()) if (!alive(id)) return false;
+        return true;
+    }
+
     public void removeModel(Turrets.Turret t) {
-        for (UUID id : new UUID[]{t.fence(), t.head(), t.hitbox()}) {
+        List<UUID> ids = new ArrayList<>(t.fixedParts());
+        ids.addAll(t.turningParts());
+        ids.add(t.hitbox());
+        for (UUID id : ids) {
             Entity e = id == null ? null : Bukkit.getEntity(id);
             if (e != null) e.remove();
         }
+        for (UUID id : t.barrelParts()) recoiling.remove(id);
         if (t.hitbox() != null) byHitbox.remove(t.hitbox());
-        t.model(null, null, null);
+        t.model(null, null, null, null);
     }
 
     /** The turret an interaction entity belongs to, {@code null} for other entities. */
@@ -156,20 +154,29 @@ public final class TurretService {
             if (!t.pos().chunkLoaded() || tick < t.nextShot()) continue;
             Extras.Turret type = plugin.items().extras().turret(t.type());
             if (type == null || !working(t)) continue;
-            Location eye = eye(t);
+            Location eye = eye(t, type);
             if (eye == null) continue;
             List<Player> targets = targets(t, type, eye);
-            if (targets.isEmpty()) continue;
+            if (targets.isEmpty()) {
+                idle(t);
+                continue;
+            }
             t.nextShot(tick + type.delayTicks());
-            face(t, targets.get(0));
+            face(t, targets.get(0), eye);
             for (Player p : targets) shoot(t, type, eye, p);
+            recoil(t, type);
         }
     }
 
     /** Where shots leave: the centre of the head. */
-    private static Location eye(Turrets.Turret t) {
+    private Location eye(Turrets.Turret t) {
+        return eye(t, plugin.items().extras().turret(t.type()));
+    }
+
+    private static Location eye(Turrets.Turret t, Extras.Turret type) {
         Location c = t.pos().center();
-        return c == null ? null : c.add(0, 1.25, 0);
+        float s = type == null ? 1f : type.model().scale();
+        return c == null ? null : c.add(0, TurretModel.PIVOT_Y * s - 0.5, 0);
     }
 
     /** Players turrets may shoot this tick, per world (alive, survival, not in spawn): built once per tick. */
@@ -208,14 +215,49 @@ public final class TurretService {
     }
 
     /** The head turns to the target. */
-    private void face(Turrets.Turret t, Player target) {
-        Entity head = t.head() == null ? null : Bukkit.getEntity(t.head());
-        if (head == null) return;
-        Location from = head.getLocation();
-        Vector d = target.getEyeLocation().toVector().subtract(from.toVector());
+    private void face(Turrets.Turret t, Player target, Location eye) {
+        Vector d = target.getEyeLocation().toVector().subtract(eye.toVector());
         float yaw = (float) Math.toDegrees(Math.atan2(-d.getX(), d.getZ()));
         float pitch = (float) Math.toDegrees(-Math.atan2(d.getY(), Math.hypot(d.getX(), d.getZ())));
-        head.setRotation(yaw, pitch);
+        turn(t, yaw, Math.max(-50f, Math.min(50f, pitch)));
+    }
+
+    /** No one in range: the head sweeps slowly around ({@code turrets.idle-turn-degrees} every 5 ticks). */
+    private void idle(Turrets.Turret t) {
+        double step = plugin.cfg().num("turrets.idle-turn-degrees", 4);
+        if (step <= 0) return;
+        float yaw = (float) ((t.yaw() + step) % 360);
+        turn(t, yaw, t.pitch() * 0.5f);
+    }
+
+    private static void turn(Turrets.Turret t, float yaw, float pitch) {
+        t.look(yaw, pitch);
+        for (UUID id : t.turningParts()) {
+            Entity e = Bukkit.getEntity(id);
+            if (e != null) e.setRotation(yaw, pitch);
+        }
+    }
+
+    /** Barrels kick back and slide forward again. */
+    private void recoil(Turrets.Turret t, Extras.Turret type) {
+        float dz = TurretModel.RECOIL * type.model().scale();
+        List<Entity> kicked = new ArrayList<>();
+        for (UUID id : t.barrelParts()) {
+            if (!recoiling.add(id)) continue;
+            Entity e = Bukkit.getEntity(id);
+            if (e == null) {
+                recoiling.remove(id);
+                continue;
+            }
+            TurretModel.slide(e, -dz, 1);
+            kicked.add(e);
+        }
+        if (kicked.isEmpty()) return;
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            for (Entity e : kicked) {
+                if (recoiling.remove(e.getUniqueId())) TurretModel.slide(e, dz, 3);
+            }
+        }, 2L);
     }
 
     private void shoot(Turrets.Turret t, Extras.Turret type, Location eye, Player p) {
@@ -228,7 +270,7 @@ public final class TurretService {
         double dist = dir.length();
         // arrows fall: aim a little higher on long shots
         dir.setY(dir.getY() + dist * 0.05);
-        Location from = eye.clone().add(dir.clone().normalize().multiply(0.6));
+        Location from = eye.clone().add(dir.clone().normalize().multiply(0.95));
         Arrow arrow = eye.getWorld().spawnArrow(from, dir.normalize(), (float) type.arrowSpeed(), 1.0f);
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         arrow.setPersistent(false);
@@ -301,7 +343,7 @@ public final class TurretService {
         }
         Location at = t.pos().center();
         if (at == null) return;
-        at.add(0, 1.85, 0);
+        at.add(0, 2.0 * type.model().scale() - 0.5, 0);
         TextDisplay td = at.getWorld().spawn(at, TextDisplay.class, d -> {
             d.setPersistent(false);
             d.setBillboard(Display.Billboard.CENTER);
