@@ -83,10 +83,10 @@ hidden-tabs: []
 # Lệnh đã thuộc plugin khác (/tags, /level, /bounty, /profile, /clan...) thì bỏ qua và báo trong console.
 # Tab của plugin chưa cài = mở menu tổng. Thêm / bớt tự do, /genadmin reload là có lệnh mới.
 commands:
-  team: 'group:team'
-  teamtop: team-top
-  payouts: team-payouts
-  teamlogs: team-logs
+  # bang hội: lệnh chữ clan (/clan là của GenClans)
+  clantop: team-top
+  clanpayouts: team-payouts
+  clanlogs: team-logs
   kit: kits
   kits: kits
   class: classes
@@ -106,8 +106,8 @@ commands:
   dailykill: daily-kill
   daily: daily-kill
   levels: level
-  teammembers: team-members
-  teammanage: team-manage
+  clanmembers: team-members
+  clanmanage: team-manage
   duels: duels
   library: library
   cosmetics: 'group:cosmetics'

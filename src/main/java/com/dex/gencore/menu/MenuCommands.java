@@ -27,9 +27,13 @@ public final class MenuCommands implements Listener {
     private final Map<String, String> ours = new HashMap<>();
 
     /** Commands a jar update removed: skipped while the server file still has their old target. */
-    private static final Map<String, String> REMOVED = Map.of(
-            "goldshop", "group:goldshop", // /shopxu (owner, 19/11/2026)
-            "killstreak", "killstreak", "ks", "killstreak"); // tab removed (19/11/2026)
+    private static final Map<String, String> REMOVED = Map.ofEntries(
+            Map.entry("goldshop", "group:goldshop"), // /shopxu (owner, 19/11/2026)
+            Map.entry("killstreak", "killstreak"), Map.entry("ks", "killstreak"), // tab removed (19/11/2026)
+            // clan commands say "clan", not "team" (owner, 19/11/2026)
+            Map.entry("team", "group:team"), Map.entry("teamtop", "team-top"), Map.entry("payouts", "team-payouts"),
+            Map.entry("teamlogs", "team-logs"), Map.entry("teammembers", "team-members"),
+            Map.entry("teammanage", "team-manage"));
 
     public MenuCommands(GenCorePlugin plugin) {
         this.plugin = plugin;
