@@ -70,6 +70,11 @@ public final class TurretService {
                 showHologram(t);
             }
         }
+        // every 6th sync (the sync runs every 5 seconds)
+        if (++cleanTick % 6 == 1) {
+            int n = removeGhosts();
+            if (n > 0) plugin.getLogger().info("Removed " + n + " turret model part(s) no turret owned");
+        }
     }
 
     private static boolean alive(UUID id) {
@@ -97,6 +102,40 @@ public final class TurretService {
         });
         t.model(parts.fixed(), parts.turning(), parts.barrels(), box.getUniqueId());
         byHitbox.put(box.getUniqueId(), t.pos());
+        for (UUID id : parts.fixed()) tag(id);
+        for (UUID id : parts.turning()) tag(id);
+    }
+
+    /** Marks a model / health display entity as a turret part (ghost clean-up finds parts nobody owns). */
+    private void tag(UUID id) {
+        Entity e = id == null ? null : Bukkit.getEntity(id);
+        if (e != null) e.getPersistentDataContainer().set(turretKey, PersistentDataType.STRING, "1");
+    }
+
+    private int cleanTick;
+
+    /**
+     * Turret entities no turret owns any more (a plugin reload, an error half way through a spawn...) would stay as a
+     * picture in the air that nothing can hit or break: they are removed. Runs with the model sync, every 30 seconds.
+     */
+    public int removeGhosts() {
+        java.util.Set<UUID> known = new java.util.HashSet<>();
+        for (Turrets.Turret t : plugin.turrets().all()) {
+            known.addAll(t.fixedParts());
+            known.addAll(t.turningParts());
+            if (t.hitbox() != null) known.add(t.hitbox());
+            if (t.hologram() != null) known.add(t.hologram());
+        }
+        int removed = 0;
+        for (World w : Bukkit.getWorlds()) {
+            for (Entity e : w.getEntitiesByClasses(Display.class, Interaction.class)) {
+                if (!e.getPersistentDataContainer().has(turretKey, PersistentDataType.STRING)) continue;
+                if (known.contains(e.getUniqueId())) continue;
+                e.remove();
+                removed++;
+            }
+        }
+        return removed;
     }
 
     private static boolean modelAlive(Turrets.Turret t) {
@@ -359,6 +398,7 @@ public final class TurretService {
         at.add(0, 2.0 * type.model().scale() - 0.5, 0);
         TextDisplay td = at.getWorld().spawn(at, TextDisplay.class, d -> {
             d.setPersistent(false);
+            d.getPersistentDataContainer().set(turretKey, PersistentDataType.STRING, "1");
             d.setBillboard(Display.Billboard.CENTER);
             d.text(Text.color(text));
         });
