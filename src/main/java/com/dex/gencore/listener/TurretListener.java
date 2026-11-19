@@ -49,38 +49,82 @@ public final class TurretListener implements Listener {
         Extras.Turret type = plugin.items().extras().turret(plugin.items().id(hand));
         if (type == null) return;
         BlockPos pos = BlockPos.of(at);
+        if (!canPlace(p, at, pos)) return;
+        int inCube = plugin.turrets().in(pos.cube()).size();
+        int free = plugin.more().turretsPerCube();
+        if (inCube < free) {
+            place(p, pos, type);
+            return;
+        }
+        // Pika "Place Extra Turret": past the free ones of a cube, one more costs Xu
+        long price = extraPrice(inCube - free);
+        com.dex.gencore.gui.ConfirmMenu.ask(plugin, p, "turret-extra", String.valueOf(inCube), price + " Xu", () -> {
+            Block now = pos.block();
+            if (now == null || !canPlace(p, now, pos) || plugin.turrets().in(pos.cube()).size() != inCube) return;
+            ItemStack held = p.getInventory().getItemInMainHand();
+            if (!plugin.items().is(held, GenItems.Kind.TURRET) || !type.id().equals(plugin.items().id(held))) {
+                plugin.messages().send(p, "turret-place-gone");
+                return;
+            }
+            if (!plugin.xu().take(p, price)) {
+                plugin.messages().send(p, "turret-extra-no-xu", "price", price);
+                plugin.sounds().error(p);
+                return;
+            }
+            place(p, pos, type);
+        }, null, null);
+    }
+
+    /** Every rule of a turret spot; the error is sent. */
+    private boolean canPlace(Player p, Block at, BlockPos pos) {
         if (!plugin.rules().isBaseWorld(pos.world())) {
             plugin.messages().send(p, "only-base-world");
-            return;
+            return false;
         }
         if (!at.getType().isAir() || !at.getRelative(0, 1, 0).getType().isAir()
                 || plugin.turrets().at(pos) != null || plugin.turrets().at(pos.offset(0, -1, 0)) != null) {
-            plugin.messages().send(p, "turret-no-space");
-            plugin.sounds().error(p);
-            return;
+            return deny(p, "turret-no-space");
         }
         // Pika: a turret is a utility, so it goes in the team's cubes and in cubes nobody claimed
         if (plugin.rules().relation(p.getUniqueId(), pos) != Rules.Relation.OWNER && plugin.cubes().owner(pos) != null) {
-            plugin.messages().send(p, "turret-need-own-cube");
-            plugin.sounds().error(p);
-            return;
+            return deny(p, "turret-need-own-cube");
         }
         int gap = Math.max(0, plugin.cfg().integer("turrets.min-gap", 2));
-        if (gap > 0 && turretNear(pos, gap)) {
-            plugin.messages().send(p, "turret-too-close", "blocks", gap);
-            plugin.sounds().error(p);
-            return;
+        if (gap > 0 && turretNear(pos, gap)) return deny(p, "turret-too-close", "blocks", gap);
+        int perPlayer = plugin.cfg().integer("turrets.per-player", 6);
+        if (perPlayer > 0) {
+            long mine = plugin.turrets().all().stream().filter(t -> p.getUniqueId().equals(t.owner())).count();
+            if (mine >= perPlayer) return deny(p, "turret-limit", "count", mine, "limit", perPlayer);
         }
-        int max = plugin.more().turretsPerCube();
-        if (plugin.turrets().in(pos.cube()).size() >= max) {
-            plugin.messages().send(p, "turret-cube-full", "max", max);
-            plugin.sounds().error(p);
-            return;
+        int max = Math.max(plugin.more().turretsPerCube(), plugin.cfg().integer("turrets.max-per-cube", 6));
+        if (plugin.turrets().in(pos.cube()).size() >= max) return deny(p, "turret-cube-full", "max", max);
+        return true;
+    }
+
+    private boolean deny(Player p, String key, Object... ph) {
+        plugin.messages().send(p, key, ph);
+        plugin.sounds().error(p);
+        return false;
+    }
+
+    /** Xu of the n-th turret past the free ones of a cube (turrets.extra-prices, the last price repeats). */
+    private long extraPrice(int n) {
+        java.util.List<String> prices = plugin.cfg().list("turrets.extra-prices");
+        if (prices.isEmpty()) return 50;
+        try {
+            return Math.max(0, Long.parseLong(prices.get(Math.min(n, prices.size() - 1)).trim()));
+        } catch (NumberFormatException ex) {
+            return 50;
         }
+    }
+
+    /** Puts the turret in the main hand down (its health kept). */
+    private void place(Player p, BlockPos pos, Extras.Turret type) {
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        int health = plugin.items().turretHealth(hand, type.health());
         hand.setAmount(hand.getAmount() - 1);
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
-        Turrets.Turret t = plugin.turrets().add(pos, type.id(), plugin.items().turretHealth(hand, type.health()),
-                clan, p.getUniqueId());
+        Turrets.Turret t = plugin.turrets().add(pos, type.id(), health, clan, p.getUniqueId());
         t.look(p.getLocation().getYaw(), 0f);
         plugin.turretService().showModel(t);
         plugin.messages().send(p, "turret-placed", "name", type.name());

@@ -668,6 +668,18 @@ public final class BuildListener implements Listener {
             return;
         }
         if (ownClan && (cubeOwner == null || cubeOwner.equals(g.clan()))) {
+            // only a generator pickaxe of the shop takes a generator out (it drops on the ground)
+            ItemStack tool = p.getInventory().getItemInMainHand();
+            Types.Pickaxe pick = plugin.items().is(tool, GenItems.Kind.PICKAXE)
+                    ? plugin.types().pickaxe(plugin.items().id(tool)) : null;
+            if (pick == null) {
+                deny(p, "gen-need-pickaxe");
+                return;
+            }
+            if (pick.maxTier() < type.tier()) {
+                deny(p, "gen-pickaxe-too-weak", "name", type.name());
+                return;
+            }
             pickUp(p, g, type, event.getBlock());
             return;
         }
@@ -707,7 +719,9 @@ public final class BuildListener implements Listener {
         }
         plugin.gens().remove(g.pos());
         block.setType(Material.AIR);
-        give(p, plugin.items().generator(type, left, g.offline()), block.getLocation().add(0.5, 0.5, 0.5));
+        // dropped where it stood, like a mined block (Pika)
+        block.getWorld().dropItemNaturally(block.getLocation().add(0.5, 0.5, 0.5),
+                plugin.items().generator(type, left, g.offline()));
         plugin.messages().send(p, "gen-picked-up", "name", type.name(), "durability", left,
                 "max_durability", type.durability());
     }

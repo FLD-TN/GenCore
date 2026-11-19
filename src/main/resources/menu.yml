@@ -115,6 +115,18 @@ commands:
   shopxu: 'group:goldshop'
   xushop: 'group:goldshop'
   ranks: 'xushop:ranks'
+  rank: 'xushop:ranks'
+  shopcosmetic: cosmetic-shop
+  shopclass: 'xushop:classes'
+  shopitem: 'xushop:items'
+  cosmetic: 'group:cosmetics'
+  event: events
+  shopsoul: soul-shop
+  gens: 'shop:generators'
+  generators: 'shop:generators'
+  turret: 'shop:utility+turrets'
+  utility: 'shop:utility+turrets'
+  protections: 'shop:protection'
   passes: 'xushop:passes'
 
 # Tab mở thẳng khi gõ /genshop

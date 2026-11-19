@@ -87,6 +87,7 @@ gen-next-to-core: '&#FF6B6B✘ Không đặt máy sát lõi cube'
 gen-limit: '&#FF6B6B✘ Bạn đã đạt giới hạn đặt Generators (%count%/%limit%). Hãy nâng cấp rank để tăng giới hạn &8(&e/shopxu&8)'
 # %name% %count% %limit%
 # đặt máy chỉ còn 1 độ bền (Pika). %name%
+gen-need-pickaxe: '&#FF6B6B✘ Cần cúp phá máy mua ở shop để đào máy &8(&e/gens&8)'
 gen-place-last: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn'
 gen-placed: '&#7CFC9A✔ Đã đặt %name% &7(%count%/%limit%)'
 # %name% %durability% %max_durability%
@@ -170,6 +171,11 @@ turret-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bturret'
 # %blocks%
 turret-too-close: '&#FF6B6B✘ Các turret phải cách nhau ít nhất &f%blocks% &#FF6B6Bblock'
 turret-no-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền quản lý turret của thành viên khác'
+# %count% %limit%
+turret-limit: '&#FF6B6B✘ Bạn đã đạt giới hạn đặt turret (%count%/%limit%)'
+# %price%
+turret-extra-no-xu: '&#FF6B6B✘ Bạn không đủ &e%price% Xu &#FF6B6Bđể đặt thêm turret'
+turret-place-gone: '&#FF6B6B✘ Không đặt được turret ở chỗ đó nữa, hãy đặt lại'
 turret-placed: '&#7CFC9A✔ Đã đặt %name%'
 turret-destroyed: '&#7CFC9A✔ Đã phá %name%'
 turret-damaged-lost: '&#FFD166(!) Turret đã mất máu nên không lấy lại được'

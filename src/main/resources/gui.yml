@@ -1066,6 +1066,24 @@ confirm:
       lore:
         - '&7Lõi về túi đồ, bang hội'
         - '&7mất cube này.'
+  # Đặt thêm turret quá số miễn phí của cube (Pika): %item% = số turret cube đang có, %cost% = giá Xu
+  turret-extra:
+    'yes':
+      material: LIME_CONCRETE
+      name: '&a✔ Đặt thêm turret'
+      lore:
+        - ''
+        - '&7▪ &fGiá: &e%cost%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để đặt&8]'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eĐặt thêm turret?'
+      lore:
+        - '&7Cube này đã có &c%item% turret&7.'
+        - ''
+        - '&7Trả &e%cost% &7để đặt'
+        - '&7thêm một turret.'
   # Nhấc máy chỉ còn 1 độ bền (máy mất hẳn, Pika): %item% = tên máy
   gen-break-last:
     'yes':
