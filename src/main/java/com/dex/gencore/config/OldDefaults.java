@@ -130,9 +130,7 @@ final class OldDefaults {
                     Map.entry("no-build-areas.koth.name", "KOTH"),
                     // map Main: KOTH is just its 3 x 3 cubes, the cubes around it are claimable (owner, 17/11/2026)
                     Map.entry("no-build-areas.koth.buffer", 16),
-                    // 2 fence gates, 2 pressure plates, 2 turrets per cube (owner, 19/11/2026)
-                    Map.entry("protection.per-cube-limits.FENCE_GATE", 10),
-                    Map.entry("protection.per-cube-limits.PRESSURE_PLATE", 10),
+                    // 2 turrets per cube (owner, 19/11/2026)
                     Map.entry("turrets.per-cube", 4),
                     // personal respawn beacon is a BEACON block (owner, 18/11/2026)
                     Map.entry("beacons.personal.material", "LODESTONE")),

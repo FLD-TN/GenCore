@@ -172,11 +172,10 @@ container-reach:
 protection:
   # Thành viên nhấc block thủ đã bị đập mòn có lấy lại được không
   return-damaged: false
-  # Tối đa bấy nhiêu block thủ mỗi loại trong 1 cube (theo đuôi tên vật liệu). -1 = không giới hạn
-  # (Pika 07/2026: 10; server đặt 2 - chủ server 19/11/2026)
+  # Pika 07/2026: tối đa bấy nhiêu block thủ mỗi loại trong 1 cube (theo đuôi tên vật liệu). -1 = không giới hạn
   per-cube-limits:
-    FENCE_GATE: 2
-    PRESSURE_PLATE: 2
+    FENCE_GATE: 10
+    PRESSURE_PLATE: 10
   # Actionbar khi người ngoài đào block thủ
   actionbar: '&f%name% &7- &e%hits%&7/&e%max%'
 
