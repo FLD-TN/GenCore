@@ -58,7 +58,9 @@ final class OldDefaults {
                     // unpicked generator drops are lost with the map (16/11/2026)
                     Map.entry("weekly-reset.sell-piles", true),
                     // HOPPER / CHEST removed (B79)
-                    Map.entry("cube.place-anywhere", List.of("LADDER", "SCAFFOLDING", "CHEST", "HOPPER", "OAK_SIGN")),
+                    // chest / hopper anywhere again (owner, 19/11/2026)
+                    Map.entry("cube.place-anywhere", Any.of(List.of("LADDER", "SCAFFOLDING", "CHEST", "HOPPER", "OAK_SIGN"),
+                            List.of("LADDER", "SCAFFOLDING", "OAK_SIGN"))),
                     // enchant levels of Pika (14/11/2026)
                     Map.entry("enchant.items.sword", Map.of("sharpness", 6, "fire_aspect", 2, "knockback", 2, "unbreaking", 6,
                             "vanishing_curse", 1)),

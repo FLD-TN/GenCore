@@ -85,10 +85,7 @@ public final class TurretListener implements Listener {
                 || plugin.turrets().at(pos) != null || plugin.turrets().at(pos.offset(0, -1, 0)) != null) {
             return deny(p, "turret-no-space");
         }
-        // Pika: a turret is a utility, so it goes in the team's cubes and in cubes nobody claimed
-        if (plugin.rules().relation(p.getUniqueId(), pos) != Rules.Relation.OWNER && plugin.cubes().owner(pos) != null) {
-            return deny(p, "cube-not-yours", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
-        }
+        // a turret goes anywhere on the base map (own cube, another clan's cube, a free cube): only the limits count
         int gap = Math.max(0, plugin.cfg().integer("turrets.min-gap", 2));
         if (gap > 0 && turretNear(pos, gap)) return deny(p, "turret-too-close", "blocks", gap);
         int perPlayer = plugin.cfg().integer("turrets.per-player", 6);

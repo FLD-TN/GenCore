@@ -105,8 +105,9 @@ cube:
   # Pika: các món Utility thường (không phải lõi / beacon) đặt được ở mọi cube, kể cả cube clan khác,
   # để leo lên chiếm các cube trên cao (cube 16x16x16 chồng lên nhau theo chiều cao).
   # Không đặt được trong cube clan khác khi clan đó chưa raid được (Peace, shield): chống nhốt người.
-  # Bỏ HOPPER / CHEST: phễu người ngoài đặt lên máy hút trộm đồ (phễu trong cube clan khác giờ cũng không hút được).
-  place-anywhere: [LADDER, SCAFFOLDING, OAK_SIGN]
+  # Đồ Utility (trừ Respawn Beacon) đặt được ở cube mình, cube clan khác và cube chưa ai chiếm (chủ server 19/11/2026).
+  # Phễu trong cube clan khác không hút được đồ máy của clan đó.
+  place-anywhere: [LADDER, SCAFFOLDING, OAK_SIGN, CHEST, HOPPER]
 
 core:
   # Không cho chiếm cube có block không phá được của map (bedrock, barrier...): base sau các block đó không raid được

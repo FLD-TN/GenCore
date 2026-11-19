@@ -864,8 +864,8 @@ public final class BuildListener implements Listener {
         if (core != null) {
             event.setCancelled(true);
             UUID mine = clanOf(p);
+            // only the own clan sees something (another clan's core: nothing)
             if (mine != null && mine.equals(core.clan())) new CubeMenu(plugin, p, core).open();
-            else plugin.messages().send(p, "core-of", "clan", plugin.clans().name(core.clan()));
             return;
         }
         if (plugin.beacons().at(pos) != null || plugin.turrets().at(pos) != null) {
