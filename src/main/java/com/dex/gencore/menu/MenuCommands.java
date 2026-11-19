@@ -31,7 +31,8 @@ public final class MenuCommands implements Listener {
             Map.entry("goldshop", "group:goldshop"), // /shopxu (owner, 19/11/2026)
             Map.entry("killstreak", "killstreak"), Map.entry("ks", "killstreak"), // tab removed (19/11/2026)
             // clan commands say "clan", not "team" (owner, 19/11/2026)
-            Map.entry("team", "group:team"), Map.entry("teamtop", "team-top"), Map.entry("payouts", "team-payouts"),
+            // (/clan member, /clan manage, /clan logs, /clan top, /clan payouts of GenClans)
+            Map.entry("team", "group:team"), Map.entry("teamtop", "team-top"),
             Map.entry("teamlogs", "team-logs"), Map.entry("teammembers", "team-members"),
             Map.entry("teammanage", "team-manage"));
 
