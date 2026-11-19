@@ -23,7 +23,8 @@ import java.util.UUID;
 /** Claiming cubes with a core, losing them, and the name floating over each core. Main thread. */
 public final class CubeService {
 
-    public enum ClaimResult { OK, WRONG_WORLD, NO_CLAN, TAKEN, NEAR_SPAWN, NEAR_AREA, OUTSIDE_MAP, NO_MONEY, CORE_BLOCKED, UNBREAKABLE }
+    public enum ClaimResult { OK, WRONG_WORLD, NO_CLAN, TAKEN, NEAR_SPAWN, NEAR_AREA, OUTSIDE_MAP, NO_MONEY, CORE_BLOCKED,
+        UNBREAKABLE, MAX_CUBES }
 
     private final GenCorePlugin plugin;
     private final Map<CubePos, UUID> holograms = new HashMap<>();
@@ -38,8 +39,26 @@ public final class CubeService {
 
     /** Extra money for the next core of a clan: the first core only costs its shop price. */
     public double extraFee(UUID clan) {
-        int owned = plugin.cubes().count(clan);
+        return feeFor(plugin.cubes().count(clan));
+    }
+
+    /** Fee of the core a clan places when it owns {@code owned} cubes (config.yml core.placement-fees). */
+    public double feeFor(int owned) {
+        List<String> fees = plugin.cfg().list("core.placement-fees");
+        if (!fees.isEmpty()) {
+            String f = fees.get(Math.min(Math.max(0, owned), fees.size() - 1));
+            try {
+                return Math.max(0, Double.parseDouble(f.trim()));
+            } catch (NumberFormatException ignored) {
+                // old formula below
+            }
+        }
         return Math.max(0, s().corePrice(owned) - s().corePrice(0));
+    }
+
+    /** Most cubes a clan may own (config.yml core.max-per-clan, 0 = no limit). */
+    public int maxCubes() {
+        return Math.max(0, plugin.cfg().integer("core.max-per-clan", 8));
     }
 
     /**
@@ -53,6 +72,8 @@ public final class CubeService {
         if (clan == null) return ClaimResult.NO_CLAN;
         CubePos cube = pos.cube();
         if (plugin.cubes().claim(cube) != null) return ClaimResult.TAKEN;
+        if (maxCubes() > 0 && plugin.cubes().count(clan) >= maxCubes()) return ClaimResult.MAX_CUBES;
+        if (maxCubes() > 0 && plugin.cubes().count(clan) >= maxCubes()) return ClaimResult.MAX_CUBES;
         if (plugin.rules().cubeNearSpawn(cube)) return ClaimResult.NEAR_SPAWN;
         if (plugin.rules().cubeNearArea(cube) != null) return ClaimResult.NEAR_AREA;
         if (!plugin.rules().cubeInsideMap(cube)) return ClaimResult.OUTSIDE_MAP;

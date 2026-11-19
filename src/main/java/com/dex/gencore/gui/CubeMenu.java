@@ -88,8 +88,7 @@ public final class CubeMenu extends Gui {
             set(l.slot('U'), Icons.of(gui(), "cube-menu.unclaim", Material.BARRIER), click -> {
                 if (click != ClickType.SHIFT_LEFT) return;
                 CubePos c = claim.cube();
-                ConfirmMenu.ask(plugin, viewer, "break-core", plugin.items().coreName(),
-                        c.minX() + " " + c.minY() + " " + c.minZ(),
+                ConfirmMenu.ask(plugin, viewer, "break-core", c.minX() + " " + c.minY() + " " + c.minZ(), "",
                         () -> plugin.cubeService().unclaimByOwner(viewer, claim), null, null);
             });
         }

@@ -59,8 +59,15 @@ public final class TurretListener implements Listener {
             plugin.sounds().error(p);
             return;
         }
-        if (plugin.rules().relation(p.getUniqueId(), pos) != Rules.Relation.OWNER) {
+        // Pika: a turret is a utility, so it goes in the team's cubes and in cubes nobody claimed
+        if (plugin.rules().relation(p.getUniqueId(), pos) != Rules.Relation.OWNER && plugin.cubes().owner(pos) != null) {
             plugin.messages().send(p, "turret-need-own-cube");
+            plugin.sounds().error(p);
+            return;
+        }
+        int gap = Math.max(0, plugin.cfg().integer("turrets.min-gap", 2));
+        if (gap > 0 && turretNear(pos, gap)) {
+            plugin.messages().send(p, "turret-too-close", "blocks", gap);
             plugin.sounds().error(p);
             return;
         }
@@ -102,6 +109,18 @@ public final class TurretListener implements Listener {
         plugin.turretService().damage(t, plugin.more().turretHitDamage(), p);
     }
 
+    /** Another turret within {@code gap} blocks (fence or head, any direction). */
+    private boolean turretNear(BlockPos pos, int gap) {
+        for (int dx = -gap; dx <= gap; dx++) {
+            for (int dy = -gap - 1; dy <= gap + 1; dy++) {
+                for (int dz = -gap; dz <= gap; dz++) {
+                    if (plugin.turrets().at(pos.offset(dx, dy, dz)) != null) return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** Right click: the clan manages it (upgrade / pick up). */
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEntityEvent event) {
@@ -110,7 +129,14 @@ public final class TurretListener implements Listener {
         event.setCancelled(true);
         if (event.getHand() != EquipmentSlot.HAND) return;
         Player p = event.getPlayer();
-        if (plugin.rules().relationTo(p.getUniqueId(), t.clan()) == Rules.Relation.OWNER) {
+        if (plugin.rules().relationTo(p.getUniqueId(), t.clan()) == Rules.Relation.OWNER
+                || p.getUniqueId().equals(t.owner())) {
+            // own turret always; another member's needs the MANAGE_TURRETS clan permission
+            if (!p.getUniqueId().equals(t.owner()) && !plugin.clans().can(p.getUniqueId(), "MANAGE_TURRETS")) {
+                plugin.messages().send(p, "turret-no-permission");
+                plugin.sounds().error(p);
+                return;
+            }
             new com.dex.gencore.gui.TurretMenu(plugin, p, t).open();
         } else {
             plugin.messages().actionbar(p, "turret-of", "clan", plugin.clans().name(t.clan()));

@@ -114,10 +114,15 @@ core:
   # Pika: lõi cube cách block thủ ít nhất bấy nhiêu block (và ngược lại: không đặt block thủ sát lõi). 0 = tắt
   protection-gap: 2
   material: SEA_LANTERN
-  # price = giá lõi bán trong shop. Clan đặt lõi thứ N tốn thêm lúc đặt: price x multiplier^(N-1) - price
-  # (mặc định: lõi 1 không thêm, lõi 2 thêm 100, lõi 3 thêm 300, lõi 4 thêm 700...)
+  # price = giá lõi bán trong shop.
   price: 100
+  # Phí khi bang đặt lõi thứ 1, 2, 3...: hiện trong hộp xác nhận, đặt xong báo giá lõi kế tiếp (Pika: 0 / 10K / 100K /
+  # 1M / 1B; server tự đặt - chủ server 19/11/2026). Lõi vượt danh sách = giá cuối cùng.
+  # Trống = cách cũ: price x price-multiplier^(N-1) - price
+  placement-fees: [0, 10000, 1000000, 10000000, 1000000000, 10000000000, 100000000000, 100000000000]
   price-multiplier: 2
+  # Mỗi bang chiếm tối đa bấy nhiêu cube (0 = không giới hạn)
+  max-per-clan: 8
   # Chữ nổi trên lõi. %clan% = tên clan
   hologram: '&fLõi Cube &8- %clan%'
   hologram-height: 1.4
@@ -205,6 +210,8 @@ raid:
 turrets:
   # tối đa turret mỗi cube (chủ server 19/11/2026)
   per-cube: 2
+  # Pika: các turret phải cách nhau ít nhất bấy nhiêu block (0 = tắt)
+  min-gap: 2
   # Người ngoài đập turret 1 lần trừ bao nhiêu máu
   hit-damage: 10
   # Không có ai trong tầm: đầu súng quay chậm bấy nhiêu độ mỗi 5 tick để canh gác (0 = đứng yên)

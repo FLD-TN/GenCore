@@ -43,6 +43,11 @@ cube-unclaimed-clan: '&#FFD166(!) &f%player% &#FFD166đã phá lõi, bang bỏ c
 core-no-place-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền đặt lõi cube'
 core-no-break-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền phá lõi cube'
 core-place-gone: '&#FF6B6B✘ Không đặt được lõi ở chỗ đó nữa, hãy đặt lại'
+# %max%
+core-max: '&#FF6B6B✘ Bang hội đã chiếm tối đa &f%max% &#FF6B6Bcube'
+# đặt lõi xong (Pika). %count% %price% / %max%
+core-next-price: '&#BFC7D5Bang đang có &f%count% &#BFC7D5lõi cube, lõi tiếp theo tốn &a%price%'
+core-next-max: '&#BFC7D5Bang đang có &f%count%&7/&f%max% &#BFC7D5lõi cube, đã đạt tối đa'
 core-own: '&#FFD166(!) Muốn bỏ cube thì chuột phải vào lõi &7(Bỏ chiếm cube)'
 # %clan%
 core-of: '&#BFC7D5Lõi cube của clan %clan%'
@@ -79,8 +84,10 @@ gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt máy trong cube của clan mình'
 gen-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bmáy'
 gen-next-to-core: '&#FF6B6B✘ Không đặt máy sát lõi cube'
 # %limit%
-gen-limit: '&#FF6B6B✘ Bạn đã đặt đủ &f%limit% &#FF6B6Bmáy'
+gen-limit: '&#FF6B6B✘ Bạn đã đạt giới hạn đặt Generators (%count%/%limit%). Hãy nâng cấp rank để tăng giới hạn &8(&e/shopxu&8)'
 # %name% %count% %limit%
+# đặt máy chỉ còn 1 độ bền (Pika). %name%
+gen-place-last: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn'
 gen-placed: '&#7CFC9A✔ Đã đặt %name% &7(%count%/%limit%)'
 # %name% %durability% %max_durability%
 gen-picked-up: '&#7CFC9A✔ Đã nhấc %name% &7(độ bền %durability%/%max_durability%)'
@@ -149,7 +156,7 @@ phase-ended-title:
 # %minutes%
 reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166: base, block thủ, turret và máy đang đặt sẽ mất'
 
-turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của clan mình'
+turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của bang mình hoặc cube chưa có chủ'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống (hàng rào + đầu)'
 turret-pickup-hint: '&#BFC7D5Chuột phải để nâng cấp hoặc nhấc turret'
 # %clan%
@@ -160,6 +167,9 @@ turret-picked-up: '&#7CFC9A✔ Đã nhấc %name%&#7CFC9A, đặt lại ở ch�
 # %max%
 turret-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bturret'
 # %name%
+# %blocks%
+turret-too-close: '&#FF6B6B✘ Các turret phải cách nhau ít nhất &f%blocks% &#FF6B6Bblock'
+turret-no-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền quản lý turret của thành viên khác'
 turret-placed: '&#7CFC9A✔ Đã đặt %name%'
 turret-destroyed: '&#7CFC9A✔ Đã phá %name%'
 turret-damaged-lost: '&#FFD166(!) Turret đã mất máu nên không lấy lại được'

@@ -1031,14 +1031,15 @@ confirm:
       lore:
         - '&7Bạn chắc chắn muốn'
         - '&7gỡ món này?'
-  # Đặt lõi cube: %item% = tên lõi, %cost% = toạ độ cube
+  # Đặt lõi cube: %item% = toạ độ cube, %cost% = phí đặt lõi này (core.placement-fees)
   place-core:
     'yes':
       material: LIME_CONCRETE
       name: '&a✔ Đặt lõi'
       lore:
         - ''
-        - '&7▪ &fCube tại: &f%cost%'
+        - '&7▪ &fCube tại: &f%item%'
+        - '&7▪ &fGiá: &a%cost%'
         - ''
         - '&8[&#7CFC9AChuột trái để đặt&8]'
     info:
@@ -1047,14 +1048,16 @@ confirm:
       lore:
         - '&7Bang hội sẽ chiếm'
         - '&7cube này.'
-  # Phá lõi của bang (bỏ chiếm cube): %item% = tên lõi, %cost% = toạ độ cube
+        - ''
+        - '&7▪ &fGiá: &a%cost%'
+  # Phá lõi của bang (bỏ chiếm cube): %item% = toạ độ cube
   break-core:
     'yes':
       material: LIME_CONCRETE
       name: '&a✔ Phá lõi'
       lore:
         - ''
-        - '&7▪ &fCube tại: &f%cost%'
+        - '&7▪ &fCube tại: &f%item%'
         - ''
         - '&8[&#7CFC9AChuột trái để phá&8]'
     info:
@@ -1063,6 +1066,23 @@ confirm:
       lore:
         - '&7Lõi về túi đồ, bang hội'
         - '&7mất cube này.'
+  # Nhấc máy chỉ còn 1 độ bền (máy mất hẳn, Pika): %item% = tên máy
+  gen-break-last:
+    'yes':
+      material: LIME_CONCRETE
+      name: '&a✔ Xác nhận'
+      lore:
+        - ''
+        - '&7Máy sẽ &cmất hẳn&7.'
+        - ''
+        - '&8[&#7CFC9AChuột trái để phá máy&8]'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eBạn chắc chứ?'
+      lore:
+        - '&f%item% &7chỉ còn'
+        - '&c1 độ bền&7, nhấc lên là'
+        - '&cmất hẳn&7.'
   # GenClans: %item% = việc (Giải tán bang hội, Kick thành viên...), %cost% = người / clan
   clan:
     'yes':

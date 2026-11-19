@@ -112,6 +112,7 @@ commands:
   glow: glow
   joinmessages: join-messages
   goldshop: 'group:goldshop'
+  shopxu: 'group:goldshop'
   xushop: 'group:goldshop'
   ranks: 'xushop:ranks'
   passes: 'xushop:passes'

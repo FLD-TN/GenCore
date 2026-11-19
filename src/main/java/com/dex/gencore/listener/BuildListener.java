@@ -257,7 +257,8 @@ public final class BuildListener implements Listener {
         org.bukkit.block.data.BlockData data = event.getBlockPlaced().getBlockData().clone();
         org.bukkit.Location at = block.getLocation();
         CubePos c = BlockPos.of(block).cube();
-        ConfirmMenu.ask(plugin, p, "place-core", plugin.items().coreName(), c.minX() + " " + c.minY() + " " + c.minZ(),
+        ConfirmMenu.ask(plugin, p, "place-core", c.minX() + " " + c.minY() + " " + c.minZ(),
+                Numbers.money(clan == null ? 0 : plugin.cubeService().extraFee(clan)),
                 () -> placeConfirmed(p, at, hand, data), null, null);
     }
 
@@ -296,8 +297,17 @@ public final class BuildListener implements Listener {
         }
         if (p.getGameMode() != org.bukkit.GameMode.CREATIVE) item.setAmount(item.getAmount() - 1);
         CubePos c = BlockPos.of(block).cube();
-        if (clan != null) plugin.cubeService().tellClan(clan, "core-placed-clan", p.getName(), c);
-        else plugin.messages().send(p, "cube-claimed", "x", c.minX(), "y", c.minY(), "z", c.minZ());
+        if (clan != null) {
+            plugin.cubeService().tellClan(clan, "core-placed-clan", p.getName(), c);
+            // Pika: "You now own N cube cores. The next one will cost $X"
+            int owned = plugin.cubes().count(clan);
+            int max = plugin.cubeService().maxCubes();
+            if (max > 0 && owned >= max) plugin.messages().send(p, "core-next-max", "count", owned, "max", max);
+            else plugin.messages().send(p, "core-next-price", "count", owned,
+                    "price", Numbers.money(plugin.cubeService().feeFor(owned)));
+        } else {
+            plugin.messages().send(p, "cube-claimed", "x", c.minX(), "y", c.minY(), "z", c.minZ());
+        }
         plugin.sounds().success(p);
     }
 
@@ -320,6 +330,7 @@ public final class BuildListener implements Listener {
             }
             case CORE_BLOCKED -> deny(p, "core-walled-in");
             case UNBREAKABLE -> deny(p, "cube-unbreakable");
+            case MAX_CUBES -> deny(p, "core-max", "max", plugin.cubeService().maxCubes());
             case NO_MONEY -> deny(p, "core-fee", "fee", plugin.cubeService().feeText(clan),
                     "balance", Numbers.money(plugin.money().balance(p)));
             default -> {
@@ -391,7 +402,7 @@ public final class BuildListener implements Listener {
         int limit = plugin.genLimit(p);
         if (plugin.gens().countOwnedBy(p.getUniqueId()) >= limit) {
             event.setCancelled(true);
-            deny(p, "gen-limit", "limit", limit);
+            deny(p, "gen-limit", "limit", limit, "count", plugin.gens().countOwnedBy(p.getUniqueId()));
             return;
         }
         // a core must never be walled in by generators (N1)
@@ -408,6 +419,8 @@ public final class BuildListener implements Listener {
         int durability = plugin.items().durability(hand);
         var placed = plugin.gens().add(pos, type.id(), durability, p.getUniqueId(), clanOf(p), System.currentTimeMillis());
         if (plugin.items().offlineGenerator(hand)) plugin.gens().setOffline(placed, true);
+        // Pika: placing a generator with its last durability warns that picking it up breaks it
+        if (durability <= 1) plugin.messages().send(p, "gen-place-last", "name", type.name());
         plugin.messages().send(p, "gen-placed", "name", type.name(),
                 "count", plugin.gens().countOwnedBy(p.getUniqueId()), "limit", plugin.genLimit(p));
     }
@@ -626,7 +639,7 @@ public final class BuildListener implements Listener {
                 return;
             }
             CubePos c = claim.cube();
-            ConfirmMenu.ask(plugin, p, "break-core", plugin.items().coreName(), c.minX() + " " + c.minY() + " " + c.minZ(),
+            ConfirmMenu.ask(plugin, p, "break-core", c.minX() + " " + c.minY() + " " + c.minZ(), "",
                     () -> plugin.cubeService().unclaimByOwner(p, claim), null, null);
             return;
         }
@@ -681,18 +694,15 @@ public final class BuildListener implements Listener {
     private void pickUp(Player p, Generators.Placed g, Types.Generator type, Block block) {
         int left = g.durability() - 1;
         if (left <= 0) {
-            Pending pending = finalBreak.get(p.getUniqueId());
-            long now = System.currentTimeMillis();
-            if (pending == null || !pending.pos().equals(g.pos()) || pending.until() < now) {
-                finalBreak.put(p.getUniqueId(), new Pending(g.pos(), now + s().finalBreakSeconds() * 1000L));
-                plugin.messages().send(p, "gen-final-break", "name", type.name(), "seconds", s().finalBreakSeconds());
-                plugin.sounds().error(p);
-                return;
-            }
-            finalBreak.remove(p.getUniqueId());
-            plugin.gens().remove(g.pos());
-            block.setType(Material.AIR);
-            plugin.messages().send(p, "gen-destroyed", "name", type.name());
+            // Pika: "Are you sure? ... it will break if you pick it up"
+            ConfirmMenu.ask(plugin, p, "gen-break-last", type.name(), "", () -> {
+                Generators.Placed now = plugin.gens().at(g.pos());
+                if (now != g) return; // gone or changed meanwhile
+                plugin.gens().remove(g.pos());
+                Block b = g.pos().block();
+                if (b != null) b.setType(Material.AIR);
+                plugin.messages().send(p, "gen-destroyed", "name", type.name());
+            }, null, null);
             return;
         }
         plugin.gens().remove(g.pos());

@@ -23,9 +23,10 @@ final class NewDefaults {
             "xushop.yml", List.of("categories.items.entries.pet-box"),
             // GenClans Team Permissions: home and cube core permissions (19/11/2026)
             "team-menu.yml", List.of("permissions.list.USE_HOME", "permissions.list.SET_HOME",
-                    "permissions.list.PLACE_CORE", "permissions.list.BREAK_CORE"),
+                    "permissions.list.PLACE_CORE", "permissions.list.BREAK_CORE", "permissions.list.OPEN_MANAGEMENT",
+                    "permissions.list.MANAGE_TURRETS"),
             // pets tab out of Loadout into a hidden group (/pets only) (19/11/2026)
-            "menu.yml", List.of("groups.pets"),
+            "menu.yml", List.of("groups.pets", "commands.shopxu"),
             // map Main roads, the north road continued behind KOTH to the edge (17/11/2026)
             "config.yml", List.of("no-build-areas.spawn-ring", "no-build-areas.road-north", "no-build-areas.road-south",
                     "no-build-areas.road-west", "no-build-areas.road-east", "no-build-areas.road-north-far"));

@@ -7,3 +7,5 @@ cube-outside-map: '&#FF6B6B✘ Cube này nằm ngoài khu chơi của map, khôn
 cube-too-low: '&#FF6B6B✘ Cube này thấp quá, chỉ chiếm được cube từ y &f%y% &#FF6B6Btrở lên'
 cube-too-high: '&#FF6B6B✘ Cube này cao quá, chỉ chiếm được cube tới y &f%y%'
 cube-unbreakable: '&#FF6B6B✘ Cube này có block không phá được của map, không chiếm được'
+gen-limit: '&#FF6B6B✘ Bạn đã đặt đủ &f%limit% &#FF6B6Bmáy'
+turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của clan mình'
