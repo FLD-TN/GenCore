@@ -112,8 +112,10 @@ cube:
 core:
   # Không cho chiếm cube có block không phá được của map (bedrock, barrier...): base sau các block đó không raid được
   deny-unbreakable-cubes: true
-  # Pika: lõi cube cách block thủ ít nhất bấy nhiêu block (và ngược lại: không đặt block thủ sát lõi). 0 = tắt
+  # Pika: lõi cube cách block thủ ít nhất bấy nhiêu block (đặt lõi gần block thủ). 0 = tắt
   protection-gap: 2
+  # Máy, block thủ, turret phải đặt cách lõi cube ít nhất bấy nhiêu block (chủ server 19/11/2026). 0 = tắt
+  place-gap: 2
   material: SEA_LANTERN
   # price = giá lõi bán trong shop.
   price: 100
@@ -218,6 +220,11 @@ turrets:
   per-player: 6
   # Pika: các turret phải cách nhau ít nhất bấy nhiêu block (0 = tắt)
   min-gap: 2
+  # Đánh turret: chỉ kiếm (hit-damage-sword) và rìu (hit-damage-axe) trừ máu, và phải chém đủ lực
+  # (min-charge: thanh đánh từ 0.5 = nửa thanh trở lên), chống spam click
+  hit-damage-sword: 10
+  hit-damage-axe: 20
+  min-charge: 0.5
   # Người ngoài đập turret 1 lần trừ bao nhiêu máu
   hit-damage: 10
   # Không có ai trong tầm: đầu súng quay chậm bấy nhiêu độ mỗi 5 tick để canh gác (0 = đứng yên)

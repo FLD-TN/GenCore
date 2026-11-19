@@ -168,16 +168,14 @@ public final class GenService {
                 i.setPersistent(false);
                 i.setUnlimitedLifetime(true);
                 i.setCanMobPickup(false);
-                i.setGravity(false);
-                i.setVelocity(new Vector());
+                // a plain dropped item on top of the generator: it falls like any item (owner 19/11/2026)
                 i.setPickupDelay(10);
                 i.getPersistentDataContainer().set(pileKey, PersistentDataType.STRING, "1");
             });
             plugin.piles().entity(p, item.getUniqueId());
-        } else if (item.getLocation().distanceSquared(at) > 0.25) {
-            item.teleport(at);
         }
-        p.lastLocation = at;
+        // never moved to another generator: it stays (and falls) where it is
+        p.lastLocation = item.getLocation();
         ItemStack shown = item.getItemStack();
         int amount = (int) Math.min(64, p.count());
         if (shown.getAmount() != amount) {
@@ -192,11 +190,11 @@ public final class GenService {
             p.namedFor = item.getUniqueId();
             p.namedCount = p.count();
         }
-        item.setVelocity(new Vector());
     }
 
-    /** Above the oldest generator of the pile's type in its cube, else where it last was. */
+    /** Where it last was (it stays put), else above the oldest generator of the pile's type in its cube. */
     private Location pileLocation(Piles.Pile p) {
+        if (p.lastLocation != null) return p.lastLocation;
         Generators.Placed anchor = plugin.gens().anchor(p.key().cube(), p.key().type());
         if (anchor != null) {
             Location c = anchor.pos().center();

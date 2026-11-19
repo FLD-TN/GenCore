@@ -106,6 +106,29 @@ public final class BuildListener implements Listener {
         return plugin.clans().clanOf(p.getUniqueId());
     }
 
+    /** Blocks generators, protection blocks and turrets keep from a cube core (core.place-gap, Pika 2). */
+    private int coreGap() {
+        return Math.max(0, plugin.cfg().integer("core.place-gap", plugin.cfg().integer("core.protection-gap", 2)));
+    }
+
+    /** A cube core within {@link #coreGap()} blocks. */
+    private boolean nearCore(BlockPos pos) {
+        int gap = coreGap();
+        return gap > 0 && near(pos, gap, q -> plugin.cubes().coreAt(q) != null);
+    }
+
+    /** A turret within 1 block of a placed block (a turret stands 2 blocks high). */
+    private boolean turretAround(BlockPos pos) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                for (int dy = -2; dy <= 1; dy++) {
+                    if (plugin.turrets().at(pos.offset(dx, dy, dz)) != null) return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** A block of the utility list (cube.place-anywhere); wall signs count as signs. */
     private boolean utilityBlock(Material m) {
         String n = m.name().replace("_WALL_SIGN", "_SIGN");
@@ -155,6 +178,11 @@ public final class BuildListener implements Listener {
             return;
         }
         if (bypass(p) && kind == null) return;
+        if (!bypass(p) && turretAround(pos)) {
+            event.setCancelled(true);
+            deny(p, "turret-no-build-near");
+            return;
+        }
         if (noBuild(p, pos, true)) {
             event.setCancelled(true);
             return;
@@ -404,9 +432,9 @@ public final class BuildListener implements Listener {
             return;
         }
         Cubes.Claim claim = plugin.cubes().claim(cube);
-        if (s().blockGensNextToCore() && claim != null && claim.core().touches(pos)) {
+        if (nearCore(pos)) {
             event.setCancelled(true);
-            deny(p, "gen-next-to-core");
+            deny(p, "near-core", "blocks", coreGap());
             return;
         }
         int limit = plugin.genLimit(p);
@@ -416,11 +444,7 @@ public final class BuildListener implements Listener {
             return;
         }
         // a core must never be walled in by generators (N1)
-        Cubes.Claim c = plugin.cubes().claim(cube);
-        if (c != null && c.core().touches(pos)) {
-            event.setCancelled(true);
-            deny(p, "gen-next-to-core");
-        }
+
     }
 
     private void placeGenerator(Player p, BlockPos pos, ItemStack hand) {
@@ -446,10 +470,9 @@ public final class BuildListener implements Listener {
             denyNotOwn(p, pos, "protection-need-own-cube");
             return;
         }
-        int gap = plugin.cfg().integer("core.protection-gap", 2);
-        if (gap > 0 && near(pos, gap, q -> plugin.cubes().coreAt(q) != null)) {
+        if (nearCore(pos)) {
             event.setCancelled(true);
-            deny(p, "protection-near-core", "blocks", gap);
+            deny(p, "near-core", "blocks", coreGap());
             return;
         }
         // Pika 07/2026: at most 10 fence gates and 10 pressure plates per cube (cheap blocks with many hits)
@@ -632,8 +655,10 @@ public final class BuildListener implements Listener {
             return;
         }
         if (!plugin.raidGate().allow(p, t.clan())) return;
+        int dmg = plugin.turretService().hitDamage(p);
+        if (dmg <= 0) return;
         p.damageItemStack(EquipmentSlot.HAND, 1);
-        plugin.turretService().damage(t, plugin.more().turretHitDamage(), p);
+        plugin.turretService().damage(t, dmg, p);
     }
 
     private void breakCore(BlockBreakEvent event, Player p, Cubes.Claim claim) {

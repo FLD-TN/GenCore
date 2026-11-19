@@ -23,16 +23,15 @@ generator:
     - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
 
 drop:
-  name: '%name% &7(đồ máy)'
+  name: '%name%'
   # %value% = giá bán 1 món
   lore:
-    - '&#BFC7D5Đồ máy rơi ra'
+    - '&7Generator Drop'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7⬩ Giá bán: &a%value% &7/ món'
+    - '&7⬩ Giá bán: &a%value% &7/ 1'
     - ''
-    - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
-    - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
+    - '&8[&#7CFC9AChuột phải để bán&8]'
 
 # Cúp phá máy: mua về giống cúp vanilla (Pika). Enchant rồi mới có tên màu + lore (gui.yml enchanted-item).
 pickaxe:
@@ -54,7 +53,7 @@ core:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Mất lõi = máy trong cube bị cướp được'
+    - '&7⬩ Mất lõi = máy trong Cube bị cướp được'
     - '&7⬩ Hãy bọc lõi bằng block thủ'
 
 beacon-personal:

@@ -92,6 +92,8 @@ public final class TurretListener implements Listener {
         if (owner != null && !owner.equals(myClan) && plugin.raidGate().blocked(owner) != null) {
             return deny(p, "turret-protected-cube");
         }
+        int coreGap = Math.max(0, plugin.cfg().integer("core.place-gap", plugin.cfg().integer("core.protection-gap", 2)));
+        if (coreGap > 0 && coreNear(pos, coreGap)) return deny(p, "near-core", "blocks", coreGap);
         int gap = Math.max(0, plugin.cfg().integer("turrets.min-gap", 2));
         if (gap > 0 && turretNear(pos, gap)) return deny(p, "turret-too-close", "blocks", gap);
         int perPlayer = plugin.cfg().integer("turrets.per-player", 6);
@@ -152,8 +154,21 @@ public final class TurretListener implements Listener {
             return;
         }
         if (!plugin.raidGate().allow(p, t.clan())) return;
-        if (p.getAttackCooldown() < 0.9f) return;
-        plugin.turretService().damage(t, plugin.more().turretHitDamage(), p);
+        int dmg = plugin.turretService().hitDamage(p);
+        if (dmg <= 0) return;
+        plugin.turretService().damage(t, dmg, p);
+    }
+
+    /** A cube core within {@code gap} blocks of the turret (both of its blocks). */
+    private boolean coreNear(BlockPos pos, int gap) {
+        for (int dx = -gap; dx <= gap; dx++) {
+            for (int dy = -gap; dy <= gap + 1; dy++) {
+                for (int dz = -gap; dz <= gap; dz++) {
+                    if (plugin.cubes().coreAt(pos.offset(dx, dy, dz)) != null) return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** Another turret within {@code gap} blocks (fence or head, any direction). */

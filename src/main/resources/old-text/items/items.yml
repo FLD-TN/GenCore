@@ -54,6 +54,15 @@ drop:
   - ''
   - '&#FFD24C▸ &eChuột phải để bán cả stack'
   - '&#FFD24C▸ &eShift + chuột phải để bán hết'
+  name: '%name% &7(đồ máy)'
+  lore~2:
+  - '&#BFC7D5Đồ máy rơi ra'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Giá bán: &a%value% &7/ món'
+  - ''
+  - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
+  - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
 tactical:
   lore-bottom:
   - ''
@@ -91,6 +100,14 @@ core:
   - ''
   - '&#FFD166Lưu ý:'
   - '&7⬩ Mất lõi = máy trong cube ngừng chạy'
+  - '&7⬩ Hãy bọc lõi bằng block thủ'
+  lore~3:
+  - '&7Vật phẩm'
+  - ''
+  - '{info}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Mất lõi = máy trong cube bị cướp được'
   - '&7⬩ Hãy bọc lõi bằng block thủ'
 beacon-personal:
   lore:

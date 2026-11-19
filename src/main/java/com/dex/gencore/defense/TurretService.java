@@ -296,6 +296,18 @@ public final class TurretService {
         p.setFireTicks(Math.max(p.getFireTicks(), 60));
     }
 
+    /**
+     * Health a hit takes off a turret: only swords (turrets.hit-damage-sword, 10) and axes (hit-damage-axe, 20), and
+     * only a charged swing (turrets.min-charge, at least half the attack bar): no spam clicking a turret down.
+     */
+    public int hitDamage(Player p) {
+        if (p.getAttackCooldown() < (float) plugin.cfg().num("turrets.min-charge", 0.5)) return 0;
+        String m = p.getInventory().getItemInMainHand().getType().name();
+        if (m.endsWith("_SWORD")) return Math.max(0, plugin.cfg().integer("turrets.hit-damage-sword", 10));
+        if (m.endsWith("_AXE") && !m.endsWith("PICKAXE")) return Math.max(0, plugin.cfg().integer("turrets.hit-damage-axe", 20));
+        return 0;
+    }
+
     /** {clan, damage} of a turret arrow, {@code null} for other arrows. */
     public String[] arrowData(Entity arrow) {
         String v = arrow.getPersistentDataContainer().get(arrowKey, PersistentDataType.STRING);
