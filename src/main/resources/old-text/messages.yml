@@ -9,3 +9,5 @@ cube-too-high: '&#FF6B6B✘ Cube này cao quá, chỉ chiếm được cube tớ
 cube-unbreakable: '&#FF6B6B✘ Cube này có block không phá được của map, không chiếm được'
 gen-limit: '&#FF6B6B✘ Bạn đã đặt đủ &f%limit% &#FF6B6Bmáy'
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong cube của clan mình'
+gen-need-pickaxe: '&#FF6B6B✘ Cần cúp phá máy mua ở shop để đào máy &8(&e/gens&8)'
+gen-pickaxe-too-weak: '&#FF6B6B✘ Cúp này không phá được %name%'

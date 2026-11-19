@@ -103,15 +103,18 @@ commands:
   turrets: 'shop:utility+turrets'
   blocks: 'shop:protection'
   progression: 'group:progression'
-  killstreak: killstreak
-  ks: killstreak
   dailykill: daily-kill
+  daily: daily-kill
+  levels: level
+  teammembers: team-members
+  teammanage: team-manage
+  duels: duels
+  library: library
   cosmetics: 'group:cosmetics'
   colors: colors
   killmessages: kill-messages
   glow: glow
   joinmessages: join-messages
-  goldshop: 'group:goldshop'
   shopxu: 'group:goldshop'
   xushop: 'group:goldshop'
   ranks: 'xushop:ranks'

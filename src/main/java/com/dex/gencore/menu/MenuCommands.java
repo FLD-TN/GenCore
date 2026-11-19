@@ -26,6 +26,11 @@ public final class MenuCommands implements Listener {
     /** label -> target (tab id or group:id) of the commands registered here. */
     private final Map<String, String> ours = new HashMap<>();
 
+    /** Commands a jar update removed: skipped while the server file still has their old target. */
+    private static final Map<String, String> REMOVED = Map.of(
+            "goldshop", "group:goldshop", // /shopxu (owner, 19/11/2026)
+            "killstreak", "killstreak", "ks", "killstreak"); // tab removed (19/11/2026)
+
     public MenuCommands(GenCorePlugin plugin) {
         this.plugin = plugin;
     }
@@ -42,7 +47,7 @@ public final class MenuCommands implements Listener {
         for (String label : plugin.menuCfg().keys("commands")) {
             String target = plugin.menuCfg().str("commands." + label, "").trim();
             String l = label.toLowerCase(Locale.ROOT);
-            if (target.isEmpty()) continue;
+            if (target.isEmpty() || target.equals(REMOVED.get(l))) continue;
             if (ours.containsKey(l)) {
                 ours.put(l, target);
                 continue;
