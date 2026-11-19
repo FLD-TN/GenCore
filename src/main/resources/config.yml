@@ -172,10 +172,11 @@ container-reach:
 protection:
   # Thành viên nhấc block thủ đã bị đập mòn có lấy lại được không
   return-damaged: false
-  # Pika 07/2026: tối đa bấy nhiêu block thủ mỗi loại trong 1 cube (theo đuôi tên vật liệu). -1 = không giới hạn
+  # Tối đa bấy nhiêu block thủ mỗi loại trong 1 cube (theo đuôi tên vật liệu). -1 = không giới hạn
+  # (Pika 07/2026: 10; server đặt 2 - chủ server 19/11/2026)
   per-cube-limits:
-    FENCE_GATE: 10
-    PRESSURE_PLATE: 10
+    FENCE_GATE: 2
+    PRESSURE_PLATE: 2
   # Actionbar khi người ngoài đào block thủ
   actionbar: '&f%name% &7- &e%hits%&7/&e%max%'
 
@@ -203,7 +204,8 @@ raid:
   bombs-break-wild-blocks: false
 
 turrets:
-  per-cube: 4
+  # tối đa turret mỗi cube (chủ server 19/11/2026)
+  per-cube: 2
   # Người ngoài đập turret 1 lần trừ bao nhiêu máu
   hit-damage: 10
   # Không có ai trong tầm: đầu súng quay chậm bấy nhiêu độ mỗi 5 tick để canh gác (0 = đứng yên)
