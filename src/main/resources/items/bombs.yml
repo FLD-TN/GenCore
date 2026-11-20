@@ -10,6 +10,12 @@
 #   fuse-seconds = thời gian khoan hết các tầng. LANDMINE: radius = khoảng cách kích nổ, fuse-seconds = thời gian mìn còn
 # Không dùng được khi hoà bình, ở spawn, lên cube có shield (trừ End of the Week), lên cube của clan / đồng minh.
 # Pika công bố: TNT 10 / 5x5x5 / 15s, C4 500 / 15s, RPG 250 turret / 15s, Grenade tối đa 10 / bán kính 10 / 15s.
+# Hình ảnh: bom hiện mô hình bằng block / item vanilla khi đặt, bay, đếm ngược. model.item-model: model của resource
+#   pack (vd 'genpvp:c4') thay cho item / mô hình vanilla. Bỏ trống = dùng vanilla.
+# Âm thanh / hạt (không bắt buộc, bỏ trống = mặc định của plugin): tên âm thanh Minecraft, tên hạt Paper (hạt không
+#   cần màu / dữ liệu, vd FLAME, SMOKE, CLOUD, END_ROD, ELECTRIC_SPARK):
+#   sounds: { use: 'entity.tnt.primed', tick: 'block.note_block.pling', explode: 'entity.generic.explode' }
+#   particles: { trail: FLAME, explode: EXPLOSION_EMITTER }
 bombs:
   tnt:
     name: '&6&lTNT'
@@ -30,7 +36,7 @@ bombs:
       - '&e▸ Đặt xuống để kích nổ'
   c4:
     name: '&c&lC4'
-    material: TNT
+    material: LEVER
     type: C4
     damage: 500
     radius: 1
@@ -47,7 +53,7 @@ bombs:
       - '&e▸ Đặt lên block thủ để kích nổ'
   rpg:
     name: '&9&lRPG'
-    material: TNT
+    material: FIREWORK_ROCKET
     type: RPG
     damage: 250
     radius: 1
@@ -63,7 +69,7 @@ bombs:
       - '&e▸ Ném về phía turret để bắn'
   grenade:
     name: '&6&lGrenade'
-    material: TNT
+    material: FIRE_CHARGE
     type: GRENADE
     damage: 10
     radius: 10
@@ -79,7 +85,7 @@ bombs:
       - '&e▸ Ném để gây sát thương người ngoài bang'
   nuke:
     name: '&c&lNuke'
-    material: TNT
+    material: RESPAWN_ANCHOR
     type: NUKE
     damage: 500
     radius: 2.5
@@ -107,7 +113,7 @@ bombs:
       - '&e▸ Bấm vào block để dùng'
   mortar:
     name: '&#A8E063Mortar'
-    material: TNT
+    material: CAULDRON
     type: MORTAR
     fuse-seconds: 3
     cooldown: 60
@@ -116,7 +122,7 @@ bombs:
   # Pika: Throwable, 60 damage total spread over the run, radius 3 per level, burrows 6 blocks over 5s, cooldown 15s
   drill:
     name: '&#55FFFF&lDrill'
-    material: TNT
+    material: POINTED_DRIPSTONE
     type: DRILL
     damage: 60
     radius: 3
@@ -136,7 +142,7 @@ bombs:
   # Pika: Placement, damage up to 6, trigger 2 block radius, armed for 30s, cooldown 20s
   landmine:
     name: '&#FF5555&lLandmine'
-    material: TNT
+    material: HEAVY_WEIGHTED_PRESSURE_PLATE
     type: LANDMINE
     damage: 6
     radius: 2
@@ -152,3 +158,22 @@ bombs:
       - '&c⬩ &fHồi chiêu: 20 giây'
       - ''
       - '&e▸ Đặt xuống rồi tránh xa'
+      - '&7Chỉ bạn nhìn thấy mìn của mình'
+  airstrike:
+    name: '&#FF8A3D&lAirstrike'
+    material: ECHO_SHARD
+    type: AIRSTRIKE
+    damage: 20
+    radius: 2.5
+    steps: 6
+    fuse-seconds: 3
+    cooldown: 60
+    lore:
+      - '&7Chất nổ'
+      - ''
+      - '&#FF8A3D⬩ &fLoại: Gọi không kích'
+      - '&#FF8A3D⬩ &fSát thương: &a20 &flên block thủ mỗi quả'
+      - '&#FF8A3D⬩ &fSố quả: 6 &7(rơi khắp Cube)'
+      - '&#FF8A3D⬩ &fHồi chiêu: 60 giây'
+      - ''
+      - '&8[&#7CFC9AChuột phải vào Cube địch để gọi&8]'

@@ -5,7 +5,6 @@ import com.dex.gencore.config.Extras;
 import com.dex.gencore.defense.BombService;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Snowball;
 import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -13,7 +12,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
-import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
@@ -51,10 +49,8 @@ public final class BombListener implements Listener {
         Extras.Bomb b = bombs().bombOf(event.getItemInHand());
         if (b == null || b.kind() != Extras.BombKind.LANDMINE) return;
         if (!plugin.rules().isBaseWorld(event.getBlock().getWorld().getName())) return;
-        // Pika shows a TNT; the mine itself is a plate on the ground
-        if (!event.getBlockPlaced().getType().name().endsWith("_PRESSURE_PLATE")) {
-            event.getBlockPlaced().setType(org.bukkit.Material.STONE_PRESSURE_PLATE, false);
-        }
+        // no block stays: the mine is a plate model only its owner sees (owner 20/11/2026)
+        event.getBlockPlaced().setType(org.bukkit.Material.AIR, false);
         bombs().startCooldown(event.getPlayer(), b);
         bombs().placeMine(event.getPlayer(), b, event.getBlockPlaced());
     }
@@ -94,7 +90,7 @@ public final class BombListener implements Listener {
                 }
                 if (!bombs().ready(p, b, target.getLocation())) return;
                 switch (b.kind()) {
-                    case C4 -> bombs().c4(p, b, target);
+                    case C4 -> bombs().c4(p, b, target, event.getBlockFace());
                     case INSTANT_BREAKER -> bombs().instantBreak(p, b, target);
                     case MORTAR -> bombs().mortar(p, b, target);
                     case AIRSTRIKE -> bombs().airstrike(p, b, target);
@@ -110,11 +106,4 @@ public final class BombListener implements Listener {
         if (event.getEntity() instanceof TNTPrimed tnt && bombs().exploded(tnt)) event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
-    public void onHit(ProjectileHitEvent event) {
-        if (!(event.getEntity() instanceof Snowball s)) return;
-        org.bukkit.Location at = event.getHitBlock() != null
-                ? event.getHitBlock().getLocation().add(0.5, 0.5, 0.5) : s.getLocation();
-        bombs().landed(s, event.getHitBlock(), at);
-    }
 }

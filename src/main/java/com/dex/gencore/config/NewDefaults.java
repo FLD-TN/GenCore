@@ -21,6 +21,8 @@ final class NewDefaults {
                     "items.generator-upgrade-token", "items.instant-enchantment-rune", "items.repair-all"),
             // Random Pet Box of GenPets in the Xu shop (14/11/2026)
             "xushop.yml", List.of("categories.items.entries.pet-box"),
+            // the Airstrike item (20/11/2026)
+            "bombs.yml", List.of("bombs.airstrike"),
             // GenClans Team Permissions: home and cube core permissions (19/11/2026)
             "team-menu.yml", List.of("permissions.list.USE_HOME", "permissions.list.SET_HOME",
                     "permissions.list.PLACE_CORE", "permissions.list.BREAK_CORE", "permissions.list.OPEN_MANAGEMENT",

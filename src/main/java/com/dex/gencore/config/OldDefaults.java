@@ -40,18 +40,24 @@ final class OldDefaults {
             // Pika Drill / Landmine (14/11/2026)
             "bombs.yml", Map.ofEntries(
                     Map.entry("bombs.instant-breaker.material", "ECHO_SHARD"),
-                    Map.entry("bombs.mortar.material", "DECORATED_POT"),
+                    // each bomb its own vanilla item (owner 20/11/2026), they were all TNT
+                    Map.entry("bombs.c4.material", "TNT"), Map.entry("bombs.rpg.material", "TNT"),
+                    Map.entry("bombs.grenade.material", "TNT"), Map.entry("bombs.nuke.material", "TNT"),
+                    Map.entry("bombs.mortar.material", Any.of("DECORATED_POT", "TNT")),
                     Map.entry("bombs.drill.name", "&#FFD166Drill"),
-                    Map.entry("bombs.drill.material", "HOPPER_MINECART"),
+                    Map.entry("bombs.drill.material", Any.of("HOPPER_MINECART", "TNT")),
                     Map.entry("bombs.drill.damage", 100),
                     Map.entry("bombs.drill.steps", 4),
                     Map.entry("bombs.drill.cooldown", 30),
                     Map.entry("bombs.drill.lore", List.of("&8[&#7CFC9AChuột phải vào block để khoan xuống&8]")),
                     Map.entry("bombs.landmine.name", "&#FF6B6BLandmine"),
-                    Map.entry("bombs.landmine.material", "STONE_PRESSURE_PLATE"),
+                    Map.entry("bombs.landmine.material", Any.of("STONE_PRESSURE_PLATE", "TNT")),
                     Map.entry("bombs.landmine.damage", 1000),
                     Map.entry("bombs.landmine.cooldown", 5),
-                    Map.entry("bombs.landmine.lore", List.of("&8[&#7CFC9AĐặt xuống, địch giẫm là nổ&8]"))),
+                    Map.entry("bombs.landmine.lore", Any.of(List.of("&8[&#7CFC9AĐặt xuống, địch giẫm là nổ&8]"),
+                            List.of("&7Chất nổ", "", "&c⬩ &fLoại: Đặt xuống", "&c⬩ &fSát thương: &atới 6",
+                                    "&c⬩ &fKích nổ: bán kính 2 block", "&c⬩ &fTồn tại: 30 giây",
+                                    "&c⬩ &fHồi chiêu: 20 giây", "", "&e▸ Đặt xuống rồi tránh xa")))),
             "config.yml", Map.ofEntries(
                     // Item Library: own menu group instead of the Shop group (14/11/2026)
                     Map.entry("library.group", "shop"),

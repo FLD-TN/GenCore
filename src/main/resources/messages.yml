@@ -187,6 +187,13 @@ turret-destroyed: '&#7CFC9A✔ Đã phá %name%'
 turret-damaged-lost: '&#FFD166(!) Turret đã mất máu nên không lấy lại được'
 
 bomb-spawn: '&#FF6B6B✘ Không dùng bom gần spawn'
+# Đếm ngược của bom: actionbar người dùng, chữ nổi trên bom, bossbar Nuke (người ở gần). %name% %time%
+bomb-countdown: '%name% &7| &f%time%'
+bomb-label: '%name%\n&f%time%'
+nuke-bossbar: '&c&lNUKE &7| &f%time%'
+# Chữ nổi khi bom trúng block thủ / turret: %damage% %bar% (độ bền còn lại)
+bomb-hit-label: '&c-%damage%\n%bar%'
+bomb-turret-label: '&c-%damage%'
 bomb-need-block: '&#FF6B6B✘ Hãy chuột phải vào 1 block'
 bomb-need-protection: '&#FF6B6B✘ Hãy chuột phải vào 1 block thủ của địch'
 bomb-need-enemy-cube: '&#FF6B6B✘ Hãy chuột phải vào Cube của clan địch'

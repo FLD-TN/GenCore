@@ -286,6 +286,14 @@ public final class GenItems {
                 "radius", Numbers.format(b.radius()), "cooldown", b.cooldownSeconds()));
         lore.addAll(b.lore());
         ItemStack item = build(b.material(), amount, Kind.BOMB, b.id(), b.name(), lore);
+        // model.item-model of bombs.yml: a resource pack model instead of the vanilla item
+        org.bukkit.NamespacedKey model = b.itemModel().isEmpty() ? null
+                : org.bukkit.NamespacedKey.fromString(b.itemModel().toLowerCase(java.util.Locale.ROOT));
+        if (model != null) {
+            ItemMeta meta = item.getItemMeta();
+            meta.setItemModel(model);
+            item.setItemMeta(meta);
+        }
         // Pika: the Instant Block Breaker is a consumable (enchant glint)
         if (b.kind() == com.dex.gencore.config.Extras.BombKind.INSTANT_BREAKER) glint(item);
         return item;

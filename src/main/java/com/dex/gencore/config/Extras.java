@@ -41,7 +41,13 @@ public final class Extras {
      * airstrike blasts.
      */
     public record Bomb(String id, String name, Material material, BombKind kind, int damage, double radius,
-                       int fuseTicks, int cooldownSeconds, int steps, List<String> lore) {
+                       int fuseTicks, int cooldownSeconds, int steps, List<String> lore, String itemModel,
+                       java.util.Map<String, String> fx) {
+        /** {@code sounds.<key>} / {@code particles.<key>} of bombs.yml, else the given default. */
+        public String fx(String key, String fallback) {
+            String v = fx.get(key);
+            return v == null || v.isBlank() ? fallback : v;
+        }
     }
 
     public enum TotemTarget { SELF, CLAN, ENEMIES }
@@ -98,6 +104,14 @@ public final class Extras {
         }
     }
 
+    /** sounds.* and particles.* of a bomb, as "sound.<key>" / "particle.<key>". */
+    private static java.util.Map<String, String> bombFx(Cfg s) {
+        java.util.Map<String, String> out = new java.util.HashMap<>();
+        for (String k : s.keys("sounds")) out.put("sound." + k, s.str("sounds." + k, ""));
+        for (String k : s.keys("particles")) out.put("particle." + k, s.str("particles." + k, ""));
+        return java.util.Map.copyOf(out);
+    }
+
     public static Extras load(Cfg turretsYml, Cfg bombsYml, Cfg totemsYml, Cfg tacticalYml, Cfg config, Logger log) {
         List<Turret> turrets = new ArrayList<>();
         int tier = 0;
@@ -124,7 +138,8 @@ public final class Extras {
                     parse(BombKind.class, s.str("type", "TNT"), BombKind.TNT, log, "bombs.yml " + id),
                     Math.max(0, s.integer("damage", 10)), Math.max(0, s.num("radius", 2)),
                     Math.max(0, (int) Math.round(s.num("fuse-seconds", 3) * 20)), Math.max(0, s.integer("cooldown", 15)),
-                    Math.max(1, s.integer("steps", 1)), s.list("lore")));
+                    Math.max(1, s.integer("steps", 1)), s.list("lore"), s.str("model.item-model", "").trim(),
+                    bombFx(s)));
         }
         List<Totem> totems = new ArrayList<>();
         // (effects of totems / consumables: "key level seconds")
