@@ -27,7 +27,7 @@ final class NewDefaults {
                     "permissions.list.MANAGE_TURRETS"),
             // pets tab out of Loadout into a hidden group (/pets only) (19/11/2026)
             "menu.yml", List.of("groups.pets", "commands.shopxu", "commands.rank", "commands.shopcosmetic",
-                    "commands.shopclass", "commands.shopitem", "commands.cosmetic", "commands.event", "commands.shopsoul",
+                    "commands.shopclass", "commands.cosmetic", "commands.event", "commands.shopsoul",
                     "commands.gens", "commands.generators", "commands.turret", "commands.utility",
                     "commands.protections", "commands.daily", "commands.levels", "commands.duels",
                     "commands.library"),

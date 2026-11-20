@@ -71,19 +71,10 @@ public final class PlacedTotems {
             return false;
         }
         BlockPos pos = BlockPos.of(at);
-        // the area of the totem must not reach into spawn either
-        if (plugin.rules().inSpawn(pos, (int) Math.ceil(t.radius()) + plugin.settings().spawnBuffer())) {
+        // only the totem block counts: not in another world, spawn or a no-build area (roads, KOTH...);
+        // its effect area may reach them (the old check grown by the radius blocked most of map Main)
+        if (!plugin.rules().isBaseWorld(pos.world()) || plugin.rules().noBuild(pos)) {
             plugin.messages().send(p, "item-not-here");
-            return false;
-        }
-        // nor into a no-build area (KOTH...)
-        com.dex.gencore.config.MapArea.Area area = plugin.rules().areaAt(pos, (int) Math.ceil(t.radius()));
-        if (area != null) {
-            plugin.messages().send(p, "item-not-here");
-            return false;
-        }
-        if (!plugin.rules().isBaseWorld(pos.world())) {
-            plugin.messages().send(p, "only-base-world");
             return false;
         }
         var rel = plugin.rules().relation(p.getUniqueId(), pos);

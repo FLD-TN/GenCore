@@ -111,13 +111,12 @@ commands:
   killmessages: kill-messages
   glow: glow
   joinmessages: join-messages
-  shopxu: 'group:goldshop'
+  shopxu: 'xushop:items'
   xushop: 'group:goldshop'
   ranks: 'xushop:ranks'
   rank: 'xushop:ranks'
   shopcosmetic: cosmetic-shop
   shopclass: 'xushop:classes'
-  shopitem: 'xushop:items'
   cosmetic: 'group:cosmetics'
   event: events
   shopsoul: soul-shop

@@ -172,7 +172,9 @@ final class OldDefaults {
                     "groups.generators", Map.of("name", "My Generators", "hidden", true,
                             "tabs", List.of("my-gens", "gen-storage")),
                     "commands.genstorage", "gen-storage",
-                    "commands.repair", "repair"),
+                    "commands.repair", "repair",
+                    // /shopxu opens the item shop, /shopitem removed (owner, 20/11/2026)
+                    "commands.shopxu", "group:goldshop"),
             "xushop.yml", Map.of(
                     // /sell all moved from master to hero (14/11/2026)
                     "categories.ranks.entries.hero.lore", List.of(

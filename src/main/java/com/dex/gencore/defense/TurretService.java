@@ -301,12 +301,26 @@ public final class TurretService {
      * only a charged swing (turrets.min-charge, at least half the attack bar): no spam clicking a turret down.
      */
     public int hitDamage(Player p) {
-        if (p.getAttackCooldown() < (float) plugin.cfg().num("turrets.min-charge", 0.5)) return 0;
         String m = p.getInventory().getItemInMainHand().getType().name();
-        if (m.endsWith("_SWORD")) return Math.max(0, plugin.cfg().integer("turrets.hit-damage-sword", 10));
-        if (m.endsWith("_AXE") && !m.endsWith("PICKAXE")) return Math.max(0, plugin.cfg().integer("turrets.hit-damage-axe", 20));
-        return 0;
+        boolean sword = m.endsWith("_SWORD");
+        boolean axe = m.endsWith("_AXE") && !m.endsWith("PICKAXE");
+        if (!sword && !axe) {
+            // tell the player to take a sword, at most once every 3 seconds (no chat spam while clicking)
+            long now = System.currentTimeMillis();
+            Long last = weaponHint.get(p.getUniqueId());
+            if (last == null || now - last >= 3000) {
+                weaponHint.put(p.getUniqueId(), now);
+                plugin.messages().send(p, "turret-need-weapon");
+            }
+            return 0;
+        }
+        if (p.getAttackCooldown() < (float) plugin.cfg().num("turrets.min-charge", 0.5)) return 0;
+        return sword ? Math.max(0, plugin.cfg().integer("turrets.hit-damage-sword", 10))
+                : Math.max(0, plugin.cfg().integer("turrets.hit-damage-axe", 20));
     }
+
+    /** last "take a sword" hint per player */
+    private final java.util.Map<java.util.UUID, Long> weaponHint = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** {clan, damage} of a turret arrow, {@code null} for other arrows. */
     public String[] arrowData(Entity arrow) {
