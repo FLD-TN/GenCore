@@ -102,6 +102,9 @@ cube:
   # Utility trong place-anywhere (và lõi để chiếm). Thang / giàn giáo / biển và block tạm của đồ tactical vẫn phá được.
   # Máy, block thủ, beacon luôn cần cube của mình.
   lock-unclaimed: true
+  # Map base không bị phá / xây đè ở mọi cube (cả cube đã có chủ, cả bom, nổ): chỉ phá được đồ Utility,
+  # block thủ, lõi (máy, turret, mìn theo luật riêng); không đặt được block thường (chủ server 20/11/2026)
+  map-locked: true
   # Pika: các món Utility thường (không phải lõi / beacon) đặt được ở mọi cube, kể cả cube clan khác,
   # để leo lên chiếm các cube trên cao (cube 16x16x16 chồng lên nhau theo chiều cao).
   # Không đặt được trong cube clan khác khi clan đó chưa raid được (Peace, shield): chống nhốt người.

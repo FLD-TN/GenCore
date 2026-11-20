@@ -85,6 +85,14 @@ public final class BuildListener implements Listener {
         return plugin.cfg().bool("cube.lock-unclaimed", true) && plugin.rules().isBaseWorld(pos.world());
     }
 
+    /**
+     * {@code cube.map-locked}: the base map (everything GenMap built) is never broken or built on, in any cube;
+     * only utility items, protection blocks, cores (and gens / turrets / mines by their own rules) (owner 20/11/2026).
+     */
+    private boolean mapLocked(BlockPos pos) {
+        return plugin.cfg().bool("cube.map-locked", true) && plugin.rules().isBaseWorld(pos.world());
+    }
+
     /** In a cube nobody owns: utility items (wall signs too) and temporary tactical blocks can still be broken. */
     private boolean wildBreakable(Block block, BlockPos pos) {
         if (plugin.combatItems() != null && plugin.combatItems().isTemporary(pos)) return true;
@@ -208,9 +216,10 @@ public final class BuildListener implements Listener {
         boolean utility = kind == null && plugin.cfg().list("cube.place-anywhere").contains(hand.getType().name());
         // utility items go in any cube, during peace and shields too (owner 19/11/2026)
         // Pika: a cube nobody owns takes only utility items (and the core that claims it)
-        if (kind == null && !utility && rel == Rules.Relation.UNCLAIMED && lockedWild(pos)) {
+        // and no normal block at all goes into the base map (it could never be broken again)
+        if (kind == null && !utility && (mapLocked(pos) || (rel == Rules.Relation.UNCLAIMED && lockedWild(pos)))) {
             event.setCancelled(true);
-            deny(p, "cube-unclaimed-place");
+            deny(p, "block-no-place");
             return;
         }
         if (!utility && (rel == Rules.Relation.ALLY || (rel == Rules.Relation.OUTSIDER && !s().outsiderPlace()))) {
@@ -605,9 +614,10 @@ public final class BuildListener implements Listener {
         if (bypass(p)) return;
         Rules.Relation rel = plugin.rules().relation(p.getUniqueId(), pos);
         // Pika: the walls of a cube nobody owns cannot be broken (utility items and tactical blocks can)
-        if (rel == Rules.Relation.UNCLAIMED && lockedWild(pos) && !wildBreakable(block, pos)) {
+        // the base map never breaks, owned cube or not: only utility items and tactical blocks
+        if ((mapLocked(pos) || (rel == Rules.Relation.UNCLAIMED && lockedWild(pos))) && !wildBreakable(block, pos)) {
             event.setCancelled(true);
-            deny(p, "cube-unclaimed-break");
+            deny(p, "block-no-break");
             return;
         }
         // utility items (ladders, chests...) break anywhere, during peace and shields too (owner 19/11/2026)
@@ -990,6 +1000,7 @@ public final class BuildListener implements Listener {
         if (registered(pos)) return true;
         if (!plugin.rules().isBaseWorld(pos.world())) return false;
         if (plugin.rules().noBuild(pos)) return true;
+        if (mapLocked(pos) && !wildBreakable(b, pos)) return true;
         UUID owner = plugin.cubes().owner(pos);
         if (owner == null) return plugin.cfg().bool("cube.lock-unclaimed", true);
         return plugin.raidGate().blocked(owner) != null;

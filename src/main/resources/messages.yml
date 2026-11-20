@@ -32,8 +32,8 @@ cube-outside-map: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 cube-too-low: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 cube-too-high: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 # %name%: tên khu cấm xây
-cube-unclaimed-place: '&#FF6B6B✘ Cube chưa có chủ, chỉ đặt được đồ Utility (thang, giàn giáo, biển) hoặc lõi để chiếm'
-cube-unclaimed-break: '&#FF6B6B✘ Cube chưa có chủ, không phá được block của map'
+block-no-place: '&#FF6B6B✘ Không thể đặt block này'
+block-no-break: '&#FF6B6B✘ Không thể phá block này'
 cube-near-area: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 # %fee% %balance%
 core-fee: '&#FF6B6B✘ Lõi thứ này tốn thêm &a%fee% &#FF6B6Bkhi đặt, bạn có &a%balance%'

@@ -248,6 +248,11 @@ public final class BombService {
             return true;
         }
         if (!normal) return false;
+        // the base map never breaks (cube.map-locked): bombs only take utility items
+        if (plugin.cfg().bool("cube.map-locked", true) && plugin.rules().isBaseWorld(pos.world())
+                && !plugin.cfg().list("cube.place-anywhere").contains(b.getType().name().replace("_WALL_SIGN", "_SIGN"))) {
+            return false;
+        }
         // a cube nobody owns: map walls stay (cube.lock-unclaimed, Pika) unless bombs may break wild blocks
         if (owner == null && (!plugin.more().bombsBreakWild() || plugin.cfg().bool("cube.lock-unclaimed", true))) {
             return false;
