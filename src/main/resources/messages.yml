@@ -196,6 +196,8 @@ bomb-hit-label: '&c-%damage%\n%bar%'
 bomb-turret-label: '&c-%damage%'
 bomb-need-block: '&#FF6B6B✘ Hãy chuột phải vào 1 block'
 bomb-need-protection: '&#FF6B6B✘ Hãy chuột phải vào 1 block thủ của địch'
+bomb-own-blocks: '&#FF6B6B✘ Bom không trừ độ bền block thủ của bang mình hoặc đồng minh'
+bomb-shielded: '&#FF6B6B✘ Cube này đang được bảo vệ, bom không có tác dụng'
 bomb-need-enemy-cube: '&#FF6B6B✘ Hãy chuột phải vào Cube của clan địch'
 # %seconds%
 mortar-fired: '&#7CFC9A✔ Đã bắn mortar, nổ sau &f%seconds% giây'

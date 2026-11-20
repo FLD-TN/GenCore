@@ -289,38 +289,54 @@ public final class BombService {
         double r2 = radius * radius;
         Player online = bomber == null ? null : Bukkit.getPlayer(bomber);
         Map<CubePos, Boolean> allowed = new HashMap<>();
+        int[] tally = new int[4];
         for (int dx = -r; dx <= r; dx++) {
             for (int dy = -r; dy <= r; dy++) {
                 for (int dz = -r; dz <= r; dz++) {
                     if (dx * dx + dy * dy + dz * dz > r2 + 0.01) continue;
                     Block blk = w.getBlockAt(center.getBlockX() + dx, center.getBlockY() + dy, center.getBlockZ() + dz);
                     if (blk.getType().isAir()) continue;
-                    hitBlock(blk, bomber, bomberName, online, damage, normal, allowed);
+                    tally[hitBlock(blk, bomber, bomberName, online, damage, normal, allowed)]++;
                 }
             }
         }
+        tellWhy(online, tally);
         fx.particle(center, b, "explode", Particle.EXPLOSION_EMITTER, 1, 0, 0);
         fx.wave(center, Math.max(1, radius), Particle.CLOUD);
         w.spawnParticle(Particle.LARGE_SMOKE, center, 20, radius * 0.4, 0.5, radius * 0.4, 0.03);
         fx.sound(center, b, "explode", "entity.generic.explode", 2f, 0.9f);
     }
 
-    /** Applies bomb damage to one block; returns true when the block is gone. */
-    boolean hitBlock(Block b, UUID bomber, String bomberName, Player online, int damage, boolean normal,
-                     Map<CubePos, Boolean> allowed) {
+    /** Nothing was hit: tells the bomber why (own / allied protection blocks, a shielded cube). */
+    private void tellWhy(Player bomber, int[] tally) {
+        if (bomber == null || tally[HIT] > 0) return;
+        if (tally[FRIENDLY] > 0) plugin.messages().send(bomber, "bomb-own-blocks");
+        else if (tally[SHIELDED] > 0) plugin.messages().send(bomber, "bomb-shielded");
+    }
+
+    private static final int HIT = 0;
+    private static final int FRIENDLY = 1;
+    private static final int SHIELDED = 2;
+    /** not a protection block (map, utility...): counted with the hits, it says nothing */
+    private static final int NONE = 3;
+
+    /** Applies bomb damage to one block: {@link #HIT}, {@link #FRIENDLY}, {@link #SHIELDED} or nothing. */
+    int hitBlock(Block b, UUID bomber, String bomberName, Player online, int damage, boolean normal,
+                 Map<CubePos, Boolean> allowed) {
         BlockPos pos = BlockPos.of(b);
-        if (plugin.rules().noBuild(pos)) return false;
-        if (b.getType().getHardness() < 0) return false;
-        UUID owner = plugin.cubes().owner(pos);
-        if (owner != null) {
-            boolean ok = allowed.computeIfAbsent(pos.cube(), c -> !friendly(bomber, owner)
-                    && plugin.raidGate().blocked(owner) == null);
-            if (!ok) return false;
-        }
+        if (plugin.rules().noBuild(pos)) return NONE;
+        if (b.getType().getHardness() < 0) return NONE;
         // bombs only wear protection blocks down (owner 20/11/2026): cores are broken by hand, gens with a
         // pickaxe, turrets by the RPG / mortar; the map, beacons, mines and utility items stay
         Protections.Block pb = plugin.protections().at(pos);
-        if (pb == null || friendly(bomber, pb.clan())) return false;
+        if (pb == null) return NONE;
+        if (friendly(bomber, pb.clan())) return FRIENDLY;
+        UUID owner = plugin.cubes().owner(pos);
+        if (owner != null) {
+            if (friendly(bomber, owner)) return FRIENDLY;
+            boolean ok = allowed.computeIfAbsent(pos.cube(), c -> plugin.raidGate().blocked(owner) == null);
+            if (!ok) return SHIELDED;
+        }
         Types.Protection type = plugin.types().protection(pb.type());
         int max = type == null ? pb.hits() : type.hits();
         boolean active = plugin.rules().active(pos, pb.clan()) && plugin.raidGate().defenses();
@@ -332,9 +348,8 @@ public final class BombService {
             b.getWorld().spawnParticle(Particle.BLOCK, b.getLocation().add(0.5, 0.5, 0.5), 25, 0.3, 0.3, 0.3,
                     b.getBlockData());
             b.setType(Material.AIR, false);
-            return true;
         }
-        return false;
+        return HIT;
     }
 
     // ------------------------------------------------------------------ TNT, nuke
@@ -433,6 +448,14 @@ public final class BombService {
     /** C4: a charge stuck on the clicked face, beeping faster until it blows. */
     public void c4(Player p, Extras.Bomb b, Block target, BlockFace face) {
         if (face == null || !face.isCartesian()) face = BlockFace.UP;
+        Protections.Block own = plugin.protections().at(BlockPos.of(target));
+        UUID cubeOwner = plugin.cubes().owner(BlockPos.of(target));
+        if ((own != null && friendly(p.getUniqueId(), own.clan())) || (cubeOwner != null && friendly(p.getUniqueId(), cubeOwner))) {
+            plugin.messages().send(p, "bomb-own-blocks");
+            plugin.sounds().error(p);
+            return;
+        }
+        if (cubeOwner != null && !plugin.raidGate().allow(p, cubeOwner)) return;
         consume(p, b);
         UUID id = p.getUniqueId();
         String name = p.getName();
@@ -722,6 +745,7 @@ public final class BombService {
         double r = Math.max(0.5, b.radius());
         int ri = (int) Math.ceil(r);
         Map<CubePos, Boolean> allowed = new HashMap<>();
+        int[] tally = new int[4];
         World w = start.getWorld();
         // the bit sits in the cell over the block it drills, tip down
         Location cell = start.getLocation().add(0.5, 1.5, 0.5);
@@ -737,6 +761,7 @@ public final class BombService {
                 task.cancel();
                 bit.d().remove();
                 fx.sound(cell, b, "explode", "block.anvil.land", 0.5f, 0.6f);
+                tellWhy(Bukkit.getPlayer(id), tally);
                 return;
             }
             int y = start.getY() - level;
@@ -762,7 +787,7 @@ public final class BombService {
                     if (dx * dx + dz * dz > r * r) continue;
                     Block blk = w.getBlockAt(start.getX() + dx, y, start.getZ() + dz);
                     if (blk.getType().isAir()) continue;
-                    hitBlock(blk, id, name, Bukkit.getPlayer(id), perLevel, true, allowed);
+                    tally[hitBlock(blk, id, name, Bukkit.getPlayer(id), perLevel, true, allowed)]++;
                 }
             }
         }, 0L, 1L);
