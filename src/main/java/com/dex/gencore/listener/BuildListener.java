@@ -555,11 +555,7 @@ public final class BuildListener implements Listener {
             event.setInstaBreak(true);
             return;
         }
-        Generators.Placed g = plugin.gens().at(pos);
-        if (g != null && mine.equals(g.clan())) {
-            UUID owner = plugin.cubes().owner(pos);
-            if (owner == null || owner.equals(g.clan())) event.setInstaBreak(true);
-        }
+        // generators are mined like the vanilla block (its hardness, a pickaxe of the right tier) (owner 20/11/2026)
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -1000,7 +996,8 @@ public final class BuildListener implements Listener {
         if (registered(pos)) return true;
         if (!plugin.rules().isBaseWorld(pos.world())) return false;
         if (plugin.rules().noBuild(pos)) return true;
-        if (mapLocked(pos) && !wildBreakable(b, pos)) return true;
+        // vanilla explosions (TNT, creepers...) never break anything of the base map (owner 20/11/2026)
+        if (plugin.cfg().bool("cube.map-locked", true)) return true;
         UUID owner = plugin.cubes().owner(pos);
         if (owner == null) return plugin.cfg().bool("cube.lock-unclaimed", true);
         return plugin.raidGate().blocked(owner) != null;

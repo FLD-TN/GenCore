@@ -217,13 +217,8 @@ public final class BombService {
                     && plugin.raidGate().blocked(owner) == null);
             if (!ok) return false;
         }
-        if (plugin.gens().at(pos) != null || plugin.turrets().at(pos) != null) return false;
-        Cubes.Claim core = plugin.cubes().coreAt(pos);
-        if (core != null) {
-            if (friendly(bomber, core.clan()) || plugin.raidGate().blocked(core.clan()) != null) return false;
-            plugin.cubeService().coreBroken(bomberName, online, core, true);
-            return true;
-        }
+        // bombs only wear protection blocks down (owner 20/11/2026): cores are broken by hand, gens with a
+        // pickaxe, turrets by the RPG / mortar; the map, beacons, mines and utility items stay
         Protections.Block pb = plugin.protections().at(pos);
         if (pb != null) {
             if (friendly(bomber, pb.clan())) return false;
@@ -235,30 +230,7 @@ public final class BombService {
             }
             return false;
         }
-        Beacons.Beacon beacon = plugin.beacons().at(pos);
-        if (beacon != null) {
-            plugin.beacons().remove(pos);
-            b.setType(Material.AIR, false);
-            return true;
-        }
-        Mine mine = mines.remove(pos);
-        if (mine != null) {
-            if (plugin.db() != null) plugin.db().deleteMine(pos);
-            b.setType(Material.AIR, false);
-            return true;
-        }
-        if (!normal) return false;
-        // the base map never breaks (cube.map-locked): bombs only take utility items
-        if (plugin.cfg().bool("cube.map-locked", true) && plugin.rules().isBaseWorld(pos.world())
-                && !plugin.cfg().list("cube.place-anywhere").contains(b.getType().name().replace("_WALL_SIGN", "_SIGN"))) {
-            return false;
-        }
-        // a cube nobody owns: map walls stay (cube.lock-unclaimed, Pika) unless bombs may break wild blocks
-        if (owner == null && (!plugin.more().bombsBreakWild() || plugin.cfg().bool("cube.lock-unclaimed", true))) {
-            return false;
-        }
-        b.setType(Material.AIR, false);
-        return true;
+        return false;
     }
 
     // ------------------------------------------------------------------ uses
