@@ -1,12 +1,11 @@
 # GenCore - items/bombs.yml: đồ raid, KHÔNG bán trong shop (phát qua crate / lootbox: /genadmin give <người> bomb <id> [số]).
 # type: TNT (đặt xuống, nổ sau fuse), NUKE (như TNT nhưng to hơn, báo toàn server), C4 (chuột phải vào block),
 #       RPG (chuột phải để bắn, trừ máu turret), GRENADE (ném, gây sát thương người), INSTANT_BREAKER (chuột phải
-#       vào block thủ = vỡ ngay), MORTAR (chuột phải vào cube địch = phá hết turret), AIRSTRIKE (chuột phải vào
-#       cube địch = mưa bom từ trên xuống), DRILL (ném: rơi tới đâu khoan xuống tới đó), LANDMINE (đặt xuống, địch tới
-#       gần trong radius là nổ, mìn tự mất sau fuse-seconds)
-# damage: số hit trừ vào block thủ (TNT/NUKE/C4/AIRSTRIKE/DRILL), máu turret (RPG), sát thương người (GRENADE/LANDMINE)
+#       vào block thủ = vỡ ngay), MORTAR (chuột phải vào cube địch = phá hết turret), DRILL (ném: rơi tới đâu khoan
+#       xuống tới đó), LANDMINE (đặt xuống, địch tới gần trong radius là nổ, mìn tự mất sau fuse-seconds)
+# damage: số hit trừ vào block thủ (TNT/NUKE/C4/DRILL), máu turret (RPG), sát thương người (GRENADE/LANDMINE)
 # radius: bán kính (block), fuse-seconds: chờ nổ, cooldown: giây giữa 2 lần dùng cùng loại,
-# steps: số đợt bom (AIRSTRIKE) hoặc số tầng khoan (DRILL). DRILL: damage = tổng chia đều cho các tầng, radius = mỗi tầng,
+# steps: số tầng khoan (DRILL). DRILL: damage = tổng chia đều cho các tầng, radius = mỗi tầng,
 #   fuse-seconds = thời gian khoan hết các tầng. LANDMINE: radius = khoảng cách kích nổ, fuse-seconds = thời gian mìn còn
 # Không dùng được khi hoà bình, ở spawn, lên cube có shield (trừ End of the Week), lên cube của clan / đồng minh.
 # Pika công bố: TNT 10 / 5x5x5 / 15s, C4 500 / 15s, RPG 250 turret / 15s, Grenade tối đa 10 / bán kính 10 / 15s.
@@ -159,21 +158,3 @@ bombs:
       - ''
       - '&e▸ Đặt xuống rồi tránh xa'
       - '&7Chỉ bạn nhìn thấy mìn của mình'
-  airstrike:
-    name: '&#FF8A3D&lAirstrike'
-    material: ECHO_SHARD
-    type: AIRSTRIKE
-    damage: 20
-    radius: 2.5
-    steps: 6
-    fuse-seconds: 3
-    cooldown: 60
-    lore:
-      - '&7Chất nổ'
-      - ''
-      - '&#FF8A3D⬩ &fLoại: Gọi không kích'
-      - '&#FF8A3D⬩ &fSát thương: &a20 &flên block thủ mỗi quả'
-      - '&#FF8A3D⬩ &fSố quả: 6 &7(rơi khắp Cube)'
-      - '&#FF8A3D⬩ &fHồi chiêu: 60 giây'
-      - ''
-      - '&8[&#7CFC9AChuột phải vào Cube địch để gọi&8]'

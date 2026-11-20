@@ -239,16 +239,6 @@ public final class BombFx {
         }
     }
 
-    /** Outline of a square at height {@code y}. */
-    public void square(World w, double minX, double y, double minZ, double size, Color c) {
-        for (double d = 0; d <= size; d += 0.5) {
-            dust(new Location(w, minX + d, y, minZ), c, 1.5f);
-            dust(new Location(w, minX + d, y, minZ + size), c, 1.5f);
-            dust(new Location(w, minX, y, minZ + d), c, 1.5f);
-            dust(new Location(w, minX + size, y, minZ + d), c, 1.5f);
-        }
-    }
-
     /** A small zig-zag lightning made of particles (no fire, no damage). */
     public void bolt(Location from, Location to) {
         Vector step = to.toVector().subtract(from.toVector());

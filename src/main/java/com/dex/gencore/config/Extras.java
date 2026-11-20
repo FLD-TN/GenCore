@@ -33,12 +33,11 @@ public final class Extras {
     public record Model(String style, Map<String, String> parts, int barrels, String itemModel, float scale) {
     }
 
-    public enum BombKind { TNT, NUKE, C4, RPG, GRENADE, INSTANT_BREAKER, MORTAR, AIRSTRIKE, DRILL, LANDMINE }
+    public enum BombKind { TNT, NUKE, C4, RPG, GRENADE, INSTANT_BREAKER, MORTAR, DRILL, LANDMINE }
 
     /**
-     * A raid tool. {@code damage}: hits off protection blocks (TNT, NUKE, C4, DRILL, AIRSTRIKE), turret health (RPG)
-     * or player hearts x2 (GRENADE, LANDMINE). {@code radius}: blocks around the centre. {@code steps}: drill depth or
-     * airstrike blasts.
+     * A raid tool. {@code damage}: hits off protection blocks (TNT, NUKE, C4, DRILL), turret health (RPG)
+     * or player hearts x2 (GRENADE, LANDMINE). {@code radius}: blocks around the centre. {@code steps}: drill depth.
      */
     public record Bomb(String id, String name, Material material, BombKind kind, int damage, double radius,
                        int fuseTicks, int cooldownSeconds, int steps, List<String> lore, String itemModel,
@@ -104,6 +103,15 @@ public final class Extras {
         }
     }
 
+    private static <E extends Enum<E>> boolean known(Class<E> type, String value) {
+        try {
+            Enum.valueOf(type, value.trim().toUpperCase(Locale.ROOT));
+            return true;
+        } catch (IllegalArgumentException | NullPointerException ex) {
+            return false;
+        }
+    }
+
     /** sounds.* and particles.* of a bomb, as "sound.<key>" / "particle.<key>". */
     private static java.util.Map<String, String> bombFx(Cfg s) {
         java.util.Map<String, String> out = new java.util.HashMap<>();
@@ -133,6 +141,10 @@ public final class Extras {
         for (String id : bombsYml.keys("bombs")) {
             Cfg s = bombsYml.section("bombs." + id);
             if (s == null) continue;
+            if (!known(BombKind.class, s.str("type", "TNT"))) {
+                if (log != null) log.warning("[bombs.yml " + id + "] unknown type '" + s.str("type", "") + "', left out");
+                continue;
+            }
             bombs.add(new Bomb(id, s.str("name", id),
                     Types.material(s.str("material", "TNT"), Material.TNT, log, "bombs.yml " + id),
                     parse(BombKind.class, s.str("type", "TNT"), BombKind.TNT, log, "bombs.yml " + id),

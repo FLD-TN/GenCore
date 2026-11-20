@@ -199,7 +199,6 @@ bomb-need-protection: '&#FF6B6B✘ Hãy chuột phải vào 1 block thủ của 
 bomb-need-enemy-cube: '&#FF6B6B✘ Hãy chuột phải vào Cube của clan địch'
 # %seconds%
 mortar-fired: '&#7CFC9A✔ Đã bắn mortar, nổ sau &f%seconds% giây'
-airstrike-called: '&#7CFC9A✔ Đã gọi oanh tạc'
 # %player% %x% %y% %z% %seconds%
 nuke-warning: '&#E056FD(!) &f%player% &#E056FDvừa đặt Nuke tại &f%x% %y% %z%&#E056FD, nổ sau &f%seconds% giây'
 

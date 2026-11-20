@@ -621,7 +621,7 @@ public final class BombService {
         fx.sound(c, b, "break", "block.glass.break", 1f, 0.7f);
     }
 
-    // ------------------------------------------------------------------ mortar, airstrike
+    // ------------------------------------------------------------------ mortar
 
     /** Mortar: a red target over the cube, a whistling shell falls, every turret of the cube is destroyed. */
     public void mortar(Player p, Extras.Bomb b, Block target) {
@@ -679,69 +679,6 @@ public final class BombService {
                 plugin.turretService().damage(tu, Integer.MAX_VALUE, shooter);
             }
         }, 1L, 1L);
-    }
-
-    /** Airstrike: a red outline over the cube, planes, then {@code steps} bombs falling one after another. */
-    public void airstrike(Player p, Extras.Bomb b, Block target) {
-        CubePos cube = BlockPos.of(target).cube();
-        UUID owner = plugin.cubes().owner(BlockPos.of(target));
-        if (owner == null || friendly(p.getUniqueId(), owner)) {
-            plugin.messages().send(p, "bomb-need-enemy-cube");
-            return;
-        }
-        if (!plugin.raidGate().allow(p, owner)) return;
-        consume(p, b);
-        UUID id = p.getUniqueId();
-        String name = p.getName();
-        World w = target.getWorld();
-        plugin.messages().send(p, "airstrike-called");
-        double top = cube.minY() + 16.1;
-        Location centre = new Location(w, cube.minX() + 8, top, cube.minZ() + 8);
-        fx.sound(centre, b, "use", "item.elytra.flying", 3f, 0.6f);
-        fx.sound(centre, b, "use-2", "entity.phantom.swoop", 3f, 0.5f);
-        int fuse = Math.max(1, b.fuseTicks());
-        int steps = Math.max(1, b.steps());
-        int end = fuse + steps * 10 + 12;
-        int[] t = {0};
-        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
-            int now = t[0]++;
-            if (now > end) {
-                task.cancel();
-                return;
-            }
-            if (now % 5 == 0 && now < fuse + steps * 10) {
-                fx.square(w, cube.minX(), top, cube.minZ(), 16, Color.fromRGB(255, 60, 60));
-            }
-            if (now < fuse && now % 2 == 0) fx.countdown(Bukkit.getPlayer(id), b, fuse - now);
-            if (now < fuse || (now - fuse) % 10 != 0 || (now - fuse) / 10 >= steps) return;
-            dropBomb(id, name, b, cube, w);
-        }, 1L, 1L);
-    }
-
-    /** One airstrike bomb: falls from the sky onto the first block of a random column of the cube. */
-    private void dropBomb(UUID id, String name, Extras.Bomb b, CubePos cube, World w) {
-        ThreadLocalRandom rnd = ThreadLocalRandom.current();
-        Location at = new Location(w, cube.minX() + 2 + rnd.nextInt(12) + 0.5, cube.minY() + 15.5,
-                cube.minZ() + 2 + rnd.nextInt(12) + 0.5);
-        for (int y = 15; y >= 0; y--) {
-            Block blk = w.getBlockAt(at.getBlockX(), cube.minY() + y, at.getBlockZ());
-            if (!blk.getType().isAir()) {
-                at.setY(blk.getY() + 1.0);
-                break;
-            }
-        }
-        Location high = at.clone().add(0, 22, 0);
-        BombFx.Part bomb = fx.packModel(b) ? fx.itemPart(high, fx.look(b), 0.8f, Display.Billboard.CENTER)
-                : fx.blockPart(high, Material.TNT.createBlockData(), -0.3f, -0.3f, -0.3f, 0.6f, 0.6f, 0.6f);
-        bomb.d().setTeleportDuration(10);
-        fx.sound(high, b, "tick", "entity.arrow.shoot", 2f, 0.5f);
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (bomb.d().isValid()) bomb.d().teleport(at);
-        }, 1L);
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            bomb.d().remove();
-            blast(id, name, at, b.radius(), b.damage(), true, b);
-        }, 11L);
     }
 
     // ------------------------------------------------------------------ drill

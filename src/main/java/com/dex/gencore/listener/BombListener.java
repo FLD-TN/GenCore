@@ -93,7 +93,6 @@ public final class BombListener implements Listener {
                     case C4 -> bombs().c4(p, b, target, event.getBlockFace());
                     case INSTANT_BREAKER -> bombs().instantBreak(p, b, target);
                     case MORTAR -> bombs().mortar(p, b, target);
-                    case AIRSTRIKE -> bombs().airstrike(p, b, target);
                     default -> {
                     }
                 }
