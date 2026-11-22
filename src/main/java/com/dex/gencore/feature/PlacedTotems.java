@@ -115,14 +115,20 @@ public final class PlacedTotems {
             e.setBillboard(Display.Billboard.CENTER);
             e.setBackgroundColor(org.bukkit.Color.fromARGB(0, 0, 0, 0));
             e.setShadowed(true);
-            e.text(Text.color(labelText(t, until)));
+            e.text(Text.color(labelText(owner, t, until)));
         });
         return new Active(owner, t.id(), loc, until, d.getUniqueId(), label.getUniqueId());
     }
 
-    private String labelText(Extras.Totem t, long until) {
-        return Text.fill(plugin.gui().str("totem-label", "%name%\n&f%time%"), "name", t.name(),
-                "time", WeekClock.duration(Math.max(0, until - System.currentTimeMillis())));
+    /**
+     * "X's Mining Totem" over "Còn lại: 25m". A \n written in gui.yml inside single quotes stays two characters
+     * (it showed as "\n" on the totem), so it is turned into a line break here.
+     */
+    private String labelText(UUID owner, Extras.Totem t, long until) {
+        String who = Bukkit.getOfflinePlayer(owner).getName();
+        return Text.fill(plugin.gui().str("totem-label", "&f%player%'s %name%\\n&7Còn lại: &f%time%"),
+                "name", t.name(), "player", who == null ? "?" : who,
+                "time", WeekClock.duration(Math.max(0, until - System.currentTimeMillis()))).replace("\\n", "\n");
     }
 
     // ------------------------------------------------------------------ running
@@ -159,7 +165,7 @@ public final class PlacedTotems {
             if (head != null) {
                 head.setRotation((tick * 9) % 360, 0);
             }
-            if (Bukkit.getEntity(a.label()) instanceof TextDisplay td) td.text(Text.color(labelText(t, a.until())));
+            if (Bukkit.getEntity(a.label()) instanceof TextDisplay td) td.text(Text.color(labelText(a.owner(), t, a.until())));
             if (tick % 2 == 0) apply(a, t);
         }
         if (changed) save();

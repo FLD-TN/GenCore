@@ -1004,3 +1004,4 @@ offline:
     - ''
     - '&7⬩ Thời gian: &f%time%'
     - '&7⬩ Generators của bạn: &a%rate%/giây'
+totem-label: '%name%\n&f%time%'

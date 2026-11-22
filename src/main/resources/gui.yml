@@ -1102,5 +1102,5 @@ settings:
       - ''
       - '&8[&#7CFC9AChuột trái để bật&8]'
 
-# Chữ nổi trên totem đã đặt. %name% %time%
-totem-label: '%name%\n&f%time%'
+# Chữ nổi trên totem đã đặt. %player% người đặt, %name% tên totem, %time% thời gian còn lại, \n xuống dòng
+totem-label: '&f%player%''s %name%\n&7Còn lại: &f%time%'
