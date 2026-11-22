@@ -3,6 +3,7 @@
 # target: SELF (chỉ người đặt - "Personal Totem"), CLAN (clan + đồng minh), ENEMIES (người không cùng clan / đồng minh)
 # effects: "<hiệu ứng> <cấp>"; money-multiplier: nhân vật phẩm rơi trong cube đặt totem ("Chunk Cube").
 # Mỗi người 1 totem mỗi loại cùng lúc. Chỉ đặt trong cube của clan mình hoặc chỗ chưa ai chiếm.
+# Mỗi cube tối đa 1 Money Totem. Vùng các totem hiệu ứng được chạm / chồng nhau, nhưng 1 chỗ chỉ nằm trong tối đa 2 totem.
 # texture: base64 Value đầu totem (Pika dùng đầu riêng) - trống = dùng material.
 totems:
   money:

@@ -132,6 +132,21 @@ public final class PlacedTotems {
             }
         }
         Location loc = at.getLocation().add(0.5, 0, 0.5);
+        // owner 22/11/2026: one Money Totem per cube; any spot may be inside at most 2 effect totems (buff or debuff,
+        // anyone's): areas may touch and overlap, but never 3 on the same spot
+        if (t.moneyMultiplier() > 0) {
+            var cube = pos.cube();
+            for (Active a : active) {
+                Extras.Totem o = plugin.items().extras().totem(a.type());
+                if (o != null && o.moneyMultiplier() > 0 && BlockPos.of(a.at().getBlock()).cube().equals(cube)) {
+                    plugin.messages().send(p, "totem-money-cube");
+                    return false;
+                }
+            }
+        } else if (t.radius() > 0 && crowded(loc, t.radius())) {
+            plugin.messages().send(p, "totem-crowded");
+            return false;
+        }
         long until = System.currentTimeMillis() + t.durationSeconds() * 1000L;
         Active a = new Active(p.getUniqueId(), t.id(), loc, until);
         draw(a, t);
@@ -167,6 +182,40 @@ public final class PlacedTotems {
         });
         a.head = d.getUniqueId();
         a.label = label.getUniqueId();
+    }
+
+    /** Effect area of a totem, as {@link #apply} uses it: square of half side r, 16 blocks up and down. */
+    private static double[] area(Location c, double r) {
+        return new double[] {c.getX() - r, c.getX() + r, c.getY() - 16, c.getY() + 16, c.getZ() - r, c.getZ() + r};
+    }
+
+    /** Shared part of the areas (null when they only touch or are apart). */
+    private static double[] overlap(double[] a, double[] b) {
+        double[] o = new double[6];
+        for (int i = 0; i < 6; i += 2) {
+            o[i] = Math.max(a[i], b[i]);
+            o[i + 1] = Math.min(a[i + 1], b[i + 1]);
+            if (o[i] >= o[i + 1]) return null;
+        }
+        return o;
+    }
+
+    /** True when a new area at loc would make some spot be inside 3 effect totems. */
+    private boolean crowded(Location loc, double r) {
+        double[] mine = area(loc, r);
+        List<double[]> near = new ArrayList<>();
+        for (Active a : active) {
+            Extras.Totem o = plugin.items().extras().totem(a.type());
+            if (o == null || o.moneyMultiplier() > 0 || o.radius() <= 0 || a.at().getWorld() != loc.getWorld()) continue;
+            double[] shared = overlap(mine, area(a.at(), o.radius()));
+            if (shared != null) near.add(shared);
+        }
+        for (int i = 0; i < near.size(); i++) {
+            for (int j = i + 1; j < near.size(); j++) {
+                if (overlap(near.get(i), near.get(j)) != null) return true;
+            }
+        }
+        return false;
     }
 
     private static boolean chunkLoaded(Location l) {
