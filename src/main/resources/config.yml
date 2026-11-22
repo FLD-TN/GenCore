@@ -331,3 +331,9 @@ validate:
 # xushop.yml, config.yml enchant.discount và gui.yml cosmetic-shop.discount. Giá gốc chỉnh tự do ở từng file.
 discounts:
   enabled: false
+
+# Cộng % sát thương của các plugin khác (outpost của GenEvents, hiệu ứng bộ của GenItems) rồi giới hạn tổng
+# (chủ server 22/11/2026: cộng chung, tối đa 30%). max-dealt: % gây thêm, max-taken: % giảm sát thương nhận vào
+damage-bonus:
+  max-dealt: 30
+  max-taken: 30

@@ -245,6 +245,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(offline, this);
         pm.registerEvents(souls, this);
         pm.registerEvents(mailbox, this);
+        pm.registerEvents(new com.dex.gencore.listener.DamageBonusListener(this), this);
         pm.registerEvents(vaults, this);
         pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);

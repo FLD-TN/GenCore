@@ -586,6 +586,32 @@ public final class GenMenuApi {
         };
     }
 
+    /**
+     * A % damage bonus of another plugin (owner 22/11/2026): outposts (GenEvents), set boosts (GenItems). GenCore adds
+     * them all up in one place and caps the total (config.yml damage-bonus.max-dealt / max-taken).
+     */
+    public interface DamageBonus {
+        /** % more damage the attacker deals to the victim (0 = none). */
+        double dealt(Player attacker, org.bukkit.entity.LivingEntity victim);
+
+        /** % less damage the victim takes from the attacker (0 = none). */
+        double taken(Player victim, Player attacker);
+    }
+
+    private static final java.util.List<DamageBonus> damageBonuses = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public static void addDamageBonus(DamageBonus bonus) {
+        if (bonus != null) damageBonuses.add(bonus);
+    }
+
+    public static void removeDamageBonus(DamageBonus bonus) {
+        damageBonuses.remove(bonus);
+    }
+
+    public static java.util.List<DamageBonus> damageBonuses() {
+        return damageBonuses;
+    }
+
     /** The mailbox: sends items to a player (offline too). */
     public static void mail(java.util.UUID receiver, String senderName, java.util.List<org.bukkit.inventory.ItemStack> items) {
         plugin().mailbox().send(receiver, null, senderName, items);
