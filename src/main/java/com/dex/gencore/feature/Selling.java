@@ -26,7 +26,8 @@ import java.util.Locale;
  * Faster selling of generator drops:
  * <ul>
  *   <li>{@code /sell} or {@code /sell all} ({@code gencore.sell.all}): every drop of the inventory</li>
- *   <li>{@code /sell auto} ({@code gencore.sell.auto}): toggles auto-sell, drops picked up are sold at once</li>
+ *   <li>{@code /sell auto} ({@code gencore.sell.auto}): toggles auto-sell, the drops in the inventory are sold
+ *   every few seconds ({@code sell.auto-every-seconds}) and drops picked up at once (owner 22/11/2026)</li>
  * </ul>
  */
 public final class Selling implements TabExecutor, Listener {
@@ -39,6 +40,21 @@ public final class Selling implements TabExecutor, Listener {
 
     public Selling(GenCorePlugin plugin) {
         this.plugin = plugin;
+        long every = Math.max(1, plugin.cfg().integer("sell.auto-every-seconds", 3)) * 20L;
+        org.bukkit.Bukkit.getScheduler().runTaskTimer(plugin, this::sellInventories, every, every);
+    }
+
+    /** Auto-sell: the drops in the inventory of every player who has it on (not while in combat). */
+    private void sellInventories() {
+        for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) {
+            if (auto(p)) sellInventory(p);
+        }
+    }
+
+    private void sellInventory(Player p) {
+        if (plugin.inCombat(p)) return;
+        GenService.Sale sale = plugin.genService().sell(p, true);
+        if (sale.items() > 0) autoSold(p, sale);
     }
 
     /** Auto-sell is on and allowed for this player. */
@@ -93,6 +109,7 @@ public final class Selling implements TabExecutor, Listener {
                 plugin.profiles().set(p.getUniqueId(), AUTO, on ? "1" : null);
                 plugin.messages().send(p, on ? "sell-auto-on" : "sell-auto-off");
                 plugin.sounds().click(p);
+                if (on) sellInventory(p);
             }
             case "all" -> {
                 if (!p.hasPermission(PERM_ALL)) {

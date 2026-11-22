@@ -145,6 +145,7 @@ final class OldDefaults {
             // weekly reset removes placed generators (Pika, 16/11/2026)
             "messages.yml", Map.of(
                     // only swords hit turrets (22/11/2026)
+                    "sell-auto-on", "&#7CFC9A✔ Đã bật tự bán: đồ máy nhặt lên được bán luôn",
                     "turret-need-weapon", "&#FF6B6B✘ Hãy cầm kiếm hoặc rìu để đánh turret",
                     "reset-warning",
                     "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy",
