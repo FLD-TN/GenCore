@@ -1,6 +1,6 @@
 # GenCore - menu.yml: menu tổng (item ở slot 9, /menu), bố cục theo Pika: 7 nhóm, mỗi nhóm tối đa 6 tab (cột trái).
 # Nút góc phải dưới đổi nhóm (chuột trái = sau, chuột phải = trước).
-# Tab có sẵn của GenCore: my-gens, repair, gen-storage, enchant, kits, clan, soul-shop, playtime, mail, vaults,
+# Tab có sẵn của GenCore: my-gens, repair, gen-storage, enchant, kits, clan, soul-shop, playtime, vaults,
 #   shop:<nhóm shop.yml> (shop:a+b = gộp 2 nhóm), xushop:<nhóm>,
 #   cmd:<id trong command-tabs>
 # Tab của plugin khác (tự thêm qua API):

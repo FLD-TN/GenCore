@@ -96,7 +96,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private final com.dex.gencore.profile.Xu xu = new com.dex.gencore.profile.Xu(this);
     private com.dex.gencore.feature.Souls souls;
     private com.dex.gencore.feature.Playtime playtime;
-    private com.dex.gencore.feature.Mailbox mailbox;
+    private com.dex.gencore.feature.Deliveries deliveries;
     private com.dex.gencore.feature.PlayerVaults vaults;
     private com.dex.gencore.feature.Selling selling;
     private com.dex.gencore.feature.PlacedTotems placedTotems;
@@ -165,11 +165,11 @@ public final class GenCorePlugin extends JavaPlugin {
         bombs = new com.dex.gencore.defense.BombService(this);
         stats = new com.dex.gencore.profile.Stats(db);
         profiles = new com.dex.gencore.profile.Profiles(db);
-        mailbox = new com.dex.gencore.feature.Mailbox(this);
+        deliveries = new com.dex.gencore.feature.Deliveries(this);
         try {
             stats.load(db.loadStats());
             profiles.load(db.loadProfiles());
-            mailbox.load(db.loadMail());
+            deliveries.load(db.loadMail());
             cubes.load(db.loadCubes());
             gens.load(db.loadGenerators());
             gens.loadOffline(db.loadOfflineGens());
@@ -229,7 +229,6 @@ public final class GenCorePlugin extends JavaPlugin {
         vaults = new com.dex.gencore.feature.PlayerVaults(this);
         itemStyle = new com.dex.gencore.feature.ItemStyle(this);
         menus.builtin("playtime", p -> playtime.tab());
-        menus.builtin("mail", p -> mailbox.tab());
         menus.builtin("vaults", p -> vaults.tab());
         menus.rebuild();
 
@@ -244,7 +243,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(combatItems, this);
         pm.registerEvents(offline, this);
         pm.registerEvents(souls, this);
-        pm.registerEvents(mailbox, this);
+        pm.registerEvents(deliveries, this);
         pm.registerEvents(new com.dex.gencore.listener.DamageBonusListener(this), this);
         pm.registerEvents(vaults, this);
         pm.registerEvents(itemStyle, this);
@@ -262,7 +261,6 @@ public final class GenCorePlugin extends JavaPlugin {
         PlayerCommands player = new PlayerCommands(this);
         for (String c : List.of("menu", "genshop", "offline", "items")) command(c, player);
         command("genadmin", new AdminCommand(this));
-        command("mail", new com.dex.gencore.feature.MailCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
         command("playervault", vaults);
         placedTotems = new com.dex.gencore.feature.PlacedTotems(this);
@@ -555,42 +553,31 @@ public final class GenCorePlugin extends JavaPlugin {
     }
 
     /**
-     * A member left their clan (or was kicked, or the clan was disbanded): their generators in its cubes. In peace
-     * (no raid possible) they go back to the member's generator storage; otherwise they stay for the clan, owned by
-     * its leader, so leaving can never save generators from a raid going on.
+     * A member left their clan (or was kicked, or the clan was disbanded): their generators in its cubes come off
+     * the map and go back to them, in PvP too (owner 22/11/2026): into the inventory when online (the rest drops at
+     * their feet), on their next join when offline. With weekly-reset.keep-generators they go to Kho máy instead.
+     * An Offline Upgrade on a generator comes back as its item.
      */
     public void memberLeft(UUID player, UUID clan) {
-        boolean peace = season.phase() == com.dex.gencore.season.Season.Phase.PEACE
-                || season.phase() == com.dex.gencore.season.Season.Phase.ENDED;
-        var info = clans.info(clan);
-        UUID leader = info == null ? null : info.leader();
         int stored = 0;
-        // Kho máy hidden (keep-generators false): the generators go back as items (inventory, else delivery on join)
         boolean toStorage = cfg().bool("weekly-reset.keep-generators", false);
         List<org.bukkit.inventory.ItemStack> back = new java.util.ArrayList<>();
-        for (com.dex.gencore.world.Generators.Placed g : gens.ownedBy(player)) {
+        for (com.dex.gencore.world.Generators.Placed g : List.copyOf(gens.ownedBy(player))) {
             if (!clan.equals(g.clan())) continue;
-            if (peace) {
-                gens.remove(g.pos());
-                var b = g.pos().block();
-                if (b != null) b.setType(org.bukkit.Material.AIR, false);
-                if (toStorage) genStorage.add(player, g.type(), g.durability(), 1);
-                else {
-                    var type = types.generator(g.type());
-                    if (type != null) back.add(items.generator(type, g.durability()));
-                }
-                if (g.offline()) mailbox.send(player, null, gui.str("offline-upgrade.mail-sender", "Offline Upgrade"),
-                        List.of(items.offlineUpgrade(1)));
-                stored++;
-            } else if (leader != null && !leader.equals(player)) {
-                gens.changeOwner(g, leader);
+            gens.remove(g.pos());
+            var b = g.pos().block();
+            if (b != null) b.setType(org.bukkit.Material.AIR, false);
+            if (toStorage) {
+                genStorage.add(player, g.type(), g.durability(), 1);
+            } else {
+                var type = types.generator(g.type());
+                if (type != null) back.add(items.generator(type, g.durability()));
             }
+            if (g.offline()) back.add(items.offlineUpgrade(1));
+            stored++;
         }
+        if (!back.isEmpty()) deliveries.give(player, back);
         Player p = Bukkit.getPlayer(player);
-        if (!back.isEmpty()) {
-            mailbox.send(player, null, gui.str("gens-return.mail-sender", "Kho máy"), back);
-            if (p != null) mailbox.deliver(p);
-        }
         if (p != null && stored > 0) messages.send(p, toStorage ? "gens-to-storage-left" : "gens-to-inventory-left",
                 "count", stored);
     }
@@ -813,8 +800,9 @@ public final class GenCorePlugin extends JavaPlugin {
         return playtime;
     }
 
-    public com.dex.gencore.feature.Mailbox mailbox() {
-        return mailbox;
+    /** Items owed to a player: now when online, else on the next join (the old /mail is gone). */
+    public com.dex.gencore.feature.Deliveries deliveries() {
+        return deliveries;
     }
 
     public com.dex.gencore.feature.PlayerVaults vaults() {

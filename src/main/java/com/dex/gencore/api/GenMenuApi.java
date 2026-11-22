@@ -612,8 +612,14 @@ public final class GenMenuApi {
         return damageBonuses;
     }
 
-    /** The mailbox: sends items to a player (offline too). */
+    /** Gives items to a player: now when online (the rest drops at their feet), else on the next join. */
+    public static void deliver(java.util.UUID receiver, java.util.List<org.bukkit.inventory.ItemStack> items) {
+        plugin().deliveries().give(receiver, items);
+    }
+
+    /** Older plugins: the /mail of before, now the same as {@link #deliver}. */
+    @Deprecated
     public static void mail(java.util.UUID receiver, String senderName, java.util.List<org.bukkit.inventory.ItemStack> items) {
-        plugin().mailbox().send(receiver, null, senderName, items);
+        deliver(receiver, items);
     }
 }

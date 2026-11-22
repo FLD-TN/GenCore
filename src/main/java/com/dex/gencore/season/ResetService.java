@@ -201,10 +201,8 @@ public final class ResetService {
         for (Generators.Placed g : java.util.List.copyOf(plugin.gens().all())) {
             if (keepGens) {
                 plugin.genStorage().add(g.owner(), g.type(), g.durability(), 1);
-                // the upgrade is not lost with the map: it comes back by mail, to put on a generator again
-                if (g.offline()) plugin.mailbox().send(g.owner(), null,
-                        plugin.gui().str("offline-upgrade.mail-sender", "Offline Upgrade"),
-                        java.util.List.of(plugin.items().offlineUpgrade(1)));
+                // the upgrade is not lost with the map: it comes back as its item, to put on a generator again
+                if (g.offline()) plugin.deliveries().give(g.owner(), java.util.List.of(plugin.items().offlineUpgrade(1)));
             }
             stored++;
         }

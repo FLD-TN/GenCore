@@ -125,6 +125,6 @@ turrets:
     range: 10
     damage: 1
     flame: true
-    # gỡ khỏi shop (chủ server, 19/11/2026)
+    # gỡ khỏi shop 
     for-sale: false
     unlock-week: 3

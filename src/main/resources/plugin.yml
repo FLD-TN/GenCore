@@ -25,9 +25,6 @@ commands:
   settings:
     description: Your settings (confirmation prompts, menu item)
     usage: /settings
-  mail:
-    description: Mail delivery (send items to any player)
-    usage: /mail [send <player>]
   playervault:
     description: Player vaults
     usage: /pv [number]
