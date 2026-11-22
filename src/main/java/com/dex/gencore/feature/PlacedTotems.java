@@ -41,7 +41,49 @@ import java.util.UUID;
  */
 public final class PlacedTotems {
 
-    private record Active(UUID owner, String type, Location at, long until, UUID head, UUID label) {
+    /**
+     * A placed totem. The head and label are not saved with the chunk (no leftovers after a crash), so the server
+     * drops them when the chunk unloads (everyone walked away / logged out): the tick draws them again once the chunk
+     * is loaded (the totem itself and its buff never stopped).
+     */
+    private static final class Active {
+        final UUID owner;
+        final String type;
+        final Location at;
+        final long until;
+        UUID head;
+        UUID label;
+
+        Active(UUID owner, String type, Location at, long until) {
+            this.owner = owner;
+            this.type = type;
+            this.at = at;
+            this.until = until;
+        }
+
+        UUID owner() {
+            return owner;
+        }
+
+        String type() {
+            return type;
+        }
+
+        Location at() {
+            return at;
+        }
+
+        long until() {
+            return until;
+        }
+
+        UUID head() {
+            return head;
+        }
+
+        UUID label() {
+            return label;
+        }
     }
 
     private final GenCorePlugin plugin;
@@ -91,7 +133,8 @@ public final class PlacedTotems {
         }
         Location loc = at.getLocation().add(0.5, 0, 0.5);
         long until = System.currentTimeMillis() + t.durationSeconds() * 1000L;
-        Active a = spawn(p.getUniqueId(), t, loc, until);
+        Active a = new Active(p.getUniqueId(), t.id(), loc, until);
+        draw(a, t);
         active.add(a);
         save();
         loc.getWorld().playSound(loc, Sound.ITEM_TOTEM_USE, 0.6f, 1.4f);
@@ -100,7 +143,12 @@ public final class PlacedTotems {
         return true;
     }
 
-    private Active spawn(UUID owner, Extras.Totem t, Location loc, long until) {
+    /** Spawns the head and label of a totem (any old ones of it are removed first). */
+    private void draw(Active a, Extras.Totem t) {
+        remove(a);
+        UUID owner = a.owner();
+        Location loc = a.at();
+        long until = a.until();
         World w = loc.getWorld();
         ItemStack head = plugin.items().totem(t, 1);
         ItemDisplay d = w.spawn(loc.clone().add(0, 1.0, 0), ItemDisplay.class, e -> {
@@ -117,11 +165,16 @@ public final class PlacedTotems {
             e.setShadowed(true);
             e.text(Text.color(labelText(owner, t, until)));
         });
-        return new Active(owner, t.id(), loc, until, d.getUniqueId(), label.getUniqueId());
+        a.head = d.getUniqueId();
+        a.label = label.getUniqueId();
+    }
+
+    private static boolean chunkLoaded(Location l) {
+        return l.getWorld() != null && l.getWorld().isChunkLoaded(l.getBlockX() >> 4, l.getBlockZ() >> 4);
     }
 
     /**
-     * "X's Mining Totem" over "Còn lại: 25m". A \n written in gui.yml inside single quotes stays two characters
+     * "X's Mining Totem" over "Còn lại: 25 phút 10 giây". A \n written in gui.yml inside single quotes stays two characters
      * (it showed as "\n" on the totem), so it is turned into a line break here.
      */
     private String labelText(UUID owner, Extras.Totem t, long until) {
@@ -161,11 +214,16 @@ public final class PlacedTotems {
                 if (o != null && t != null) plugin.messages().send(o, "totem-expired", "name", t.name());
                 continue;
             }
-            Entity head = Bukkit.getEntity(a.head());
+            // chunk back after an unload (or after a restart): the head / label went with it, draw them again
+            if (chunkLoaded(a.at()) && (a.head() == null || Bukkit.getEntity(a.head()) == null
+                    || a.label() == null || Bukkit.getEntity(a.label()) == null)) {
+                draw(a, t);
+            }
+            Entity head = a.head() == null ? null : Bukkit.getEntity(a.head());
             if (head != null) {
                 head.setRotation((tick * 9) % 360, 0);
             }
-            if (Bukkit.getEntity(a.label()) instanceof TextDisplay td) td.text(Text.color(labelText(a.owner(), t, a.until())));
+            if (a.label() != null && Bukkit.getEntity(a.label()) instanceof TextDisplay td) td.text(Text.color(labelText(a.owner(), t, a.until())));
             if (tick % 2 == 0) apply(a, t);
         }
         if (changed) save();
@@ -224,10 +282,12 @@ public final class PlacedTotems {
     }
 
     private static void remove(Active a) {
-        Entity h = Bukkit.getEntity(a.head());
+        Entity h = a.head() == null ? null : Bukkit.getEntity(a.head());
         if (h != null) h.remove();
-        Entity l = Bukkit.getEntity(a.label());
+        Entity l = a.label() == null ? null : Bukkit.getEntity(a.label());
         if (l != null) l.remove();
+        a.head = null;
+        a.label = null;
     }
 
     // ------------------------------------------------------------------ saving
@@ -264,7 +324,8 @@ public final class PlacedTotems {
                 Extras.Totem t = plugin.items().extras().totem(y.getString(k + ".type", ""));
                 if (w == null || t == null || until <= now) continue;
                 Location loc = new Location(w, y.getDouble(k + ".x"), y.getDouble(k + ".y"), y.getDouble(k + ".z"));
-                active.add(spawn(UUID.fromString(y.getString(k + ".owner", "")), t, loc, until));
+                // drawn by the tick once its chunk is loaded
+                active.add(new Active(UUID.fromString(y.getString(k + ".owner", "")), t.id(), loc, until));
             } catch (RuntimeException ignored) {
                 // skip a broken entry
             }
