@@ -15,6 +15,8 @@ menu:
     - ''
     - '&#FFD24C» &eLeft Click to open next menu'
     - '&#FFD24C» &eRight Click to open previous menu'
+    line: '&#FFD24C⬩ &7%name%'
+    line-selected~2: '&#FFD24C⬩ &a%name% &a← đang mở'
 tabs:
   clan:
     title: Clan
@@ -40,6 +42,13 @@ tabs:
     - '&7⬩ Trong kho: &f%count%'
     - ''
     - '&8[&#7CFC9AChuột trái để mở&8]'
+    lore~3:
+    - '&#BFC7D5Generators đang cất trong kho'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Trong kho: &f%count%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   my-gens:
     lore:
     - '&#BFC7D5Máy bạn đã đặt và nơi đặt'
@@ -57,6 +66,13 @@ tabs:
     - '&7⬩ Đã đặt: &f%count%&7/&f%limit%'
     - ''
     - '&8[&#7CFC9AChuột trái để mở&8]'
+    lore~3:
+    - '&#BFC7D5Generators bạn đã đặt và nơi đặt'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Đã đặt: &f%count%&7/&f%limit%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   repair:
     lore:
     - '&#BFC7D5Sửa máy trong túi đồ'
@@ -69,6 +85,13 @@ tabs:
     name: '&#7FDBFFSửa máy'
     lore~2:
     - '&#BFC7D5Sửa máy trong túi đồ'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ +1 độ bền: &f%percent%% &7giá gốc'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
+    lore~3:
+    - '&#BFC7D5Sửa Generators trong túi đồ'
     - ''
     - '&#FFD166Thông tin:'
     - '&7⬩ +1 độ bền: &f%percent%% &7giá gốc'
@@ -109,10 +132,22 @@ my-gens:
     lore:
     - '&7⬩ Máy: &f%count%&7/&f%limit%'
     - '&7⬩ Thu nhập: &a%income%/giây'
+    lore~2:
+    - '&7⬩ Generators: &f%count%&7/&f%limit%'
+    - '&7⬩ Thu nhập: &a%income%/giây'
+  lore:
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Thu nhập: &a%income%/giây'
+  - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+  - '&7⬩ Vị trí: &f%x% %y% %z%'
+  - ''
 clan:
   chat:
     lore:
     - '&7⬩ Chat clan: &f/cc <tin nhắn>'
+    - '&7⬩ Chat liên minh: &f/ac <tin nhắn>'
+    lore~2:
+    - '&7⬩ Chat bang hội: &f/cc <tin nhắn>'
     - '&7⬩ Chat liên minh: &f/ac <tin nhắn>'
   none:
     lore:
@@ -134,6 +169,14 @@ clan:
     - '&7⬩ Cube: &f%cubes%'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở menu clan'
+    lore~2:
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Minh Chủ: &f%leader%'
+    - '&7⬩ Thành viên: &f%members%&7/&f%slots%'
+    - '&7⬩ Đồng minh: &f%allies%'
+    - '&7⬩ Cube: &f%cubes%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
   allies:
     lore:
     - '&#BFC7D5Đồng minh không đánh nhau'
@@ -142,11 +185,22 @@ clan:
     - '&7⬩ Đồng minh: &f%allies%'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở'
+    lore~2:
+    - '&#BFC7D5Đồng minh không đánh nhau'
+    - '&#BFC7D5và không phá đồ của nhau'
+    - ''
+    - '&7⬩ Đồng minh: &f%allies%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   slots:
     lore:
     - '&7⬩ Slot hiện tại: &f%slots%'
     - ''
     - '&#FFD24C▸ &eChuột trái để nâng'
+    lore~2:
+    - '&7⬩ Slot hiện tại: &f%slots%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nâng&8]'
 cube-menu:
   shield:
     name: '&#7FDBFFShield'
@@ -156,11 +210,21 @@ cube-menu:
     - '&7⬩ Mua lại sau: &f%cooldown%'
     - ''
     - '&#FFD24C▸ &eChuột trái để mua'
+    lore~2:
+    - '&#BFC7D5Chặn raid trong 1 khoảng thời gian'
+    - ''
+    - '&7⬩ Mua lại sau: &f%cooldown%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mua&8]'
   shield-on:
     lore:
     - '&7⬩ Còn: &f%time%'
     - ''
     - '&#FFD24C▸ &eChuột trái để xem'
+    lore~2:
+    - '&7⬩ Còn: &f%time%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem&8]'
   generators:
     lore:
     - '&7⬩ Máy: &f%count%&7/&f%max%'
@@ -171,6 +235,10 @@ cube-menu:
     - ''
     - '&8[&#7CFC9AChuột trái để xem&8]'
     name: '&#FFB86BMáy trong cube'
+    lore~3:
+    - '&7⬩ Generators: &f%count%&7/&f%max%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem&8]'
   unclaim:
     lore:
     - '&#BFC7D5Lõi trở về túi đồ'
@@ -186,7 +254,29 @@ cube-menu:
     - '&7⬩ Máy trong cube sẽ ngừng chạy'
     - ''
     - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
+    lore~3:
+    - '&#BFC7D5Lõi trở về túi đồ'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7⬩ Generators trong cube sẽ ngừng chạy'
+    - ''
+    - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
   gens-title: Máy trong cube
+  protection:
+    lore:
+    - '&7⬩ Số block: &f%count%'
+    - '&7⬩ Độ bền còn: &e%hits%&7/&e%max_hits%'
+  turrets:
+    lore:
+    - '&#BFC7D5Tự bắn kẻ xâm nhập'
+    - ''
+    - '&7⬩ Turret: &f%count%&7/&f%max%'
+  gen-lore:
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Thu nhập: &a%income%/giây'
+  - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+  - '&7⬩ Người đặt: &f%owner%'
+  - '&7⬩ Vị trí: &f%x% %y% %z%'
 shield-menu:
   title: Raid Shield
   none: None
@@ -240,6 +330,17 @@ turret-menu:
     - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
     - ''
     - '&e▸ Click to upgrade!'
+    lore~2:
+    - ''
+    - '&a⬩ &fNâng: %from% &7➡ %to%'
+    - '&a⬩ &fGiá: &a%cost%'
+    - ''
+    - '&aChỉ số sau khi nâng'
+    - '&a⬩ &fĐộ bền: &c%health% &7➡ &c%next_health%'
+    - '&a⬩ &fNhịp bắn: &b%delay%s &7➡ &b%next_delay%s'
+    - '&a⬩ &fSố mục tiêu: &d%targets% &7➡ &d%next_targets%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
   upgrade-poor:
     name: '&a&lUpgrade Turret'
     lore:
@@ -253,6 +354,17 @@ turret-menu:
     - '&a⬩ &fMax Targets: &d%targets% &7➡ &d%next_targets%'
     - ''
     - '&c▸ You cannot afford this!'
+    lore~2:
+    - ''
+    - '&a⬩ &fNâng: %from% &7➡ %to%'
+    - '&a⬩ &fGiá: &a%cost%'
+    - ''
+    - '&aChỉ số sau khi nâng'
+    - '&a⬩ &fĐộ bền: &c%health% &7➡ &c%next_health%'
+    - '&a⬩ &fNhịp bắn: &b%delay%s &7➡ &b%next_delay%s'
+    - '&a⬩ &fSố mục tiêu: &d%targets% &7➡ &d%next_targets%'
+    - ''
+    - '&c▸ Bạn không đủ tiền'
   max:
     name: '&a&lMax Level'
     lore:
@@ -283,6 +395,18 @@ playtime:
     - '&#FFD24C⬩ &fSeason Time Bonuses'
     - ''
     - '&eClick to open playtime rewards'
+    lore~2:
+    - '&fNhận quà riêng chỉ cần'
+    - '&fonline và chơi lâu hơn!'
+    - ''
+    - '&#FFD24CĐã online: &f%time%'
+    - '&#FFD24CChờ nhận: &a%ready%'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fQuà theo mốc giờ chơi'
+    - '&#FFD24C⬩ &fThưởng giờ chơi theo mùa'
+    - ''
+    - '&eChuột trái để mở'
   lore:
   - '&fYou can claim free rewards'
   - '&fby just &aplaying&f!'
@@ -379,6 +503,19 @@ vaults:
     - '&#AC8AFF⬩ &fUp to %max% vaults with ranks'
     - ''
     - '&#F9FA6A▸ Click to open Vaults'
+    lore~2:
+    - ''
+    - '&fCất &#AC8AFFđồ &fan toàn trong'
+    - '&fcác &#AC8AFFrương riêng&f, không mất.'
+    - '&fNhư thêm túi đồ ở mọi nơi!'
+    - ''
+    - ' &fSố rương: &#AC8AFF%owned%'
+    - ''
+    - '&#AC8AFFGồm có:'
+    - '&#AC8AFF⬩ &fMở các rương đã có'
+    - '&#AC8AFF⬩ &fTối đa %max% rương theo rank'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   default-name: 'Vault #%n%'
   owned:
     lore:
@@ -568,6 +705,30 @@ library:
     name: '&a◀ Previous Page'
   next:
     name: '&aNext Page ▶'
+  protection-lore~2:
+  - '&7Block thủ'
+  - ''
+  - '&f⬩ Độ bền: &c%hits%/%hits%'
+  - '&f⬩ Giá: &a%cost%'
+  protection-lore-no-durability~2:
+  - '&7Block thủ'
+  - ''
+  - '&f⬩ Giá: &a%cost%'
+  generator-lore~2:
+  - '&7Generators'
+  - ''
+  - '&d⬩ &fThu nhập: &a%income% / giây'
+  - '&d⬩ &fĐộ bền: &6%durability%/%durability%'
+  - '&d⬩ &fGiá: &a%cost%'
+  generator-week~2:
+  - '&d⬩ &fMở từ: &dTuần %week%'
+  turret-lore~2:
+  - '&7Thông tin turret'
+  - ''
+  - '&e⬩ &fMáu: &c%health% ❤'
+  - '&e⬩ &fNhịp bắn: &b%speed%s'
+  - '&e⬩ &fSát thương: &c%damage% ❤'
+  - '&e⬩ &fMục tiêu: &d%targets% %enemies%'
 rune:
   title-pick: Select an item...
   title-choose: Select an enchantment...
@@ -709,11 +870,23 @@ repair:
     - '&7⬩ Tổng giá: &a%cost%'
     - ''
     - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
+    lore~3:
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Generators cần sửa: &f%count%'
+    - '&7⬩ Tổng giá: &a%cost%'
+    - ''
+    - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
   empty:
     name: '&#7CFC9AKhông có máy cần sửa'
     lore:
     - '&#BFC7D5Máy trong túi đồ đều còn'
     - '&#BFC7D5đủ độ bền'
+  item-lore~2:
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Độ bền: &e%durability% &7(thiếu %missing%)'
+  - '&7⬩ Giá sửa: &a%cost%'
+  - ''
+  - '&8[&#7CFC9AChuột trái để sửa&8]'
 gen-menu:
   upgrade:
     lore:
@@ -724,6 +897,14 @@ gen-menu:
     - '&7⬩ Giá: &a%cost%'
     - ''
     - '&#FFD24C▸ &eChuột trái để nâng'
+    lore~2:
+    - '&#BFC7D5Lên %next%'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Thu nhập mới: &a%income%/giây'
+    - '&7⬩ Giá: &a%cost%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nâng&8]'
   upgrade-max:
     lore:
     - '&#BFC7D5Nâng tới bậc cao nhất mà'
@@ -733,14 +914,35 @@ gen-menu:
     - '&7⬩ Giá: &a%cost%'
     - ''
     - '&#FFD24C▸ &eChuột trái để nâng'
+    lore~2:
+    - '&#BFC7D5Nâng tới bậc cao nhất mà'
+    - '&#BFC7D5tiền và tuần hiện tại cho phép'
+    - ''
+    - '&7⬩ Lên: %next%'
+    - '&7⬩ Giá: &a%cost%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nâng&8]'
   repair:
     lore:
     - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
     - '&7⬩ Giá: &a%cost%'
     - ''
     - '&#FFD24C▸ &eChuột trái để sửa'
+    lore~2:
+    - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+    - '&7⬩ Giá: &a%cost%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để sửa&8]'
   max-tier:
     name: '&#7CFC9AMáy bậc cao nhất'
+  info-lore:
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Thu nhập: &a%income%/giây'
+  - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+  - '&7⬩ Người đặt: &f%owner%'
+  repair-full:
+    lore:
+    - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
 gen-storage:
   lore:
   - '&#FFD166Thông tin:'
@@ -761,18 +963,34 @@ gen-storage:
   - '&7⬩ Số lượng: &fx%count%'
   - ''
   - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
+  lore~3:
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Thu nhập: &a%income%/giây'
+  - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+  - '&7⬩ Số lượng: &fx%count%'
+  - ''
+  - '&8[&#7CFC9AChuột trái để lấy 1 Generators&8]'
 offline:
   free:
     lore:
     - '&7⬩ Nhận: &a%money%'
     - ''
     - '&#FFD24C▸ &eChuột trái để nhận'
+    lore~2:
+    - '&7⬩ Nhận: &a%money%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để nhận&8]'
   gold:
     lore:
     - '&7⬩ Nhận: &a%money%'
     - '&7⬩ Giá: &e%cost% Xu'
     - ''
     - '&#FFD24C▸ &eChuột trái để trả Xu'
+    lore~2:
+    - '&7⬩ Nhận: &a%money%'
+    - '&7⬩ Giá: &e%cost% Xu'
+    - ''
+    - '&8[&#7CFC9AChuột trái để trả Xu&8]'
   info:
     lore:
     - '&#BFC7D5Máy của bạn đứng yên khi'
@@ -780,3 +998,9 @@ offline:
     - ''
     - '&7⬩ Thời gian: &f%time%'
     - '&7⬩ Máy của bạn: &a%rate%/giây'
+    lore~2:
+    - '&#BFC7D5Generators của bạn đứng yên khi'
+    - '&#BFC7D5cả clan offline'
+    - ''
+    - '&7⬩ Thời gian: &f%time%'
+    - '&7⬩ Generators của bạn: &a%rate%/giây'

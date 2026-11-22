@@ -17,6 +17,22 @@ items:
     - '&fCooldown: &a1 minute'
     - ''
     - '&e▸ Click to consume'
+    lore~2:
+    - '&7Vật phẩm dùng'
+    - ''
+    - '&fBánh Giáng Sinh, rất hợp'
+    - '&fđể thoát khỏi rắc rối'
+    - ''
+    - '&fĂn món này sẽ nhận'
+    - '&fcác hiệu ứng sau:'
+    - ''
+    - '&e⬩ &fKháng cự II &e(5 giây)'
+    - '&d⬩ &fHồi máu II &e(5 giây)'
+    - '&c⬩ &fTốc độ IV &e(5 giây)'
+    - ''
+    - '&fHồi chiêu: &a1 phút'
+    - ''
+    - '&8[&#7CFC9AChuột phải để ăn&8]'
   block-strength-bomb:
     lore:
     - ''

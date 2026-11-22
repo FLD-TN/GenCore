@@ -4,14 +4,14 @@
 generator:
   # dòng thêm khi máy có Offline Generator Upgrade
   offline-lore:
-    - '&#55FFFF⬩ &fChạy cả khi offline'
+    - '&#55FFFF&l◦&#55FFFF &fChạy cả khi offline'
   # %name% = tên máy (generators.yml)
   name: '%name%'
   # Dòng chỉ số: shop (GenShop {stats}) và máy trong túi dùng chung, nên mua về giống hệt shop.
   # %color% = màu tên máy, %income% %durability% %max_durability% %drop_value%
   stats:
-    - '%color%⬩ &fThu nhập: &a%income% / giây'
-    - '%color%⬩ &fĐộ bền: &e%durability%/%max_durability%'
+    - '%color%&l◦%color% &fThu nhập: &a%income% / giây'
+    - '%color%&l◦%color% &fĐộ bền: &e%durability%/%max_durability%'
   # {stats} = các dòng trên. %week% %drop_value%
   lore:
     - '&7Generators'
@@ -19,8 +19,8 @@ generator:
     - '{stats}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Đặt trong cube của clan'
-    - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
+    - '&7&l◦&7 Đặt trong cube của clan'
+    - '&7&l◦&7 Mỗi lần nhấc lên mất 1 độ bền'
 
 drop:
   name: '%name%'
@@ -29,7 +29,7 @@ drop:
     - '&7Generator Drop'
     - ''
     - '&#FFD166Thông tin:'
-    - '&7⬩ Giá bán: &a%value% &7/ 1'
+    - '&7&l◦&7 Giá bán: &a%value% &7/ 1'
     - ''
     - '&8[&#7CFC9AChuột phải để bán&8]'
 
@@ -53,8 +53,8 @@ core:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Mất lõi = Generators trong Cube bị cướp được'
-    - '&7⬩ Hãy bọc lõi bằng block thủ'
+    - '&7&l◦&7 Mất lõi = Generators trong Cube bị cướp được'
+    - '&7&l◦&7 Hãy bọc lõi bằng block thủ'
 
 beacon-personal:
   name: '&#6F8BFFPersonal &fRespawn Beacon'
@@ -71,14 +71,14 @@ beacon-personal:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Đặt trong cube của clan'
-    - '&7⬩ Mỗi người 1 beacon'
+    - '&7&l◦&7 Đặt trong cube của clan'
+    - '&7&l◦&7 Mỗi người 1 beacon'
 
 protection:
   name: '%name%'
   # Dòng chỉ số dùng chung với shop. %hits% = số lần người ngoài phải đào
   stats:
-    - '&7⬩ &fĐộ bền: &#FF5555%hits%/%hits%'
+    - '&7&l◦&7 &fĐộ bền: &#FF5555%hits%/%hits%'
   # nút / tấm áp suất (show-durability: false): không hiện độ bền (Pika)
   stats-no-durability: []
   # cửa / cổng / cửa sập / nút / tấm áp suất: chỉ clan dùng được
@@ -94,7 +94,7 @@ protection:
     - '{access}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Đặt trong cube của clan'
+    - '&7&l◦&7 Đặt trong cube của clan'
 
 menu:
   material: CLOCK
@@ -116,10 +116,10 @@ turret:
   # %color% = màu tên turret, %health% = máu (turret bị đánh rồi nhấc lên: 300/500), %max_health% %delay% %damage%
   # %targets% %enemies% %range%
   stats:
-    - '%color%⬩ &fMáu: &#FF5555%health% ❤'
-    - '%color%⬩ &fNhịp bắn: &#55AAFF%delay%s'
-    - '%color%⬩ &fSát thương: &#FF5555%damage% ❤'
-    - '%color%⬩ &fMục tiêu: &#FF55FF%targets% %enemies%'
+    - '%color%&l◦%color% &fMáu: &#FF5555%health% ❤'
+    - '%color%&l◦%color% &fNhịp bắn: &#55AAFF%delay%s'
+    - '%color%&l◦%color% &fSát thương: &#FF5555%damage% ❤'
+    - '%color%&l◦%color% &fMục tiêu: &#FF55FF%targets% %enemies%'
   # chữ của %enemies%: 1 mục tiêu / nhiều mục tiêu
   enemy: 'kẻ địch'
   enemies: 'kẻ địch'
@@ -130,7 +130,7 @@ turret:
     - '{stats}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Đặt trong cube của clan'
+    - '&7&l◦&7 Đặt trong cube của clan'
 
 bomb:
   # %damage% %radius% %cooldown% (lore riêng của từng bom ở bombs.yml thêm vào sau)
@@ -146,8 +146,8 @@ tactical:
   # %seconds% %cooldown%
   lore-bottom:
     - ''
-    - '&7⬩ Tồn tại: &f%seconds% giây'
-    - '&7⬩ Hồi chiêu: &f%cooldown% giây'
+    - '&7&l◦&7 Tồn tại: &f%seconds% giây'
+    - '&7&l◦&7 Hồi chiêu: &f%cooldown% giây'
     - ''
     - '&8[&#7CFC9AChuột phải để dùng&8]'
 

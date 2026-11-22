@@ -75,9 +75,9 @@ cube-info-unbreakable: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5có block không phá
 cube-info-area: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát &f%name%&#BFC7D5, không chiếm được'
 cube-info-claimed:
   - '&#FFD166Cube &f%x% %y% %z%'
-  - '&7⬩ Chủ: %clan%'
-  - '&7⬩ Generators: &f%gens%&7/&f%max%'
-  - '&7⬩ Lõi: &f%core%'
+  - '&7&l◦&7 Chủ: %clan%'
+  - '&7&l◦&7 Generators: &f%gens%&7/&f%max%'
+  - '&7&l◦&7 Lõi: &f%core%'
 
 # ---------------------------------------------------------------- máy
 gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt Generators trong Cube của clan mình'

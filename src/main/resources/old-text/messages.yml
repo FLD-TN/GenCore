@@ -74,3 +74,8 @@ gens-to-storage-left: '&#FFD166%count% máy của bạn ở base clan cũ đã v
 gens-to-inventory-left: '&#FFD166%count% máy của bạn ở base clan cũ đã về túi đồ'
 gen-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bmáy'
 repaired: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9Amáy &7(&a%cost%&7)'
+cube-info-claimed~2:
+- '&#FFD166Cube &f%x% %y% %z%'
+- '&7⬩ Chủ: %clan%'
+- '&7⬩ Generators: &f%gens%&7/&f%max%'
+- '&7⬩ Lõi: &f%core%'

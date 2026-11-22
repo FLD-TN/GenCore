@@ -13,6 +13,12 @@ totems:
     - '&a⬩ &fPhạm vi: 1 cube'
     - '&a⬩ &fThời gian: 30 phút'
     - '&a⬩ &fÁp dụng: Totem cá nhân'
+    lore~3:
+    - ''
+    - '&a⬩ &fHiệu ứng: x3 Generators Drop'
+    - '&a⬩ &fPhạm vi: 1 cube'
+    - '&a⬩ &fThời gian: 30 phút'
+    - '&a⬩ &fÁp dụng: Totem cá nhân'
   mining:
     lore:
     - ''
@@ -20,6 +26,12 @@ totems:
     - '&6⬩ &fRadius: 16x16 blocks'
     - '&6⬩ &fDuration: 30m'
     - '&6⬩ &fTarget: Personal Totem'
+    lore~2:
+    - ''
+    - '&6⬩ &fHiệu ứng: Đào nhanh III'
+    - '&6⬩ &fPhạm vi: 16x16 block'
+    - '&6⬩ &fThời gian: 30 phút'
+    - '&6⬩ &fÁp dụng: Totem cá nhân'
   strength:
     lore:
     - ''
@@ -27,6 +39,12 @@ totems:
     - '&c⬩ &fRadius: 32x32 blocks'
     - '&c⬩ &fDuration: 30m'
     - '&c⬩ &fTarget: Personal Totem'
+    lore~2:
+    - ''
+    - '&c⬩ &fHiệu ứng: Sức mạnh I'
+    - '&c⬩ &fPhạm vi: 32x32 block'
+    - '&c⬩ &fThời gian: 30 phút'
+    - '&c⬩ &fÁp dụng: Totem cá nhân'
   regen:
     lore:
     - ''
@@ -34,6 +52,12 @@ totems:
     - '&d⬩ &fRadius: 32x32 blocks'
     - '&d⬩ &fDuration: 30m'
     - '&d⬩ &fTarget: Personal Totem'
+    lore~2:
+    - ''
+    - '&d⬩ &fHiệu ứng: Hồi máu I'
+    - '&d⬩ &fPhạm vi: 32x32 block'
+    - '&d⬩ &fThời gian: 30 phút'
+    - '&d⬩ &fÁp dụng: Totem cá nhân'
   weakness:
     lore:
     - ''
@@ -41,3 +65,9 @@ totems:
     - '&#9AB8E0⬩ &fRadius: 32x32 blocks'
     - '&#9AB8E0⬩ &fDuration: 30m'
     - '&#9AB8E0⬩ &fTarget: Personal Totem'
+    lore~2:
+    - ''
+    - '&#9AB8E0⬩ &fHiệu ứng: Suy yếu I'
+    - '&#9AB8E0⬩ &fPhạm vi: 32x32 block'
+    - '&#9AB8E0⬩ &fThời gian: 30 phút'
+    - '&#9AB8E0⬩ &fÁp dụng: Totem cá nhân'

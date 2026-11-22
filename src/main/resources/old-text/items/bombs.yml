@@ -10,6 +10,15 @@ bombs:
     - '&6⬩ &fCooldown: 15s'
     - ''
     - '&e▸ Place to detonate'
+    lore~2:
+    - '&7Chất nổ'
+    - ''
+    - '&6⬩ &fLoại: Đặt xuống'
+    - '&6⬩ &fSát thương: &a10 &flên block'
+    - '&6⬩ &fVùng nổ: 5x5x5 (bán kính 5)'
+    - '&6⬩ &fHồi chiêu: 15 giây'
+    - ''
+    - '&e▸ Đặt xuống để kích nổ'
   c4:
     lore:
     - '&7Explosive'
@@ -20,6 +29,15 @@ bombs:
     - '&c⬩ &fCooldown: 15s'
     - ''
     - '&e▸ Place on a protected block to detonate'
+    lore~2:
+    - '&7Chất nổ'
+    - ''
+    - '&c⬩ &fLoại: Đặt xuống'
+    - '&c⬩ &fSát thương: &a500 &flên block chạm vào'
+    - '&c⬩ &fVùng nổ: Chỗ chạm (bán kính 1)'
+    - '&c⬩ &fHồi chiêu: 15 giây'
+    - ''
+    - '&e▸ Đặt lên block thủ để kích nổ'
   rpg:
     lore:
     - '&7Explosive'
@@ -30,6 +48,15 @@ bombs:
     - '&9⬩ &fCooldown: 15s'
     - ''
     - '&e▸ Throw to fire at a turret'
+    lore~2:
+    - '&7Chất nổ'
+    - ''
+    - '&9⬩ &fLoại: Ném'
+    - '&9⬩ &fSát thương: &a250 &flên turret'
+    - '&9⬩ &fVùng nổ: 1 mục tiêu (bán kính 1)'
+    - '&9⬩ &fHồi chiêu: 15 giây'
+    - ''
+    - '&e▸ Ném về phía turret để bắn'
   grenade:
     lore:
     - '&7Explosive'
@@ -40,6 +67,15 @@ bombs:
     - '&6⬩ &fCooldown: 15s'
     - ''
     - '&e▸ Throw to damage nearby non-teammates'
+    lore~2:
+    - '&7Chất nổ'
+    - ''
+    - '&6⬩ &fLoại: Ném'
+    - '&6⬩ &fSát thương: &atới 10 &f(càng gần càng đau)'
+    - '&6⬩ &fVùng nổ: Bán kính 10 (người chơi)'
+    - '&6⬩ &fHồi chiêu: 15 giây'
+    - ''
+    - '&e▸ Ném để gây sát thương người ngoài bang'
   nuke:
     lore:
     - '&7Explosive'
@@ -50,6 +86,15 @@ bombs:
     - '&c⬩ &fCooldown: 15s'
     - ''
     - '&e▸ Place to unleash a massive blast'
+    lore~2:
+    - '&7Chất nổ'
+    - ''
+    - '&c⬩ &fLoại: Đặt xuống'
+    - '&c⬩ &fSát thương: &a500 &flên block'
+    - '&c⬩ &fVùng nổ: 5x5x5 (bán kính 5)'
+    - '&c⬩ &fHồi chiêu: 15 giây'
+    - ''
+    - '&e▸ Đặt xuống để tạo vụ nổ cực lớn'
   instant-breaker:
     lore:
     - ''
@@ -68,6 +113,16 @@ bombs:
     - '&b⬩ &fCooldown: 15s'
     - ''
     - '&e▸ Throw to burrow down through protection blocks'
+    lore~2:
+    - '&7Chất nổ'
+    - ''
+    - '&b⬩ &fLoại: Ném'
+    - '&b⬩ &fSát thương: &a60 &ftổng, chia đều khi khoan'
+    - '&b⬩ &fVùng: Bán kính 3 &7(mỗi tầng)'
+    - '&b⬩ &fKhoan sâu: 6 block trong 5 giây'
+    - '&b⬩ &fHồi chiêu: 15 giây'
+    - ''
+    - '&e▸ Ném để khoan xuyên block thủ'
   landmine:
     lore:
     - '&7Explosive'
@@ -79,6 +134,17 @@ bombs:
     - '&c⬩ &fCooldown: 20s'
     - ''
     - '&e▸ Place it and walk away'
+    lore~2:
+    - '&7Chất nổ'
+    - ''
+    - '&c⬩ &fLoại: Đặt xuống'
+    - '&c⬩ &fSát thương: &atới 6'
+    - '&c⬩ &fKích nổ: bán kính 2 block'
+    - '&c⬩ &fTồn tại: 30 giây'
+    - '&c⬩ &fHồi chiêu: 20 giây'
+    - ''
+    - '&e▸ Đặt xuống rồi tránh xa'
+    - '&7Chỉ bạn nhìn thấy mìn của mình'
   mortar:
     lore:
     - '&#FFD24C▸ &eChuột phải vào cube địch để phá hết turret'

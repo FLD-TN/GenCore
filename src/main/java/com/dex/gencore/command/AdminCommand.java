@@ -67,7 +67,7 @@ public final class AdminCommand implements TabExecutor {
                 if (args.length < 3 || !args[1].equalsIgnoreCase("end") || !args[2].equalsIgnoreCase("confirm")) {
                     say(sender, "&#FFD166(!) Kết thúc mùa: xoá toàn bộ dữ liệu GenCore (cả kho Generators), chạy "
                             + "season-end-commands, khôi phục world. Gõ &e/genadmin season end confirm");
-                    say(sender, "&7⬩ Phase: &f" + plugin.season().phase() + " &7- tuần &f" + plugin.week().week());
+                    say(sender, "&7&l◦&7 Phase: &f" + plugin.season().phase() + " &7- tuần &f" + plugin.week().week());
                 } else {
                     plugin.resetService().reset(true);
                     say(sender, "&#7CFC9A✔ Đã kết thúc mùa");
@@ -131,9 +131,9 @@ public final class AdminCommand implements TabExecutor {
         }
         com.dex.gencore.season.Season.Phase forced = com.dex.gencore.season.Season.forced();
         say(s, "&#FFD166Pha hiện tại: &f" + se.phase() + (forced != null ? " &7(ép tay - /genadmin phase auto để trả lại)" : ""));
-        say(s, "&7⬩ PvP: &f" + se.pvp() + " &7⬩ Raid: &f" + se.raids() + " &7⬩ Block thủ / shield / turret bảo vệ: &f"
+        say(s, "&7&l◦&7 PvP: &f" + se.pvp() + " &7&l◦&7 Raid: &f" + se.raids() + " &7&l◦&7 Block thủ / shield / turret bảo vệ: &f"
                 + se.defenses());
-        if (forced == null) say(s, "&7⬩ Đổi pha sau: &f" + WeekClock.duration(se.untilNextPhase()));
+        if (forced == null) say(s, "&7&l◦&7 Đổi pha sau: &f" + WeekClock.duration(se.untilNextPhase()));
     }
 
     /** {@code set|give|take} on a number; {@code null} = invalid. */
@@ -175,17 +175,17 @@ public final class AdminCommand implements TabExecutor {
                     "souls-earned", "koth-joined", "koth-won", "stronghold-joined", "stronghold-won", "outpost-seconds",
                     "duels-fought", "duels-won", "daily-completed", "highest-daily-streak", "bounty-kills",
                     "bounty-collected", "flips-played", "flips-won", "bombs-thrown", "tactical-used", "votes")) {
-                say(s, "&7⬩ " + k + ": &f" + com.dex.gencore.util.Numbers.format(plugin.stats().get(u, k)));
+                say(s, "&7&l◦&7 " + k + ": &f" + com.dex.gencore.util.Numbers.format(plugin.stats().get(u, k)));
             }
             double k = plugin.stats().get(u, "kills");
             double d = plugin.stats().get(u, "deaths");
-            say(s, "&7⬩ KDR: &f" + com.dex.gencore.util.Numbers.format(d <= 0 ? k : Math.round(k / d * 100) / 100.0)
+            say(s, "&7&l◦&7 KDR: &f" + com.dex.gencore.util.Numbers.format(d <= 0 ? k : Math.round(k / d * 100) / 100.0)
                     + " &7(= kills / deaths, chỉnh kills / deaths để đổi)");
             return;
         }
         String key = a[2];
         if (a.length < 5) {
-            say(s, "&7⬩ " + key + " của &f" + t.getName() + "&7: &f"
+            say(s, "&7&l◦&7 " + key + " của &f" + t.getName() + "&7: &f"
                     + com.dex.gencore.util.Numbers.format(plugin.stats().get(u, key)));
             return;
         }
@@ -367,13 +367,13 @@ public final class AdminCommand implements TabExecutor {
             return;
         }
         say(s, "&#FFD166Cube &f" + cube.text() + " &7(" + cube.world() + ")");
-        say(s, "&7⬩ Chủ: &f" + (claim == null ? "chưa có" : plugin.clans().name(claim.clan())));
-        if (claim != null) say(s, "&7⬩ Lõi: &f" + claim.core().text());
-        say(s, "&7⬩ Generators: &f" + plugin.gens().countIn(cube) + "&7/&f" + plugin.settings().gensPerCube());
+        say(s, "&7&l◦&7 Chủ: &f" + (claim == null ? "chưa có" : plugin.clans().name(claim.clan())));
+        if (claim != null) say(s, "&7&l◦&7 Lõi: &f" + claim.core().text());
+        say(s, "&7&l◦&7 Generators: &f" + plugin.gens().countIn(cube) + "&7/&f" + plugin.settings().gensPerCube());
         com.dex.gencore.config.MapArea.Area area = plugin.rules().cubeNearArea(cube);
-        say(s, "&7⬩ Gần spawn: &f" + plugin.rules().cubeNearSpawn(cube) + " &7- Trong map: &f"
+        say(s, "&7&l◦&7 Gần spawn: &f" + plugin.rules().cubeNearSpawn(cube) + " &7- Trong map: &f"
                 + plugin.rules().cubeInsideMap(cube) + " &7- Khu cấm xây: &f" + (area == null ? "không" : area.name()));
-        say(s, "&7⬩ Cube: &f" + cube.minX() + " " + cube.minY() + " " + cube.minZ() + " &7đến &f" + (cube.minX() + 15)
+        say(s, "&7&l◦&7 Cube: &f" + cube.minX() + " " + cube.minY() + " " + cube.minZ() + " &7đến &f" + (cube.minX() + 15)
                 + " " + (cube.minY() + 15) + " " + (cube.minZ() + 15));
     }
 
@@ -397,7 +397,7 @@ public final class AdminCommand implements TabExecutor {
             return;
         }
         say(s, "&#FFD166Tuần hiện tại: &f" + w.week() + (w.override() > 0 ? " &7(đặt tay)" : ""));
-        say(s, "&7⬩ Sang tuần mới sau: &f" + WeekClock.duration(w.untilNextWeek()));
+        say(s, "&7&l◦&7 Sang tuần mới sau: &f" + WeekClock.duration(w.untilNextWeek()));
     }
 
     private static int parse(String s, int fallback) {

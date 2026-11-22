@@ -28,6 +28,16 @@ tab-icons:
     - '&#FFD24C⬩ &fDurability 3/3'
     - ''
     - '&eClick to open generators'
+    lore~2:
+    - '&fMua Generators tự rơi đồ'
+    - '&ftrên các cube bạn đã chiếm.'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fGenerators mọi cấp'
+    - '&#FFD24C⬩ &fMở khoá & giảm giá theo tuần'
+    - '&#FFD24C⬩ &fĐộ bền 3/3'
+    - ''
+    - '&eChuột trái để mở'
   shop-utility-turrets:
     title: Utility
     name: '&#55FFFFTurrets & Utility'
@@ -42,6 +52,17 @@ tab-icons:
     - '&#FFD24C⬩ &fCube cores & beacons'
     - ''
     - '&eClick to open turrets & utility'
+    lore~2:
+    - '&fMua cả turret phòng thủ lẫn'
+    - '&fblock tiện ích trong một menu.'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fMọi loại turret'
+    - '&#FFD24C⬩ &fMáu, cấp & giới hạn'
+    - '&#FFD24C⬩ &fBlock tiện ích & di chuyển'
+    - '&#FFD24C⬩ &fLõi cube & beacon'
+    - ''
+    - '&eChuột trái để mở'
   shop-protection:
     title: Protection Blocks
     name: '&#B57BFFProtection Blocks'
@@ -55,6 +76,16 @@ tab-icons:
     - '&#FFD24C⬩ &f16x16x16 placement zone'
     - ''
     - '&eClick to open protection blocks'
+    lore~2:
+    - '&fĐặt block thủ để bảo vệ'
+    - '&fkhu vực theo độ bền.'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fNhiều cấp độ bền'
+    - '&#FFD24C⬩ &fCấp càng cao giá càng cao'
+    - '&#FFD24C⬩ &fĐặt trong cube 16x16x16'
+    - ''
+    - '&eChuột trái để mở'
   shop-tools-combat:
     title: Combat & Tools
     name: '&#FF5555Combat & Tools'
@@ -68,6 +99,16 @@ tab-icons:
     - '&#FFD24C⬩ &fFood & Projectiles'
     - ''
     - '&eClick to open Combat & Tools'
+    lore~2:
+    - '&fMua đồ chiến đấu: vũ khí,'
+    - '&fcông cụ và trang bị.'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fGiáp & vũ khí'
+    - '&#FFD24C⬩ &fCúp & tiện ích'
+    - '&#FFD24C⬩ &fĐồ ăn & đạn'
+    - ''
+    - '&eChuột trái để mở'
   my-gens:
     title: My Generators
     name: '&#FFB86BMy Generators'
@@ -106,6 +147,16 @@ tab-icons:
     - '&#FFD24C⬩ &fSplash Potions'
     - ''
     - '&eClick to open potions'
+    lore~2:
+    - '&fMua thuốc để chiếm lợi thế'
+    - '&fkhi đánh nhau và sinh tồn.'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fThuốc chiến đấu'
+    - '&#FFD24C⬩ &fThuốc tiện ích'
+    - '&#FFD24C⬩ &fThuốc ném'
+    - ''
+    - '&eChuột trái để mở'
   enchant:
     name: '&#B57BFFEnchantments'
     lore:
@@ -118,6 +169,16 @@ tab-icons:
     - '&#FFD24C⬩ &fTool Enchants'
     - ''
     - '&eClick to open enchantments'
+    lore~2:
+    - '&fMua phù phép để cường hoá'
+    - '&ftrang bị và vũ khí.'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fPhù phép vũ khí'
+    - '&#FFD24C⬩ &fPhù phép giáp'
+    - '&#FFD24C⬩ &fPhù phép công cụ'
+    - ''
+    - '&eChuột trái để mở'
   kits:
     title: Kit Menu
     name: '&#57FA56Kits'
@@ -131,6 +192,16 @@ tab-icons:
     - '&#57FA56⬩ &fStandard Kits'
     - ''
     - '&#F9FA6A▸ Click to open kits'
+    lore~2:
+    - ''
+    - '&fNhận kit PvP dựng sẵn gồm'
+    - '&fgiáp, vũ khí, thuốc và công cụ.'
+    - ''
+    - '&#57FA56Gồm có:'
+    - '&#57FA56⬩ &fKit rank'
+    - '&#57FA56⬩ &fKit thường'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   classes:
     title: Classes
     name: '&#57FA56Classes'
@@ -145,6 +216,17 @@ tab-icons:
     - '&#57FA56⬩ &fSpecial Classes'
     - ''
     - '&#F9FA6A▸ Click to open classes menu'
+    lore~2:
+    - ''
+    - '&fMở khoá các &#57FA56Class &fchiến đấu'
+    - '&fvới kỹ năng và phần thưởng riêng.'
+    - ''
+    - '&#57FA56Gồm có:'
+    - '&#57FA56⬩ &fClass PvP'
+    - '&#57FA56⬩ &fClass tiện ích & tài nguyên'
+    - '&#57FA56⬩ &fClass đặc biệt'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   gen-storage:
     title: Generator Storage
     name: '&#C8A27AGenerator Storage'
@@ -177,6 +259,17 @@ tab-icons:
     - ' &7⬩ &cSpecial Classes'
     - ''
     - '&e▸ Click to browse Classes!'
+    lore~2:
+    - ''
+    - '&fMở khoá các Class chiến đấu'
+    - '&fvới kỹ năng và buff riêng.'
+    - ''
+    - '&eCác Class:'
+    - ' &7⬩ &aClass PvP'
+    - ' &7⬩ &aClass tiện ích'
+    - ' &7⬩ &cClass đặc biệt'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem Class&8]'
   xushop-passes:
     title: Passes
     name: '&b&lPasses'
@@ -194,6 +287,20 @@ tab-icons:
     - '&fmay not carry over between resets.'
     - ''
     - '&e▸ Click to browse all Passes!'
+    lore~2:
+    - ''
+    - '&fMở chuỗi quà cả mùa và'
+    - '&fthử thách thêm để lên cấp nhanh.'
+    - ''
+    - '&bGồm có:'
+    - ' &7⬩ &ePass mốc Premium'
+    - ' &7⬩ &aChuỗi quà Battle Pass'
+    - ' &7⬩ &dThử thách & cấp thưởng thêm'
+    - ''
+    - '&c⌛ &fTiến độ Pass tính theo mùa; một số quà'
+    - '&fcó thể không giữ qua lần reset.'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem các Pass&8]'
   xushop-items:
     title: Goldshop - Items
     name: '&#FFD24CItems'

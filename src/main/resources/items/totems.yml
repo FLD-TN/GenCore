@@ -14,10 +14,10 @@ totems:
     duration-minutes: 30
     lore:
       - ''
-      - '&a⬩ &fHiệu ứng: x3 Generators Drop'
-      - '&a⬩ &fPhạm vi: 1 cube'
-      - '&a⬩ &fThời gian: 30 phút'
-      - '&a⬩ &fÁp dụng: Totem cá nhân'
+      - '&a&l◦&a &fHiệu ứng: x3 Generators Drop'
+      - '&a&l◦&a &fPhạm vi: 1 cube'
+      - '&a&l◦&a &fThời gian: 30 phút'
+      - '&a&l◦&a &fÁp dụng: Totem cá nhân'
   mining:
     name: '&6Mining &fTotem'
     material: LIGHT_BLUE_GLAZED_TERRACOTTA
@@ -29,10 +29,10 @@ totems:
       - "minecraft:haste 3"
     lore:
       - ''
-      - '&6⬩ &fHiệu ứng: Đào nhanh III'
-      - '&6⬩ &fPhạm vi: 16x16 block'
-      - '&6⬩ &fThời gian: 30 phút'
-      - '&6⬩ &fÁp dụng: Totem cá nhân'
+      - '&6&l◦&6 &fHiệu ứng: Đào nhanh III'
+      - '&6&l◦&6 &fPhạm vi: 16x16 block'
+      - '&6&l◦&6 &fThời gian: 30 phút'
+      - '&6&l◦&6 &fÁp dụng: Totem cá nhân'
   strength:
     name: '&cStrength &fTotem'
     material: ORANGE_GLAZED_TERRACOTTA
@@ -44,10 +44,10 @@ totems:
       - "minecraft:strength 1"
     lore:
       - ''
-      - '&c⬩ &fHiệu ứng: Sức mạnh I'
-      - '&c⬩ &fPhạm vi: 32x32 block'
-      - '&c⬩ &fThời gian: 30 phút'
-      - '&c⬩ &fÁp dụng: Totem cá nhân'
+      - '&c&l◦&c &fHiệu ứng: Sức mạnh I'
+      - '&c&l◦&c &fPhạm vi: 32x32 block'
+      - '&c&l◦&c &fThời gian: 30 phút'
+      - '&c&l◦&c &fÁp dụng: Totem cá nhân'
   regen:
     name: '&dRegeneration &fTotem'
     material: MAGENTA_GLAZED_TERRACOTTA
@@ -59,10 +59,10 @@ totems:
       - "minecraft:regeneration 1"
     lore:
       - ''
-      - '&d⬩ &fHiệu ứng: Hồi máu I'
-      - '&d⬩ &fPhạm vi: 32x32 block'
-      - '&d⬩ &fThời gian: 30 phút'
-      - '&d⬩ &fÁp dụng: Totem cá nhân'
+      - '&d&l◦&d &fHiệu ứng: Hồi máu I'
+      - '&d&l◦&d &fPhạm vi: 32x32 block'
+      - '&d&l◦&d &fThời gian: 30 phút'
+      - '&d&l◦&d &fÁp dụng: Totem cá nhân'
   weakness:
     name: '&#9AB8E0Weakness &fTotem'
     material: LIGHT_GRAY_GLAZED_TERRACOTTA
@@ -74,7 +74,7 @@ totems:
       - "minecraft:weakness 1"
     lore:
       - ''
-      - '&#9AB8E0⬩ &fHiệu ứng: Suy yếu I'
-      - '&#9AB8E0⬩ &fPhạm vi: 32x32 block'
-      - '&#9AB8E0⬩ &fThời gian: 30 phút'
-      - '&#9AB8E0⬩ &fÁp dụng: Totem cá nhân'
+      - '&#9AB8E0&l◦&#9AB8E0 &fHiệu ứng: Suy yếu I'
+      - '&#9AB8E0&l◦&#9AB8E0 &fPhạm vi: 32x32 block'
+      - '&#9AB8E0&l◦&#9AB8E0 &fThời gian: 30 phút'
+      - '&#9AB8E0&l◦&#9AB8E0 &fÁp dụng: Totem cá nhân'

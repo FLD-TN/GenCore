@@ -22,6 +22,19 @@ generator:
   - '&#FFD166Lưu ý:'
   - '&7⬩ Đặt trong cube của clan'
   - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
+  offline-lore~2:
+  - '&#55FFFF⬩ &fChạy cả khi offline'
+  stats:
+  - '%color%⬩ &fThu nhập: &a%income% / giây'
+  - '%color%⬩ &fĐộ bền: &e%durability%/%max_durability%'
+  lore~3:
+  - '&7Generators'
+  - ''
+  - '{stats}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'
+  - '&7⬩ Mỗi lần nhấc lên mất 1 độ bền'
 menu:
   name: '&#84EFF5Menu &f(Right Click)'
   lore:
@@ -71,6 +84,13 @@ drop:
   - ''
   - '&8[&#7CFC9AChuột phải để bán cả stack&8]'
   - '&8[&#7FDBFFShift + chuột phải để bán hết&8]'
+  lore~3:
+  - '&7Generator Drop'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Giá bán: &a%value% &7/ 1'
+  - ''
+  - '&8[&#7CFC9AChuột phải để bán&8]'
 tactical:
   lore-bottom:
   - ''
@@ -78,6 +98,12 @@ tactical:
   - '&7⬩ Hồi chiêu: &f%cooldown% giây'
   - ''
   - '&#FFD24C▸ &eChuột phải để dùng'
+  lore-bottom~2:
+  - ''
+  - '&7⬩ Tồn tại: &f%seconds% giây'
+  - '&7⬩ Hồi chiêu: &f%cooldown% giây'
+  - ''
+  - '&8[&#7CFC9AChuột phải để dùng&8]'
 offline-token:
   lore:
   - '&#BFC7D5Tăng % thu nhập offline miễn phí'
@@ -93,6 +119,16 @@ protection:
   - ''
   - '&#FFD166Lưu ý:'
   - '&7⬩ Chỉ có tác dụng trong cube của clan'
+  stats:
+  - '&7⬩ &fĐộ bền: &#FF5555%hits%/%hits%'
+  lore~2:
+  - '&7Block thủ'
+  - ''
+  - '{stats}'
+  - '{access}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'
 core:
   lore:
   - '&#BFC7D5Đặt xuống để chiếm cube 16x16x16'
@@ -125,9 +161,25 @@ core:
   - '&#FFD166Lưu ý:'
   - '&7⬩ Mất lõi = máy trong Cube bị cướp được'
   - '&7⬩ Hãy bọc lõi bằng block thủ'
+  lore~5:
+  - '&7Vật phẩm'
+  - ''
+  - '{info}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Mất lõi = Generators trong Cube bị cướp được'
+  - '&7⬩ Hãy bọc lõi bằng block thủ'
 beacon-personal:
   lore:
   - '&#BFC7D5Hồi sinh tại beacon khi chết'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'
+  - '&7⬩ Mỗi người 1 beacon'
+  lore~2:
+  - '&7Vật phẩm'
+  - ''
+  - '{info}'
   - ''
   - '&#FFD166Lưu ý:'
   - '&7⬩ Đặt trong cube của clan'
@@ -141,6 +193,18 @@ turret:
   - '&7⬩ Bắn mỗi: &f%delay% giây'
   - '&7⬩ Mục tiêu: &f%targets%'
   - '&7⬩ Tầm bắn: &f%range% block'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Đặt trong cube của clan'
+  stats:
+  - '%color%⬩ &fMáu: &#FF5555%health% ❤'
+  - '%color%⬩ &fNhịp bắn: &#55AAFF%delay%s'
+  - '%color%⬩ &fSát thương: &#FF5555%damage% ❤'
+  - '%color%⬩ &fMục tiêu: &#FF55FF%targets% %enemies%'
+  lore~2:
+  - '&7Thông tin turret'
+  - ''
+  - '{stats}'
   - ''
   - '&#FFD166Lưu ý:'
   - '&7⬩ Đặt trong cube của clan'
