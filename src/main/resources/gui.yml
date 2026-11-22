@@ -30,36 +30,36 @@ menu:
 
 tabs:
   gen-storage:
-    title: 'Kho máy'
+    title: 'Kho Generators'
     material: BARREL
-    name: '&#C8A27AKho máy'
+    name: '&#C8A27AKho Generators'
     # %count%
     lore:
-      - '&#BFC7D5Máy đang cất trong kho'
+      - '&#BFC7D5Generators đang cất trong kho'
       - ''
       - '&#FFD166Thông tin:'
       - '&7⬩ Trong kho: &f%count%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   my-gens:
-    title: 'Máy của tôi'
+    title: 'Generators của tôi'
     material: FURNACE
-    name: '&#FFB86BMáy của tôi'
+    name: '&#FFB86BGenerators của tôi'
     # %count% %limit%
     lore:
-      - '&#BFC7D5Máy bạn đã đặt và nơi đặt'
+      - '&#BFC7D5Generators bạn đã đặt và nơi đặt'
       - ''
       - '&#FFD166Thông tin:'
       - '&7⬩ Đã đặt: &f%count%&7/&f%limit%'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   repair:
-    title: 'Sửa máy'
+    title: 'Sửa Generators'
     material: ANVIL
-    name: '&#7FDBFFSửa máy'
+    name: '&#7FDBFFSửa Generators'
     # %percent%
     lore:
-      - '&#BFC7D5Sửa máy trong túi đồ'
+      - '&#BFC7D5Sửa Generators trong túi đồ'
       - ''
       - '&#FFD166Thông tin:'
       - '&7⬩ +1 độ bền: &f%percent%% &7giá gốc'
@@ -110,22 +110,22 @@ my-gens:
   # nút chuyển qua lại với Sửa máy (ô 47)
   repair:
     material: ANVIL
-    name: '&#55FFFFSửa máy'
+    name: '&#55FFFFSửa Generators'
     lore:
-      - '&fHồi độ bền cho các máy'
+      - '&fHồi độ bền cho các Generators'
       - '&ftrong túi đồ của bạn.'
       - ''
       - '&eChuột trái để mở'
   back:
     material: ARROW
-    name: '&#FFB86BMáy của tôi'
+    name: '&#FFB86BGenerators của tôi'
     lore:
       - '&eChuột trái để quay lại'
   empty:
     material: BARRIER
-    name: '&#FF8A8AChưa đặt máy nào'
+    name: '&#FF8A8AChưa đặt Generators nào'
     lore:
-      - '&#BFC7D5Mua máy trong Cửa hàng rồi'
+      - '&#BFC7D5Mua Generators trong Cửa hàng rồi'
       - '&#BFC7D5đặt vào cube của clan'
   # %income% %durability% %max_durability% %x% %y% %z%
   lore:
@@ -141,7 +141,7 @@ my-gens:
     material: PAPER
     name: '&#FFD166Tổng cộng'
     lore:
-      - '&7⬩ Máy: &f%count%&7/&f%limit%'
+      - '&7⬩ Generators: &f%count%&7/&f%limit%'
       - '&7⬩ Thu nhập: &a%income%/giây'
 
 repair:
@@ -154,9 +154,9 @@ repair:
     - 'OOOOOOO'
   empty:
     material: LIME_DYE
-    name: '&#7CFC9AKhông có máy cần sửa'
+    name: '&#7CFC9AKhông có Generators cần sửa'
     lore:
-      - '&#BFC7D5Máy trong túi đồ đều còn'
+      - '&#BFC7D5Generators trong túi đồ đều còn'
       - '&#BFC7D5đủ độ bền'
   # %durability% %missing% %cost%
   item-lore:
@@ -171,7 +171,7 @@ repair:
     name: '&#7FDBFFSửa tất cả'
     lore:
       - '&#FFD166Thông tin:'
-      - '&7⬩ Máy cần sửa: &f%count%'
+      - '&7⬩ Generators cần sửa: &f%count%'
       - '&7⬩ Tổng giá: &a%cost%'
       - ''
       - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
@@ -189,7 +189,7 @@ clan:
     name: '&#FF8A8AChưa có clan'
     lore:
       - '&#BFC7D5Tạo hoặc vào 1 clan để'
-      - '&#BFC7D5chiếm cube và đặt máy'
+      - '&#BFC7D5chiếm cube và đặt Generators'
       - ''
       - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
   # %clan% %leader% %members% %slots% %allies% %cubes% %points%
@@ -243,7 +243,7 @@ gen-menu:
     - '&7⬩ Người đặt: &f%owner%'
   max-tier:
     material: NETHER_STAR
-    name: '&#7CFC9AMáy bậc cao nhất'
+    name: '&#7CFC9AGenerators bậc cao nhất'
     lore: []
   # %next% %income% %cost% %week%
   upgrade:
@@ -305,7 +305,7 @@ cube-menu:
       - 'OOOOOOOOO'
       - '....B....'
   title: 'Tổng quan cube'
-  gens-title: 'Máy trong cube'
+  gens-title: 'Generators trong cube'
   # %time% %cooldown%
   shield:
     material: SHIELD
@@ -326,9 +326,9 @@ cube-menu:
   # %count% %max%
   generators:
     material: FURNACE
-    name: '&#FFB86BMáy trong cube'
+    name: '&#FFB86BGenerators trong cube'
     lore:
-      - '&7⬩ Máy: &f%count%&7/&f%max%'
+      - '&7⬩ Generators: &f%count%&7/&f%max%'
       - ''
       - '&8[&#7CFC9AChuột trái để xem&8]'
   # %count% %hits% %max_hits%
@@ -353,7 +353,7 @@ cube-menu:
       - '&#BFC7D5Lõi trở về túi đồ'
       - ''
       - '&#FFD166Lưu ý:'
-      - '&7⬩ Máy trong cube sẽ ngừng chạy'
+      - '&7⬩ Generators trong cube sẽ ngừng chạy'
       - ''
       - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
   # %income% %durability% %max_durability% %owner% %x% %y% %z%
@@ -381,9 +381,9 @@ gen-storage:
     - 'OOOOOOO'
   empty:
     material: BARRIER
-    name: '&#FF8A8AKho máy trống'
+    name: '&#FF8A8AKho Generators trống'
     lore:
-      - '&#BFC7D5Máy đang đặt sẽ về đây'
+      - '&#BFC7D5Generators đang đặt sẽ về đây'
       - '&#BFC7D5khi map base được làm mới'
   # %income% %durability% %max_durability% %count%
   lore:
@@ -392,7 +392,7 @@ gen-storage:
     - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
     - '&7⬩ Số lượng: &fx%count%'
     - ''
-    - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
+    - '&8[&#7CFC9AChuột trái để lấy 1 Generators&8]'
 
 shield-menu:
   # S mua shield
@@ -454,11 +454,11 @@ offline:
     material: CLOCK
     name: '&#FFD166Thu nhập offline'
     lore:
-      - '&#BFC7D5Máy của bạn đứng yên khi'
+      - '&#BFC7D5Generators của bạn đứng yên khi'
       - '&#BFC7D5cả clan offline'
       - ''
       - '&7⬩ Thời gian: &f%time%'
-      - '&7⬩ Máy của bạn: &a%rate%/giây'
+      - '&7⬩ Generators của bạn: &a%rate%/giây'
   # %percent% %money% %time%
   free:
     material: LIME_DYE
@@ -1022,9 +1022,9 @@ confirm:
       name: '&a✔ Xác nhận'
       lore:
         - ''
-        - '&7Máy sẽ &cmất hẳn&7.'
+        - '&7Generators sẽ &cmất hẳn&7.'
         - ''
-        - '&8[&#7CFC9AChuột trái để phá máy&8]'
+        - '&8[&#7CFC9AChuột trái để phá Generators&8]'
     info:
       material: YELLOW_CONCRETE
       name: '&eBạn chắc chứ?'

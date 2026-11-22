@@ -49,7 +49,7 @@ public final class RepairTab implements MenuTab {
 
     @Override
     public String title(Player viewer) {
-        return gui().str("tabs.repair.title", "Sửa máy");
+        return gui().str("tabs.repair.title", "Sửa Generators");
     }
 
     /** Slots of the storage holding damaged generator items. */

@@ -35,6 +35,12 @@ items:
     - '&fa generator by &a+1 Tier&f!'
     - ''
     - '&e▸ Right Click a generator to use!'
+    lore~2:
+    - ''
+    - '&fTăng cấp cho'
+    - '&f1 Generators thêm &a+1 cấp&f!'
+    - ''
+    - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
   instant-enchantment-rune:
     lore:
     - ''

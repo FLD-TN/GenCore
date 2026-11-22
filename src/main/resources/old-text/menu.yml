@@ -76,6 +76,8 @@ tab-icons:
     - '&fand where it is.'
     - ''
     - '&eClick to open'
+    title~2: Máy của tôi
+    name~2: '&#FFB86BMáy của tôi'
   repair:
     title: Repair Generators
     name: '&#55FFFFRepair Generators'
@@ -84,6 +86,13 @@ tab-icons:
     - '&fgenerators in your inventory.'
     - ''
     - '&eClick to open'
+    title~2: Sửa máy
+    name~2: '&#55FFFFSửa máy'
+    lore~2:
+    - '&fHồi độ bền cho các máy'
+    - '&ftrong túi đồ của bạn.'
+    - ''
+    - '&eChuột trái để mở'
   shop-potions:
     title: Potions
     name: '&#FF7EB6Potions'
@@ -144,6 +153,8 @@ tab-icons:
     - '&fweekly map reset wait here.'
     - ''
     - '&eClick to open'
+    title~2: Kho máy
+    name~2: '&#C8A27AKho máy'
   xushop-ranks:
     title: Goldshop - Ranks
     name: '&#FFD24CRanks'
@@ -244,6 +255,17 @@ tab-info:
     - '&fraids or movement.'
     - ''
     - '&7Hold drops and right click to sell.'
+    lore~2:
+    - '&fGenerators là nguồn'
+    - '&fthu nhập chính. Đặt máy lên'
+    - '&fcube của bạn để máy rơi đồ.'
+    - ''
+    - '&fĐộ bền là số lần bạn được'
+    - '&fphá và đặt lại máy. Mỗi máy'
+    - '&fcó 3 lần để tránh lạm dụng'
+    - '&fkhi bị raid hay khi dời máy.'
+    - ''
+    - '&7Cầm đồ rơi và chuột phải để bán.'
   shop-tools-combat:
     name: '&#FF5555Combat & Tools Information'
     lore:
@@ -253,6 +275,13 @@ tab-info:
     - '&fPickaxes break generators: the higher'
     - '&fthe tier, the stronger the generators'
     - '&fit can break.'
+    lore~2:
+    - '&fĐồ mua ở đây là đồ thường.'
+    - '&fPhù phép ở tab Phù phép.'
+    - ''
+    - '&fCúp dùng để phá máy: cúp'
+    - '&fcàng cao cấp thì phá được'
+    - '&fmáy càng mạnh.'
   shop-protection:
     name: '&#B57BFFProtection Information'
     lore:

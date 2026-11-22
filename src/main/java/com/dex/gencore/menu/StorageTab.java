@@ -36,7 +36,7 @@ public final class StorageTab implements MenuTab {
 
     @Override
     public String title(Player viewer) {
-        return plugin.gui().str("tabs.gen-storage.title", "Kho máy");
+        return plugin.gui().str("tabs.gen-storage.title", "Kho Generators");
     }
 
     @Override

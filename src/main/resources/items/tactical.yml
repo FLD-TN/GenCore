@@ -57,7 +57,7 @@ items:
       - '&fTăng cấp cho'
       - '&f1 Generators thêm &a+1 cấp&f!'
       - ''
-      - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
+      - '&8[&#7CFC9AChuột phải vào Generators để dùng&8]'
   # Pika Instant Enchantment Rune: chọn 1 món đồ rồi 1 enchant, +1 level (tối đa theo enchant.items)
   instant-enchantment-rune:
     name: '&fInstant &#B57BFFEnchantment Rune'

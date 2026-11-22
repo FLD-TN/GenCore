@@ -45,6 +45,14 @@ offline-upgrade:
   - '&fits earnings for you to claim later.'
   - ''
   - '&e▸ Right Click to apply to a generator!'
+  lore~2:
+  - '&7Nâng cấp máy'
+  - ''
+  - '&fCho Generators &#55FFFFchạy cả khi offline&f.'
+  - '&fKhi bạn offline, máy vẫn tích'
+  - '&ftiền để bạn nhận sau.'
+  - ''
+  - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
 drop:
   lore:
   - '&#BFC7D5Đồ máy rơi ra'
@@ -108,6 +116,14 @@ core:
   - ''
   - '&#FFD166Lưu ý:'
   - '&7⬩ Mất lõi = máy trong cube bị cướp được'
+  - '&7⬩ Hãy bọc lõi bằng block thủ'
+  lore~4:
+  - '&7Vật phẩm'
+  - ''
+  - '{info}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7⬩ Mất lõi = máy trong Cube bị cướp được'
   - '&7⬩ Hãy bọc lõi bằng block thủ'
 beacon-personal:
   lore:

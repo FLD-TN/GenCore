@@ -56,7 +56,7 @@ public final class AdminCommand implements TabExecutor {
             case "playtime" -> playtime(sender, args);
             case "reset" -> {
                 if (args.length < 2 || !args[1].equalsIgnoreCase("confirm")) {
-                    say(sender, "&#FFD166(!) Reset map ngay: xoá base, lõi, máy đang đặt; có GenMap thì sinh lại map tại chỗ, "
+                    say(sender, "&#FFD166(!) Reset map ngay: xoá base, lõi, Generators đang đặt; có GenMap thì sinh lại map tại chỗ, "
                             + "không có thì thay world bằng bản mẫu + restart. Gõ &e/genadmin reset confirm");
                 } else {
                     plugin.resetService().reset(false);
@@ -65,7 +65,7 @@ public final class AdminCommand implements TabExecutor {
             }
             case "season" -> {
                 if (args.length < 3 || !args[1].equalsIgnoreCase("end") || !args[2].equalsIgnoreCase("confirm")) {
-                    say(sender, "&#FFD166(!) Kết thúc mùa: xoá toàn bộ dữ liệu GenCore (cả kho máy), chạy "
+                    say(sender, "&#FFD166(!) Kết thúc mùa: xoá toàn bộ dữ liệu GenCore (cả kho Generators), chạy "
                             + "season-end-commands, khôi phục world. Gõ &e/genadmin season end confirm");
                     say(sender, "&7⬩ Phase: &f" + plugin.season().phase() + " &7- tuần &f" + plugin.week().week());
                 } else {
@@ -92,9 +92,9 @@ public final class AdminCommand implements TabExecutor {
 
     private void help(CommandSender s, String label) {
         say(s, "&#FFD166GenCore &7- lệnh quản trị");
-        say(s, "&e/" + label + " give <người> gen <id> [số lượng] [độ bền] &7- phát máy");
+        say(s, "&e/" + label + " give <người> gen <id> [số lượng] [độ bền] &7- phát Generators");
         say(s, "&e/" + label + " give <người> pickaxe <id> &7| &ecore &7| &ebeacon <personal|clan>");
-        say(s, "&e/" + label + " give <người> block <id> [số] &7| &edrop <id máy> [số]");
+        say(s, "&e/" + label + " give <người> block <id> [số] &7| &edrop <id Generators> [số]");
         say(s, "&e/" + label + " cube info &7| &ecube unclaim &7- cube đang đứng");
         say(s, "&e/" + label + " week &7| &eweek set <n> &7| &eweek auto");
         say(s, "&e/" + label + " menuitem [người] &7- phát lại item menu");
@@ -369,7 +369,7 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&#FFD166Cube &f" + cube.text() + " &7(" + cube.world() + ")");
         say(s, "&7⬩ Chủ: &f" + (claim == null ? "chưa có" : plugin.clans().name(claim.clan())));
         if (claim != null) say(s, "&7⬩ Lõi: &f" + claim.core().text());
-        say(s, "&7⬩ Máy: &f" + plugin.gens().countIn(cube) + "&7/&f" + plugin.settings().gensPerCube());
+        say(s, "&7⬩ Generators: &f" + plugin.gens().countIn(cube) + "&7/&f" + plugin.settings().gensPerCube());
         com.dex.gencore.config.MapArea.Area area = plugin.rules().cubeNearArea(cube);
         say(s, "&7⬩ Gần spawn: &f" + plugin.rules().cubeNearSpawn(cube) + " &7- Trong map: &f"
                 + plugin.rules().cubeInsideMap(cube) + " &7- Khu cấm xây: &f" + (area == null ? "không" : area.name()));

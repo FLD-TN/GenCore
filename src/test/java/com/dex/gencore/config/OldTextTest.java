@@ -38,7 +38,7 @@ class OldTextTest {
                 Logger.getAnonymousLogger()));
         assertEquals("&a◀ Trang trước", c.str("menu.prev.name", ""));
         assertEquals("Cài đặt", c.str("settings.title", ""));
-        assertEquals("&fHồi độ bền cho các máy", c.list("my-gens.repair.lore").get(0));
+        assertEquals("&fHồi độ bền cho các Generators", c.list("my-gens.repair.lore").get(0));
         assertEquals("Chắc chưa?", c.str("confirm.title", ""));
     }
 

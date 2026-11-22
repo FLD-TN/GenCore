@@ -31,6 +31,15 @@ tabs:
     - '&7⬩ Trong kho: &f%count%'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở'
+    title: Kho máy
+    name: '&#C8A27AKho máy'
+    lore~2:
+    - '&#BFC7D5Máy đang cất trong kho'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Trong kho: &f%count%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   my-gens:
     lore:
     - '&#BFC7D5Máy bạn đã đặt và nơi đặt'
@@ -39,6 +48,15 @@ tabs:
     - '&7⬩ Đã đặt: &f%count%&7/&f%limit%'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở'
+    title: Máy của tôi
+    name: '&#FFB86BMáy của tôi'
+    lore~2:
+    - '&#BFC7D5Máy bạn đã đặt và nơi đặt'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Đã đặt: &f%count%&7/&f%limit%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   repair:
     lore:
     - '&#BFC7D5Sửa máy trong túi đồ'
@@ -47,6 +65,15 @@ tabs:
     - '&7⬩ +1 độ bền: &f%percent%% &7giá gốc'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở'
+    title: Sửa máy
+    name: '&#7FDBFFSửa máy'
+    lore~2:
+    - '&#BFC7D5Sửa máy trong túi đồ'
+    - ''
+    - '&#FFD166Thông tin:'
+    - '&7⬩ +1 độ bền: &f%percent%% &7giá gốc'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
 enchanted-item:
   lore-top:
   - ''
@@ -62,10 +89,26 @@ my-gens:
     - '&fgenerators in your inventory.'
     - ''
     - '&eClick to open'
+    name~2: '&#55FFFFSửa máy'
+    lore~2:
+    - '&fHồi độ bền cho các máy'
+    - '&ftrong túi đồ của bạn.'
+    - ''
+    - '&eChuột trái để mở'
   back:
     name: '&#FFB86BMy Generators'
     lore:
     - '&eClick to go back'
+    name~2: '&#FFB86BMáy của tôi'
+  empty:
+    name: '&#FF8A8AChưa đặt máy nào'
+    lore:
+    - '&#BFC7D5Mua máy trong Cửa hàng rồi'
+    - '&#BFC7D5đặt vào cube của clan'
+  summary:
+    lore:
+    - '&7⬩ Máy: &f%count%&7/&f%limit%'
+    - '&7⬩ Thu nhập: &a%income%/giây'
 clan:
   chat:
     lore:
@@ -77,6 +120,11 @@ clan:
     - '&#BFC7D5chiếm cube và đặt máy'
     - ''
     - '&#FFD24C▸ &eChuột trái để mở menu clan'
+    lore~2:
+    - '&#BFC7D5Tạo hoặc vào 1 clan để'
+    - '&#BFC7D5chiếm cube và đặt máy'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
   info:
     lore:
     - '&#FFD166Thông tin:'
@@ -118,6 +166,11 @@ cube-menu:
     - '&7⬩ Máy: &f%count%&7/&f%max%'
     - ''
     - '&#FFD24C▸ &eChuột trái để xem'
+    lore~2:
+    - '&7⬩ Máy: &f%count%&7/&f%max%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem&8]'
+    name: '&#FFB86BMáy trong cube'
   unclaim:
     lore:
     - '&#BFC7D5Lõi trở về túi đồ'
@@ -126,6 +179,14 @@ cube-menu:
     - '&7⬩ Máy trong cube sẽ ngừng chạy'
     - ''
     - '&#FF7575▸ &cShift + chuột trái 2 lần để bỏ'
+    lore~2:
+    - '&#BFC7D5Lõi trở về túi đồ'
+    - ''
+    - '&#FFD166Lưu ý:'
+    - '&7⬩ Máy trong cube sẽ ngừng chạy'
+    - ''
+    - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
+  gens-title: Máy trong cube
 shield-menu:
   title: Raid Shield
   none: None
@@ -594,6 +655,13 @@ confirm:
       lore:
       - '&7Are you sure you want'
       - '&7to pick this up?'
+  gen-break-last:
+    'yes':
+      lore:
+      - ''
+      - '&7Máy sẽ &cmất hẳn&7.'
+      - ''
+      - '&8[&#7CFC9AChuột trái để phá máy&8]'
 settings:
   title: Settings
   confirm-on:
@@ -635,6 +703,17 @@ repair:
     - '&7⬩ Tổng giá: &a%cost%'
     - ''
     - '&#FFD24C▸ &eShift + chuột trái 2 lần để sửa'
+    lore~2:
+    - '&#FFD166Thông tin:'
+    - '&7⬩ Máy cần sửa: &f%count%'
+    - '&7⬩ Tổng giá: &a%cost%'
+    - ''
+    - '&8[&#7CFC9AShift + chuột trái 2 lần để sửa&8]'
+  empty:
+    name: '&#7CFC9AKhông có máy cần sửa'
+    lore:
+    - '&#BFC7D5Máy trong túi đồ đều còn'
+    - '&#BFC7D5đủ độ bền'
 gen-menu:
   upgrade:
     lore:
@@ -660,6 +739,8 @@ gen-menu:
     - '&7⬩ Giá: &a%cost%'
     - ''
     - '&#FFD24C▸ &eChuột trái để sửa'
+  max-tier:
+    name: '&#7CFC9AMáy bậc cao nhất'
 gen-storage:
   lore:
   - '&#FFD166Thông tin:'
@@ -668,6 +749,18 @@ gen-storage:
   - '&7⬩ Số lượng: &fx%count%'
   - ''
   - '&#FFD24C▸ &eChuột trái để lấy 1 máy'
+  empty:
+    name: '&#FF8A8AKho máy trống'
+    lore:
+    - '&#BFC7D5Máy đang đặt sẽ về đây'
+    - '&#BFC7D5khi map base được làm mới'
+  lore~2:
+  - '&#FFD166Thông tin:'
+  - '&7⬩ Thu nhập: &a%income%/giây'
+  - '&7⬩ Độ bền: &e%durability%&7/&e%max_durability%'
+  - '&7⬩ Số lượng: &fx%count%'
+  - ''
+  - '&8[&#7CFC9AChuột trái để lấy 1 máy&8]'
 offline:
   free:
     lore:
@@ -680,3 +773,10 @@ offline:
     - '&7⬩ Giá: &e%cost% Xu'
     - ''
     - '&#FFD24C▸ &eChuột trái để trả Xu'
+  info:
+    lore:
+    - '&#BFC7D5Máy của bạn đứng yên khi'
+    - '&#BFC7D5cả clan offline'
+    - ''
+    - '&7⬩ Thời gian: &f%time%'
+    - '&7⬩ Máy của bạn: &a%rate%/giây'

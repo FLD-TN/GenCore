@@ -76,19 +76,19 @@ cube-info-area: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát &f%name%&#BFC7D5, khôn
 cube-info-claimed:
   - '&#FFD166Cube &f%x% %y% %z%'
   - '&7⬩ Chủ: %clan%'
-  - '&7⬩ Máy: &f%gens%&7/&f%max%'
+  - '&7⬩ Generators: &f%gens%&7/&f%max%'
   - '&7⬩ Lõi: &f%core%'
 
 # ---------------------------------------------------------------- máy
-gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt máy trong Cube của clan mình'
+gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt Generators trong Cube của clan mình'
 # %max%
-gen-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6Bmáy'
-gen-next-to-core: '&#FF6B6B✘ Không đặt máy sát lõi Cube'
+gen-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6BGenerators'
+gen-next-to-core: '&#FF6B6B✘ Không đặt Generators sát lõi Cube'
 # %limit%
 gen-limit: '&#FF6B6B✘ Bạn đã đạt giới hạn đặt Generators (%count%/%limit%). Hãy nâng cấp rank để tăng giới hạn &8(&e/shopxu&8)'
 # %name% %count% %limit%
 # đặt máy chỉ còn 1 độ bền (Pika). %name%
-gen-need-pickaxe: '&#FF6B6B✘ Chỉ có thể phá máy Gens bằng cúp'
+gen-need-pickaxe: '&#FF6B6B✘ Chỉ có thể phá Generators bằng cúp'
 # máy, block thủ, turret đặt sát lõi (config.yml core.place-gap). %blocks%
 near-core: '&#FF6B6B✘ Phải đặt cách lõi Cube ít nhất &e%blocks% &#FF6B6Bblock'
 gen-place-last: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn'
@@ -98,7 +98,7 @@ gen-picked-up: '&#7CFC9A✔ Đã nhấc %name% &7(độ bền %durability%/%max_
 # %name% %seconds%
 gen-final-break: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn. Đập lại trong %seconds% giây để xác nhận'
 gen-destroyed: '&#FF6B6B(!) %name% &#FF6B6Bđã hết độ bền và biến mất'
-gen-break-core-first: '&#FF6B6B✘ Phải phá lõi Cube trước mới cướp được máy'
+gen-break-core-first: '&#FF6B6B✘ Phải phá lõi Cube trước mới cướp được Generators'
 gen-pickaxe-too-weak: '&#FF6B6B✘ Cần nâng cấp cúp để phá %name%'
 # %name% %durability%
 gen-stolen: '&#7CFC9A✔ Đã cướp %name% &7(độ bền %durability%)'
@@ -107,9 +107,9 @@ gen-shattered: '&#FFD166(!) %name% &#FFD166hết độ bền, vỡ mất'
 gen-stolen-notify: '&#FF6B6B(!) %name% &#FF6B6Btại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bcướp'
 # %name%
 gen-upgraded: '&#7CFC9A✔ Đã nâng lên %name% &7(&a%cost%&7)'
-gen-max-tier: '&#FF6B6B✘ Máy đã ở bậc cao nhất'
+gen-max-tier: '&#FF6B6B✘ Generators đã ở bậc cao nhất'
 # %count% %cost%
-repaired: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9Amáy &7(&a%cost%&7)'
+repaired: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9AGenerators &7(&a%cost%&7)'
 # %cost%
 repair-all-confirm: '&#FFD166(!) Sửa tất cả tốn &a%cost%&#FFD166. Bấm lần nữa trong 10 giây để xác nhận'
 
@@ -158,7 +158,7 @@ phase-ended-title:
   title: '&#FFD166Kết thúc mùa'
   subtitle: ''
 # %minutes%
-reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166: base, block thủ, turret và máy đang đặt sẽ mất'
+reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166: base, block thủ, turret và Generators đang đặt sẽ mất'
 
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong Cube của bang mình hoặc Cube chưa có chủ'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống'
@@ -256,9 +256,9 @@ offline-upgrade-applied: '&#7CFC9A✔ %name% &#7CFC9Ađã có thu nhập offline
 offline-upgrade-already: '&#FF6B6B✘ %name% &#FF6B6Bđã có Offline Generator Upgrade rồi'
 # %name%
 consumable-used: '&#7CFC9A✔ Đã dùng %name%'
-gen-token-hint: '&#FFD166Chuột phải vào 1 máy của clan để nâng máy lên 1 tier'
+gen-token-hint: '&#FFD166Chuột phải vào 1 Generators của clan để nâng Generators lên 1 tier'
 # %name%
-gen-token-used: '&#7CFC9A✔ Máy đã lên &f%name%'
+gen-token-used: '&#7CFC9A✔ Generators đã lên &f%name%'
 repair-all-hint: '&#FFD166Shift + chuột phải để sửa mọi món đồ trong túi'
 repair-all-nothing: '&#FF6B6B✘ Không có món đồ nào cần sửa'
 # %count%
@@ -297,7 +297,7 @@ combat-blocked: '&#FF6B6B✘ Không dùng được khi đang combat. Thử lại
 
 # ---------------------------------------------------------------- chống base không raid được / nhốt người
 place-anywhere-peace: '&#FF6B6B✘ Cube của clan khác chưa raid được (Peace / shield), không đặt được block ở đây'
-core-walled-in: '&#FF6B6B✘ Lõi không được đặt sát máy, turret hoặc block không phá được'
+core-walled-in: '&#FF6B6B✘ Lõi không được đặt sát Generators, turret hoặc block không phá được'
 cube-unbreakable: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 # %max% %name%
 protection-cube-limit: '&#FF6B6B✘ Mỗi Cube tối đa &f%max% %name%'
@@ -312,6 +312,6 @@ recall-other-world: '&#FF6B6B✘ Điểm đánh dấu ở world khác, không qu
 # %player%
 shield-lost-raiding: '&#FF6B6B(!) %player% &#FF6B6Bđã đi raid clan khác: shield của clan đã tắt'
 # %count%
-gens-to-storage-left: '&#FFD166%count% máy của bạn ở base clan cũ đã về Kho máy'
+gens-to-storage-left: '&#FFD166%count% Generators của bạn ở base clan cũ đã về Kho Generators'
 # %count%
-gens-to-inventory-left: '&#FFD166%count% máy của bạn ở base clan cũ đã về túi đồ'
+gens-to-inventory-left: '&#FFD166%count% Generators của bạn ở base clan cũ đã về túi đồ'

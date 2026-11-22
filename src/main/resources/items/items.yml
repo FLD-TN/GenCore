@@ -53,7 +53,7 @@ core:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7⬩ Mất lõi = máy trong Cube bị cướp được'
+    - '&7⬩ Mất lõi = Generators trong Cube bị cướp được'
     - '&7⬩ Hãy bọc lõi bằng block thủ'
 
 beacon-personal:
@@ -158,13 +158,13 @@ offline-upgrade:
   material: CLOCK
   name: '&#55FFFF&lOffline Generator &fUpgrade'
   lore:
-    - '&7Nâng cấp máy'
+    - '&7Nâng cấp Generators'
     - ''
     - '&fCho Generators &#55FFFFchạy cả khi offline&f.'
-    - '&fKhi bạn offline, máy vẫn tích'
+    - '&fKhi bạn offline, Generators vẫn tích'
     - '&ftiền để bạn nhận sau.'
     - ''
-    - '&8[&#7CFC9AChuột phải vào máy để dùng&8]'
+    - '&8[&#7CFC9AChuột phải vào Generators để dùng&8]'
 
 offline-token:
   material: CLOCK

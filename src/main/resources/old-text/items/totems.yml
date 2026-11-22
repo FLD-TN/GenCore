@@ -7,6 +7,12 @@ totems:
     - '&a⬩ &fRadius: Chunk Cube'
     - '&a⬩ &fDuration: 30m'
     - '&a⬩ &fTarget: Personal Totem'
+    lore~2:
+    - ''
+    - '&a⬩ &fHiệu ứng: x3 đồ rơi từ máy'
+    - '&a⬩ &fPhạm vi: 1 cube'
+    - '&a⬩ &fThời gian: 30 phút'
+    - '&a⬩ &fÁp dụng: Totem cá nhân'
   mining:
     lore:
     - ''

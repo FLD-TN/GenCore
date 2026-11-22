@@ -190,20 +190,20 @@ tab-icons:
       - ''
       - '&eChuột trái để mở'
   my-gens:
-    title: 'Máy của tôi'
+    title: 'Generators của tôi'
     material: FURNACE
-    name: '&#FFB86BMáy của tôi'
+    name: '&#FFB86BGenerators của tôi'
     lore:
       - '&fXem mọi Generators bạn đã đặt'
       - '&fvà vị trí của chúng.'
       - ''
       - '&eChuột trái để mở'
   repair:
-    title: 'Sửa máy'
+    title: 'Sửa Generators'
     material: ANVIL
-    name: '&#55FFFFSửa máy'
+    name: '&#55FFFFSửa Generators'
     lore:
-      - '&fHồi độ bền cho các máy'
+      - '&fHồi độ bền cho các Generators'
       - '&ftrong túi đồ của bạn.'
       - ''
       - '&eChuột trái để mở'
@@ -264,9 +264,9 @@ tab-icons:
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   gen-storage:
-    title: 'Kho máy'
+    title: 'Kho Generators'
     material: BARREL
-    name: '&#C8A27AKho máy'
+    name: '&#C8A27AKho Generators'
     lore:
       - '&fGenerators được trả về khi'
       - '&fmap làm mới hằng tuần nằm ở đây.'
@@ -503,13 +503,13 @@ tab-info:
     name: '&#FFB86BThông tin Generators'
     lore:
       - '&fGenerators là nguồn'
-      - '&fthu nhập chính. Đặt máy lên'
-      - '&fcube của bạn để máy rơi đồ.'
+      - '&fthu nhập chính. Đặt Generators lên'
+      - '&fcube của bạn để Generators rơi đồ.'
       - ''
       - '&fĐộ bền là số lần bạn được'
-      - '&fphá và đặt lại máy. Mỗi máy'
+      - '&fphá và đặt lại Generators. Mỗi Generators'
       - '&fcó 3 lần để tránh lạm dụng'
-      - '&fkhi bị raid hay khi dời máy.'
+      - '&fkhi bị raid hay khi dời Generators.'
       - ''
       - '&7Cầm đồ rơi và chuột phải để bán.'
   shop-tools-combat:
@@ -519,9 +519,9 @@ tab-info:
       - '&fĐồ mua ở đây là đồ thường.'
       - '&fPhù phép ở tab Phù phép.'
       - ''
-      - '&fCúp dùng để phá máy: cúp'
+      - '&fCúp dùng để phá Generators: cúp'
       - '&fcàng cao cấp thì phá được'
-      - '&fmáy càng mạnh.'
+      - '&fGenerators càng mạnh.'
   shop-protection:
     material: BOOK
     name: '&#B57BFFThông tin block thủ'

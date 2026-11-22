@@ -58,7 +58,7 @@ public final class MyGensTab implements MenuTab {
     @Override
     public String title(Player viewer) {
         if (repairing.contains(viewer.getUniqueId())) return repair.title(viewer);
-        return gui().str("tabs.my-gens.title", "Máy của tôi");
+        return gui().str("tabs.my-gens.title", "Generators của tôi");
     }
 
     @Override
