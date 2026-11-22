@@ -143,7 +143,10 @@ final class OldDefaults {
                     // personal respawn beacon is a BEACON block (owner, 18/11/2026)
                     Map.entry("beacons.personal.material", "LODESTONE")),
             // weekly reset removes placed generators (Pika, 16/11/2026)
-            "messages.yml", Map.of("reset-warning",
+            "messages.yml", Map.of(
+                    // only swords hit turrets (22/11/2026)
+                    "turret-need-weapon", "&#FF6B6B✘ Hãy cầm kiếm hoặc rìu để đánh turret",
+                    "reset-warning",
                     "&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166, máy đang đặt sẽ về Kho máy",
                     // no-build areas, play area with heights (17/11/2026)
                     "no-prefix", Any.of(
