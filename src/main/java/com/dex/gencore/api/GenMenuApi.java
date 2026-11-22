@@ -536,6 +536,56 @@ public final class GenMenuApi {
         return new com.dex.gencore.hook.MainThreadCache(owner, compute);
     }
 
+    /**
+     * A GenCore item (GenVoucher rewards...): kind gen, pickaxe, core, beacon, block, drop, turret, bomb, totem, tactical,
+     * offlinetoken, offlineupgrade + id. {@code amount} for stackable kinds; gen / turret / pickaxe / core / beacon are
+     * one item each (give the stack several times). {@code null} when the kind or id is unknown.
+     */
+    public static org.bukkit.inventory.ItemStack item(String kind, String id, int amount) {
+        var pl = plugin();
+        int n = Math.max(1, Math.min(64, amount));
+        String k = kind == null ? "" : kind.toLowerCase(java.util.Locale.ROOT);
+        return switch (k) {
+            case "gen" -> {
+                var g = pl.types().generator(id);
+                yield g == null ? null : pl.items().generator(g, g.durability());
+            }
+            case "pickaxe" -> {
+                var p = pl.types().pickaxe(id);
+                yield p == null ? null : pl.items().pickaxe(p);
+            }
+            case "core" -> pl.items().core();
+            case "beacon" -> pl.items().personalBeacon();
+            case "block" -> {
+                var p = pl.types().protection(id);
+                yield p == null ? null : pl.items().protection(p, n);
+            }
+            case "drop" -> {
+                var g = pl.types().generator(id);
+                yield g == null ? null : pl.items().drop(g, n);
+            }
+            case "turret" -> {
+                var t = pl.items().extras().turret(id);
+                yield t == null ? null : pl.items().turret(t);
+            }
+            case "bomb" -> {
+                var b = pl.items().extras().bomb(id);
+                yield b == null ? null : pl.items().bomb(b, n);
+            }
+            case "totem" -> {
+                var t = pl.items().extras().totem(id);
+                yield t == null ? null : pl.items().totem(t, n);
+            }
+            case "tactical" -> {
+                var t = pl.items().extras().tactical(id);
+                yield t == null ? null : pl.items().tactical(t, n);
+            }
+            case "offlinetoken" -> pl.items().offlineToken(n);
+            case "offlineupgrade" -> pl.items().offlineUpgrade(n);
+            default -> null;
+        };
+    }
+
     /** The mailbox: sends items to a player (offline too). */
     public static void mail(java.util.UUID receiver, String senderName, java.util.List<org.bukkit.inventory.ItemStack> items) {
         plugin().mailbox().send(receiver, null, senderName, items);
