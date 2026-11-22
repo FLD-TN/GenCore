@@ -206,7 +206,7 @@ public final class GenItems {
 
     public ItemStack drop(Types.Generator g, int amount) {
         return build(g.drop(), amount, Kind.DROP, g.id(),
-                Text.fill(cfg.str("drop.name", "%name% &7(đồ máy)"), "name", g.name()),
+                Text.fill(cfg.str("drop.name", "%name%"), "name", g.name()),
                 lore("drop.lore", "value", Numbers.money(dropValue(g))));
     }
 

@@ -33,7 +33,7 @@ commands:
     usage: /pv [number]
     aliases: [pv]
   sell:
-    description: Bán đồ máy trong túi / bật tự bán
+    description: Bán vật phẩm trong túi / bật tự bán
     usage: /sell [all|auto]
     aliases: [sellall]
   genadmin:

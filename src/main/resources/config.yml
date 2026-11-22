@@ -109,7 +109,7 @@ cube:
   # để leo lên chiếm các cube trên cao (cube 16x16x16 chồng lên nhau theo chiều cao).
   # Không đặt được trong cube clan khác khi clan đó chưa raid được (Peace, shield): chống nhốt người.
   # Đồ Utility (trừ Respawn Beacon) đặt được ở cube mình, cube clan khác và cube chưa ai chiếm (chủ server 19/11/2026).
-  # Phễu trong cube clan khác không hút được đồ máy của clan đó.
+  # Phễu trong cube clan khác không hút được vật phẩm của clan đó.
   place-anywhere: [LADDER, SCAFFOLDING, OAK_SIGN, CHEST, HOPPER]
 
 core:
@@ -148,7 +148,7 @@ drops:
   # Cứ mỗi interval-seconds giây, mỗi máy rơi amount món. Giá 1 món = income x interval / amount
   interval-seconds: 5
   amount: 4
-  # Đống đồ máy (gộp theo cube + loại máy) tối đa bao nhiêu món; đầy thì máy loại đó ngừng rơi
+  # Đống vật phẩm của máy (gộp theo cube + loại máy) tối đa bao nhiêu món; đầy thì máy loại đó ngừng rơi
   pile-cap: 10000
   # Máy chỉ rơi đồ khi có ít nhất 1 thành viên clan online
   only-when-clan-online: true
@@ -162,10 +162,10 @@ drops:
   boost-stack: multiply
 
 sell:
-  # Shift + chuột phải = bán hết đồ máy trong túi (tạm tắt: dùng /sell all, /sell auto theo rank)
+  # Shift + chuột phải = bán hết vật phẩm trong túi (tạm tắt: dùng /sell all, /sell auto theo rank)
   sneak-sells-all: false
   # /sell all: quyền gencore.sell.all (rank hero trở lên); /sell auto: gencore.sell.auto (rank ultimate trở lên).
-  # Tự bán: đồ máy trong túi đồ được bán mỗi auto-every-seconds giây, đồ máy nhặt lên được bán luôn
+  # Tự bán: vật phẩm trong túi đồ được bán mỗi auto-every-seconds giây, vật phẩm nhặt lên được bán luôn
   # (không bán khi đang combat)
   auto-every-seconds: 3
   # Không bán khi đang combat: placeholder của plugin combat (cần PlaceholderAPI), '' = tắt
@@ -289,7 +289,7 @@ weekly-reset:
   # và nhóm My Generators (máy của tôi + Kho máy) hiện ở nút đổi nhóm. false = không có nhóm này, rời clan lúc
   # hoà bình thì máy về thẳng túi đồ.
   keep-generators: false
-  # false = đống đồ máy chưa ai nhặt lúc reset bị xoá luôn (như mọi thứ trên map). true = bán cho chủ máy trước khi xoá
+  # false = đống vật phẩm của máy chưa ai nhặt lúc reset bị xoá luôn (như mọi thứ trên map). true = bán cho chủ máy trước khi xoá
   sell-piles: false
   # Xoá home / vị trí /back / logout của Essentials ở world base khi world được làm mới (Pika xoá sethome lúc reset)
   clear-essentials-homes: true

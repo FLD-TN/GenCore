@@ -113,13 +113,13 @@ repaired: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9Amáy &7(&a%cost%&7)'
 # %cost%
 repair-all-confirm: '&#FFD166(!) Sửa tất cả tốn &a%cost%&#FFD166. Bấm lần nữa trong 10 giây để xác nhận'
 
-# ---------------------------------------------------------------- bán đồ máy
+# ---------------------------------------------------------------- bán vật phẩm
 sell-in-combat: '&#FF6B6B✘ Không bán được khi đang combat'
 # %amount% %money%
 sold-actionbar: '&#7CFC9A+%money% &7(bán %amount% món)'
-# Bán đồ máy: luôn hiện trong chat (làm bằng chứng)
-sold-chat: '&#7CFC9A✔ Đã bán &f%amount% &#7CFC9Amón đồ máy, nhận &a%money%'
-sold-auto-chat: '&#7CFC9A✔ Tự bán &f%amount% &#7CFC9Amón đồ máy, nhận &a%money%'
+# Bán vật phẩm: luôn hiện trong chat (làm bằng chứng)
+sold-chat: '&#7CFC9A✔ Đã bán &f%amount% &#7CFC9Avật phẩm, nhận &a%money%'
+sold-auto-chat: '&#7CFC9A✔ Tự động bán &f%amount% &#7CFC9Avật phẩm, nhận &a%money%'
 sold:
   title: ''
   subtitle: ''
@@ -279,13 +279,13 @@ vault-rename-prompt: '&#FFD166Nhập tên mới cho kho #%n% vào chat &7(tối 
 vault-renamed: '&#7CFC9A✔ Đã đổi tên kho #%n% thành &f%name%'
 vault-name-long: '&#FF6B6B✘ Tên quá dài, tối đa 24 ký tự'
 vault-icon-set: '&#7CFC9A✔ Đã đổi icon kho #%n%'
-sell-usage: '&#FFD166/sell all &7- bán hết đồ máy trong túi &8| &#FFD166/sell auto &7- bật / tắt tự bán'
+sell-usage: '&#FFD166/sell all &7- bán hết vật phẩm trong túi đồ &8| &#FFD166/sell auto &7- bật / tắt tự động bán'
 sell-all-no-perm: '&#FF6B6B✘ /sell all cần rank &fMaster &#FF6B6Btrở lên &7(/goldshop)'
 sell-auto-no-perm: '&#FF6B6B✘ /sell auto cần rank &fUltimate &#FF6B6Btrở lên &7(/goldshop)'
-sell-auto-on: '&#7CFC9A✔ Đã bật tự bán: đồ máy trong túi đồ được bán tự động'
-sell-auto-off: '&#FFD166Đã tắt tự bán'
-sell-nothing: '&7Không có đồ máy nào để bán'
-sell-wand-removed: '&#FFD166Sell Wand đã bị bỏ khỏi server. Bán đồ máy bằng /sell all hoặc /sell auto (theo rank)'
+sell-auto-on: '&#7CFC9A✔ Đã bật tự động bán vật phẩm'
+sell-auto-off: '&#FF6B6B✘ Đã tắt tự động bán vật phẩm'
+sell-nothing: '&7Không có vật phẩm nào để bán'
+sell-wand-removed: '&#FFD166Sell Wand đã bị bỏ khỏi server. Bán vật phẩm bằng /sell all hoặc /sell auto (theo rank)'
 core-near-protection: '&#FF6B6B✘ Phải đặt cách mọi block thủ ít nhất &e%blocks% block'
 protection-near-core: '&#FF6B6B✘ Phải đặt cách lõi Cube ít nhất &e%blocks% &#FF6B6Bblock'
 totem-place-block: '&#FF6B6B✘ Chuột phải vào 1 block để đặt totem'
