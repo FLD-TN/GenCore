@@ -223,10 +223,9 @@ turrets:
   per-player: 6
   # Pika: các turret phải cách nhau ít nhất bấy nhiêu block (0 = tắt)
   min-gap: 2
-  # Đánh turret: chỉ kiếm (hit-damage-sword) và rìu (hit-damage-axe) trừ máu, và phải chém đủ lực
+  # Đánh turret: chỉ kiếm trừ máu (hit-damage-sword), và phải chém đủ lực
   # (min-charge: thanh đánh từ 0.5 = nửa thanh trở lên), chống spam click
   hit-damage-sword: 10
-  hit-damage-axe: 20
   min-charge: 0.5
   # Người ngoài đập turret 1 lần trừ bao nhiêu máu
   hit-damage: 10

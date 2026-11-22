@@ -297,14 +297,14 @@ public final class TurretService {
     }
 
     /**
-     * Health a hit takes off a turret: only swords (turrets.hit-damage-sword, 10) and axes (hit-damage-axe, 20), and
+     * Health a hit takes off a turret: only swords (turrets.hit-damage-sword, 10), and
      * only a charged swing (turrets.min-charge, at least half the attack bar): no spam clicking a turret down.
      */
     public int hitDamage(Player p) {
         String m = p.getInventory().getItemInMainHand().getType().name();
+        // only swords hit turrets (owner 22/11/2026)
         boolean sword = m.endsWith("_SWORD");
-        boolean axe = m.endsWith("_AXE") && !m.endsWith("PICKAXE");
-        if (!sword && !axe) {
+        if (!sword) {
             // tell the player to take a sword, at most once every 3 seconds (no chat spam while clicking)
             long now = System.currentTimeMillis();
             Long last = weaponHint.get(p.getUniqueId());
@@ -315,8 +315,7 @@ public final class TurretService {
             return 0;
         }
         if (p.getAttackCooldown() < (float) plugin.cfg().num("turrets.min-charge", 0.5)) return 0;
-        return sword ? Math.max(0, plugin.cfg().integer("turrets.hit-damage-sword", 10))
-                : Math.max(0, plugin.cfg().integer("turrets.hit-damage-axe", 20));
+        return Math.max(0, plugin.cfg().integer("turrets.hit-damage-sword", 10));
     }
 
     /** last "take a sword" hint per player */

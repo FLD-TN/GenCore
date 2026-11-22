@@ -181,7 +181,7 @@ turret-extra-no-xu: '&#FF6B6B✘ Bạn không đủ &e%price% Xu &#FF6B6Bđể �
 turret-place-gone: '&#FF6B6B✘ Không đặt được turret ở chỗ đó nữa, hãy đặt lại'
 turret-protected-cube: '&#FF6B6B✘ Không thể đặt turret vào Cube đang được bảo vệ'
 turret-no-build-near: '&#FF6B6B✘ Không thể đặt sát turret'
-turret-need-weapon: '&#FF6B6B✘ Hãy cầm kiếm hoặc rìu để đánh turret'
+turret-need-weapon: '&#FF6B6B✘ Hãy cầm kiếm để đánh turret'
 turret-placed: '&#7CFC9A✔ Đã đặt %name%'
 turret-destroyed: '&#7CFC9A✔ Đã phá %name%'
 turret-damaged-lost: '&#FFD166(!) Turret đã mất máu nên không lấy lại được'
