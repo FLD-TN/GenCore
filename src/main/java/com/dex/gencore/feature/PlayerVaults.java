@@ -186,6 +186,67 @@ public final class PlayerVaults implements Listener, TabExecutor {
         return out;
     }
 
+    // ------------------------------------------------------------------ /pvadmin <player> [n]
+
+    /**
+     * {@code /pvadmin <player> [n]} (owner 23/11/2026): staff open (and may edit) a vault of any player, online or
+     * not. The same inventory as the owner's when both have it open, so nothing is lost or copied.
+     */
+    public TabExecutor adminCommand() {
+        return new TabExecutor() {
+            @Override
+            public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+                if (!sender.hasPermission("gencore.admin")) {
+                    plugin.messages().send(sender, "no-permission");
+                    return true;
+                }
+                if (!(sender instanceof Player p)) {
+                    sender.sendMessage("Players only");
+                    return true;
+                }
+                if (args.length == 0) {
+                    p.sendMessage(Text.color("&#FFD166/" + label + " <tên> [số túi 1-" + max() + "]"));
+                    return true;
+                }
+                var target = Bukkit.getOfflinePlayerIfCached(args[0]);
+                if (target == null) {
+                    plugin.messages().send(p, "player-not-found", "player", args[0]);
+                    return true;
+                }
+                int n = 1;
+                if (args.length > 1) {
+                    try {
+                        n = Integer.parseInt(args[1]);
+                    } catch (NumberFormatException ex) {
+                        p.sendMessage(Text.color("&#FF6B6B✘ Số túi phải là số từ 1 đến " + max()));
+                        return true;
+                    }
+                }
+                if (n < 1 || n > max()) {
+                    p.sendMessage(Text.color("&#FF6B6B✘ Số túi phải từ 1 đến " + max()));
+                    return true;
+                }
+                p.sendMessage(Text.color("&#7CFC9A✔ Mở túi #" + n + " của &f" + target.getName()));
+                open(p, target.getUniqueId(), n);
+                return true;
+            }
+
+            @Override
+            public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+                List<String> out = new ArrayList<>();
+                if (!sender.hasPermission("gencore.admin")) return out;
+                if (args.length == 1) {
+                    for (Player o : Bukkit.getOnlinePlayers()) {
+                        if (o.getName().toLowerCase().startsWith(args[0].toLowerCase())) out.add(o.getName());
+                    }
+                } else if (args.length == 2) {
+                    for (int i = 1; i <= max(); i++) out.add(String.valueOf(i));
+                }
+                return out;
+            }
+        };
+    }
+
     // ------------------------------------------------------------------ name / icon (Pika: right click icon, shift right rename)
 
     /** viewer -> vault waiting for a new icon (next click on an item of the inventory). */

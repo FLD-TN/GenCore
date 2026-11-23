@@ -29,6 +29,10 @@ commands:
     description: Player vaults
     usage: /pv [number]
     aliases: [pv]
+  pvadmin:
+    description: Xem / sửa túi đồ cá nhân của người chơi khác
+    usage: /pvadmin <tên> [số]
+    permission: gencore.admin
   sell:
     description: Bán vật phẩm trong túi / bật tự bán
     usage: /sell [all|auto]

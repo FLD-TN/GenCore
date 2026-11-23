@@ -267,6 +267,7 @@ public final class GenCorePlugin extends JavaPlugin {
         command("genadmin", new AdminCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
         command("playervault", vaults);
+        command("pvadmin", vaults.adminCommand());
         placedTotems = new com.dex.gencore.feature.PlacedTotems(this);
         placedTotems.start();
         selling = new com.dex.gencore.feature.Selling(this);
