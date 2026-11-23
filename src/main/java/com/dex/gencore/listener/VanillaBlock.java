@@ -47,7 +47,39 @@ public final class VanillaBlock implements Listener {
         } else if (type == InventoryType.ENCHANTING && enchanting(h)) {
             event.setCancelled(true);
             if (h instanceof Player p) plugin.messages().send(p, "vanilla-enchanting-off");
+        } else {
+            // anvil, smithing table, grindstone (owner 23/11/2026)
+            String key = switch (type) {
+                case ANVIL -> "anvil";
+                case SMITHING -> "smithing";
+                case GRINDSTONE -> "grindstone";
+                default -> null;
+            };
+            if (key != null && off(key, h)) {
+                event.setCancelled(true);
+                if (h instanceof Player p) plugin.messages().send(p, "vanilla-" + key + "-off");
+            }
         }
+    }
+
+    private boolean off(String key, HumanEntity h) {
+        return !plugin.cfg().bool("vanilla." + key, false) && !h.hasPermission(BYPASS);
+    }
+
+    /** Safety for a screen another plugin opens: no result. */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onAnvil(org.bukkit.event.inventory.PrepareAnvilEvent event) {
+        if (event.getViewers().isEmpty() || off("anvil", event.getViewers().get(0))) event.setResult(null);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onSmithing(org.bukkit.event.inventory.PrepareSmithingEvent event) {
+        if (event.getViewers().isEmpty() || off("smithing", event.getViewers().get(0))) event.setResult(null);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onGrindstone(org.bukkit.event.inventory.PrepareGrindstoneEvent event) {
+        if (event.getViewers().isEmpty() || off("grindstone", event.getViewers().get(0))) event.setResult(null);
     }
 
     /** The 2x2 grid of the inventory (and any crafting screen another plugin opens): no result. */

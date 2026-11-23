@@ -338,10 +338,14 @@ damage-bonus:
   max-dealt: 30
   max-taken: 30
 
-# Chế tạo / phù phép vanilla (chủ server 23/11/2026). false = tắt: không mở bàn chế tạo, ô chế tạo 2x2 trong túi đồ
+# Chế tạo / phù phép / đe / bàn rèn / đá mài vanilla (chủ server 23/11/2026). false = tắt: không mở bàn chế tạo, ô chế tạo 2x2 trong túi đồ
 # không ra đồ, Crafter không chế tạo, không mở bàn phù phép vanilla. true = như vanilla.
 # Quyền gencore.vanilla.bypass (OP không tự có) vẫn dùng vanilla. Bàn phù phép / ender chest gán lệnh bằng
 # /ga clickblock set <lệnh> thì mở lệnh đó (vd. enchant, pv) thay vì màn hình vanilla.
 vanilla:
   crafting: false
   enchanting: false
+  # đe, bàn rèn (smithing), đá mài (grindstone): false = không mở được
+  anvil: false
+  smithing: false
+  grindstone: false
