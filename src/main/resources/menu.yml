@@ -92,6 +92,7 @@ commands:
   playtime: playtime
   loadout: 'group:loadout'
   enchant: enchant
+  enchants: enchant
   soulshop: soul-shop
   souls: soul-shop
   potions: 'shop:potions'

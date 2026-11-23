@@ -290,7 +290,7 @@ totem-already: '&#FF6B6B✘ %name% &#FF6B6Bcủa bạn vẫn đang hoạt độn
 totem-placed: '&#7CFC9A✔ Đã đặt %name% &7(%time%)'
 totem-expired: '&#FFD166%name% &#FFD166của bạn đã hết hạn'
 vanilla-crafting-off: '&#FF6B6B✘ Chế tạo đã bị tắt trên server'
-vanilla-enchanting-off: '&#FF6B6B✘ Bàn phù phép vanilla đã bị tắt, dùng &f/enchant'
+vanilla-enchanting-off: '&#FF6B6B✘ Bàn phù phép vanilla đã bị tắt, dùng &f/enchants'
 totem-money-cube: '&#FF6B6B✘ Cube này đã có 1 Money Totem đang hoạt động'
 totem-crowded: '&#FF6B6B✘ Chỗ này đã có 2 totem chồng vùng nhau, hãy đặt xa hơn'
 totem-near-spawn: '&#FF6B6B✘ Quá gần spawn, vùng của totem không được chạm vào spawn'
