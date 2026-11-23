@@ -516,6 +516,20 @@ vaults:
     - '&#AC8AFF⬩ &fTối đa %max% rương theo rank'
     - ''
     - '&8[&#7CFC9AChuột trái để mở&8]'
+    name~2: '&#AC8AFFRương riêng'
+    lore~3:
+    - ''
+    - '&fCất &#AC8AFFđồ &fan toàn trong'
+    - '&fcác &#AC8AFFrương riêng&f, không mất.'
+    - '&fNhư thêm túi đồ ở mọi nơi!'
+    - ''
+    - ' &fSố rương: &#AC8AFF%owned%'
+    - ''
+    - '&#AC8AFFGồm có:'
+    - '&#AC8AFF&l◦&#AC8AFF &fMở các rương đã có'
+    - '&#AC8AFF&l◦&#AC8AFF &fTối đa %max% rương theo rank'
+    - ''
+    - '&8[&#7CFC9AChuột trái để mở&8]'
   default-name: 'Vault #%n%'
   owned:
     lore:
@@ -549,6 +563,23 @@ vaults:
     - '&fto this player vault yet.'
     - ''
     - '&e▸ Click view the gold shop!'
+    name~2: '&#FF5555Rương #%n%'
+    lore~2:
+    - ''
+    - '&fBạn chưa mở'
+    - '&frương này.'
+    - ''
+    - '&fRương này mở được'
+    - '&fkhi lên rank cao hơn'
+    - '&fto &7<%rank%&7>'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
+    lore-no-rank~2:
+    - ''
+    - '&fBạn chưa mở'
+    - '&frương này.'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
   info:
     name: '&#55FFFF&lInformation'
     lore:
@@ -562,6 +593,17 @@ vaults:
     - ''
     - '&fYou can personalize your vaults'
     - '&fby changing their names or icons.'
+    lore~2:
+    - ''
+    - '&fRương riêng là chỗ cất đồ'
+    - '&fan toàn cho những món'
+    - '&fgiá trị của bạn.'
+    - '&fGiống như có thêm túi đồ'
+    - '&fmở bằng một lệnh'
+    - '&fđơn giản!'
+    - ''
+    - '&fBạn có thể đổi tên'
+    - '&fvà biểu tượng của rương.'
   ranks:
     name: '&6Goldshop'
     lore:
@@ -570,6 +612,15 @@ vaults:
     - '&fcome with extra vaults.'
     - ''
     - '&e▸ Click to view the gold shop!'
+    lore~2:
+    - ''
+    - '&fCần thêm rương? Rank cao hơn'
+    - '&fcó thêm rương.'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
+  title~2: Rương riêng
+  vault-title~2: 'Rương #%n%'
+  default-name~2: 'Rương #%n%'
 library:
   title: Item Library
   enemy: Enemy

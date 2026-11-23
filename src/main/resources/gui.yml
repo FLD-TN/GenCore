@@ -605,33 +605,33 @@ playtime:
     seconds: 'giây'
 
 vaults:
-  # Tab: V = mỗi ô một kho (theo thứ tự)
+  # Tab: V = mỗi ô một túi (theo thứ tự)
   layout:
     - '.......'
     - '.VVVVV.'
     - '.VVVVV.'
     - '.VVVVV.'
     - '.......'
-  title: 'Rương riêng'
-  vault-title: 'Rương #%n%'
+  title: 'Túi đồ cá nhân'
+  vault-title: 'Túi #%n%'
   # %owned% %max%
   tab:
     material: ENDER_CHEST
-    name: '&#AC8AFFRương riêng'
+    name: '&#AC8AFFTúi đồ cá nhân'
     lore:
       - ''
       - '&fCất &#AC8AFFđồ &fan toàn trong'
-      - '&fcác &#AC8AFFrương riêng&f, không mất.'
-      - '&fNhư thêm túi đồ ở mọi nơi!'
+      - '&f&#AC8AFFtúi đồ cá nhân&f, không mất.'
+      - '&fMang theo ở mọi nơi!'
       - ''
-      - ' &fSố rương: &#AC8AFF%owned%'
+      - ' &fSố túi: &#AC8AFF%owned%'
       - ''
       - '&#AC8AFFGồm có:'
-      - '&#AC8AFF&l◦&#AC8AFF &fMở các rương đã có'
-      - '&#AC8AFF&l◦&#AC8AFF &fTối đa %max% rương theo rank'
+      - '&#AC8AFF&l◦&#AC8AFF &fMở các túi đã có'
+      - '&#AC8AFF&l◦&#AC8AFF &fTối đa %max% túi theo rank'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
-  default-name: 'Rương #%n%'
+  default-name: 'Túi #%n%'
   # %name% %n%
   owned:
     material: CHEST
@@ -652,13 +652,13 @@ vaults:
       - '&8[&#FF8A8AChuột phải để huỷ&8]'
   # %n% %rank%
   locked:
-    name: '&#FF5555Rương #%n%'
+    name: '&#FF5555Túi #%n%'
     lore:
       - ''
       - '&fBạn chưa mở'
-      - '&frương này.'
+      - '&ftúi này.'
       - ''
-      - '&fRương này mở được'
+      - '&fTúi này mở được'
       - '&fkhi lên rank cao hơn'
       - '&fto &7<%rank%&7>'
       - ''
@@ -666,10 +666,10 @@ vaults:
     lore-no-rank:
       - ''
       - '&fBạn chưa mở'
-      - '&frương này.'
+      - '&ftúi này.'
       - ''
       - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
-  # rank mở kho thứ n (prefix rank của server; số kho mỗi rank = quyền genpvp.vaults.<n>)
+  # rank mở túi thứ n (prefix rank của server; số túi mỗi rank = quyền genpvp.vaults.<n>)
   unlock-ranks:
     2: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
     3: '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ'
@@ -681,7 +681,7 @@ vaults:
     name: '&#55FFFFThông tin'
     lore:
       - ''
-      - '&fRương riêng là chỗ cất đồ'
+      - '&fTúi đồ cá nhân là chỗ cất đồ'
       - '&fan toàn cho những món'
       - '&fgiá trị của bạn.'
       - '&fGiống như có thêm túi đồ'
@@ -689,15 +689,15 @@ vaults:
       - '&fđơn giản!'
       - ''
       - '&fBạn có thể đổi tên'
-      - '&fvà biểu tượng của rương.'
-  # kho khoá: bấm vào mở tab này
+      - '&fvà biểu tượng của túi.'
+  # túi khoá: bấm vào mở tab này
   ranks:
     material: GOLD_INGOT
     name: '&6Shop Xu'
     lore:
       - ''
-      - '&fCần thêm rương? Rank cao hơn'
-      - '&fcó thêm rương.'
+      - '&fCần thêm túi? Rank cao hơn'
+      - '&fcó thêm túi.'
       - ''
       - '&8[&#7CFC9AChuột trái để xem Shop Xu&8]'
     tab: 'xushop:ranks'

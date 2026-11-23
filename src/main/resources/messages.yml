@@ -247,9 +247,9 @@ playtime-claimed: '&#7CFC9A✔ Đã nhận thưởng %name%'
 # %player% %count%
 # %count%
 vault-usage: '&#FFD166/pv <số>'
-vault-error: '&#FF6B6B✘ Không đọc được kho, báo admin'
+vault-error: '&#FF6B6B✘ Không đọc được túi, báo admin'
 # %n% %owned%
-vault-locked: '&#FF6B6B✘ Bạn chỉ có %owned% kho'
+vault-locked: '&#FF6B6B✘ Bạn chỉ có %owned% túi'
 protection-team-only: '&#FF6B6BChỉ người trong clan sở hữu mới dùng được'
 # %name%
 offline-upgrade-applied: '&#7CFC9A✔ %name% &#7CFC9Ađã có thu nhập offline'
@@ -270,10 +270,10 @@ block-strength-used: '&#7CFC9A✔ &f%count% &#7CFC9Ablock thủ đã lên 1 tier
 rune-nothing: '&#FF6B6B✘ Món đồ này không có enchant nào nâng được nữa'
 # %enchant% %level%
 rune-used: '&#7CFC9A✔ %enchant% &#7CFC9Alên cấp &f%level%'
-vault-rename-prompt: '&#FFD166Nhập tên mới cho kho #%n% vào chat &7(tối đa 24 ký tự, gõ &fcancel &7để huỷ)'
-vault-renamed: '&#7CFC9A✔ Đã đổi tên kho #%n% thành &f%name%'
+vault-rename-prompt: '&#FFD166Nhập tên mới cho túi #%n% vào chat &7(tối đa 24 ký tự, gõ &fcancel &7để huỷ)'
+vault-renamed: '&#7CFC9A✔ Đã đổi tên túi #%n% thành &f%name%'
 vault-name-long: '&#FF6B6B✘ Tên quá dài, tối đa 24 ký tự'
-vault-icon-set: '&#7CFC9A✔ Đã đổi icon kho #%n%'
+vault-icon-set: '&#7CFC9A✔ Đã đổi icon túi #%n%'
 sell-usage: '&#FFD166/sell all &7- bán hết vật phẩm trong túi đồ &8| &#FFD166/sell auto &7- bật / tắt tự động bán'
 sell-all-no-perm: '&#FF6B6B✘ /sell all cần rank &fMaster &#FF6B6Btrở lên &7(/goldshop)'
 sell-auto-no-perm: '&#FF6B6B✘ /sell auto cần rank &fUltimate &#FF6B6Btrở lên &7(/goldshop)'

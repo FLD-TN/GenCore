@@ -79,3 +79,8 @@ cube-info-claimed~2:
 - '&7⬩ Chủ: %clan%'
 - '&7⬩ Generators: &f%gens%&7/&f%max%'
 - '&7⬩ Lõi: &f%core%'
+vault-error: '&#FF6B6B✘ Không đọc được kho, báo admin'
+vault-locked: '&#FF6B6B✘ Bạn chỉ có %owned% kho'
+vault-rename-prompt: '&#FFD166Nhập tên mới cho kho #%n% vào chat &7(tối đa 24 ký tự, gõ &fcancel &7để huỷ)'
+vault-renamed: '&#7CFC9A✔ Đã đổi tên kho #%n% thành &f%name%'
+vault-icon-set: '&#7CFC9A✔ Đã đổi icon kho #%n%'
