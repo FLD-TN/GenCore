@@ -107,6 +107,15 @@ public final class GenMenuApi {
         return plugin().cubes().owner(com.dex.gencore.util.BlockPos.of(at));
     }
 
+    /** Core positions of every cube a clan holds, oldest claim first. */
+    public static java.util.List<com.dex.gencore.util.BlockPos> clanCores(java.util.UUID clan) {
+        java.util.List<com.dex.gencore.world.Cubes.Claim> claims = new java.util.ArrayList<>(plugin().cubes().of(clan));
+        claims.sort(java.util.Comparator.comparingLong(com.dex.gencore.world.Cubes.Claim::claimedAt));
+        java.util.List<com.dex.gencore.util.BlockPos> out = new java.util.ArrayList<>();
+        for (var c : claims) out.add(c.core());
+        return out;
+    }
+
     /** The chunk cube of a place (key of {@link #addDropBoost}). */
     public static com.dex.gencore.util.CubePos cubeOf(org.bukkit.Location at) {
         return com.dex.gencore.util.BlockPos.of(at).cube();

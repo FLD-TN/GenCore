@@ -24,7 +24,7 @@ final class NewDefaults {
             // GenClans Team Permissions: home and cube core permissions (19/11/2026)
             "team-menu.yml", List.of("permissions.list.USE_HOME", "permissions.list.SET_HOME",
                     "permissions.list.PLACE_CORE", "permissions.list.BREAK_CORE", "permissions.list.OPEN_MANAGEMENT",
-                    "permissions.list.MANAGE_TURRETS"),
+                    "permissions.list.MANAGE_TURRETS", "permissions.list.MANAGE_ALLIES"),
             // pets tab out of Loadout into a hidden group (/pets only) (19/11/2026)
             "menu.yml", List.of("groups.pets", "commands.shopxu", "commands.rank", "commands.shopcosmetic",
                     "commands.shopclass", "commands.cosmetic", "commands.event", "commands.shopsoul",
