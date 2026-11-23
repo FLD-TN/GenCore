@@ -786,6 +786,10 @@ public final class BuildListener implements Listener {
         if (owner != null) {
             plugin.messages().send(owner, "gen-stolen-notify", "name", type.name(), "player", p.getName(),
                     "x", g.pos().x(), "y", g.pos().y(), "z", g.pos().z());
+        } else {
+            // shown at the next join ("While you were offline", Pika)
+            plugin.offlineRaids().add(g.owner(), left > 0 ? "offline-raid-gen-stolen" : "offline-raid-gen-shattered",
+                    "name", type.name(), "player", p.getName(), "x", g.pos().x(), "y", g.pos().y(), "z", g.pos().z());
         }
     }
 

@@ -99,6 +99,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Deliveries deliveries;
     private com.dex.gencore.feature.PlayerVaults vaults;
     private com.dex.gencore.feature.ClickBlocks clickBlocks;
+    private com.dex.gencore.feature.OfflineRaidLog offlineRaids;
     private com.dex.gencore.feature.Selling selling;
     private com.dex.gencore.feature.PlacedTotems placedTotems;
     private com.dex.gencore.feature.ItemStyle itemStyle;
@@ -248,6 +249,8 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new com.dex.gencore.listener.DamageBonusListener(this), this);
         pm.registerEvents(vaults, this);
         clickBlocks = new com.dex.gencore.feature.ClickBlocks(this);
+        offlineRaids = new com.dex.gencore.feature.OfflineRaidLog(this);
+        pm.registerEvents(offlineRaids, this);
         pm.registerEvents(clickBlocks, this);
         pm.registerEvents(new com.dex.gencore.listener.VanillaBlock(this), this);
         pm.registerEvents(itemStyle, this);
@@ -369,6 +372,7 @@ public final class GenCorePlugin extends JavaPlugin {
             piles.flush();
         }
         if (vaults != null) vaults.saveAll();
+        if (offlineRaids != null) offlineRaids.save();
         if (stats != null) stats.flush();
         if (cubeService != null) cubeService.removeAllHolograms();
         if (turretService != null) turretService.removeAllHolograms();
@@ -701,6 +705,7 @@ public final class GenCorePlugin extends JavaPlugin {
         turrets.clear();
         bombs.clearMines();
         if (placedTotems != null) placedTotems.clear();
+        if (offlineRaids != null) offlineRaids.clear();
         if (wholeSeason) {
             genStorage.clear();
             playerData.clear();
@@ -808,6 +813,10 @@ public final class GenCorePlugin extends JavaPlugin {
     /** Items owed to a player: now when online, else on the next join (the old /mail is gone). */
     public com.dex.gencore.feature.Deliveries deliveries() {
         return deliveries;
+    }
+
+    public com.dex.gencore.feature.OfflineRaidLog offlineRaids() {
+        return offlineRaids;
     }
 
     public com.dex.gencore.feature.ClickBlocks clickBlocks() {

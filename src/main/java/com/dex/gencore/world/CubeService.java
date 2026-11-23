@@ -176,7 +176,11 @@ public final class CubeService {
         remove(claim, removeBlock);
         for (UUID m : plugin.clans().members(claim.clan())) {
             Player p = Bukkit.getPlayer(m);
-            if (p == null) continue;
+            if (p == null) {
+                plugin.offlineRaids().add(m, "offline-raid-core-lost", "player", name,
+                        "x", claim.core().x(), "y", claim.core().y(), "z", claim.core().z());
+                continue;
+            }
             plugin.messages().send(p, "core-lost", "x", claim.core().x(), "y", claim.core().y(),
                     "z", claim.core().z(), "player", name);
             plugin.messages().title(p, "core-lost-title", "player", name);
