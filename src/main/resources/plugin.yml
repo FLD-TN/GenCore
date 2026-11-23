@@ -48,6 +48,9 @@ permissions:
   gencore.combat.bypass:
     description: Dùng lệnh / teleport khi đang combat
     default: op
+  gencore.vanilla.bypass:
+    description: Vẫn chế tạo / phù phép vanilla khi config.yml vanilla tắt
+    default: false
   gencore.bypass:
     description: Xây / phá mọi nơi (spawn, cube của clan khác)
     default: op

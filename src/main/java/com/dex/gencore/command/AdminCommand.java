@@ -24,7 +24,7 @@ import java.util.Locale;
 public final class AdminCommand implements TabExecutor {
 
     private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help",
-            "phase", "stat", "souls", "playtime");
+            "phase", "stat", "souls", "playtime", "clickblock");
     private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "totem",
             "tactical", "offlinetoken", "offlineupgrade");
 
@@ -54,6 +54,7 @@ public final class AdminCommand implements TabExecutor {
             case "stat" -> stat(sender, args);
             case "souls" -> souls(sender, args);
             case "playtime" -> playtime(sender, args);
+            case "clickblock" -> clickBlock(sender, args);
             case "reset" -> {
                 if (args.length < 2 || !args[1].equalsIgnoreCase("confirm")) {
                     say(sender, "&#FFD166(!) Reset map ngay: xoá base, lõi, Generators đang đặt; có GenMap thì sinh lại map tại chỗ, "
@@ -106,7 +107,48 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " stat <người> [key] [set|give|take] [số] &7- thống kê (kills, deaths...)");
         say(s, "&e/" + label + " souls <người> [set|give|take] [số]");
         say(s, "&e/" + label + " playtime <người> [set|give|take] [phút] &7- giờ chơi mùa này (Playtime Rewards)");
+        say(s, "&e/" + label + " clickblock set <lệnh> &7| &eremove &7| &elist &7- block đang nhìn mở lệnh khi chuột phải");
         say(s, "&e/" + label + " reload");
+    }
+
+    /** /ga clickblock set <command> | remove | list: the block looked at runs a command for the player who clicks it. */
+    private void clickBlock(CommandSender s, String[] a) {
+        String op = a.length >= 2 ? a[1].toLowerCase(Locale.ROOT) : "";
+        var cb = plugin.clickBlocks();
+        if (op.equals("list")) {
+            if (cb.all().isEmpty()) {
+                say(s, "&7Chưa có block nào được gán lệnh");
+                return;
+            }
+            say(s, "&#FFD166Block gán lệnh &7(" + cb.all().size() + ")");
+            cb.all().forEach((pos, cmd) -> say(s, "&7&l◦&7 " + pos.world() + " " + pos.x() + " " + pos.y() + " " + pos.z()
+                    + " &8- &f/" + cmd));
+            return;
+        }
+        if (!(s instanceof Player p)) {
+            say(s, "&#FF6B6B✘ Chỉ dùng trong game (nhìn vào block)");
+            return;
+        }
+        org.bukkit.block.Block b = p.getTargetBlockExact(6);
+        if (b == null || b.getType().isAir()) {
+            say(s, "&#FF6B6B✘ Hãy nhìn vào 1 block (trong 6 block)");
+            return;
+        }
+        String where = b.getType().name().toLowerCase(Locale.ROOT) + " &7(" + b.getX() + " " + b.getY() + " " + b.getZ() + ")";
+        switch (op) {
+            case "set" -> {
+                if (a.length < 3) {
+                    say(s, "&#FF6B6B✘ /genadmin clickblock set <lệnh>  &7vd. enchant, pv");
+                    return;
+                }
+                String cmd = String.join(" ", java.util.Arrays.copyOfRange(a, 2, a.length));
+                cb.set(b, cmd);
+                say(s, "&#7CFC9A✔ Đã gán &f" + where + " &#7CFC9A-> &f/" + cb.get(b));
+            }
+            case "remove" -> say(s, cb.remove(b) ? "&#7CFC9A✔ Đã bỏ lệnh của &f" + where
+                    : "&#FF6B6B✘ Block này chưa được gán lệnh");
+            default -> say(s, "&#FF6B6B✘ /genadmin clickblock set <lệnh> | remove | list");
+        }
     }
 
     // ------------------------------------------------------------------ test / admin values
@@ -413,6 +455,11 @@ public final class AdminCommand implements TabExecutor {
         if (!sender.hasPermission("gencore.admin")) return List.of();
         if (a.length == 1) return filter(SUBS, a[0]);
         String sub = a[0].toLowerCase(Locale.ROOT);
+        if (sub.equals("clickblock")) {
+            if (a.length == 2) return filter(List.of("set", "remove", "list"), a[1]);
+            if (a.length == 3 && a[1].equalsIgnoreCase("set")) return filter(List.of("enchant", "pv"), a[2]);
+            return List.of();
+        }
         if (sub.equals("give")) {
             if (a.length == 2) {
                 List<String> names = new ArrayList<>();

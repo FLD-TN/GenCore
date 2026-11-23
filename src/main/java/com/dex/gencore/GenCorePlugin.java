@@ -98,6 +98,7 @@ public final class GenCorePlugin extends JavaPlugin {
     private com.dex.gencore.feature.Playtime playtime;
     private com.dex.gencore.feature.Deliveries deliveries;
     private com.dex.gencore.feature.PlayerVaults vaults;
+    private com.dex.gencore.feature.ClickBlocks clickBlocks;
     private com.dex.gencore.feature.Selling selling;
     private com.dex.gencore.feature.PlacedTotems placedTotems;
     private com.dex.gencore.feature.ItemStyle itemStyle;
@@ -246,6 +247,9 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(deliveries, this);
         pm.registerEvents(new com.dex.gencore.listener.DamageBonusListener(this), this);
         pm.registerEvents(vaults, this);
+        clickBlocks = new com.dex.gencore.feature.ClickBlocks(this);
+        pm.registerEvents(clickBlocks, this);
+        pm.registerEvents(new com.dex.gencore.listener.VanillaBlock(this), this);
         pm.registerEvents(itemStyle, this);
         pm.registerEvents(new com.dex.gencore.feature.StatsListener(this), this);
         pm.registerEvents(new com.dex.gencore.feature.ItemNames(this), this);
@@ -803,6 +807,10 @@ public final class GenCorePlugin extends JavaPlugin {
     /** Items owed to a player: now when online, else on the next join (the old /mail is gone). */
     public com.dex.gencore.feature.Deliveries deliveries() {
         return deliveries;
+    }
+
+    public com.dex.gencore.feature.ClickBlocks clickBlocks() {
+        return clickBlocks;
     }
 
     public com.dex.gencore.feature.PlayerVaults vaults() {
