@@ -148,3 +148,5 @@ bombs:
   mortar:
     lore:
     - '&#FFD24C▸ &eChuột phải vào cube địch để phá hết turret'
+bombs.mortar.lore~2:
+  - '&8[&#7CFC9AChuột phải vào cube địch để phá hết turret&8]'

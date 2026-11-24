@@ -19,7 +19,7 @@ generator:
     - '{stats}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l◦&7 Đặt trong cube của clan'
+    - '&7&l◦&7 Đặt trong Cube của bang'
     - '&7&l◦&7 Mỗi lần nhấc lên mất 1 độ bền'
 
 drop:
@@ -43,7 +43,7 @@ core:
   name: '&#E02A2ACube Core'
   # Dòng mô tả dùng chung với shop (GenShop {info})
   info:
-    - '&fChiếm 1 cube (16x16x16)'
+    - '&fChiếm 1 Cube (16x16x16)'
     - '&fcho &#FF55FFbang hội&f, để'
     - '&fđặt Generators và xây'
     - '&fbase của bạn!'
@@ -53,8 +53,8 @@ core:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l◦&7 Mất lõi = Generators trong Cube bị cướp được'
-    - '&7&l◦&7 Hãy bọc lõi bằng block thủ'
+    - '&7&l◦&7 Mất Lõi Cube = Generators trong Cube bị cướp được'
+    - '&7&l◦&7 Hãy bọc Lõi Cube bằng block thủ'
 
 beacon-personal:
   name: '&#6F8BFFPersonal &fRespawn Beacon'
@@ -71,7 +71,7 @@ beacon-personal:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l◦&7 Đặt trong cube của clan'
+    - '&7&l◦&7 Đặt trong Cube của bang'
     - '&7&l◦&7 Mỗi người 1 beacon'
 
 protection:
@@ -94,7 +94,7 @@ protection:
     - '{access}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l◦&7 Đặt trong cube của clan'
+    - '&7&l◦&7 Đặt trong Cube của bang'
 
 menu:
   material: CLOCK
@@ -108,7 +108,7 @@ menu:
     - ''
     - '&7Tắt món này trong /settings'
     - ''
-    - '&#F9FA6AChuột phải để mở'
+    - '&8[&#F9FA6AChuột phải để mở&8]'
 
 turret:
   name: '%name%'
@@ -130,7 +130,7 @@ turret:
     - '{stats}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l◦&7 Đặt trong cube của clan'
+    - '&7&l◦&7 Đặt trong Cube của bang'
 
 bomb:
   # %damage% %radius% %cooldown% (lore riêng của từng bom ở bombs.yml thêm vào sau)

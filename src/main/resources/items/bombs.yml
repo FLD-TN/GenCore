@@ -117,7 +117,7 @@ bombs:
     fuse-seconds: 3
     cooldown: 60
     lore:
-      - '&8[&#7CFC9AChuột phải vào cube địch để phá hết turret&8]'
+      - '&8[&#7CFC9AChuột phải vào Cube địch để phá hết turret&8]'
   # Pika: Throwable, 60 damage total spread over the run, radius 3 per level, burrows 6 blocks over 5s, cooldown 15s
   drill:
     name: '&#55FFFF&lDrill'

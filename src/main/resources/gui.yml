@@ -70,7 +70,7 @@ tabs:
     material: WHITE_BANNER
     name: '&#7FDBFFBang hội'
     lore:
-      - '&#BFC7D5Clan, liên minh, slot thành viên'
+      - '&#BFC7D5Bang hội, đồng minh, slot thành viên'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
 
@@ -115,18 +115,18 @@ my-gens:
       - '&fHồi độ bền cho các Generators'
       - '&ftrong túi đồ của bạn.'
       - ''
-      - '&eChuột trái để mở'
+      - '&8[&eChuột trái để mở&8]'
   back:
     material: ARROW
     name: '&#FFB86BGenerators của tôi'
     lore:
-      - '&eChuột trái để quay lại'
+      - '&8[&eChuột trái để quay lại&8]'
   empty:
     material: BARRIER
     name: '&#FF8A8AChưa đặt Generators nào'
     lore:
       - '&#BFC7D5Mua Generators trong Cửa hàng rồi'
-      - '&#BFC7D5đặt vào cube của clan'
+      - '&#BFC7D5đặt vào Cube của bang'
   # %income% %durability% %max_durability% %x% %y% %z%
   lore:
     - '&#FFD166Thông tin:'
@@ -135,7 +135,7 @@ my-gens:
     - '&7&l◦&7 Vị trí: &f%x% %y% %z%'
     - ''
   working: '&#7CFC9A✔ Đang chạy'
-  stopped: '&#FF6B6B✘ Không chạy &7(cube mất lõi)'
+  stopped: '&#FF6B6B✘ Không chạy &7(mất Lõi Cube)'
   # %count% %limit% %income%
   summary:
     material: PAPER
@@ -186,12 +186,12 @@ clan:
     - '.......'
   none:
     material: GRAY_BANNER
-    name: '&#FF8A8AChưa có clan'
+    name: '&#FF8A8AChưa có bang hội'
     lore:
-      - '&#BFC7D5Tạo hoặc vào 1 clan để'
-      - '&#BFC7D5chiếm cube và đặt Generators'
+      - '&#BFC7D5Tạo hoặc vào 1 bang hội để'
+      - '&#BFC7D5chiếm Cube và đặt Generators'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+      - '&8[&#7CFC9AChuột trái để mở menu bang hội&8]'
   # %clan% %leader% %members% %slots% %allies% %cubes% %points%
   info:
     material: WHITE_BANNER
@@ -203,10 +203,10 @@ clan:
       - '&7&l◦&7 Đồng minh: &f%allies%'
       - '&7&l◦&7 Cube: &f%cubes%'
       - ''
-      - '&8[&#7CFC9AChuột trái để mở menu clan&8]'
+      - '&8[&#7CFC9AChuột trái để mở menu bang hội&8]'
   allies:
     material: TOTEM_OF_UNDYING
-    name: '&#7FDBFFLiên minh'
+    name: '&#7FDBFFĐồng minh'
     lore:
       - '&#BFC7D5Đồng minh không đánh nhau'
       - '&#BFC7D5và không phá đồ của nhau'
@@ -304,8 +304,8 @@ cube-menu:
       - 'OOOOOOOOO'
       - 'OOOOOOOOO'
       - '....B....'
-  title: 'Tổng quan cube'
-  gens-title: 'Generators trong cube'
+  title: 'Tổng quan Cube'
+  gens-title: 'Generators trong Cube'
   # %time% %cooldown%
   shield:
     material: SHIELD
@@ -326,7 +326,7 @@ cube-menu:
   # %count% %max%
   generators:
     material: FURNACE
-    name: '&#FFB86BGenerators trong cube'
+    name: '&#FFB86BGenerators trong Cube'
     lore:
       - '&7&l◦&7 Generators: &f%count%&7/&f%max%'
       - ''
@@ -348,12 +348,12 @@ cube-menu:
       - '&7&l◦&7 Turret: &f%count%&7/&f%max%'
   unclaim:
     material: BARRIER
-    name: '&#FF8A8ABỏ chiếm cube'
+    name: '&#FF8A8ABỏ chiếm Cube'
     lore:
       - '&#BFC7D5Lõi trở về túi đồ'
       - ''
       - '&#FFD166Lưu ý:'
-      - '&7&l◦&7 Generators trong cube sẽ ngừng chạy'
+      - '&7&l◦&7 Generators trong Cube sẽ ngừng chạy'
       - ''
       - '&8[&#FF8A8AShift + chuột trái 2 lần để bỏ&8]'
   # %income% %durability% %max_durability% %owner% %x% %y% %z%
@@ -455,7 +455,7 @@ offline:
     name: '&#FFD166Thu nhập offline'
     lore:
       - '&#BFC7D5Generators của bạn đứng yên khi'
-      - '&#BFC7D5cả clan offline'
+      - '&#BFC7D5cả bang offline'
       - ''
       - '&7&l◦&7 Thời gian: &f%time%'
       - '&7&l◦&7 Generators của bạn: &a%rate%/giây'
@@ -480,7 +480,7 @@ offline:
 phase-names:
   peace: "Hoà bình"
   pvp: "PvP"
-  eotw: 'Cuối tuần'
+  eotw: 'Ngày Thanh Trừng'
   ended: "Kết thúc mùa"
 
 tabs-extra: {}
@@ -555,7 +555,7 @@ playtime:
       - '&#FFD24C&l◦&#FFD24C &fQuà theo mốc giờ chơi'
       - '&#FFD24C&l◦&#FFD24C &fThưởng giờ chơi theo mùa'
       - ''
-      - '&eChuột trái để mở'
+      - '&8[&eChuột trái để mở&8]'
   name: '&#59AEEE&l%name%'
   # %need% %have%
   lore:
@@ -781,7 +781,7 @@ library:
         - '&fkẻ địch! Bom càng lớn'
         - '&fnổ càng mạnh!'
         - ''
-        - '&7Có trong Crate và Box.'
+        - '&7Có trong Crate và Hòm quà.'
         - ''
         - '&8[&#7CFC9AChuột trái để xem bom&8]'
     totems:
@@ -795,7 +795,7 @@ library:
         - '&fbuff cho đồng đội, hoặc'
         - '&fdebuff lên kẻ địch.'
         - ''
-        - '&7Có trong Crate và Box.'
+        - '&7Có trong Crate và Hòm quà.'
         - ''
         - '&8[&#7CFC9AChuột trái để xem totem&8]'
     pets:
@@ -820,9 +820,9 @@ library:
         - ''
         - '&fVật phẩm dùng có nhiều'
         - '&fkỹ năng và hiệu ứng đặc biệt.'
-        - '&fChuột phải để dùng!'
+        - '&8[&fChuột phải để dùng&8]'
         - ''
-        - '&7Có trong Crate và Box.'
+        - '&7Có trong Crate và Hòm quà.'
         - ''
         - '&8[&#7CFC9AChuột trái để xem vật phẩm dùng&8]'
   protection-lore:
@@ -966,7 +966,7 @@ confirm:
   place-core:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Đặt lõi'
+      name: '&a✔ Đặt Lõi Cube'
       lore:
         - ''
         - '&7▪ &fCube tại: &f%item%'
@@ -975,7 +975,7 @@ confirm:
         - '&8[&#7CFC9AChuột trái để đặt&8]'
     info:
       material: YELLOW_CONCRETE
-      name: '&eĐặt lõi cube?'
+      name: '&eĐặt Lõi Cube?'
       lore:
         - '&7Bang hội sẽ chiếm'
         - '&7cube này.'
@@ -985,7 +985,7 @@ confirm:
   break-core:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Phá lõi'
+      name: '&a✔ Phá Lõi Cube'
       lore:
         - ''
         - '&7▪ &fCube tại: &f%item%'
@@ -993,10 +993,10 @@ confirm:
         - '&8[&#7CFC9AChuột trái để phá&8]'
     info:
       material: YELLOW_CONCRETE
-      name: '&eBỏ chiếm cube?'
+      name: '&eBỏ chiếm Cube?'
       lore:
         - '&7Lõi về túi đồ, bang hội'
-        - '&7mất cube này.'
+        - '&7mất Cube này.'
   # Đặt thêm turret quá số miễn phí của cube (Pika): %item% = số turret cube đang có, %cost% = giá Xu
   turret-extra:
     'yes':
