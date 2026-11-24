@@ -114,3 +114,13 @@ items:
     - '&fCooldown: &c%cooldown% seconds'
     - ''
     - '&e▸ Right Click to use!'
+items.block-strength-bomb.lore~2:
+  - ''
+  - '&fBảo vật gia cố base.'
+  - '&fDùng để tăng phòng thủ ngay.'
+  - ''
+  - '&fTăng cấp cho mọi'
+  - '&fblock thủ trong'
+  - '&fcube này thêm &#5555FF+1 cấp&f!'
+  - ''
+  - '&8[&#7CFC9AChuột phải để dùng&8]'

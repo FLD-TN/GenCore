@@ -260,3 +260,8 @@ turret.lore~3:
   - ''
   - '&#FFD166Lưu ý:'
   - '&7&l◦&7 Đặt trong cube của clan'
+core.info~2:
+  - '&fChiếm 1 Cube (16x16x16)'
+  - '&fcho &#FF55FFbang hội&f, để'
+  - '&fđặt Generators và xây'
+  - '&fbase của bạn!'

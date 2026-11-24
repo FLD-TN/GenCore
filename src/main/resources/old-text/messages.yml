@@ -129,3 +129,8 @@ tactical-enemy-cube~2: '&#FF6B6B✘ Không dựng tháp vào Cube của clan ch�
 shield-lost-raiding: '&#FF6B6B(!) %player% &#FF6B6Bđã đi raid clan khác: shield của clan đã tắt'
 gens-to-storage-left~2: '&#FFD166%count% Generators của bạn ở base clan cũ đã về Kho Generators'
 gens-to-inventory-left~2: '&#FFD166%count% Generators của bạn ở base clan cũ đã về túi đồ'
+only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map base'
+cube-info-world: '&#FF6B6B✘ Bạn không ở map base'
+reset-warning~2: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166: base, block thủ, turret và Generators đang đặt sẽ mất'
+gens-to-storage-left~3: '&#FFD166%count% Generators của bạn ở base bang cũ đã về Kho Generators'
+gens-to-inventory-left~3: '&#FFD166%count% Generators của bạn ở base bang cũ đã về túi đồ'

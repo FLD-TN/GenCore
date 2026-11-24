@@ -21,7 +21,7 @@ item-not-here: '&#FF6B6B✘ Không thể sử dụng vật phẩm này tại đ�
 spawn-protected: '&#FF6B6B✘ Không xây / phá được ở spawn'
 # khu cấm xây trong config.yml no-build-areas (KOTH...). %name%
 area-protected: '&#FF6B6B✘ Không xây / phá được ở &f%name%'
-only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map base'
+only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map căn cứ'
 need-clan: '&#FF6B6B✘ Cần có bang mới đặt được Lõi Cube &7(/clan create)'
 # %x% %y% %z% (góc thấp nhất của cube)
 cube-claimed: '&#7CFC9A✔ Bang đã chiếm Cube tại &f%x% %y% %z%'
@@ -67,7 +67,7 @@ cube-not-yours: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, không thể
 cube-not-yours-break: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, không thể phá tại đây!'
 
 # /cube. %x% %y% %z% %gens% %clan% %max% %core%
-cube-info-world: '&#FF6B6B✘ Bạn không ở map base'
+cube-info-world: '&#FF6B6B✘ Bạn không ở map căn cứ'
 cube-info-free: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5chưa có chủ &7(đặt Lõi Cube để chiếm)'
 cube-info-spawn: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát spawn, không chiếm được'
 cube-info-border: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5nằm ngoài vùng chiếm được, không chiếm được'
@@ -164,7 +164,7 @@ phase-ended-title:
   title: '&#FFD166Kết thúc mùa'
   subtitle: ''
 # %minutes%
-reset-warning: '&#FFD166(!) Map base sẽ làm mới sau &f%minutes% phút&#FFD166: base, block thủ, turret và Generators đang đặt sẽ mất'
+reset-warning: '&#FFD166(!) Map căn cứ sẽ làm mới sau &f%minutes% phút&#FFD166: căn cứ, block thủ, turret và Generators đang đặt sẽ mất'
 
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong Cube của bang mình hoặc Cube chưa có chủ'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống'
@@ -325,6 +325,6 @@ recall-other-world: '&#FF6B6B✘ Điểm đánh dấu ở world khác, không qu
 # %player%
 shield-lost-raiding: '&#FF6B6B(!) %player% &#FF6B6Bđã đi raid bang khác: shield của bang đã tắt'
 # %count%
-gens-to-storage-left: '&#FFD166%count% Generators của bạn ở base bang cũ đã về Kho Generators'
+gens-to-storage-left: '&#FFD166%count% Generators của bạn ở căn cứ bang cũ đã về Kho Generators'
 # %count%
-gens-to-inventory-left: '&#FFD166%count% Generators của bạn ở base bang cũ đã về túi đồ'
+gens-to-inventory-left: '&#FFD166%count% Generators của bạn ở căn cứ bang cũ đã về túi đồ'

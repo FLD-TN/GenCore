@@ -384,7 +384,7 @@ gen-storage:
     name: '&#FF8A8AKho Generators trống'
     lore:
       - '&#BFC7D5Generators đang đặt sẽ về đây'
-      - '&#BFC7D5khi map base được làm mới'
+      - '&#BFC7D5khi map căn cứ được làm mới'
   # %income% %durability% %max_durability% %count%
   lore:
     - '&#FFD166Thông tin:'
@@ -734,7 +734,7 @@ library:
       lore:
         - '&7Loại vật phẩm'
         - ''
-        - '&fBlock thủ dùng để xây base'
+        - '&fBlock thủ dùng để xây căn cứ'
         - '&fmà kẻ địch có thể raid. Block'
         - '&fcấp cao hơn chống kẻ địch'
         - '&ftốt hơn.'
@@ -750,7 +750,7 @@ library:
         - ''
         - '&fGenerators rơi đồ mỗi giây,'
         - '&fbán đồ để lấy tiền. Dùng'
-        - '&ftiền đó nâng cấp base'
+        - '&ftiền đó nâng cấp căn cứ'
         - '&fhoặc sắm thêm đồ chiến đấu.'
         - ''
         - '&7Mua ở /genshop'
