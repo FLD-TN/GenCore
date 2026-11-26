@@ -269,3 +269,29 @@ rewards.100h.rewards~3:
   - '&fx2 &#FFB3C1&lRandom Pet Box'
   - '&fx2 &fInstant &#B57BFFEnchantment Rune'
   - '&fx2 &dWild Armor Trim'
+rewards.7h.rewards~3:
+  - '&fx2 &6Bùa &fThợ Mỏ'
+rewards.20h.rewards~3:
+  - '&fx2 &#9AB8E0Bùa &fSuy Yếu'
+  - '&fx2 &#E8E8E8Iron Helmet'
+  - '&fx2 &#BFC7D5Bom Khói'
+rewards.48h.rewards~3:
+  - '&fx2 &cBùa &fSức Mạnh'
+  - '&fx2 &#E8E8E8Iron Pickaxe'
+rewards.60h.rewards~3:
+  - '&fx2 &dBùa &fHồi Máu'
+  - '&fx4 &c&lC4'
+  - '&fx6 &cTường &fGóc L'
+rewards.80h.rewards~3:
+  - '&fx2 &#F2EDE4Quartz Block Generator'
+  - '&fx2 &aBùa &fTài Lộc'
+rewards.36h.rewards~2:
+  - '&fx2 &#FFB3C1&lRandom Pet Box'
+rewards.100h.rewards~4:
+  - '&fx2 &#7FDBFFDiamond Block Generator'
+  - '&fx32 &#C3A6FFPurple Concrete'
+  - '&fx2 &#6FE3E3Heart of the Sea Generator'
+  - '&fx4 &#C3A6FFMốc Quay Về'
+  - '&fx2 &#FFB3C1&lRandom Pet Box'
+  - '&fx2 &#B57BFFRune &fPhù Phép'
+  - '&fx2 &dWild Armor Trim'

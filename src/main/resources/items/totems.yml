@@ -7,7 +7,7 @@
 # texture: base64 Value đầu totem (Pika dùng đầu riêng) - trống = dùng material.
 totems:
   money:
-    name: '&aBùa &fTài Lộc'
+    name: '&aMoney &fBuff'
     material: LIME_GLAZED_TERRACOTTA
     texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWI3YTFjNWRhMWQzNjJmYTM1N2RiOTg4OWZhNmEwNmE2MDMyZTI0NTA4NDgxZGFjYTkxNGU3NjI2NjBiOTQ4In19fQ=='
     target: SELF
@@ -18,9 +18,9 @@ totems:
       - '&a&l◦&a &fHiệu ứng: x3 Generators Drop'
       - '&a&l◦&a &fPhạm vi: 1 Cube'
       - '&a&l◦&a &fThời gian: 30 phút'
-      - '&a&l◦&a &fÁp dụng: Bùa cá nhân'
+      - '&a&l◦&a &fÁp dụng: Buff cá nhân'
   mining:
-    name: '&6Bùa &fThợ Mỏ'
+    name: '&6Mining &fBuff'
     material: LIGHT_BLUE_GLAZED_TERRACOTTA
     texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjczNTc5NTc1Y2E4OGIzYThhZmUxZWQxODkwN2IzMTI1ZmUwOTg3YjAyYTg4ZWYwZThhMDEwODdjM2QwMjRjNCJ9fX0='
     target: SELF
@@ -33,9 +33,9 @@ totems:
       - '&6&l◦&6 &fHiệu ứng: Đào nhanh III'
       - '&6&l◦&6 &fPhạm vi: 16x16 block'
       - '&6&l◦&6 &fThời gian: 30 phút'
-      - '&6&l◦&6 &fÁp dụng: Bùa cá nhân'
+      - '&6&l◦&6 &fÁp dụng: Buff cá nhân'
   strength:
-    name: '&cBùa &fSức Mạnh'
+    name: '&cStrength &fBuff'
     material: ORANGE_GLAZED_TERRACOTTA
     texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTJlMzg4Y2EyYzRlNDc2NjVlNjE5M2ZlNDg3NjRjYzMzNjgwYTM5MjJiNWEwMzYzMmEyYTNhMjJjZGIwNjE1NSJ9fX0='
     target: SELF
@@ -48,9 +48,9 @@ totems:
       - '&c&l◦&c &fHiệu ứng: Sức mạnh I'
       - '&c&l◦&c &fPhạm vi: 32x32 block'
       - '&c&l◦&c &fThời gian: 30 phút'
-      - '&c&l◦&c &fÁp dụng: Bùa cá nhân'
+      - '&c&l◦&c &fÁp dụng: Buff cá nhân'
   regen:
-    name: '&dBùa &fHồi Máu'
+    name: '&dRegen &fBuff'
     material: MAGENTA_GLAZED_TERRACOTTA
     texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDAxYWNhNjRmY2QxZTgwMTlhYTU1ODA0YWE0ZTAyY2Q3YjFmZWY4Y2MyNThhMzNhNWVlNTUwZWJjZWU3NjdhMyJ9fX0='
     target: SELF
@@ -63,9 +63,9 @@ totems:
       - '&d&l◦&d &fHiệu ứng: Hồi máu I'
       - '&d&l◦&d &fPhạm vi: 32x32 block'
       - '&d&l◦&d &fThời gian: 30 phút'
-      - '&d&l◦&d &fÁp dụng: Bùa cá nhân'
+      - '&d&l◦&d &fÁp dụng: Buff cá nhân'
   weakness:
-    name: '&#9AB8E0Bùa &fSuy Yếu'
+    name: '&#9AB8E0Weakness &fBuff'
     material: LIGHT_GRAY_GLAZED_TERRACOTTA
     texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmI0NzE1YTNlYjBkOTUxMjU4NDM1ZWY1MWQ2ZDIzMjBmNjM0NmNhYmExNmYzNjA5ZWRmYzBjMGM5NWYwZWUzYSJ9fX0='
     target: ENEMIES
@@ -78,4 +78,4 @@ totems:
       - '&#9AB8E0&l◦&#9AB8E0 &fHiệu ứng: Suy yếu I'
       - '&#9AB8E0&l◦&#9AB8E0 &fPhạm vi: 32x32 block'
       - '&#9AB8E0&l◦&#9AB8E0 &fThời gian: 30 phút'
-      - '&#9AB8E0&l◦&#9AB8E0 &fÁp dụng: Bùa cá nhân'
+      - '&#9AB8E0&l◦&#9AB8E0 &fÁp dụng: Buff cá nhân'

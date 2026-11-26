@@ -63,7 +63,7 @@ groups:
     tabs: []
   # Pet (GenPets): không hiện trong menu tổng (Pika không có), /pets vẫn mở riêng
   pets:
-    name: 'Pet'
+    name: 'Bùa'
     hidden: true
     tabs: [pets]
   goldshop:

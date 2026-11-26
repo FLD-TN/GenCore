@@ -74,7 +74,7 @@ rewards:
     name: '7 giờ online'
     minutes: 420
     rewards:
-      - '&fx2 &6Bùa &fThợ Mỏ'
+      - '&fx2 &6Mining &fBuff'
     commands:
       - 'genadmin give %player% totem mining 2'
   10h:
@@ -108,7 +108,7 @@ rewards:
     name: '20 giờ online'
     minutes: 1200
     rewards:
-      - '&fx2 &#9AB8E0Bùa &fSuy Yếu'
+      - '&fx2 &#9AB8E0Weakness &fBuff'
       - '&fx2 &#E8E8E8Iron Helmet'
       - '&fx2 &#BFC7D5Bom Khói'
     commands:
@@ -137,7 +137,7 @@ rewards:
     name: '36 giờ online'
     minutes: 2160
     rewards:
-      - '&fx2 &#FFB3C1&lRandom Pet Box'
+      - '&fx2 &#FFB3C1&lHộp Bùa Ngẫu Nhiên'
     commands:
       - 'genpets box %player% random 2'
   42h:
@@ -155,7 +155,7 @@ rewards:
     name: '48 giờ online'
     minutes: 2880
     rewards:
-      - '&fx2 &cBùa &fSức Mạnh'
+      - '&fx2 &cStrength &fBuff'
       - '&fx2 &#E8E8E8Iron Pickaxe'
     commands:
       - 'genadmin give %player% totem strength 2'
@@ -171,7 +171,7 @@ rewards:
     name: '60 giờ online'
     minutes: 3600
     rewards:
-      - '&fx2 &dBùa &fHồi Máu'
+      - '&fx2 &dRegen &fBuff'
       - '&fx4 &c&lC4'
       - '&fx6 &cTường &fGóc L'
     commands:
@@ -203,7 +203,7 @@ rewards:
     minutes: 4800
     rewards:
       - '&fx2 &#F2EDE4Quartz Block Generator'
-      - '&fx2 &aBùa &fTài Lộc'
+      - '&fx2 &aMoney &fBuff'
     commands:
       - 'genadmin give %player% gen quartz_block 2'
       - 'genadmin give %player% totem money 2'
@@ -215,7 +215,7 @@ rewards:
       - '&fx32 &#C3A6FFPurple Concrete'
       - '&fx2 &#6FE3E3Heart of the Sea Generator'
       - '&fx4 &#C3A6FFMốc Quay Về'
-      - '&fx2 &#FFB3C1&lRandom Pet Box'
+      - '&fx2 &#FFB3C1&lHộp Bùa Ngẫu Nhiên'
       - '&fx2 &#B57BFFRune &fPhù Phép'
       - '&fx2 &dWild Armor Trim'
     commands:

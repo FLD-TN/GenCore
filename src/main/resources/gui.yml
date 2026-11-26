@@ -723,7 +723,7 @@ library:
     name: '&#55FFFFThư viện vật phẩm'
     lore:
       - '&fXem mọi Generators, block thủ,'
-      - '&fturret, bom, bùa, pet và'
+      - '&fturret, bom, buff, bùa và'
       - '&fvật phẩm dùng của GenPvP.'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
@@ -786,32 +786,32 @@ library:
         - '&8[&#7CFC9AChuột trái để xem bom&8]'
     totems:
       material: TOTEM_OF_UNDYING
-      name: '&aBùa'
-      title: 'Bùa'
+      name: '&aBuff'
+      title: 'Buff'
       lore:
         - '&7Loại vật phẩm'
         - ''
-        - '&fBùa tạo hiệu ứng theo vùng:'
+        - '&fBuff tạo hiệu ứng theo vùng:'
         - '&fbuff cho đồng đội, hoặc'
         - '&fdebuff lên kẻ địch.'
         - ''
         - '&7Có trong Crate và Hòm quà.'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem bùa&8]'
+        - '&8[&#7CFC9AChuột trái để xem buff&8]'
     pets:
       material: EGG
-      name: '&aPet túi đồ'
-      title: 'Pets'
+      name: '&aBùa'
+      title: 'Bùa'
       lore:
         - '&7Loại vật phẩm'
         - ''
-        - '&fPet túi đồ dùng ngay'
+        - '&fBùa dùng ngay'
         - '&ftrong túi đồ, cho bạn'
         - '&fbuff bị động hoặc chủ động.'
         - ''
-        - '&7Có trong Pet Box.'
+        - '&7Có trong Hộp Bùa.'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem pet&8]'
+        - '&8[&#7CFC9AChuột trái để xem bùa&8]'
     consumables:
       material: GOLDEN_APPLE
       name: '&aVật phẩm dùng'
