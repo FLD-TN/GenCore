@@ -244,18 +244,18 @@ tab-icons:
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   classes:
-    title: 'Class'
+    title: 'Gói quà'
     material: CHEST_MINECART
-    name: '&#57FA56Class'
+    name: '&#57FA56Gói quà'
     lore:
       - ''
-      - '&fMở khoá các &#57FA56Class &fchiến đấu'
-      - '&fvới kỹ năng và phần thưởng riêng.'
+      - '&fMở khoá vĩnh viễn các &#57FA56Gói'
+      - '&fvới phần thưởng riêng.'
       - ''
       - '&#57FA56Gồm có:'
-      - '&#57FA56&l◦&#57FA56 &fClass PvP'
-      - '&#57FA56&l◦&#57FA56 &fClass tiện ích & tài nguyên'
-      - '&#57FA56&l◦&#57FA56 &fClass đặc biệt'
+      - '&#57FA56&l◦&#57FA56 &fGói PvP'
+      - '&#57FA56&l◦&#57FA56 &fGói tiện ích & tài nguyên'
+      - '&#57FA56&l◦&#57FA56 &fGói đặc biệt'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
   gen-storage:
@@ -277,20 +277,20 @@ tab-icons:
       - ''
       - '&8[&eChuột trái để mở&8]'
   xushop-classes:
-    title: 'Class'
+    title: 'Gói quà'
     material: CHEST_MINECART
-    name: '&aClass'
+    name: '&aGói quà'
     lore:
       - ''
-      - '&fMở khoá các Class chiến đấu'
-      - '&fvới kỹ năng và buff riêng.'
+      - '&fMở khoá vĩnh viễn các Gói'
+      - '&fvới phần thưởng riêng.'
       - ''
-      - '&eCác Class:'
-      - ' &7&l◦&7 &aClass PvP'
-      - ' &7&l◦&7 &aClass tiện ích'
-      - ' &7&l◦&7 &cClass đặc biệt'
+      - '&eCác Gói:'
+      - ' &7&l◦&7 &aGói PvP'
+      - ' &7&l◦&7 &aGói tiện ích'
+      - ' &7&l◦&7 &cGói đặc biệt'
       - ''
-      - '&8[&#7CFC9AChuột trái để xem Class&8]'
+      - '&8[&#7CFC9AChuột trái để xem Gói&8]'
   xushop-passes:
     title: 'Pass'
     material: PAPER
@@ -452,15 +452,15 @@ quantity-tabs: [shop-generators, shop-utility-turrets, shop-protection]
 tab-info:
   classes:
     material: BOOK
-    name: '&#57FA56Thông tin Class'
+    name: '&#57FA56Thông tin Gói quà'
     lore:
       - ''
-      - '&fClass là kit mở khoá vĩnh viễn'
+      - '&fGói là kit mở khoá vĩnh viễn'
       - '&ftrong &6Shop Xu&f.'
       - ''
-      - '&fMỗi Class nhận 1 lần mỗi ngày.'
+      - '&fMỗi Gói nhận lại theo chu kỳ.'
       - ''
-      - '&7Chuột phải vào Class để xem trước'
+      - '&7Chuột phải vào Gói để xem trước'
   kits:
     material: BOOK
     name: '&#57FA56Thông tin kit'
@@ -540,10 +540,10 @@ tab-extras:
   classes:
     49:
       material: ENCHANTED_BOOK
-      name: '&#57FA56Xem trước Class'
+      name: '&#57FA56Xem trước Gói'
       lore:
         - ''
-        - '&fChuột phải vào Class để xem'
+        - '&fChuột phải vào Gói để xem'
         - '&fmọi món nó cho.'
     51:
       material: GOLD_INGOT
@@ -551,7 +551,7 @@ tab-extras:
       open-tab: 'xushop:classes'
       lore:
         - ''
-        - '&fMua Class trong Shop Xu.'
+        - '&fMua Gói trong Shop Xu.'
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
 
