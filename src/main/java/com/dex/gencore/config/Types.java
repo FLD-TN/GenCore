@@ -18,8 +18,9 @@ public final class Types {
      * A generator. {@code tier} is its place in the file (1 = first), used against pickaxes; {@code income} is
      * money per second; one drop is worth {@code income * interval / amount}.
      */
+    /** {@code dropName}: name of its drop item (generators.yml drop-name, else the name without "Generator"). */
     public record Generator(String id, int tier, String name, Material block, Material drop, double price,
-                            double income, int durability, int unlockWeek) {
+                            double income, int durability, int unlockWeek, String dropName) {
     }
 
     /** A pickaxe that breaks generators up to {@code maxTier} ({@code Integer.MAX_VALUE} = all). */
@@ -87,10 +88,12 @@ public final class Types {
             if (s == null) continue;
             tier++;
             Material block = material(s.str("block", "STONE"), Material.STONE, log, "generators.yml " + id);
-            g.add(new Generator(id, tier, s.str("name", id), block,
+            String name = s.str("name", id);
+            g.add(new Generator(id, tier, name, block,
                     material(s.str("drop", block.name()), block, log, "generators.yml " + id),
                     Math.max(0, s.num("price", 0)), Math.max(0, s.num("income", 0)),
-                    Math.max(1, s.integer("durability", 3)), Math.max(1, s.integer("unlock-week", 1))));
+                    Math.max(1, s.integer("durability", 3)), Math.max(1, s.integer("unlock-week", 1)),
+                    s.str("drop-name", name.replaceAll("(?i)\\s*Generator\\s*$", ""))));
         }
         List<Pickaxe> p = new ArrayList<>();
         tier = 0;

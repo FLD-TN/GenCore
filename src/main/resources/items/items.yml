@@ -12,24 +12,28 @@ generator:
   stats:
     - '%color%&l◦%color% &fThu nhập: &a%income% / giây'
     - '%color%&l◦%color% &fĐộ bền: &e%durability%/%max_durability%'
-  # {stats} = các dòng trên. %week% %drop_value%
+  # Dòng {week} trong lore: chỉ máy mở từ tuần 2 trở đi mới có. %color% %week%
+  week-line: '%color%&l◦%color% &fMở từ: &#FF6EC7Tuần %week%'
+  # {stats} = các dòng trên, {week} = week-line. %week% %drop_value% %price% (giá gốc) %color%
   lore:
-    - '&7Generators'
+    - '&7Generator'
     - ''
     - '{stats}'
+    - '%color%&l◦%color% &fGiá: &a%price%'
+    - '{week}'
     - ''
     - '&#FFD166Lưu ý:'
     - '&7&l◦&7 Đặt trong Cube của bang'
     - '&7&l◦&7 Mỗi lần nhấc lên mất 1 độ bền'
 
 drop:
+  # %name% = drop-name của máy (generators.yml)
   name: '%name%'
-  # %value% = giá bán 1 món
+  # %value% = giá bán 1 món, %color% = màu tên
   lore:
     - '&7Generator Drop'
     - ''
-    - '&#FFD166Thông tin:'
-    - '&7&l◦&7 Giá bán: &a%value% &7/ 1'
+    - '%color%&l◦%color% &fGiá bán: &a%value%'
     - ''
     - '&8[&#7CFC9AChuột phải để bán&8]'
 

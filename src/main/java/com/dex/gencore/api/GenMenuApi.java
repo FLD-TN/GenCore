@@ -367,6 +367,14 @@ public final class GenMenuApi {
         plugin().genService().addBoost(boost);
     }
 
+    /**
+     * Extra generator drops of a clan, ADDED to the cube's multiplier (owner 26/11/2026: Money Totem x3 + Bankrat x5 =
+     * x8, GenEvents Goldrush +0.15 = x8.15). Return 0 for none. Fractions are carried to the next drop.
+     */
+    public static void addClanDropBonus(java.util.function.ToDoubleFunction<java.util.UUID> bonus) {
+        plugin().genService().addClanDropBonus(bonus);
+    }
+
     /** Peace, PvP, End of the Week or ended. */
     public static com.dex.gencore.season.Season.Phase phase() {
         return plugin().season().phase();

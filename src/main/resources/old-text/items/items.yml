@@ -265,3 +265,18 @@ core.info~2:
   - '&fcho &#FF55FFbang hội&f, để'
   - '&fđặt Generators và xây'
   - '&fbase của bạn!'
+generator.lore~5:
+  - '&7Generators'
+  - ''
+  - '{stats}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7&l◦&7 Đặt trong Cube của bang'
+  - '&7&l◦&7 Mỗi lần nhấc lên mất 1 độ bền'
+drop.lore~4:
+  - '&7Generator Drop'
+  - ''
+  - '&#FFD166Thông tin:'
+  - '&7&l◦&7 Giá bán: &a%value% &7/ 1'
+  - ''
+  - '&8[&#7CFC9AChuột phải để bán&8]'

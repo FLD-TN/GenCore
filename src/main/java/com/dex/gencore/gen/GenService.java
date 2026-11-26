@@ -53,6 +53,16 @@ public final class GenService {
         boosts.add(boost);
     }
 
+    /** Extra drops multiplier of a clan's generators, added (GenEvents Goldrush: 0.15), asked once per round. */
+    private final List<java.util.function.ToDoubleFunction<UUID>> clanBonuses = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    public void addClanDropBonus(java.util.function.ToDoubleFunction<UUID> bonus) {
+        clanBonuses.add(bonus);
+    }
+
+    /** Parts of a drop not given yet (x1.15 of 4 = 4.6: 4 now, 0.6 carried to the next round). */
+    private final Map<Piles.Key, Double> carry = new HashMap<>();
+
     public double multiplier(Player p) {
         double m = 1;
         for (ToDoubleFunction<Player> b : boosts) m *= Math.max(0, b.applyAsDouble(p));
@@ -82,7 +92,8 @@ public final class GenService {
             }
         }
         boolean loadedOnly = plugin.cfg().bool("drops.only-loaded-chunks", false);
-        String stack = plugin.cfg().str("drops.boost-stack", "multiply").toLowerCase(java.util.Locale.ROOT);
+        String stack = plugin.cfg().str("drops.boost-stack", "add").toLowerCase(java.util.Locale.ROOT);
+        Map<UUID, Double> clanBonus = new HashMap<>();
         for (Generators.Placed g : plugin.gens().all()) {
             // a generator keeps running when its cube is lost (core broken): it can be stolen then
             // the pile is only a number: it fills while the chunk is unloaded too (the clan may be at an event)
@@ -93,14 +104,28 @@ public final class GenService {
             // Money Totem in this cube: x3 drops (Pika)
             double totem = totems.getOrDefault(g.cube(), 1.0);
             double pet = extra.getOrDefault(g.cube(), 1.0);
-            // Money Totem + Bankrat in one cube: multiply (x3 * x5 = x15), add (x3 + x5 - 1 = x7) or the bigger
+            // Money Totem + Bankrat in one cube: add (x3 + x5 = x8, owner 26/11/2026), multiply (x15) or the bigger
             double mult = switch (stack) {
-                case "add" -> totem + pet - 1;
+                case "multiply" -> totem * pet;
                 case "max" -> Math.max(totem, pet);
-                default -> totem * pet;
+                default -> totem > 1 && pet > 1 ? totem + pet : Math.max(totem, pet);
             };
-            long amount = Math.round(s.dropAmount() * mult);
-            if (plugin.piles().add(key, (int) amount, s.pileCap()) > 0) changed.put(key, true);
+            // clan bonuses (Goldrush +0.15) are added on top
+            mult += clanBonus.computeIfAbsent(g.clan(), c -> {
+                double b = 0;
+                for (var f : clanBonuses) {
+                    try {
+                        b += Math.max(0, f.applyAsDouble(c));
+                    } catch (RuntimeException ex) {
+                        plugin.getLogger().warning("clan drop bonus failed: " + ex);
+                    }
+                }
+                return b;
+            });
+            double exact = s.dropAmount() * mult + carry.getOrDefault(key, 0.0);
+            int amount = (int) Math.floor(exact);
+            carry.put(key, exact - amount);
+            if (amount > 0 && plugin.piles().add(key, amount, s.pileCap()) > 0) changed.put(key, true);
         }
         for (Piles.Key k : changed.keySet()) {
             Piles.Pile pile = plugin.piles().get(k);

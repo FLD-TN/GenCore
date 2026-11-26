@@ -166,8 +166,15 @@ public final class GenItems {
     /** {@code offline}: the generator carries its Offline Generator Upgrade (picked up / stolen / placed again). */
     public ItemStack generator(Types.Generator g, int durability, boolean offline) {
         int d = Math.max(1, Math.min(durability, g.durability()));
-        List<String> lore = new ArrayList<>(lore("generator.lore", java.util.Map.of("{stats}", generatorStats(g, d)),
-                "income", Numbers.money(g.income()),
+        String color = accent(g.name());
+        // {week}: only generators unlocked from week 2 on
+        List<String> week = g.unlockWeek() > 1
+                ? List.of(Text.fill(cfg.str("generator.week-line", "%color%&l◦%color% &fMở từ: &#FF6EC7Tuần %week%"),
+                        "color", color, "week", g.unlockWeek()))
+                : List.of();
+        List<String> lore = new ArrayList<>(lore("generator.lore",
+                java.util.Map.of("{stats}", generatorStats(g, d), "{week}", week),
+                "income", Numbers.money(g.income()), "color", color, "price", Numbers.money(g.price()),
                 "durability", d, "max_durability", g.durability(), "week", g.unlockWeek(),
                 "drop_value", Numbers.money(dropValue(g))));
         if (offline) lore.addAll(lore("generator.offline-lore"));
@@ -206,8 +213,8 @@ public final class GenItems {
 
     public ItemStack drop(Types.Generator g, int amount) {
         return build(g.drop(), amount, Kind.DROP, g.id(),
-                Text.fill(cfg.str("drop.name", "%name%"), "name", g.name()),
-                lore("drop.lore", "value", Numbers.money(dropValue(g))));
+                Text.fill(cfg.str("drop.name", "%name%"), "name", g.dropName()),
+                lore("drop.lore", "value", Numbers.money(dropValue(g)), "color", accent(g.dropName())));
     }
 
     public ItemStack pickaxe(Types.Pickaxe p) {

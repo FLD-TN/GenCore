@@ -1,12 +1,13 @@
 # GenCore - generators/generators.yml: các bậc máy, theo thứ tự từ thấp đến cao (thứ tự = bậc, so với cúp).
 # block = block của máy khi đặt, drop = vật phẩm máy rơi ra (bán bằng chuột phải),
 # price = giá gốc trong shop, income = tiền mỗi giây, durability = số lần nhấc / bị phá, unlock-week = mở từ tuần.
-# Giá 1 món rơi ra = income x drops.interval-seconds / drops.amount (config.yml), mặc định income x 5 / 4.
+# drop-name = tên vật phẩm rơi ra (bỏ trống = tên máy bỏ chữ "Generator"), cùng màu với máy.
+# Giá 1 món rơi ra = income x drops.interval-seconds / drops.amount (config.yml), mặc định income x 8 / 4.
 # Xoá 1 máy khỏi file = máy đó biến mất khỏi shop (máy đang đặt trên map vẫn còn nhưng không chạy).
 
 generators:
   cobble:
-    name: '&7Cobble Generator'
+    name: '&7Cobblestone Generator'
     block: COBBLESTONE
     drop: COBBLESTONE
     price: 10
@@ -24,7 +25,7 @@ generators:
   coal_block:
     name: '&8Coal Block Generator'
     block: COAL_BLOCK
-    drop: CHARCOAL
+    drop: COAL_BLOCK
     price: 50
     income: 3
     durability: 3
@@ -32,7 +33,7 @@ generators:
   iron:
     name: '&#D8D8D8Iron Generator'
     block: IRON_ORE
-    drop: RAW_IRON
+    drop: IRON_INGOT
     price: 100
     income: 4
     durability: 3
@@ -40,7 +41,7 @@ generators:
   iron_block:
     name: '&#D8D8D8Iron Block Generator'
     block: IRON_BLOCK
-    drop: IRON_INGOT
+    drop: IRON_BLOCK
     price: 150
     income: 5
     durability: 3
@@ -48,7 +49,7 @@ generators:
   gold:
     name: '&#FFD166Gold Generator'
     block: GOLD_ORE
-    drop: RAW_GOLD
+    drop: GOLD_INGOT
     price: 250
     income: 6
     durability: 3
@@ -56,7 +57,7 @@ generators:
   gold_block:
     name: '&#FFD166Gold Block Generator'
     block: GOLD_BLOCK
-    drop: GOLD_INGOT
+    drop: GOLD_BLOCK
     price: 500
     income: 8
     durability: 3
@@ -64,7 +65,7 @@ generators:
   copper:
     name: '&#E3A27ACopper Generator'
     block: COPPER_ORE
-    drop: RAW_COPPER
+    drop: COPPER_INGOT
     price: 1000
     income: 10
     durability: 3
@@ -72,7 +73,7 @@ generators:
   copper_block:
     name: '&#E3A27ACopper Block Generator'
     block: WAXED_COPPER_BLOCK
-    drop: COPPER_INGOT
+    drop: COPPER_BLOCK
     price: 2500
     income: 13
     durability: 3
@@ -88,7 +89,7 @@ generators:
   redstone_block:
     name: '&#FF8A8ARedstone Block Generator'
     block: REDSTONE_BLOCK
-    drop: REDSTONE
+    drop: REDSTONE_BLOCK
     price: 10000
     income: 20
     durability: 3
@@ -104,7 +105,7 @@ generators:
   lapis_block:
     name: '&#7A9CFFLapis Block Generator'
     block: LAPIS_BLOCK
-    drop: LAPIS_LAZULI
+    drop: LAPIS_BLOCK
     price: 50000
     income: 30
     durability: 3
@@ -120,7 +121,7 @@ generators:
   diamond_block:
     name: '&#7FDBFFDiamond Block Generator'
     block: DIAMOND_BLOCK
-    drop: DIAMOND
+    drop: DIAMOND_BLOCK
     price: 250000
     income: 50
     durability: 3
@@ -136,7 +137,7 @@ generators:
   emerald_block:
     name: '&#7CFC9AEmerald Block Generator'
     block: EMERALD_BLOCK
-    drop: EMERALD
+    drop: EMERALD_BLOCK
     price: 1000000
     income: 100
     durability: 3
@@ -152,13 +153,14 @@ generators:
   quartz_block:
     name: '&#F2EDE4Quartz Block Generator'
     block: QUARTZ_BLOCK
-    drop: QUARTZ
+    drop: QUARTZ_BLOCK
     price: 5000000
     income: 200
     durability: 3
     unlock-week: 1
   amethyst:
-    name: '&#C3A6FFAmethyst Generator'
+    name: '&#B57CFFViolet Generator'
+    drop-name: '&#B57CFFViolet Shard'
     block: AMETHYST_BLOCK
     drop: AMETHYST_SHARD
     price: 10000000
@@ -166,7 +168,8 @@ generators:
     durability: 3
     unlock-week: 1
   heart_of_the_sea:
-    name: '&#6FE3E3Heart of the Sea Generator'
+    name: '&#3FC8E4Ocean Generator'
+    drop-name: '&#3FC8E4Ocean Pearl'
     block: SEA_LANTERN
     drop: HEART_OF_THE_SEA
     price: 25000000
@@ -174,7 +177,8 @@ generators:
     durability: 3
     unlock-week: 1
   nether_star:
-    name: '&#B8B8D1Nether Star Generator'
+    name: '&#C9C2FFStar Generator'
+    drop-name: '&#C9C2FFStar Dust'
     block: NETHERITE_BLOCK
     drop: NETHER_STAR
     price: 50000000
@@ -182,7 +186,8 @@ generators:
     durability: 3
     unlock-week: 1
   beacon:
-    name: '&#9BF6FFBeacon Generator'
+    name: '&#7FF5FFLight Generator'
+    drop-name: '&#7FF5FFLight Shard'
     block: BEACON
     drop: PRISMARINE_CRYSTALS
     price: 100000000
@@ -190,7 +195,8 @@ generators:
     durability: 3
     unlock-week: 1
   dragon_egg:
-    name: '&#E056FDDragon Egg Generator'
+    name: '&#E056FDMystic Generator'
+    drop-name: '&#E056FDMystic Orb'
     block: DRAGON_EGG
     drop: DRAGON_BREATH
     price: 250000000
@@ -198,7 +204,8 @@ generators:
     durability: 3
     unlock-week: 1
   turtle:
-    name: '&#8DE08ATurtle Generator'
+    name: '&#7BD97AJungle Generator'
+    drop-name: '&#7BD97AJungle Scale'
     block: VERDANT_FROGLIGHT
     drop: TURTLE_SCUTE
     price: 550000000
@@ -206,7 +213,8 @@ generators:
     durability: 3
     unlock-week: 1
   slime:
-    name: '&#A8E063Slime Generator'
+    name: '&#B5F25CJelly Generator'
+    drop-name: '&#B5F25CJelly Ball'
     block: SLIME_BLOCK
     drop: SLIME_BALL
     price: 825000000
@@ -214,7 +222,8 @@ generators:
     durability: 3
     unlock-week: 1
   crystal:
-    name: '&#5FD4C4Crystal Generator'
+    name: '&#3FD1B8Prism Generator'
+    drop-name: '&#3FD1B8Prism Shard'
     block: PRISMARINE_BRICKS
     drop: PRISMARINE_SHARD
     price: 1100000000
@@ -222,7 +231,8 @@ generators:
     durability: 3
     unlock-week: 1
   fire:
-    name: '&#FF7A59Fire Generator'
+    name: '&#FF6A3DLava Generator'
+    drop-name: '&#FF6A3DLava Dust'
     block: MAGMA_BLOCK
     drop: BLAZE_POWDER
     price: 2200000000
@@ -230,7 +240,8 @@ generators:
     durability: 3
     unlock-week: 2
   wind:
-    name: '&#9FD8FFWind Generator'
+    name: '&#A8DCFFStorm Generator'
+    drop-name: '&#A8DCFFStorm Rod'
     block: BLUE_ICE
     drop: BREEZE_ROD
     price: 3300000000
@@ -238,7 +249,8 @@ generators:
     durability: 3
     unlock-week: 2
   warden:
-    name: '&#4FA3B8Warden Generator'
+    name: '&#3D6E8FShadow Generator'
+    drop-name: '&#3D6E8FShadow Shard'
     block: SCULK
     drop: ECHO_SHARD
     price: 5500000000
@@ -246,7 +258,8 @@ generators:
     durability: 3
     unlock-week: 3
   dragon:
-    name: '&#D98CFFDragon Generator'
+    name: '&#8A5CFFVoid Generator'
+    drop-name: '&#8A5CFFVoid Crystal'
     block: END_STONE_BRICKS
     drop: END_CRYSTAL
     price: 11000000000
@@ -254,7 +267,8 @@ generators:
     durability: 3
     unlock-week: 4
   time_bending:
-    name: '&#FFE08ATime Bending Generator'
+    name: '&#FFD86BTime Generator'
+    drop-name: '&#FFD86BTime Gear'
     block: GLOWSTONE
     drop: CLOCK
     price: 16500000000
@@ -262,7 +276,8 @@ generators:
     durability: 3
     unlock-week: 4
   universe:
-    name: '&#FFB86BUniverse Generator'
+    name: '&#FF9E5EGalaxy Generator'
+    drop-name: '&#FF9E5EGalaxy Eye'
     block: CRYING_OBSIDIAN
     drop: ENDER_EYE
     price: 27500000000
@@ -270,7 +285,8 @@ generators:
     durability: 3
     unlock-week: 4
   multiverse:
-    name: '&#F8F8FFMultiverse Generator'
+    name: '&#FF7AD9Infinity Generator'
+    drop-name: '&#FF7AD9Infinity Shell'
     block: PEARLESCENT_FROGLIGHT
     drop: SHULKER_SHELL
     price: 110000000000
