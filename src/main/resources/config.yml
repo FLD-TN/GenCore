@@ -163,7 +163,7 @@ drops:
   # true = máy chỉ rơi đồ khi chunk đang load (cũ). false = vẫn cộng vào đống đồ khi chunk không load
   # (clan online nhưng đang ở event / outpost vẫn có thu nhập, không phải đứng AFK ở base)
   only-loaded-chunks: false
-  # Money Totem và pet Bankrat cùng 1 cube: add = cộng (x3 + x5 = x8), multiply = nhân (x3 * x5 = x15),
+  # Money Buff và Bùa Tài Lộc cùng 1 cube: add = cộng (x3 + x5 = x8), multiply = nhân (x3 * x5 = x15),
   # max = chỉ lấy cái lớn hơn (x5). Cứ Điểm Goldrush (GenEvents) không cộng ở đây: +15% tiền lúc bán drop.
   boost-stack: add
 
