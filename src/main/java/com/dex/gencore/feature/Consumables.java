@@ -295,6 +295,84 @@ public final class Consumables {
         }
     }
 
+    // ------------------------------------------------------------------ Enchant +1 Level books
+
+    public void openBook(Player p, String key) {
+        if (key == null || com.dex.gencore.api.GenMenuApi.enchantRules() == null) return;
+        new BookPick(p, key).open();
+    }
+
+    /** Click an item of the inventory: +1 level of the book's enchantment (0 -> I too), the book is spent. */
+    private final class BookPick extends Gui {
+        private final String key;
+
+        BookPick(Player viewer, String key) {
+            super(viewer);
+            this.key = key;
+        }
+
+        @Override
+        protected int rows() {
+            return com.dex.gencore.gui.Layout.menu(plugin.gui(), "enchant-book.pick").rows(3);
+        }
+
+        @Override
+        protected String title() {
+            return plugin.gui().str("enchant-book.title", "Chọn vật phẩm...");
+        }
+
+        @Override
+        protected void draw() {
+            set(com.dex.gencore.gui.Layout.menu(plugin.gui(), "enchant-book.pick").slot('I'),
+                    Icons.of(plugin.gui(), "enchant-book.info", Material.ENCHANTED_BOOK, "name", display(key)), null);
+        }
+
+        @Override
+        protected void clickBottom(int slot, ItemStack item, ClickType click) {
+            if (item == null || item.getType().isAir() || plugin.items().kind(item) != null) return;
+            int max = max(item, key);
+            if (max <= 0) {
+                plugin.messages().send(viewer, "book-wrong-item", "enchant", display(key));
+                plugin.sounds().error(viewer);
+                return;
+            }
+            int now = level(item, key);
+            if (now >= max) {
+                plugin.messages().send(viewer, "book-max", "enchant", display(key), "level", GenItems.roman(max));
+                plugin.sounds().error(viewer);
+                return;
+            }
+            if (!takeBook()) {
+                viewer.closeInventory();
+                return;
+            }
+            int to = now + 1;
+            if (CustomEnchants.isCustom(key)) {
+                CustomEnchants.set(item, key, to);
+            } else {
+                Enchantment e = vanilla(key);
+                if (e == null) return;
+                item.removeEnchantment(e);
+                item.addUnsafeEnchantment(e, to);
+            }
+            plugin.itemStyle().restyle(item);
+            viewer.closeInventory();
+            plugin.messages().send(viewer, "book-used", "enchant", display(key), "level", GenItems.roman(to));
+            plugin.sounds().success(viewer);
+        }
+
+        /** One book of this enchantment out of the inventory (the one used may have been moved). */
+        private boolean takeBook() {
+            for (ItemStack it : viewer.getInventory().getContents()) {
+                if (plugin.items().is(it, GenItems.Kind.ENCHANT_BOOK) && key.equals(plugin.items().id(it))) {
+                    it.setAmount(it.getAmount() - 1);
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
     @SuppressWarnings("unused")
     private static String plain(String s) {
         return Text.plain(s);

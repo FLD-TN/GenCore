@@ -25,7 +25,7 @@ import java.util.List;
 public final class GenItems {
 
     public enum Kind { GENERATOR, DROP, PICKAXE, CORE, BEACON_PERSONAL, /** removed 18/11 (clan home in GenClans) */ BEACON_CLAN, PROTECTION, MENU, TURRET, BOMB,
-        TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE }
+        TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE, ENCHANT_BOOK }
 
     private final NamespacedKey kindKey;
     private final NamespacedKey idKey;
@@ -215,6 +215,26 @@ public final class GenItems {
         return build(g.drop(), amount, Kind.DROP, g.id(),
                 Text.fill(cfg.str("drop.name", "%name%"), "name", g.dropName()),
                 lore("drop.lore", "value", Numbers.money(dropValue(g)), "color", accent(g.dropName())));
+    }
+
+    /**
+     * Enchant +1 Level book (Pika, owner 26/11/2026): +1 level of this one enchantment on an item of the player's
+     * choice, up to the enchanter's highest. id = the enchantment key (vanilla key or "strength").
+     */
+    public ItemStack enchantBook(String key, int amount) {
+        var rules = com.dex.gencore.api.GenMenuApi.enchantRules();
+        String name = rules == null ? key : rules.displayName(key);
+        int max = rules == null ? 0 : rules.highestLevel(key);
+        ItemStack item = build(Material.ENCHANTED_BOOK, amount, Kind.ENCHANT_BOOK, key,
+                Text.fill(cfg.str("enchant-book.name", "%name% &#C77DFF+1 Level"), "name", name),
+                lore("enchant-book.lore", "name", name, "max", roman(max)));
+        return item;
+    }
+
+    /** I, II ... X (enchantment levels). */
+    public static String roman(int n) {
+        String[] r = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
+        return n >= 0 && n < r.length ? r[n] : String.valueOf(n);
     }
 
     /** A special drop (Treasure Gem): sold with a right click for its value, like generator drops. */

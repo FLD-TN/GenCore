@@ -191,6 +191,16 @@ public final class GenMenuApi {
         default int customLevel(org.bukkit.inventory.ItemStack item, String key) {
             return 0;
         }
+
+        /** Every enchantment the enchanter offers on some item (keys), for the +1 Level books. */
+        default java.util.List<String> enchantKeys() {
+            return java.util.List.of();
+        }
+
+        /** Highest level of an enchantment on any item ("the enchanter's highest"), 0 when not offered. */
+        default int highestLevel(String key) {
+            return 0;
+        }
     }
 
     private static volatile EnchantRules enchantRules;

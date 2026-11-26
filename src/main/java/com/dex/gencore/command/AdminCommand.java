@@ -26,7 +26,7 @@ public final class AdminCommand implements TabExecutor {
     private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help",
             "phase", "stat", "souls", "playtime", "clickblock");
     private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "totem",
-            "tactical", "offlinetoken", "offlineupgrade");
+            "tactical", "offlinetoken", "offlineupgrade", "enchantbook");
 
     private final GenCorePlugin plugin;
 
@@ -348,6 +348,12 @@ public final class AdminCommand implements TabExecutor {
             }
             case "offlinetoken" -> plugin.items().offlineToken(Math.max(1, Math.min(64, id == null ? 1 : parse(id, 1))));
             case "offlineupgrade" -> plugin.items().offlineUpgrade(Math.max(1, Math.min(64, id == null ? 1 : parse(id, 1))));
+            case "enchantbook" -> {
+                var rules = com.dex.gencore.api.GenMenuApi.enchantRules();
+                String key = id == null ? null : id.toLowerCase(Locale.ROOT);
+                yield rules == null || key == null || rules.highestLevel(key) <= 0 ? null
+                        : plugin.items().enchantBook(key, Math.max(1, Math.min(64, n)));
+            }
             default -> null;
         };
         if (item == null) {
@@ -484,6 +490,10 @@ public final class AdminCommand implements TabExecutor {
                     case "bomb" -> plugin.items().extras().bombs().forEach(b -> ids.add(b.id()));
                     case "totem" -> plugin.items().extras().totems().forEach(t -> ids.add(t.id()));
                     case "tactical" -> plugin.items().extras().tacticals().forEach(t -> ids.add(t.id()));
+                    case "enchantbook" -> {
+                        var rules = com.dex.gencore.api.GenMenuApi.enchantRules();
+                        if (rules != null) ids.addAll(rules.enchantKeys());
+                    }
                     default -> {
                     }
                 }

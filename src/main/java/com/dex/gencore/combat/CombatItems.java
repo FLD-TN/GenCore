@@ -452,6 +452,9 @@ public final class CombatItems implements Listener {
         } else if (kind == GenItems.Kind.OFFLINE_TOKEN) {
             event.setCancelled(true);
             plugin.offline().useToken(event.getPlayer());
+        } else if (kind == GenItems.Kind.ENCHANT_BOOK) {
+            event.setCancelled(true);
+            plugin.consumables().openBook(event.getPlayer(), plugin.items().id(item));
         }
     }
 

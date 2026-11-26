@@ -37,6 +37,21 @@ drop:
     - ''
     - '&8[&#7CFC9AChuột phải để bán&8]'
 
+# Sách +1 Level (Pika): mỗi phù phép 1 cuốn, +1 cấp phù phép đó cho món đồ bạn chọn, tới cấp cao nhất của bàn
+# phù phép. %name% = tên phù phép (màu của GenEnchant), %max% = cấp cao nhất. /genadmin give <người> enchantbook <phù phép>
+enchant-book:
+  name: '%name% &#C77DFF+1 Level'
+  lore:
+    - '&7Đồ tiêu hao'
+    - ''
+    - '&fThêm &#C77DFF+1 cấp %name%'
+    - '&fcho món đồ bạn chọn.'
+    - ''
+    - '&fTối đa cấp &#C77DFF%max%&f, cấp cao nhất'
+    - '&fcủa bàn phù phép.'
+    - ''
+    - '&8[&#7CFC9AChuột phải để dùng&8]'
+
 # Vật phẩm đặc biệt (generators.yml special-drops, Treasure Gem). %name% %value% %color%
 special-drop:
   name: '%name%'
