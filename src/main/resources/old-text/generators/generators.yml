@@ -156,3 +156,12 @@ generators.fire.income: 10125
 generators.warden.income: 18750
 generators.time_bending.income: 45000
 generators.multiverse.income: 75000
+generators.coal_block.income~2: 2.25
+generators.iron_block.income~2: 3.75
+generators.copper_block.income~2: 9.75
+generators.lapis.income~2: 18.75
+generators.turtle.income~2: 2812.5
+generators.slime.income~2: 4218.75
+generators.fire.income~2: 7593.75
+generators.wind.income~2: 9843.75
+generators.warden.income~2: 14062.5

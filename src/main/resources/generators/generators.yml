@@ -27,7 +27,7 @@ generators:
     block: BRICKS
     drop: BRICK
     price: 50
-    income: 2.25
+    income: 2.5
     durability: 3
     unlock-week: 1
   iron:
@@ -43,7 +43,7 @@ generators:
     block: HAY_BLOCK
     drop: WHEAT
     price: 150
-    income: 3.75
+    income: 4
     durability: 3
     unlock-week: 1
   gold:
@@ -75,7 +75,7 @@ generators:
     block: DRIED_KELP_BLOCK
     drop: DRIED_KELP
     price: 2500
-    income: 9.75
+    income: 10
     durability: 3
     unlock-week: 1
   redstone:
@@ -99,7 +99,7 @@ generators:
     block: GLOWSTONE
     drop: GLOWSTONE_DUST
     price: 20000
-    income: 18.75
+    income: 19
     durability: 3
     unlock-week: 1
   lapis_block:
@@ -209,7 +209,7 @@ generators:
     block: JUNGLE_WOOD
     drop: COCOA_BEANS
     price: 550000000
-    income: 2812.5
+    income: 2800
     durability: 3
     unlock-week: 1
   slime:
@@ -218,7 +218,7 @@ generators:
     block: LIME_GLAZED_TERRACOTTA
     drop: SLIME_BALL
     price: 825000000
-    income: 4218.75
+    income: 4200
     durability: 3
     unlock-week: 1
   crystal:
@@ -236,7 +236,7 @@ generators:
     block: SHROOMLIGHT
     drop: MAGMA_CREAM
     price: 2200000000
-    income: 7593.75
+    income: 7600
     durability: 3
     unlock-week: 2
   wind:
@@ -245,7 +245,7 @@ generators:
     block: WAXED_OXIDIZED_COPPER
     drop: WIND_CHARGE
     price: 3300000000
-    income: 9843.75
+    income: 9800
     durability: 3
     unlock-week: 2
   warden:
@@ -254,7 +254,7 @@ generators:
     block: SCULK_CATALYST
     drop: PHANTOM_MEMBRANE
     price: 5500000000
-    income: 14062.5
+    income: 14000
     durability: 3
     unlock-week: 3
   dragon:
