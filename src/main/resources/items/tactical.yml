@@ -13,7 +13,7 @@ items:
     effects: ['resistance 2 5', 'regeneration 2 5', 'speed 4 5']
     full-lore: true
     lore:
-      - '&7Vật phẩm dùng'
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fBánh Giáng Sinh, rất hợp'
       - '&fđể thoát khỏi rắc rối'
@@ -36,6 +36,7 @@ items:
     cooldown: 30
     full-lore: true
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fBảo vật gia cố căn cứ.'
       - '&fDùng để tăng phòng thủ ngay.'
@@ -53,6 +54,7 @@ items:
     cooldown: 0
     full-lore: true
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fTăng cấp cho'
       - '&f1 Generators thêm &a+1 cấp&f!'
@@ -66,6 +68,7 @@ items:
     cooldown: 0
     full-lore: true
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fBảo vật phù phép.'
       - '&fDùng để nâng cấp ngay.'
@@ -82,6 +85,7 @@ items:
     cooldown: 0
     full-lore: true
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fSửa mọi món trong túi đồ'
       - '&ftheo giá trị và'
@@ -100,6 +104,7 @@ items:
     block: OBSIDIAN
     full-lore: true
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fBảo vật giúp thoát thân.'
       - '&fDùng để lên cao ngay.'
@@ -121,6 +126,7 @@ items:
     block: BRICKS
     full-lore: true
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fBảo vật che chắn vững chắc.'
       - '&fDùng để có chỗ nấp ngay.'
@@ -142,6 +148,7 @@ items:
     block: STONE_BRICKS
     full-lore: true
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fBảo vật phòng thủ kiên cố.'
       - '&fDùng để có chỗ trú ngay.'
@@ -161,6 +168,8 @@ items:
     cooldown: 45
     size: 7
     lore:
+      - '&7Vật phẩm sử dụng'
+      - ''
       - '&#BFC7D5Khói 7x7, người trong khói ẩn tên'
   recall-beacon:
     name: '&#C3A6FFRecall Beacon'
@@ -169,5 +178,7 @@ items:
     seconds: 45
     cooldown: 60
     lore:
+      - '&7Vật phẩm sử dụng'
+      - ''
       - '&#BFC7D5Dùng lần 1 để đánh dấu,'
       - '&#BFC7D5dùng lại trong 45 giây để quay về'

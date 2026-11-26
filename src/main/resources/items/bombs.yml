@@ -105,6 +105,7 @@ bombs:
     type: INSTANT_BREAKER
     cooldown: 5
     lore:
+      - '&7Vật phẩm sử dụng'
       - ''
       - '&fPhá ngay &c1 block thủ'
       - '&fdo kẻ địch đặt!'

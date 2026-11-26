@@ -42,7 +42,7 @@ drop:
 enchant-book:
   name: '%name% &#C77DFF+1 Level'
   lore:
-    - '&7Đồ tiêu hao'
+    - '&7Vật phẩm sử dụng'
     - ''
     - '&fNâng %name% &fthêm &#C77DFF1 cấp'
     - '&fcho trang bị bạn chọn.'
@@ -186,7 +186,7 @@ offline-upgrade:
   material: CLOCK
   name: '&#55FFFF&lOffline Generator &fUpgrade'
   lore:
-    - '&7Nâng cấp Generators'
+    - '&7Vật phẩm sử dụng'
     - ''
     - '&fCho Generators &#55FFFFchạy cả khi offline&f.'
     - '&fKhi bạn offline, Generators vẫn tích'
