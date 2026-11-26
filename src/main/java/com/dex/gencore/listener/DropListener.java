@@ -141,6 +141,39 @@ public final class DropListener implements Listener {
         plugin.selling().announce(p, sale);
     }
 
+    /**
+     * Drops that are usable vanilla items (ender pearl, wind charge, snowball, eye of ender, food, wheat...) are only
+     * for selling (owner 26/11/2026): the off hand cannot throw / eat / compost them (the main hand sells them).
+     */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onUseOffHand(PlayerInteractEvent event) {
+        if (event.getHand() != EquipmentSlot.OFF_HAND) return;
+        if (plugin.items().is(event.getPlayer().getInventory().getItemInOffHand(), GenItems.Kind.DROP)) {
+            event.setCancelled(true);
+        }
+    }
+
+    /** Feeding / breeding animals with a drop (wheat, melon...), either hand. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onUseOnEntity(org.bukkit.event.player.PlayerInteractEntityEvent event) {
+        ItemStack held = event.getHand() == EquipmentSlot.OFF_HAND
+                ? event.getPlayer().getInventory().getItemInOffHand()
+                : event.getPlayer().getInventory().getItemInMainHand();
+        if (plugin.items().is(held, GenItems.Kind.DROP)) event.setCancelled(true);
+    }
+
+    /** A dispenser / dropper shooting a drop (wind charge, snowball...). */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onDispense(org.bukkit.event.block.BlockDispenseEvent event) {
+        if (plugin.items().is(event.getItem(), GenItems.Kind.DROP)) event.setCancelled(true);
+    }
+
+    /** Brewing with a drop as the ingredient (magma cream, glowstone dust, phantom membrane...). */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBrew(org.bukkit.event.inventory.BrewEvent event) {
+        if (plugin.items().is(event.getContents().getIngredient(), GenItems.Kind.DROP)) event.setCancelled(true);
+    }
+
     @EventHandler(priority = EventPriority.HIGH)
     public void onCraft(PrepareItemCraftEvent event) {
         for (ItemStack s : event.getInventory().getMatrix()) {
