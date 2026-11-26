@@ -121,8 +121,16 @@ public final class BuildListener implements Listener {
 
     /** A cube core within {@link #coreGap()} blocks. */
     private boolean nearCore(BlockPos pos) {
-        int gap = coreGap();
+        return nearCore(pos, coreGap());
+    }
+
+    private boolean nearCore(BlockPos pos, int gap) {
         return gap > 0 && near(pos, gap, q -> plugin.cubes().coreAt(q) != null);
+    }
+
+    /** Blocks a generator keeps from a cube core (core.generator-gap, owner 26/11/2026: 1, protection blocks 2). */
+    private int generatorGap() {
+        return Math.max(0, plugin.cfg().integer("core.generator-gap", 1));
     }
 
     /** A turret within 1 block of a placed block (a turret stands 2 blocks high). */
@@ -441,9 +449,9 @@ public final class BuildListener implements Listener {
             return;
         }
         Cubes.Claim claim = plugin.cubes().claim(cube);
-        if (nearCore(pos)) {
+        if (nearCore(pos, generatorGap())) {
             event.setCancelled(true);
-            deny(p, "near-core", "blocks", coreGap());
+            deny(p, "near-core", "blocks", generatorGap());
             return;
         }
         int limit = plugin.genLimit(p);

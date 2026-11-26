@@ -326,7 +326,9 @@ public final class AdminCommand implements TabExecutor {
             }
             case "drop" -> {
                 Types.Generator g = plugin.types().generator(id);
-                yield g == null ? null : plugin.items().drop(g, Math.max(1, Math.min(64, n)));
+                Types.SpecialDrop d = g == null ? plugin.types().specialDrop(id) : null;
+                yield g != null ? plugin.items().drop(g, Math.max(1, Math.min(64, n)))
+                        : d != null ? plugin.items().specialDrop(d, Math.max(1, Math.min(64, n))) : null;
             }
             case "turret" -> {
                 var t = plugin.items().extras().turret(id);
@@ -470,7 +472,11 @@ public final class AdminCommand implements TabExecutor {
             if (a.length == 4) {
                 List<String> ids = new ArrayList<>();
                 switch (a[2].toLowerCase(Locale.ROOT)) {
-                    case "gen", "drop" -> plugin.types().generators().forEach(g -> ids.add(g.id()));
+                    case "gen" -> plugin.types().generators().forEach(g -> ids.add(g.id()));
+                    case "drop" -> {
+                        plugin.types().generators().forEach(g -> ids.add(g.id()));
+                        plugin.types().specialDrops().forEach(d -> ids.add(d.id()));
+                    }
                     case "pickaxe" -> plugin.types().pickaxes().forEach(p -> ids.add(p.id()));
                     case "block" -> plugin.types().protections().forEach(p -> ids.add(p.id()));
                     case "beacon" -> ids.add("personal");

@@ -383,7 +383,10 @@ public final class GenMenuApi {
     /** Generator drop items (sold with a right click) of a generator id, {@code null} when unknown. */
     public static org.bukkit.inventory.ItemStack dropItem(String generatorId, int amount) {
         var g = plugin().types().generator(generatorId);
-        return g == null ? null : plugin().items().drop(g, Math.max(1, Math.min(64, amount)));
+        if (g != null) return plugin().items().drop(g, Math.max(1, Math.min(64, amount)));
+        // generators.yml special-drops (Treasure Gem)
+        var d = plugin().types().specialDrop(generatorId);
+        return d == null ? null : plugin().items().specialDrop(d, Math.max(1, Math.min(64, amount)));
     }
 
     /** Money one drop of a generator is worth ({@code 0} when unknown). */

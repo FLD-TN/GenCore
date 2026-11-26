@@ -293,3 +293,11 @@ generators:
     income: 75000
     durability: 3
     unlock-week: 5
+
+# Vật phẩm bán được mà không máy nào rơi ra (chủ server 26/11/2026): Treasure Room (GenEvents) phát Treasure Gem.
+# Chuột phải để bán như drop của máy, value = giá bán 1 món. Lệnh: /genadmin give <người> drop <id> [số lượng]
+special-drops:
+  treasure:
+    name: '&#FFD24CTreasure Gem'
+    material: HEART_OF_THE_SEA
+    value: 10000000

@@ -117,8 +117,11 @@ core:
   deny-unbreakable-cubes: true
   # Pika: lõi cube cách block thủ ít nhất bấy nhiêu block (đặt lõi gần block thủ). 0 = tắt
   protection-gap: 2
-  # Máy, block thủ, turret phải đặt cách lõi cube ít nhất bấy nhiêu block (chủ server 19/11/2026). 0 = tắt
+  # Block thủ, turret phải đặt cách lõi cube ít nhất bấy nhiêu block (chủ server 19/11/2026). 0 = tắt
   place-gap: 2
+  # Generators cách lõi ít nhất bấy nhiêu block (chủ server 26/11/2026): nhỏ hơn place-gap để máy nằm gần lõi hơn
+  # block thủ, block thủ bọc được cả lõi lẫn máy. 0 = tắt
+  generator-gap: 1
   material: SEA_LANTERN
   # price = giá lõi bán trong shop.
   price: 100

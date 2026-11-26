@@ -217,6 +217,13 @@ public final class GenItems {
                 lore("drop.lore", "value", Numbers.money(dropValue(g)), "color", accent(g.dropName())));
     }
 
+    /** A special drop (Treasure Gem): sold with a right click for its value, like generator drops. */
+    public ItemStack specialDrop(Types.SpecialDrop d, int amount) {
+        return build(d.material(), amount, Kind.DROP, d.id(),
+                Text.fill(cfg.str("special-drop.name", "%name%"), "name", d.name()),
+                lore("special-drop.lore", "value", Numbers.money(d.value()), "color", accent(d.name())));
+    }
+
     public ItemStack pickaxe(Types.Pickaxe p) {
         ItemStack item = build(p.material(), 1, Kind.PICKAXE, p.id(),
                 Text.fill(cfg.str("pickaxe.name", "%name%"), "name", p.name()),

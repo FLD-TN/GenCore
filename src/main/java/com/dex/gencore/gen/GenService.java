@@ -351,8 +351,12 @@ public final class GenService {
     /** Value of one drop item, {@code -1} when the item is not a drop. */
     public double value(ItemStack item) {
         if (!plugin.items().is(item, GenItems.Kind.DROP)) return -1;
-        Types.Generator g = plugin.types().generator(plugin.items().id(item));
-        return g == null ? -1 : plugin.items().dropValue(g);
+        String id = plugin.items().id(item);
+        Types.Generator g = plugin.types().generator(id);
+        if (g != null) return plugin.items().dropValue(g);
+        // generators.yml special-drops (Treasure Gem)
+        Types.SpecialDrop d = plugin.types().specialDrop(id);
+        return d == null ? -1 : d.value();
     }
 
     // ------------------------------------------------------------------ upgrade / repair

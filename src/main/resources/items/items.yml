@@ -37,6 +37,16 @@ drop:
     - ''
     - '&8[&#7CFC9AChuột phải để bán&8]'
 
+# Vật phẩm đặc biệt (generators.yml special-drops, Treasure Gem). %name% %value% %color%
+special-drop:
+  name: '%name%'
+  lore:
+    - '&7Treasure Drop'
+    - ''
+    - '%color%&l◦%color% &fGiá bán: &a%value%'
+    - ''
+    - '&8[&#7CFC9AChuột phải để bán&8]'
+
 # Cúp phá máy: mua về giống cúp vanilla (Pika). Enchant rồi mới có tên màu + lore (gui.yml enchanted-item).
 pickaxe:
   name: ''

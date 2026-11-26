@@ -23,6 +23,13 @@ public final class Types {
                             double income, int durability, int unlockWeek, String dropName) {
     }
 
+    /**
+     * A drop item that no generator makes (generators.yml special-drops, owner 26/11/2026: the Treasure Room's Treasure
+     * Gem): sold with a right click like generator drops, for {@code value}.
+     */
+    public record SpecialDrop(String id, String name, Material material, double value) {
+    }
+
     /** A pickaxe that breaks generators up to {@code maxTier} ({@code Integer.MAX_VALUE} = all). */
     public record Pickaxe(String id, int tier, String name, Material material, double price, int durability,
                           int maxTier, String maxLabel) {
@@ -134,7 +141,28 @@ public final class Types {
                     Math.max(1, s.integer("hits", 1)), Math.max(0, s.num("price", 0)),
                     s.bool("accessible", accessible(pm)), s.bool("show-durability", true)));
         }
-        return new Types(g, p, pr);
+        Types out = new Types(g, p, pr);
+        Map<String, SpecialDrop> special = new java.util.LinkedHashMap<>();
+        for (String id : gens.keys("special-drops")) {
+            Cfg s = gens.section("special-drops." + id);
+            if (s == null || out.generatorById.containsKey(id)) continue;
+            special.put(id, new SpecialDrop(id, s.str("name", id),
+                    material(s.str("material", "HEART_OF_THE_SEA"), Material.HEART_OF_THE_SEA, log, "generators.yml special-drops " + id),
+                    Math.max(0, s.num("value", 0))));
+        }
+        out.special = Map.copyOf(special);
+        return out;
+    }
+
+    /** generators.yml special-drops (Treasure Gem...). */
+    private Map<String, SpecialDrop> special = Map.of();
+
+    public SpecialDrop specialDrop(String id) {
+        return id == null ? null : special.get(id);
+    }
+
+    public java.util.Collection<SpecialDrop> specialDrops() {
+        return special.values();
     }
 
     public List<Generator> generators() {
