@@ -275,6 +275,7 @@ block-strength-none: '&#FF6B6B✘ Cube này không có block thủ nào lên b�
 block-strength-used: '&#7CFC9A✔ &f%count% &#7CFC9Ablock thủ đã lên 1 bậc'
 rune-nothing: '&#FF6B6B✘ Món đồ này không có enchant nào nâng được nữa'
 # %enchant% %level%
+book-hint: '&#FFD166(!) Mở túi đồ, cầm sách rồi bấm vào trang bị để nâng %enchant% &#FFD166thêm 1 cấp'
 book-wrong-item: '&#FF6B6B✘ Trang bị này không nâng được %enchant%'
 book-max: '&#FF6B6B✘ %enchant% &#FF6B6Bđã đạt cấp tối đa &f%level%'
 book-used: '&#7CFC9A✔ %enchant% &#7CFC9Alên cấp &f%level%'

@@ -459,6 +459,31 @@ public final class CombatItems implements Listener {
     }
 
 
+    /** Enchant +1 Level book on the cursor, clicked onto an item of the player's inventory: applied there. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBookDrop(org.bukkit.event.inventory.InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof org.bukkit.entity.Player p)) return;
+        ItemStack cursor = event.getCursor();
+        if (!plugin.items().is(cursor, GenItems.Kind.ENCHANT_BOOK)) return;
+        if (!(event.getClickedInventory() instanceof org.bukkit.inventory.PlayerInventory)) return;
+        ItemStack current = event.getCurrentItem();
+        if (current == null || current.getType().isAir()) return;
+        // the book stays on the cursor; the click never swaps it with the item
+        event.setCancelled(true);
+        ItemStack target = current.clone();
+        ItemStack book = cursor.clone();
+        int slot = event.getSlot();
+        if (!plugin.consumables().applyBook(p, plugin.items().id(book), target)) return;
+        // written on the next tick: a cancelled click resends the old slot and cursor to the client
+        org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!p.isOnline()) return;
+            p.getInventory().setItem(slot, target);
+            book.setAmount(book.getAmount() - 1);
+            p.setItemOnCursor(book.getAmount() <= 0 ? null : book);
+            p.updateInventory();
+        });
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         if (temporary.remove(BlockPos.of(event.getBlock()))) event.setDropItems(false);

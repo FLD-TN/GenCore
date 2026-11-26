@@ -49,7 +49,7 @@ enchant-book:
     - ''
     - '&#C77DFF&l◦&#C77DFF &fCấp tối đa: &#C77DFF%max%'
     - ''
-    - '&8[&#7CFC9AChuột phải để dùng&8]'
+    - '&8[&#7CFC9AKéo thả vào trang bị để dùng&8]'
 
 # Vật phẩm đặc biệt (generators.yml special-drops, Treasure Gem). %name% %value% %color%
 special-drop:

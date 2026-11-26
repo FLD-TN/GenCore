@@ -297,3 +297,12 @@ offline-upgrade.lore~3:
   - '&ftiền để bạn nhận sau.'
   - ''
   - '&8[&#7CFC9AChuột phải vào Generators để dùng&8]'
+enchant-book.lore~2:
+  - '&7Vật phẩm sử dụng'
+  - ''
+  - '&fNâng %name% &fthêm &#C77DFF1 cấp'
+  - '&fcho trang bị bạn chọn.'
+  - ''
+  - '&#C77DFF&l◦&#C77DFF &fCấp tối đa: &#C77DFF%max%'
+  - ''
+  - '&8[&#7CFC9AChuột phải để dùng&8]'

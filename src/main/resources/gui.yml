@@ -891,22 +891,6 @@ rune:
       - ''
       - '&8[&#7CFC9AChuột trái để nâng cấp&8]'
 
-# Sách +1 Level: bấm sách -> chọn món đồ trong túi. I hướng dẫn. %name% = tên phù phép
-enchant-book:
-  pick:
-    layout:
-      - '.........'
-      - '....I....'
-      - '.........'
-  title: 'Chọn vật phẩm...'
-  info:
-    material: ENCHANTED_BOOK
-    name: '%name% &#C77DFF+1 Level'
-    lore:
-      - '&fBấm vào trang bị trong'
-      - '&ftúi đồ để nâng %name%'
-      - '&fthêm &#C77DFF1 cấp&f.'
-
 # Hộp xác nhận "Are you sure?" (phễu 5 ô: 0 đồng ý, 2 thông tin, 4 huỷ) trước khi mua / bán / xoá.
 # texture = base64 đầu người chơi (trống = dùng material). Từng loại (buy, upgrade, remove, pickup) có thể ghi đè
 # yes / no / info riêng: confirm.<loại>.yes ... %item% %cost%
