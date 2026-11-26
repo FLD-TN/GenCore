@@ -128,6 +128,12 @@ public final class BuildListener implements Listener {
         return gap > 0 && near(pos, gap, q -> plugin.cubes().coreAt(q) != null);
     }
 
+    /** A generator within {@link #generatorGap()} blocks (placing a core). */
+    private boolean nearGenerator(BlockPos pos) {
+        int gap = generatorGap();
+        return gap > 0 && near(pos, gap, q -> plugin.gens().at(q) != null);
+    }
+
     /** Blocks a generator keeps from a cube core (core.generator-gap, owner 26/11/2026: 1, protection blocks 2). */
     private int generatorGap() {
         return Math.max(0, plugin.cfg().integer("core.generator-gap", 1));
@@ -295,6 +301,12 @@ public final class BuildListener implements Listener {
             deny(p, "core-near-protection", "blocks", gap);
             return;
         }
+        // the same gap the other way: a core is never placed next to a generator (core.generator-gap)
+        if (nearGenerator(BlockPos.of(block))) {
+            event.setCancelled(true);
+            deny(p, "core-near-generator", "blocks", generatorGap());
+            return;
+        }
         CubeService.ClaimResult r = plugin.cubeService().check(p, block);
         if (r != CubeService.ClaimResult.OK) {
             event.setCancelled(true);
@@ -340,6 +352,10 @@ public final class BuildListener implements Listener {
         int gap = plugin.cfg().integer("core.protection-gap", 2);
         if (gap > 0 && near(BlockPos.of(block), gap, q -> plugin.protections().at(q) != null)) {
             deny(p, "core-near-protection", "blocks", gap);
+            return;
+        }
+        if (nearGenerator(BlockPos.of(block))) {
+            deny(p, "core-near-generator", "blocks", generatorGap());
             return;
         }
         org.bukkit.block.data.BlockData before = block.getBlockData();
@@ -405,6 +421,12 @@ public final class BuildListener implements Listener {
         if (gap > 0 && near(BlockPos.of(block), gap, q -> plugin.protections().at(q) != null)) {
             event.setCancelled(true);
             deny(p, "core-near-protection", "blocks", gap);
+            return;
+        }
+        // the same gap the other way: a core is never placed next to a generator (core.generator-gap)
+        if (nearGenerator(BlockPos.of(block))) {
+            event.setCancelled(true);
+            deny(p, "core-near-generator", "blocks", generatorGap());
             return;
         }
         CubeService.ClaimResult r = plugin.cubeService().claim(p, block);
