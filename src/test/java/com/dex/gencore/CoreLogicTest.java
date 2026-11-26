@@ -61,7 +61,7 @@ class CoreLogicTest {
         assertEquals("cobble", t.generators().get(0).id());
         Types.Generator multiverse = t.generator("multiverse");
         assertEquals(34, multiverse.tier());
-        assertEquals(75_000, multiverse.income());
+        assertEquals(56_250, multiverse.income()); // 75% of the old table (owner 26/11/2026)
         assertEquals(110_000_000_000d, multiverse.price());
         assertEquals(5, multiverse.unlockWeek());
         assertEquals(3, multiverse.durability());

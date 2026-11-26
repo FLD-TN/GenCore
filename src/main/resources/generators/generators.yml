@@ -11,7 +11,7 @@ generators:
     block: TUFF
     drop: FLINT
     price: 10
-    income: 1
+    income: 0.75
     durability: 3
     unlock-week: 1
   coal:
@@ -19,7 +19,7 @@ generators:
     block: CLAY
     drop: CLAY_BALL
     price: 25
-    income: 2
+    income: 1.5
     durability: 3
     unlock-week: 1
   coal_block:
@@ -27,7 +27,7 @@ generators:
     block: BRICKS
     drop: BRICK
     price: 50
-    income: 3
+    income: 2.25
     durability: 3
     unlock-week: 1
   iron:
@@ -35,7 +35,7 @@ generators:
     block: BONE_BLOCK
     drop: BONE
     price: 100
-    income: 4
+    income: 3
     durability: 3
     unlock-week: 1
   iron_block:
@@ -43,7 +43,7 @@ generators:
     block: HAY_BLOCK
     drop: WHEAT
     price: 150
-    income: 5
+    income: 3.75
     durability: 3
     unlock-week: 1
   gold:
@@ -51,7 +51,7 @@ generators:
     block: MELON
     drop: MELON_SLICE
     price: 250
-    income: 6
+    income: 4.5
     durability: 3
     unlock-week: 1
   gold_block:
@@ -59,7 +59,7 @@ generators:
     block: CARVED_PUMPKIN
     drop: PUMPKIN_PIE
     price: 500
-    income: 8
+    income: 6
     durability: 3
     unlock-week: 1
   copper:
@@ -67,7 +67,7 @@ generators:
     block: HONEYCOMB_BLOCK
     drop: HONEYCOMB
     price: 1000
-    income: 10
+    income: 7.5
     durability: 3
     unlock-week: 1
   copper_block:
@@ -75,7 +75,7 @@ generators:
     block: DRIED_KELP_BLOCK
     drop: DRIED_KELP
     price: 2500
-    income: 13
+    income: 9.75
     durability: 3
     unlock-week: 1
   redstone:
@@ -83,7 +83,7 @@ generators:
     block: WHITE_WOOL
     drop: STRING
     price: 5000
-    income: 16
+    income: 12
     durability: 3
     unlock-week: 1
   redstone_block:
@@ -91,7 +91,7 @@ generators:
     block: BLACK_WOOL
     drop: INK_SAC
     price: 10000
-    income: 20
+    income: 15
     durability: 3
     unlock-week: 1
   lapis:
@@ -99,7 +99,7 @@ generators:
     block: GLOWSTONE
     drop: GLOWSTONE_DUST
     price: 20000
-    income: 25
+    income: 18.75
     durability: 3
     unlock-week: 1
   lapis_block:
@@ -107,7 +107,7 @@ generators:
     block: RED_MUSHROOM_BLOCK
     drop: RED_MUSHROOM
     price: 50000
-    income: 30
+    income: 22.5
     durability: 3
     unlock-week: 1
   diamond:
@@ -115,7 +115,7 @@ generators:
     block: MOSS_BLOCK
     drop: MOSS_CARPET
     price: 100000
-    income: 40
+    income: 30
     durability: 3
     unlock-week: 1
   diamond_block:
@@ -123,7 +123,7 @@ generators:
     block: BAMBOO_BLOCK
     drop: BAMBOO
     price: 250000
-    income: 50
+    income: 37.5
     durability: 3
     unlock-week: 1
   emerald:
@@ -131,7 +131,7 @@ generators:
     block: CHERRY_PLANKS
     drop: PINK_PETALS
     price: 500000
-    income: 70
+    income: 52.5
     durability: 3
     unlock-week: 1
   emerald_block:
@@ -139,7 +139,7 @@ generators:
     block: OBSIDIAN
     drop: OBSIDIAN
     price: 1000000
-    income: 100
+    income: 75
     durability: 3
     unlock-week: 1
   quartz:
@@ -147,7 +147,7 @@ generators:
     block: GILDED_BLACKSTONE
     drop: GOLD_NUGGET
     price: 2500000
-    income: 150
+    income: 112.5
     durability: 3
     unlock-week: 1
   quartz_block:
@@ -155,7 +155,7 @@ generators:
     block: PACKED_ICE
     drop: SNOWBALL
     price: 5000000
-    income: 200
+    income: 150
     durability: 3
     unlock-week: 1
   amethyst:
@@ -164,7 +164,7 @@ generators:
     block: PURPUR_PILLAR
     drop: POPPED_CHORUS_FRUIT
     price: 10000000
-    income: 300
+    income: 225
     durability: 3
     unlock-week: 1
   heart_of_the_sea:
@@ -173,7 +173,7 @@ generators:
     block: DARK_PRISMARINE
     drop: NAUTILUS_SHELL
     price: 25000000
-    income: 500
+    income: 375
     durability: 3
     unlock-week: 1
   nether_star:
@@ -182,7 +182,7 @@ generators:
     block: CALCITE
     drop: FIREWORK_STAR
     price: 50000000
-    income: 1000
+    income: 750
     durability: 3
     unlock-week: 1
   beacon:
@@ -191,7 +191,7 @@ generators:
     block: SEA_LANTERN
     drop: GLOW_INK_SAC
     price: 100000000
-    income: 2000
+    income: 1500
     durability: 3
     unlock-week: 1
   dragon_egg:
@@ -200,7 +200,7 @@ generators:
     block: CRYING_OBSIDIAN
     drop: ENDER_PEARL
     price: 250000000
-    income: 3000
+    income: 2250
     durability: 3
     unlock-week: 1
   turtle:
@@ -209,7 +209,7 @@ generators:
     block: JUNGLE_WOOD
     drop: COCOA_BEANS
     price: 550000000
-    income: 3750
+    income: 2812.5
     durability: 3
     unlock-week: 1
   slime:
@@ -218,7 +218,7 @@ generators:
     block: LIME_GLAZED_TERRACOTTA
     drop: SLIME_BALL
     price: 825000000
-    income: 5625
+    income: 4218.75
     durability: 3
     unlock-week: 1
   crystal:
@@ -227,7 +227,7 @@ generators:
     block: TINTED_GLASS
     drop: PRISMARINE_CRYSTALS
     price: 1100000000
-    income: 7500
+    income: 5625
     durability: 3
     unlock-week: 1
   fire:
@@ -236,7 +236,7 @@ generators:
     block: SHROOMLIGHT
     drop: MAGMA_CREAM
     price: 2200000000
-    income: 10125
+    income: 7593.75
     durability: 3
     unlock-week: 2
   wind:
@@ -245,7 +245,7 @@ generators:
     block: WAXED_OXIDIZED_COPPER
     drop: WIND_CHARGE
     price: 3300000000
-    income: 13125
+    income: 9843.75
     durability: 3
     unlock-week: 2
   warden:
@@ -254,7 +254,7 @@ generators:
     block: SCULK_CATALYST
     drop: PHANTOM_MEMBRANE
     price: 5500000000
-    income: 18750
+    income: 14062.5
     durability: 3
     unlock-week: 3
   dragon:
@@ -263,7 +263,7 @@ generators:
     block: BLACK_GLAZED_TERRACOTTA
     drop: ENDER_EYE
     price: 11000000000
-    income: 30000
+    income: 22500
     durability: 3
     unlock-week: 4
   time_bending:
@@ -272,7 +272,7 @@ generators:
     block: WAXED_CHISELED_COPPER
     drop: RECOVERY_COMPASS
     price: 16500000000
-    income: 45000
+    income: 33750
     durability: 3
     unlock-week: 4
   universe:
@@ -281,7 +281,7 @@ generators:
     block: AMETHYST_BLOCK
     drop: NETHER_STAR
     price: 27500000000
-    income: 60000
+    income: 45000
     durability: 3
     unlock-week: 4
   multiverse:
@@ -290,7 +290,7 @@ generators:
     block: PEARLESCENT_FROGLIGHT
     drop: SHULKER_SHELL
     price: 110000000000
-    income: 75000
+    income: 56250
     durability: 3
     unlock-week: 5
 
