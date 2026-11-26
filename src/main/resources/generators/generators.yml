@@ -196,9 +196,9 @@ generators:
     unlock-week: 1
   dragon_egg:
     name: '&#E056FDMystic Generator'
-    drop-name: '&#E056FDMystic Pearl'
+    drop-name: '&#E056FDMystic Shard'
     block: CRYING_OBSIDIAN
-    drop: ENDER_PEARL
+    drop: AMETHYST_SHARD
     price: 250000000
     income: 2250
     durability: 3
@@ -241,9 +241,9 @@ generators:
     unlock-week: 2
   wind:
     name: '&#A8DCFFStorm Generator'
-    drop-name: '&#A8DCFFStorm Charge'
+    drop-name: '&#A8DCFFStorm Rod'
     block: WAXED_OXIDIZED_COPPER
-    drop: WIND_CHARGE
+    drop: BREEZE_ROD
     price: 3300000000
     income: 9800
     durability: 3
