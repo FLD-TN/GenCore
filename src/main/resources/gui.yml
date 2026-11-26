@@ -903,8 +903,9 @@ enchant-book:
     material: ENCHANTED_BOOK
     name: '%name% &#C77DFF+1 Level'
     lore:
-      - '&fBấm một món trong túi đồ'
-      - '&fđể thêm &#C77DFF+1 cấp %name%&f.'
+      - '&fBấm vào trang bị trong'
+      - '&ftúi đồ để nâng %name%'
+      - '&fthêm &#C77DFF1 cấp&f.'
 
 # Hộp xác nhận "Are you sure?" (phễu 5 ô: 0 đồng ý, 2 thông tin, 4 huỷ) trước khi mua / bán / xoá.
 # texture = base64 đầu người chơi (trống = dùng material). Từng loại (buy, upgrade, remove, pickup) có thể ghi đè

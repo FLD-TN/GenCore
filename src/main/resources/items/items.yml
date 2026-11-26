@@ -44,11 +44,10 @@ enchant-book:
   lore:
     - '&7Đồ tiêu hao'
     - ''
-    - '&fThêm &#C77DFF+1 cấp %name%'
-    - '&fcho món đồ bạn chọn.'
+    - '&fNâng %name% &fthêm &#C77DFF1 cấp'
+    - '&fcho trang bị bạn chọn.'
     - ''
-    - '&fTối đa cấp &#C77DFF%max%&f, cấp cao nhất'
-    - '&fcủa bàn phù phép.'
+    - '&#C77DFF&l◦&#C77DFF &fCấp tối đa: &#C77DFF%max%'
     - ''
     - '&8[&#7CFC9AChuột phải để dùng&8]'
 
