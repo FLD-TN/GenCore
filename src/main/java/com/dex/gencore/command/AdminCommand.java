@@ -99,7 +99,7 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " cube info &7| &ecube unclaim &7- cube đang đứng");
         say(s, "&e/" + label + " week &7| &eweek set <n> &7| &eweek auto");
         say(s, "&e/" + label + " menuitem [người] &7- phát lại item menu");
-        say(s, "&e/" + label + " give <người> turret|bomb|totem|tactical <id> [số] &7| &eofflinetoken [số] &7| &eofflineupgrade [số]");
+        say(s, "&e/" + label + " give <người> turret|bomb|buff|tactical|enchantbook <id> [số] &7| &eofflinetoken [số] &7| &eofflineupgrade [số]");
         say(s, "&e/" + label + " shield <người trong clan> <giờ|off> &7- bật / tắt shield của clan");
         say(s, "&e/" + label + " reset confirm &7- reset map ngay");
         say(s, "&e/" + label + " season end confirm &7- kết thúc mùa");
