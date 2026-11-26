@@ -217,7 +217,7 @@ public final class GenService {
                 d.setBillboard(org.bukkit.entity.Display.Billboard.CENTER);
                 d.setShadowed(true);
                 d.getPersistentDataContainer().set(pileNameKey, PersistentDataType.STRING, "1");
-                float h = (float) plugin.cfg().num("drops.pile-name-height", 0.6);
+                float h = (float) plugin.cfg().num("drops.pile-name-height", 0.4);
                 d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(0, h, 0),
                         new org.joml.Quaternionf(), new org.joml.Vector3f(1, 1, 1), new org.joml.Quaternionf()));
             });

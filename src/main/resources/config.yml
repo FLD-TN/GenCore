@@ -159,7 +159,7 @@ drops:
   # Tên nổi trên đống đồ. %name% = tên drop, %amount% = số món
   pile-name: '%name% &7x&e%amount%'
   # Chữ nổi cao hơn đống đồ bấy nhiêu block (đống đồ mới hiện lại mới áp dụng: /genadmin reload)
-  pile-name-height: 0.6
+  pile-name-height: 0.4
   # true = máy chỉ rơi đồ khi chunk đang load (cũ). false = vẫn cộng vào đống đồ khi chunk không load
   # (clan online nhưng đang ở event / outpost vẫn có thu nhập, không phải đứng AFK ở base)
   only-loaded-chunks: false

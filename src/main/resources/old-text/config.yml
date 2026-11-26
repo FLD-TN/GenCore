@@ -4,3 +4,4 @@ beacons:
     material: LODESTONE
 drops.interval-seconds: 5
 drops.boost-stack: 'multiply'
+drops.pile-name-height: 0.6
