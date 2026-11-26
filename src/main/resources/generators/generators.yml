@@ -198,7 +198,7 @@ generators:
     name: '&#E056FDMystic Generator'
     drop-name: '&#E056FDMystic Shard'
     block: CRYING_OBSIDIAN
-    drop: AMETHYST_SHARD
+    drop: ECHO_SHARD
     price: 250000000
     income: 2250
     durability: 3
@@ -298,6 +298,6 @@ generators:
 # Chuột phải để bán như drop của máy, value = giá bán 1 món. Lệnh: /genadmin give <người> drop <id> [số lượng]
 special-drops:
   treasure:
-    name: '&#FFD24CTreasure Gem'
-    material: HEART_OF_THE_SEA
+    name: '&#E07BFFTreasure Gem'
+    material: AMETHYST_SHARD
     value: 10000000
