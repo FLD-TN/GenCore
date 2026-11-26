@@ -25,7 +25,7 @@ public final class AdminCommand implements TabExecutor {
 
     private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help",
             "phase", "stat", "souls", "playtime", "clickblock");
-    private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "totem",
+    private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "buff",
             "tactical", "offlinetoken", "offlineupgrade", "enchantbook");
 
     private final GenCorePlugin plugin;
@@ -338,7 +338,7 @@ public final class AdminCommand implements TabExecutor {
                 var b = plugin.items().extras().bomb(id);
                 yield b == null ? null : plugin.items().bomb(b, Math.max(1, Math.min(64, n)));
             }
-            case "totem" -> {
+            case "buff", "totem" -> {
                 var t = plugin.items().extras().totem(id);
                 yield t == null ? null : plugin.items().totem(t, Math.max(1, Math.min(64, n)));
             }
@@ -488,7 +488,7 @@ public final class AdminCommand implements TabExecutor {
                     case "beacon" -> ids.add("personal");
                     case "turret" -> plugin.items().extras().turrets().forEach(t -> ids.add(t.id()));
                     case "bomb" -> plugin.items().extras().bombs().forEach(b -> ids.add(b.id()));
-                    case "totem" -> plugin.items().extras().totems().forEach(t -> ids.add(t.id()));
+                    case "buff", "totem" -> plugin.items().extras().totems().forEach(t -> ids.add(t.id()));
                     case "tactical" -> plugin.items().extras().tacticals().forEach(t -> ids.add(t.id()));
                     case "enchantbook" -> {
                         var rules = com.dex.gencore.api.GenMenuApi.enchantRules();

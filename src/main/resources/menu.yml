@@ -5,7 +5,6 @@
 #   cmd:<id trong command-tabs>
 # Tab của plugin khác (tự thêm qua API):
 #   GenLevel: level, daily-kill, bounty, profile (nhóm progression)
-#   GenPets: pets (nhóm ẩn pets, chỉ mở bằng /pets)
 #   GenPlayTime: playtime (Quà online; có GenPlayTime thì thay tab playtime của GenCore)
 #   GenClans: team-members, team-manage, team-logs (nhóm team)
 #   GenEvents: events, duels (nhóm combat), team-top, team-payouts (nhóm team)
@@ -61,11 +60,6 @@ groups:
   library:
     name: 'Thư Viện Vật Phẩm'
     tabs: []
-  # Pet (GenPets): không hiện trong menu tổng (Pika không có), /pets vẫn mở riêng
-  pets:
-    name: 'Bùa'
-    hidden: true
-    tabs: [pets]
   goldshop:
     name: 'Shop Xu'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)

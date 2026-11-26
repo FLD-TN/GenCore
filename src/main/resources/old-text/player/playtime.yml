@@ -295,3 +295,29 @@ rewards.100h.rewards~4:
   - '&fx2 &#FFB3C1&lRandom Pet Box'
   - '&fx2 &#B57BFFRune &fPhù Phép'
   - '&fx2 &dWild Armor Trim'
+rewards.7h.commands~2:
+  - 'genadmin give %player% totem mining 2'
+rewards.20h.commands~3:
+  - 'genadmin give %player% totem weakness 2'
+  - 'gi give ARMOR iron_helmet %player% 2 source:playtime'
+  - 'genadmin give %player% tactical smoke-bomb 2'
+rewards.36h.commands~3:
+  - 'genpets box %player% random 2'
+rewards.48h.commands~2:
+  - 'genadmin give %player% totem strength 2'
+  - 'gi give PICKAXE iron %player% 2 source:playtime'
+rewards.60h.commands~2:
+  - 'genadmin give %player% totem regen 2'
+  - 'genadmin give %player% bomb c4 4'
+  - 'genadmin give %player% tactical corner-bunker 6'
+rewards.80h.commands~2:
+  - 'genadmin give %player% gen quartz_block 2'
+  - 'genadmin give %player% totem money 2'
+rewards.100h.commands~3:
+  - 'genadmin give %player% gen diamond_block 2'
+  - 'genadmin give %player% block purple_concrete 32'
+  - 'genadmin give %player% gen heart_of_the_sea 2'
+  - 'genadmin give %player% tactical recall-beacon 4'
+  - 'genpets box %player% random 2'
+  - 'genadmin give %player% tactical instant-enchantment-rune 2'
+  - 'minecraft:give %player% wild_armor_trim_smithing_template[custom_name={text:"Wild Armor Trim",color:"light_purple",italic:false}] 2'

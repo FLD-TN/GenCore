@@ -76,7 +76,7 @@ rewards:
     rewards:
       - '&fx2 &6Mining &fBuff'
     commands:
-      - 'genadmin give %player% totem mining 2'
+      - 'genadmin give %player% buff mining 2'
   10h:
     name: '10 giờ online'
     minutes: 600
@@ -112,7 +112,7 @@ rewards:
       - '&fx2 &#E8E8E8Iron Helmet'
       - '&fx2 &#BFC7D5Bom Khói'
     commands:
-      - 'genadmin give %player% totem weakness 2'
+      - 'genadmin give %player% buff weakness 2'
       - 'gi give ARMOR iron_helmet %player% 2 source:playtime'
       - 'genadmin give %player% tactical smoke-bomb 2'
   24h:
@@ -139,7 +139,7 @@ rewards:
     rewards:
       - '&fx2 &#FFB3C1&lHộp Bùa Ngẫu Nhiên'
     commands:
-      - 'genpets box %player% random 2'
+      - 'genbua box %player% random 2'
   42h:
     name: '42 giờ online'
     minutes: 2520
@@ -158,7 +158,7 @@ rewards:
       - '&fx2 &cStrength &fBuff'
       - '&fx2 &#E8E8E8Iron Pickaxe'
     commands:
-      - 'genadmin give %player% totem strength 2'
+      - 'genadmin give %player% buff strength 2'
       - 'gi give PICKAXE iron %player% 2 source:playtime'
   54h:
     name: '54 giờ online'
@@ -175,7 +175,7 @@ rewards:
       - '&fx4 &c&lC4'
       - '&fx6 &cTường &fGóc L'
     commands:
-      - 'genadmin give %player% totem regen 2'
+      - 'genadmin give %player% buff regen 2'
       - 'genadmin give %player% bomb c4 4'
       - 'genadmin give %player% tactical corner-bunker 6'
   66h:
@@ -206,7 +206,7 @@ rewards:
       - '&fx2 &aMoney &fBuff'
     commands:
       - 'genadmin give %player% gen quartz_block 2'
-      - 'genadmin give %player% totem money 2'
+      - 'genadmin give %player% buff money 2'
   100h:
     name: '100 giờ online'
     minutes: 6000
@@ -223,6 +223,6 @@ rewards:
       - 'genadmin give %player% block purple_concrete 32'
       - 'genadmin give %player% gen heart_of_the_sea 2'
       - 'genadmin give %player% tactical recall-beacon 4'
-      - 'genpets box %player% random 2'
+      - 'genbua box %player% random 2'
       - 'genadmin give %player% tactical instant-enchantment-rune 2'
       - 'minecraft:give %player% wild_armor_trim_smithing_template[custom_name={text:"Wild Armor Trim",color:"light_purple",italic:false}] 2'
