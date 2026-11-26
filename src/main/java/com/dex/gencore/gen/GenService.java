@@ -15,6 +15,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -164,8 +165,7 @@ public final class GenService {
             n -= part;
         }
         if (p.count() <= 0) {
-            Entity e = p.entity() == null ? null : Bukkit.getEntity(p.entity());
-            if (e != null) e.remove();
+            removePile(p.entity() == null ? null : Bukkit.getEntity(p.entity()));
         }
     }
 
@@ -207,14 +207,51 @@ public final class GenService {
             shown.setAmount(amount);
             item.setItemStack(shown);
         }
-        // the name is only built again when the count changed (or the entity is new)
+        // the name floats on a text display riding the item (owner 26/11/2026: the vanilla item name sits right on
+        // the item and cannot be raised); built again only when the count changed (or the entity is new)
+        TextDisplay label = nameOf(item);
+        if (label == null) {
+            Item rider = item;
+            label = item.getWorld().spawn(item.getLocation(), TextDisplay.class, d -> {
+                d.setPersistent(false);
+                d.setBillboard(org.bukkit.entity.Display.Billboard.CENTER);
+                d.setShadowed(true);
+                d.getPersistentDataContainer().set(pileNameKey, PersistentDataType.STRING, "1");
+                float h = (float) plugin.cfg().num("drops.pile-name-height", 0.6);
+                d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(0, h, 0),
+                        new org.joml.Quaternionf(), new org.joml.Vector3f(1, 1, 1), new org.joml.Quaternionf()));
+            });
+            rider.addPassenger(label);
+            item.setCustomNameVisible(false);
+            p.namedFor = null;
+        }
         if (!item.getUniqueId().equals(p.namedFor) || p.namedCount != p.count()) {
-            item.customName(Text.color(Text.fill(s().pileName(), "name", type.name(),
+            label.text(Text.color(Text.fill(s().pileName(), "name", type.dropName(),
                     "amount", Numbers.grouped(p.count()))));
-            item.setCustomNameVisible(true);
             p.namedFor = item.getUniqueId();
             p.namedCount = p.count();
         }
+    }
+
+    private final org.bukkit.NamespacedKey pileNameKey = new org.bukkit.NamespacedKey("gencore", "pile-name");
+
+    /** The floating name riding a pile item, {@code null} when it has none yet. */
+    private TextDisplay nameOf(Item item) {
+        for (Entity e : item.getPassengers()) {
+            if (e instanceof TextDisplay d && d.getPersistentDataContainer().has(pileNameKey, PersistentDataType.STRING)) {
+                return d;
+            }
+        }
+        return null;
+    }
+
+    /** Removes a pile item and the name riding it. */
+    private void removePile(Entity e) {
+        if (e == null) return;
+        for (Entity rider : List.copyOf(e.getPassengers())) {
+            if (rider instanceof TextDisplay) rider.remove();
+        }
+        e.remove();
     }
 
     /** Where it last was (it stays put), else above the oldest generator of the pile's type in its cube. */
@@ -277,8 +314,7 @@ public final class GenService {
 
     private void afterTake(Piles.Pile pile) {
         if (pile.count() <= 0) {
-            Entity e = pile.entity() == null ? null : Bukkit.getEntity(pile.entity());
-            if (e != null) e.remove();
+            removePile(pile.entity() == null ? null : Bukkit.getEntity(pile.entity()));
         } else {
             show(pile);
         }
