@@ -723,7 +723,7 @@ library:
     name: '&#55FFFFThư viện vật phẩm'
     lore:
       - '&fXem mọi Generators, block thủ,'
-      - '&fturret, bom, totem, pet và'
+      - '&fturret, bom, bùa, pet và'
       - '&fvật phẩm dùng của GenPvP.'
       - ''
       - '&8[&#7CFC9AChuột trái để mở&8]'
@@ -786,18 +786,18 @@ library:
         - '&8[&#7CFC9AChuột trái để xem bom&8]'
     totems:
       material: TOTEM_OF_UNDYING
-      name: '&aTotem'
-      title: 'Totem vùng'
+      name: '&aBùa'
+      title: 'Bùa'
       lore:
         - '&7Loại vật phẩm'
         - ''
-        - '&fTotem tạo hiệu ứng theo vùng:'
+        - '&fBùa tạo hiệu ứng theo vùng:'
         - '&fbuff cho đồng đội, hoặc'
         - '&fdebuff lên kẻ địch.'
         - ''
         - '&7Có trong Crate và Hòm quà.'
         - ''
-        - '&8[&#7CFC9AChuột trái để xem totem&8]'
+        - '&8[&#7CFC9AChuột trái để xem bùa&8]'
     pets:
       material: EGG
       name: '&aPet túi đồ'
@@ -879,7 +879,7 @@ rune:
   title-choose: 'Chọn phù phép...'
   info:
     material: ENCHANTED_BOOK
-    name: '&#B57BFFInstant Enchantment Rune'
+    name: '&#B57BFFRune Phù Phép'
     lore:
       - '&fBấm một món đã phù phép trong'
       - '&ftúi đồ để nâng một phù phép'

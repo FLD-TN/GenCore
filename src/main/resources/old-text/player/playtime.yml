@@ -216,3 +216,56 @@ rewards:
     - genpets box %player% random 1
     - genadmin give %player% tactical instant-enchantment-rune 1
     - minecraft:give %player% wild_armor_trim_smithing_template 1
+rewards.30m.rewards~2:
+  - '&fx2 &8Coal Generator'
+  - '&fx2 &#BFC7D5Smoke Bomb'
+rewards.2h.rewards~2:
+  - '&fx2 &8Coal Block Generator'
+  - '&fx4 &6&lTNT'
+  - '&fx2 &cDefense &fWall'
+rewards.3h.rewards~2:
+  - '&fx16 &8Reinforced Deepslate'
+  - '&fx2 &#B4B4B4Chainmail Boots'
+  - '&fx2 &#A64DFFEscape &fTower'
+rewards.7h.rewards~2:
+  - '&fx2 &6Mining &fTotem'
+rewards.10h.rewards~2:
+  - '&fx2 &#FFD166Gold Generator'
+  - '&fx2 &#B4B4B4Stone Pickaxe'
+  - '&fx6 &cCorner &fBunker'
+rewards.20h.rewards~2:
+  - '&fx2 &#9AB8E0Weakness &fTotem'
+  - '&fx2 &#E8E8E8Iron Helmet'
+  - '&fx2 &#BFC7D5Smoke Bomb'
+rewards.30h.rewards~2:
+  - '&fx2 &#7FDBFFDiamond Generator'
+  - '&fx2 &cDefense &fWall'
+rewards.42h.rewards~2:
+  - '&fx2 &#7CFC9AEmerald Generator'
+  - '&fx32 &#7FDBFFLight Blue Concrete'
+  - '&fx2 &#A64DFFEscape &fTower'
+rewards.48h.rewards~2:
+  - '&fx2 &cStrength &fTotem'
+  - '&fx2 &#E8E8E8Iron Pickaxe'
+rewards.60h.rewards~2:
+  - '&fx2 &dRegeneration &fTotem'
+  - '&fx4 &c&lC4'
+  - '&fx6 &cCorner &fBunker'
+rewards.66h.rewards~2:
+  - '&fx2 &#F2EDE4Quartz Generator'
+  - '&fx2 &#BFC7D5Smoke Bomb'
+rewards.72h.rewards~2:
+  - '&fx2 &#D2804BWooden Turret'
+  - '&fx16 &#7FDBFFLight Blue Concrete'
+  - '&fx2 &cDefense &fWall'
+rewards.80h.rewards~2:
+  - '&fx2 &#F2EDE4Quartz Block Generator'
+  - '&fx2 &aMoney &fTotem'
+rewards.100h.rewards~3:
+  - '&fx2 &#7FDBFFDiamond Block Generator'
+  - '&fx32 &#C3A6FFPurple Concrete'
+  - '&fx2 &#6FE3E3Heart of the Sea Generator'
+  - '&fx4 &#C3A6FFRecall Beacon'
+  - '&fx2 &#FFB3C1&lRandom Pet Box'
+  - '&fx2 &fInstant &#B57BFFEnchantment Rune'
+  - '&fx2 &dWild Armor Trim'

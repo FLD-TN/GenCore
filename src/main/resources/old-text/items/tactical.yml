@@ -213,3 +213,13 @@ items.smoke-bomb.lore:
 items.recall-beacon.lore:
   - '&#BFC7D5Dùng lần 1 để đánh dấu,'
   - '&#BFC7D5dùng lại trong 45 giây để quay về'
+items.christmas-cookie.name: '&#FF5555Christmas &#FFAA00Cookie'
+items.block-strength-bomb.name: '&#5555FFBlock Strength &fBomb'
+items.generator-upgrade-token.name: '&#55FF55Generator Upgrade &fToken'
+items.instant-enchantment-rune.name: '&fInstant &#B57BFFEnchantment Rune'
+items.repair-all.name: '&#FFAA00Repair &fAll'
+items.escape-tower.name: '&#A64DFFEscape &fTower'
+items.defence-wall.name: '&cDefense &fWall'
+items.corner-bunker.name: '&cCorner &fBunker'
+items.smoke-bomb.name: '&#BFC7D5Smoke Bomb'
+items.recall-beacon.name: '&#C3A6FFRecall Beacon'

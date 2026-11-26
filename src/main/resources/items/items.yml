@@ -184,7 +184,7 @@ tactical:
 # = máy về kho, nâng cấp trả về túi đồ).
 offline-upgrade:
   material: CLOCK
-  name: '&#55FFFF&lOffline Generator &fUpgrade'
+  name: '&#55FFFF&lNâng Cấp &fOffline'
   lore:
     - '&7Vật phẩm sử dụng'
     - ''

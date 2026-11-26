@@ -30,7 +30,7 @@ rewards:
     minutes: 30
     rewards:
       - '&fx2 &8Coal Generator'
-      - '&fx2 &#BFC7D5Smoke Bomb'
+      - '&fx2 &#BFC7D5Bom Khói'
     commands:
       - 'genadmin give %player% gen coal 2'
       - 'genadmin give %player% tactical smoke-bomb 2'
@@ -47,7 +47,7 @@ rewards:
     rewards:
       - '&fx2 &8Coal Block Generator'
       - '&fx4 &6&lTNT'
-      - '&fx2 &cDefense &fWall'
+      - '&fx2 &cTường &fChắn'
     commands:
       - 'genadmin give %player% gen coal_block 2'
       - 'genadmin give %player% bomb tnt 4'
@@ -58,7 +58,7 @@ rewards:
     rewards:
       - '&fx16 &8Reinforced Deepslate'
       - '&fx2 &#B4B4B4Chainmail Boots'
-      - '&fx2 &#A64DFFEscape &fTower'
+      - '&fx2 &#A64DFFTháp &fThoát Hiểm'
     commands:
       - 'genadmin give %player% block reinforced_deepslate 16'
       - 'gi give ARMOR chainmail_boots %player% 2 source:playtime'
@@ -74,7 +74,7 @@ rewards:
     name: '7 giờ online'
     minutes: 420
     rewards:
-      - '&fx2 &6Mining &fTotem'
+      - '&fx2 &6Bùa &fThợ Mỏ'
     commands:
       - 'genadmin give %player% totem mining 2'
   10h:
@@ -83,7 +83,7 @@ rewards:
     rewards:
       - '&fx2 &#FFD166Gold Generator'
       - '&fx2 &#B4B4B4Stone Pickaxe'
-      - '&fx6 &cCorner &fBunker'
+      - '&fx6 &cTường &fGóc L'
     commands:
       - 'genadmin give %player% gen gold 2'
       - 'gi give PICKAXE stone %player% 2 source:playtime'
@@ -108,9 +108,9 @@ rewards:
     name: '20 giờ online'
     minutes: 1200
     rewards:
-      - '&fx2 &#9AB8E0Weakness &fTotem'
+      - '&fx2 &#9AB8E0Bùa &fSuy Yếu'
       - '&fx2 &#E8E8E8Iron Helmet'
-      - '&fx2 &#BFC7D5Smoke Bomb'
+      - '&fx2 &#BFC7D5Bom Khói'
     commands:
       - 'genadmin give %player% totem weakness 2'
       - 'gi give ARMOR iron_helmet %player% 2 source:playtime'
@@ -129,7 +129,7 @@ rewards:
     minutes: 1800
     rewards:
       - '&fx2 &#7FDBFFDiamond Generator'
-      - '&fx2 &cDefense &fWall'
+      - '&fx2 &cTường &fChắn'
     commands:
       - 'genadmin give %player% gen diamond 2'
       - 'genadmin give %player% tactical defence-wall 2'
@@ -146,7 +146,7 @@ rewards:
     rewards:
       - '&fx2 &#7CFC9AEmerald Generator'
       - '&fx32 &#7FDBFFLight Blue Concrete'
-      - '&fx2 &#A64DFFEscape &fTower'
+      - '&fx2 &#A64DFFTháp &fThoát Hiểm'
     commands:
       - 'genadmin give %player% gen emerald 2'
       - 'genadmin give %player% block light_blue_concrete 32'
@@ -155,7 +155,7 @@ rewards:
     name: '48 giờ online'
     minutes: 2880
     rewards:
-      - '&fx2 &cStrength &fTotem'
+      - '&fx2 &cBùa &fSức Mạnh'
       - '&fx2 &#E8E8E8Iron Pickaxe'
     commands:
       - 'genadmin give %player% totem strength 2'
@@ -171,9 +171,9 @@ rewards:
     name: '60 giờ online'
     minutes: 3600
     rewards:
-      - '&fx2 &dRegeneration &fTotem'
+      - '&fx2 &dBùa &fHồi Máu'
       - '&fx4 &c&lC4'
-      - '&fx6 &cCorner &fBunker'
+      - '&fx6 &cTường &fGóc L'
     commands:
       - 'genadmin give %player% totem regen 2'
       - 'genadmin give %player% bomb c4 4'
@@ -183,7 +183,7 @@ rewards:
     minutes: 3960
     rewards:
       - '&fx2 &#F2EDE4Quartz Generator'
-      - '&fx2 &#BFC7D5Smoke Bomb'
+      - '&fx2 &#BFC7D5Bom Khói'
     commands:
       - 'genadmin give %player% gen quartz 2'
       - 'genadmin give %player% tactical smoke-bomb 2'
@@ -193,7 +193,7 @@ rewards:
     rewards:
       - '&fx2 &#D2804BWooden Turret'
       - '&fx16 &#7FDBFFLight Blue Concrete'
-      - '&fx2 &cDefense &fWall'
+      - '&fx2 &cTường &fChắn'
     commands:
       - 'genadmin give %player% turret wooden 2'
       - 'genadmin give %player% block light_blue_concrete 16'
@@ -203,7 +203,7 @@ rewards:
     minutes: 4800
     rewards:
       - '&fx2 &#F2EDE4Quartz Block Generator'
-      - '&fx2 &aMoney &fTotem'
+      - '&fx2 &aBùa &fTài Lộc'
     commands:
       - 'genadmin give %player% gen quartz_block 2'
       - 'genadmin give %player% totem money 2'
@@ -214,9 +214,9 @@ rewards:
       - '&fx2 &#7FDBFFDiamond Block Generator'
       - '&fx32 &#C3A6FFPurple Concrete'
       - '&fx2 &#6FE3E3Heart of the Sea Generator'
-      - '&fx4 &#C3A6FFRecall Beacon'
+      - '&fx4 &#C3A6FFMốc Quay Về'
       - '&fx2 &#FFB3C1&lRandom Pet Box'
-      - '&fx2 &fInstant &#B57BFFEnchantment Rune'
+      - '&fx2 &#B57BFFRune &fPhù Phép'
       - '&fx2 &dWild Armor Trim'
     commands:
       - 'genadmin give %player% gen diamond_block 2'
