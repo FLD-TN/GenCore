@@ -2,3 +2,4 @@
 beacons:
   personal:
     material: LODESTONE
+drops.interval-seconds: 5

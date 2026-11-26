@@ -146,7 +146,8 @@ generators:
 
 drops:
   # Cứ mỗi interval-seconds giây, mỗi máy rơi amount món. Giá 1 món = income x interval / amount
-  interval-seconds: 5
+  # (Pika: 8 giây x4 món, máy $10/giây thì mỗi món $20)
+  interval-seconds: 8
   amount: 4
   # Đống vật phẩm của máy (gộp theo cube + loại máy) tối đa bao nhiêu món; đầy thì máy loại đó ngừng rơi
   pile-cap: 10000

@@ -89,7 +89,7 @@ class CoreLogicTest {
         Cfg merged = Cfg.load(new File("nope"), CoreLogicTest.class.getClassLoader().getResourceAsStream("config.yml"), LOG);
         assertEquals(4, merged.integer("drops.amount", 0), "bundled value when the server file lacks it");
         Settings s = Settings.from(merged, LOG);
-        assertEquals(5, s.dropInterval());
+        assertEquals(8, s.dropInterval()); // Pika: 8 s x4 (owner 26/11/2026)
         assertEquals(8, s.gensPerCube());
         assertEquals(100, s.corePrice(0));
         assertEquals(800, s.corePrice(3));

@@ -34,7 +34,7 @@ public record Settings(
                 Math.max(1, c.integer("generators.per-cube", 8)), Math.max(0, c.integer("generators.default-limit", 10)),
                 c.bool("generators.block-next-to-core", true), Math.max(1, c.integer("generators.final-break-seconds", 5)),
                 Math.max(0, c.num("generators.repair-percent", 55)) / 100.0,
-                Math.max(1, c.integer("drops.interval-seconds", 5)), Math.max(1, c.integer("drops.amount", 4)),
+                Math.max(1, c.integer("drops.interval-seconds", 8)), Math.max(1, c.integer("drops.amount", 4)),
                 Math.max(1, c.longValue("drops.pile-cap", 10_000)), c.bool("drops.only-when-clan-online", true),
                 c.str("drops.pile-name", "%name% &7x&e%amount%"),
                 c.bool("sell.sneak-sells-all", false), c.str("sell.combat-placeholder", ""),
