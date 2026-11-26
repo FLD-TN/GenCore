@@ -405,6 +405,12 @@ public final class GenMenuApi {
         return g == null ? 0 : plugin().items().dropValue(g);
     }
 
+    /** Sell value this week of a generators.yml special drop (Treasure Gem), 0 when unknown. */
+    public static double specialDropValue(String id) {
+        var d = plugin().types().specialDrop(id);
+        return d == null ? 0 : d.value(week());
+    }
+
     /** Ids of every generator, lowest first. */
     public static java.util.List<String> generators() {
         return plugin().types().generators().stream().map(com.dex.gencore.config.Types.Generator::id).toList();

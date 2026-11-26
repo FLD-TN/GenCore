@@ -392,7 +392,7 @@ public final class GenService {
         if (g != null) return plugin.items().dropValue(g);
         // generators.yml special-drops (Treasure Gem)
         Types.SpecialDrop d = plugin.types().specialDrop(id);
-        return d == null ? -1 : d.value();
+        return d == null ? -1 : d.value(plugin.week().week());
     }
 
     // ------------------------------------------------------------------ upgrade / repair

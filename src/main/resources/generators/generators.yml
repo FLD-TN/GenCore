@@ -301,3 +301,9 @@ special-drops:
     name: '&#E07BFFTreasure Gem'
     material: AMETHYST_SHARD
     value: 10000000
+    # Giá theo tuần của mùa (tuần: giá), tuần chưa ghi dùng mức của tuần gần nhất phía trước; trống = luôn dùng value.
+    # Gem đang có trong túi cũng bán theo giá của tuần hiện tại.
+    value-by-week:
+      1: 10000000
+      3: 100000000
+      5: 1000000000

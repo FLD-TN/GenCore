@@ -241,7 +241,8 @@ public final class GenItems {
     public ItemStack specialDrop(Types.SpecialDrop d, int amount) {
         return build(d.material(), amount, Kind.DROP, d.id(),
                 Text.fill(cfg.str("special-drop.name", "%name%"), "name", d.name()),
-                lore("special-drop.lore", "value", Numbers.money(d.value()), "color", accent(d.name())));
+                lore("special-drop.lore", "value", Numbers.money(d.value(com.dex.gencore.api.GenMenuApi.week())),
+                        "color", accent(d.name())));
     }
 
     public ItemStack pickaxe(Types.Pickaxe p) {

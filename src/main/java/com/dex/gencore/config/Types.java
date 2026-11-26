@@ -27,7 +27,14 @@ public final class Types {
      * A drop item that no generator makes (generators.yml special-drops, owner 26/11/2026: the Treasure Room's Treasure
      * Gem): sold with a right click like generator drops, for {@code value}.
      */
-    public record SpecialDrop(String id, String name, Material material, double value) {
+    public record SpecialDrop(String id, String name, Material material, double value,
+                              java.util.NavigableMap<Integer, Double> byWeek) {
+
+        /** Value in a season week: the value-by-week entry of the latest week reached, else {@code value}. */
+        public double value(int week) {
+            var e = byWeek == null ? null : byWeek.floorEntry(week);
+            return e == null ? value : e.getValue();
+        }
     }
 
     /** A pickaxe that breaks generators up to {@code maxTier} ({@code Integer.MAX_VALUE} = all). */
@@ -146,9 +153,17 @@ public final class Types {
         for (String id : gens.keys("special-drops")) {
             Cfg s = gens.section("special-drops." + id);
             if (s == null || out.generatorById.containsKey(id)) continue;
+            java.util.TreeMap<Integer, Double> byWeek = new java.util.TreeMap<>();
+            for (String w : s.keys("value-by-week")) {
+                try {
+                    byWeek.put(Integer.parseInt(w.trim()), Math.max(0, s.num("value-by-week." + w, 0)));
+                } catch (NumberFormatException ex) {
+                    if (log != null) log.warning("[generators.yml] special-drops " + id + ": value-by-week " + w + " is not a week");
+                }
+            }
             special.put(id, new SpecialDrop(id, s.str("name", id),
                     material(s.str("material", "HEART_OF_THE_SEA"), Material.HEART_OF_THE_SEA, log, "generators.yml special-drops " + id),
-                    Math.max(0, s.num("value", 0))));
+                    Math.max(0, s.num("value", 0)), byWeek));
         }
         out.special = Map.copyOf(special);
         return out;
