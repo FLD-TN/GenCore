@@ -206,7 +206,7 @@ bomb-need-enemy-cube: '&#FF6B6B✘ Hãy chuột phải vào Cube của bang đ�
 # %seconds%
 mortar-fired: '&#7CFC9A✔ Đã bắn mortar, nổ sau &f%seconds% giây'
 # %player% %x% %y% %z% %seconds%
-nuke-warning: '&#E056FD(!) &f%player% &#E056FDvừa đặt Nuke tại &f%x% %y% %z%&#E056FD, nổ sau &f%seconds% giây'
+nuke-warning: '&#E056FD(!) &f%player% &#E056FDvừa đặt Bom Hạt Nhân tại &f%x% %y% %z%&#E056FD, nổ sau &f%seconds% giây'
 
 # %name% %count%
 totem-used: '&#7CFC9A✔ Đã dùng %name% &7(%count% người)'

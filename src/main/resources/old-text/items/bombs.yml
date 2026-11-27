@@ -156,3 +156,11 @@ bombs.instant-breaker.lore~2:
   - '&fdo kẻ địch đặt!'
   - ''
   - '&e▸ Bấm vào block để dùng'
+bombs.grenade.name: '&6&lGrenade'
+bombs.nuke.name: '&c&lNuke'
+bombs.instant-breaker.name: '&fInstant &c&lBlock Breaker'
+bombs.mortar.name: '&#A8E063Mortar'
+bombs.mortar.lore~3:
+  - '&8[&#7CFC9AChuột phải vào Cube địch để phá hết turret&8]'
+bombs.drill.name: '&#55FFFF&lDrill'
+bombs.landmine.name: '&#FF5555&lLandmine'

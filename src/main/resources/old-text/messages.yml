@@ -147,3 +147,4 @@ totem-not-here~4: '&#FF6B6B✘ Chỉ đặt bùa trong Cube của bang mình ho�
 totem-money-cube~2: '&#FF6B6B✘ Cube này đã có 1 Bùa Tài Lộc đang hoạt động'
 totem-crowded~2: '&#FF6B6B✘ Chỗ này đã có 2 bùa chồng vùng nhau, hãy đặt xa hơn'
 totem-near-spawn~2: '&#FF6B6B✘ Quá gần spawn, vùng của bùa không được chạm vào spawn'
+nuke-warning: '&#E056FD(!) &f%player% &#E056FDvừa đặt Nuke tại &f%x% %y% %z%&#E056FD, nổ sau &f%seconds% giây'

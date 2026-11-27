@@ -67,7 +67,7 @@ bombs:
       - ''
       - '&e▸ Ném về phía turret để bắn'
   grenade:
-    name: '&6&lGrenade'
+    name: '&6&lLựu Đạn'
     material: FIRE_CHARGE
     type: GRENADE
     damage: 10
@@ -83,7 +83,7 @@ bombs:
       - ''
       - '&e▸ Ném để gây sát thương người ngoài bang'
   nuke:
-    name: '&c&lNuke'
+    name: '&c&lBom Hạt Nhân'
     material: RESPAWN_ANCHOR
     type: NUKE
     damage: 500
@@ -100,7 +100,7 @@ bombs:
       - ''
       - '&e▸ Đặt xuống để tạo vụ nổ cực lớn'
   instant-breaker:
-    name: '&fInstant &c&lBlock Breaker'
+    name: '&c&lBúa Phá Khối'
     material: END_CRYSTAL
     type: INSTANT_BREAKER
     cooldown: 5
@@ -112,16 +112,23 @@ bombs:
       - ''
       - '&e▸ Bấm vào block để dùng'
   mortar:
-    name: '&#A8E063Mortar'
+    name: '&#A8E063&lSúng Cối'
     material: CAULDRON
     type: MORTAR
     fuse-seconds: 3
     cooldown: 60
     lore:
-      - '&8[&#7CFC9AChuột phải vào Cube địch để phá hết turret&8]'
+      - '&7Chất nổ'
+      - ''
+      - '&a&l◦&a &fLoại: Bắn vào Cube'
+      - '&a&l◦&a &fTác dụng: Phá &chết turret &ftrong Cube'
+      - '&a&l◦&a &fRơi xuống sau: 3 giây'
+      - '&a&l◦&a &fHồi chiêu: 60 giây'
+      - ''
+      - '&8[&#7CFC9AChuột phải vào Cube địch để bắn&8]'
   # Pika: Throwable, 60 damage total spread over the run, radius 3 per level, burrows 6 blocks over 5s, cooldown 15s
   drill:
-    name: '&#55FFFF&lDrill'
+    name: '&#55FFFF&lMũi Khoan'
     material: POINTED_DRIPSTONE
     type: DRILL
     damage: 60
@@ -141,7 +148,7 @@ bombs:
       - '&e▸ Ném để khoan xuyên block thủ'
   # Pika: Placement, damage up to 6, trigger 2 block radius, armed for 30s, cooldown 20s
   landmine:
-    name: '&#FF5555&lLandmine'
+    name: '&#FF5555&lMìn'
     material: HEAVY_WEIGHTED_PRESSURE_PLATE
     type: LANDMINE
     damage: 6
