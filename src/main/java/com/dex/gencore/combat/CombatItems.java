@@ -459,11 +459,8 @@ public final class CombatItems implements Listener {
     }
 
 
-    /**
-     * Enchant +1 Level book on the cursor, clicked onto an item of the player's inventory: applied there. Runs even when
-     * a menu is open above (a GenCore menu cancels every click, the enchant menu included).
-     */
-    @EventHandler(priority = EventPriority.HIGHEST)
+    /** Enchant +1 Level book on the cursor, clicked onto an item of the player's own inventory (no menu open). */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBookDrop(org.bukkit.event.inventory.InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof org.bukkit.entity.Player p)) return;
         ItemStack cursor = event.getCursor();

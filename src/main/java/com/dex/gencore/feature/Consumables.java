@@ -317,7 +317,10 @@ public final class Consumables {
             plugin.sounds().error(viewer);
             return false;
         }
-        if (com.dex.gencore.api.GenMenuApi.enchantRules() == null) return false;
+        if (com.dex.gencore.api.GenMenuApi.enchantRules() == null) {
+            plugin.getLogger().warning("+1 Level book used but GenEnchant is not running");
+            return false;
+        }
         int max = max(item, key);
         if (max <= 0) {
             plugin.messages().send(viewer, "book-wrong-item", "enchant", display(key));
