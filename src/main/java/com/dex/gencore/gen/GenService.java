@@ -195,6 +195,9 @@ public final class GenService {
                 i.setCanMobPickup(false);
                 // a plain dropped item on top of the generator: it falls like any item (owner 19/11/2026)
                 i.setPickupDelay(10);
+                // no random hop of a new item entity: it lands right on the generator (owner 27/11/2026); a block on
+                // the generator pushes it out to a side (then a hopper can take it)
+                i.setVelocity(new org.bukkit.util.Vector(0, 0, 0));
                 i.getPersistentDataContainer().set(pileKey, PersistentDataType.STRING, "1");
             });
             plugin.piles().entity(p, item.getUniqueId());
