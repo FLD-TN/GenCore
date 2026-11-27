@@ -257,21 +257,21 @@ public final class GenItems {
     }
 
     public String coreName() {
-        return cfg.str("core.name", "&#7FDBFFLõi Cube");
+        return cfg.str("core.name", "&#E02A2ALõi Core");
     }
 
     public String personalBeaconName() {
-        return cfg.str("beacon-personal.name", "&#C3A6FFRespawn Beacon cá nhân");
+        return cfg.str("beacon-personal.name", "&#6F8BFFĐiểm hồi sinh &f[Cá nhân]");
     }
 
     public ItemStack core() {
-        return build(settings.coreMaterial(), 1, Kind.CORE, null, cfg.str("core.name", "&#7FDBFFLõi Cube"),
+        return build(settings.coreMaterial(), 1, Kind.CORE, null, cfg.str("core.name", "&#E02A2ALõi Core"),
                 lore("core.lore", java.util.Map.of("{info}", coreInfo())));
     }
 
     public ItemStack personalBeacon() {
         return build(settings.personalBeaconMaterial(), 1, Kind.BEACON_PERSONAL, null,
-                cfg.str("beacon-personal.name", "&#C3A6FFRespawn Beacon cá nhân"),
+                cfg.str("beacon-personal.name", "&#6F8BFFĐiểm hồi sinh &f[Cá nhân]"),
                 lore("beacon-personal.lore", java.util.Map.of("{info}", personalBeaconInfo())));
     }
 

@@ -68,7 +68,7 @@ pickaxe:
   lore-all: []
 
 core:
-  name: '&#E02A2ACube Core'
+  name: '&#E02A2ALõi Core'
   # Dòng mô tả dùng chung với shop (GenShop {info})
   info:
     - '&fChiếm 1 Cube (16x16x16)'
@@ -81,18 +81,18 @@ core:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l◦&7 Mất Lõi Cube = Generators trong Cube bị cướp được'
-    - '&7&l◦&7 Hãy bọc Lõi Cube bằng block thủ'
+    - '&7&l◦&7 Mất Lõi Core = Generators trong Cube bị cướp được'
+    - '&7&l◦&7 Hãy bọc Lõi Core bằng block thủ'
 
 beacon-personal:
-  name: '&#6F8BFFPersonal &fRespawn Beacon'
+  name: '&#6F8BFFĐiểm hồi sinh &f[Cá nhân]'
   # Dòng mô tả dùng chung với shop (GenShop {info})
   info:
     - '&fĐặt điểm hồi sinh'
     - '&ftại chỗ này.'
     - ''
     - '&fKhi chết bạn sẽ hồi sinh'
-    - '&ftại chỗ đặt beacon.'
+    - '&ftại Điểm hồi sinh này.'
   lore:
     - '&7Vật phẩm'
     - ''
@@ -100,7 +100,7 @@ beacon-personal:
     - ''
     - '&#FFD166Lưu ý:'
     - '&7&l◦&7 Đặt trong Cube của bang'
-    - '&7&l◦&7 Mỗi người 1 beacon'
+    - '&7&l◦&7 Mỗi người 1 Điểm hồi sinh'
 
 protection:
   name: '%name%'

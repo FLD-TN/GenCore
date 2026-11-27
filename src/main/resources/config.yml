@@ -133,7 +133,7 @@ core:
   # Mỗi bang chiếm tối đa bấy nhiêu cube (0 = không giới hạn)
   max-per-clan: 8
   # Chữ nổi trên lõi. %clan% = tên clan
-  hologram: '&fLõi Cube &8- %clan%'
+  hologram: '&fLõi Core &8- %clan%'
   hologram-height: 1.4
 
 generators:
