@@ -658,4 +658,42 @@ public final class GenMenuApi {
     public static void mail(java.util.UUID receiver, String senderName, java.util.List<org.bukkit.inventory.ItemStack> items) {
         deliver(receiver, items);
     }
+
+    // ------------------------------------------------------------------ tutorial (GenTutorial, 27/11/2026)
+
+    /** GenTutorial: free buys for a player in the tutorial, and the actions it waits for. */
+    public interface TutorialHook {
+        /** Whether this buy is free for the player (it uses that free buy). what: "shop:MATERIAL", "enchant:MATERIAL:key". */
+        boolean free(Player p, String what);
+
+        /** Something the tutorial may wait for happened ("playtime-claim:id", "shop-buy:MATERIAL", "enchant:MATERIAL:key"). */
+        void event(Player p, String what);
+    }
+
+    private static volatile TutorialHook tutorialHook;
+
+    public static void setTutorialHook(TutorialHook hook) {
+        tutorialHook = hook;
+    }
+
+    /** Whether the buy is free (tutorial); false without GenTutorial. Asked only once the buy will go through. */
+    public static boolean tutorialFree(Player p, String what) {
+        TutorialHook h = tutorialHook;
+        if (h == null || p == null) return false;
+        try {
+            return h.free(p, what);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public static void tutorialEvent(Player p, String what) {
+        TutorialHook h = tutorialHook;
+        if (h == null || p == null) return;
+        try {
+            h.event(p, what);
+        } catch (Throwable ignored) {
+            // the tutorial never breaks the action
+        }
+    }
 }
