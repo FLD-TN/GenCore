@@ -76,7 +76,7 @@ public final class BuildListener implements Listener {
     /** Whether something of the plugin sits on this block. */
     private boolean registered(BlockPos pos) {
         return plugin.cubes().coreAt(pos) != null || plugin.gens().at(pos) != null
-                || plugin.protections().at(pos) != null || plugin.beacons().at(pos) != null
+                || plugin.protections().at(pos) != null || physicalBeacon(pos) != null
                 || plugin.turrets().at(pos) != null || plugin.bombs().mineAt(pos) != null;
     }
 
@@ -254,10 +254,21 @@ public final class BuildListener implements Listener {
                 deny(p, "beacon-clan-removed");
             }
             case BEACON_PERSONAL -> {
+                event.setCancelled(true);
                 if (rel != Rules.Relation.OWNER) {
-                    event.setCancelled(true);
                     denyNotOwn(p, pos, "beacon-need-own-cube");
+                    return;
                 }
+                // owner 27/11/2026: used like a consumable: no block, the spot is saved, the item is used up
+                ItemStack used = event.getItemInHand();
+                if (p.getGameMode() != GameMode.CREATIVE) {
+                    ItemStack inHand = p.getInventory().getItem(event.getHand());
+                    if (inHand != null && inHand.isSimilar(used)) {
+                        inHand.setAmount(inHand.getAmount() - 1);
+                        p.getInventory().setItem(event.getHand(), inHand.getAmount() > 0 ? inHand : null);
+                    }
+                }
+                placeBeacon(p, pos, kind);
             }
             case TURRET -> event.setCancelled(true);
             case TOTEM, TACTICAL, OFFLINE_TOKEN, SELL_WAND, OFFLINE_UPGRADE -> event.setCancelled(true);
@@ -564,12 +575,26 @@ public final class BuildListener implements Listener {
         Beacons.Beacon old = plugin.beacons().set(Beacons.Kind.PERSONAL, p.getUniqueId(), pos);
         if (old != null && !old.pos().equals(pos)) {
             Block ob = old.pos().block();
-            if (ob != null) ob.setType(Material.AIR, false);
-            give(p, plugin.items().personalBeacon(), p.getLocation());
-            plugin.messages().send(p, "beacon-moved");
+            // a beacon block of the old kind (before 27/11/2026) goes back to the bag; a saved spot is just replaced
+            if (ob != null && ob.getType() == s().personalBeaconMaterial()) {
+                ob.setType(Material.AIR, false);
+                give(p, plugin.items().personalBeacon(), p.getLocation());
+                plugin.messages().send(p, "beacon-moved");
+            } else {
+                plugin.messages().send(p, "beacon-replaced");
+            }
         }
         plugin.messages().send(p, "beacon-personal-set");
         plugin.sounds().success(p);
+        p.getWorld().spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, pos.center(), 20, 0.4, 0.5, 0.4, 0);
+    }
+
+    /** A respawn beacon standing as a block here (the old kind); saved spots are no block. */
+    private Beacons.Beacon physicalBeacon(BlockPos pos) {
+        Beacons.Beacon b = plugin.beacons().at(pos);
+        if (b == null) return null;
+        Block block = pos.block();
+        return block != null && block.getType() == s().personalBeaconMaterial() ? b : null;
     }
 
     // ================================================================== breaking
@@ -616,7 +641,7 @@ public final class BuildListener implements Listener {
             breakProtection(event, p, pb);
             return;
         }
-        Beacons.Beacon beacon = plugin.beacons().at(pos);
+        Beacons.Beacon beacon = physicalBeacon(pos);
         if (beacon != null) {
             breakBeacon(event, p, beacon);
             return;
@@ -905,7 +930,7 @@ public final class BuildListener implements Listener {
         BlockPos pos = BlockPos.of(block);
         Player p = event.getPlayer();
         // a placed respawn beacon (BEACON block) does not open the vanilla beacon window
-        if (plugin.beacons().at(pos) != null) event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
+        if (physicalBeacon(pos) != null) event.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
         Generators.Placed g = plugin.gens().at(pos);
         if (g != null) {
             event.setCancelled(true);
@@ -935,7 +960,7 @@ public final class BuildListener implements Listener {
             if (mine != null && mine.equals(core.clan())) new CubeMenu(plugin, p, core).open();
             return;
         }
-        if (plugin.beacons().at(pos) != null || plugin.turrets().at(pos) != null) {
+        if (physicalBeacon(pos) != null || plugin.turrets().at(pos) != null) {
             event.setCancelled(true);
             return;
         }

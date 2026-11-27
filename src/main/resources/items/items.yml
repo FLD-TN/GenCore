@@ -101,6 +101,8 @@ beacon-personal:
     - '&#FFD166Lưu ý:'
     - '&7&l◦&7 Đặt trong Cube của bang'
     - '&7&l◦&7 Mỗi người 1 Điểm hồi sinh'
+    - '&7&l◦&7 Đặt xuống là lưu chỗ, vật phẩm mất'
+    - '&7&l◦&7 Đặt cái mới = thay chỗ cũ'
 
 protection:
   name: '%name%'

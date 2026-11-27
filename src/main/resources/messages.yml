@@ -133,7 +133,8 @@ sold:
 # ---------------------------------------------------------------- block thủ, beacon
 protection-need-own-cube: '&#FF6B6B✘ Block thủ chỉ đặt được trong Cube của bang mình'
 beacon-need-own-cube: '&#FF6B6B✘ Điểm hồi sinh chỉ đặt được trong Cube của bang mình'
-beacon-personal-set: '&#7CFC9A✔ Bạn sẽ hồi sinh tại Điểm hồi sinh này'
+beacon-personal-set: '&#7CFC9A✔ Đã lưu Điểm hồi sinh tại đây, chết xong bạn hồi sinh ở chỗ này'
+beacon-replaced: '&#FFD166(!) Điểm hồi sinh cũ đã được thay bằng chỗ này'
 beacon-clan-removed: '&#FF6B6B✘ Team Respawn Beacon đã bỏ, bang dùng &e/clan sethome &#FF6B6Bvà &e/clan home'
 beacon-moved: '&#FFD166(!) Điểm hồi sinh cũ đã được gỡ và trả về túi đồ'
 beacon-not-yours: '&#FF6B6B✘ Điểm hồi sinh của người khác trong bang, không phá được'

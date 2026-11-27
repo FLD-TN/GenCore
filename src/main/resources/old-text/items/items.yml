@@ -332,3 +332,11 @@ core.lore~8:
   - '&#FFD166Lưu ý:'
   - '&7&l◦&7 Mất Lõi Core = Generators trong Cube bị cướp được'
   - '&7&l◦&7 Hãy bọc Lõi Core bằng block thủ'
+beacon-personal.lore~5:
+  - '&7Vật phẩm'
+  - ''
+  - '{info}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7&l◦&7 Đặt trong Cube của bang'
+  - '&7&l◦&7 Mỗi người 1 Điểm hồi sinh'

@@ -156,7 +156,9 @@ public final class PlayerListener implements Listener {
         Block block = b.pos().block();
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
         if (block == null || clan == null || !plugin.rules().active(b.pos(), clan)) return null;
-        Location at = block.getLocation().add(0.5, 1, 0.5);
+        // a saved spot (owner 27/11/2026): stand on it; an old beacon block / something built there since: on top
+        boolean solid = block.getType().isSolid();
+        Location at = block.getLocation().add(0.5, solid ? 1 : 0, 0.5);
         at.setYaw(p.getLocation().getYaw());
         return at;
     }
