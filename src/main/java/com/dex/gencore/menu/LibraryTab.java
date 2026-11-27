@@ -186,6 +186,9 @@ public final class LibraryTab implements MenuTab {
                 for (Extras.Bomb b : plugin.items().extras().bombs()) {
                     if (b.kind() == Extras.BombKind.INSTANT_BREAKER) out.add(plugin.items().bomb(b, 1));
                 }
+                // +1 Level books, one per enchantment of GenEnchant
+                var rules = com.dex.gencore.api.GenMenuApi.enchantRules();
+                if (rules != null) for (String key : rules.enchantKeys()) out.add(plugin.items().enchantBook(key, 1));
             }
             default -> {
             }

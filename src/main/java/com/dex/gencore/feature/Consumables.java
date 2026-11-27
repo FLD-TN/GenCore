@@ -308,7 +308,15 @@ public final class Consumables {
      * highest. True when applied (the caller spends one book); messages / sounds on refusal.
      */
     public boolean applyBook(Player viewer, String key, ItemStack item) {
-        if (key == null || item == null || item.getType().isAir() || plugin.items().kind(item) != null) return false;
+        if (key == null || item == null || item.getType().isAir()) return false;
+        // GenCore items other than pickaxes (generators, drops, books...) never take enchantments; a pickaxe bought in
+        // the shop is a GenCore item too and must take Efficiency / Strength (owner 26/11/2026)
+        GenItems.Kind kind = plugin.items().kind(item);
+        if (kind != null && kind != GenItems.Kind.PICKAXE) {
+            plugin.messages().send(viewer, "book-wrong-item", "enchant", display(key));
+            plugin.sounds().error(viewer);
+            return false;
+        }
         if (com.dex.gencore.api.GenMenuApi.enchantRules() == null) return false;
         int max = max(item, key);
         if (max <= 0) {
