@@ -135,7 +135,7 @@ my-gens:
     - '&7&l◦&7 Vị trí: &f%x% %y% %z%'
     - ''
   working: '&#7CFC9A✔ Đang chạy'
-  stopped: '&#FF6B6B✘ Không chạy &7(mất Lõi Core)'
+  stopped: '&#FF6B6B✘ Không chạy &7(mất Lõi Cube)'
   # %count% %limit% %income%
   summary:
     material: PAPER
@@ -966,7 +966,7 @@ confirm:
   place-core:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Đặt Lõi Core'
+      name: '&a✔ Đặt Lõi Cube'
       lore:
         - ''
         - '&7▪ &fCube tại: &f%item%'
@@ -975,7 +975,7 @@ confirm:
         - '&8[&#7CFC9AChuột trái để đặt&8]'
     info:
       material: YELLOW_CONCRETE
-      name: '&eĐặt Lõi Core?'
+      name: '&eĐặt Lõi Cube?'
       lore:
         - '&7Bang hội sẽ chiếm'
         - '&7cube này.'
@@ -985,7 +985,7 @@ confirm:
   break-core:
     'yes':
       material: LIME_CONCRETE
-      name: '&a✔ Phá Lõi Core'
+      name: '&a✔ Phá Lõi Cube'
       lore:
         - ''
         - '&7▪ &fCube tại: &f%item%'

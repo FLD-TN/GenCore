@@ -68,7 +68,7 @@ pickaxe:
   lore-all: []
 
 core:
-  name: '&#E02A2ALõi Core'
+  name: '&#E02A2ALõi Cube'
   # Dòng mô tả dùng chung với shop (GenShop {info})
   info:
     - '&fChiếm 1 Cube (16x16x16)'
@@ -81,8 +81,8 @@ core:
     - '{info}'
     - ''
     - '&#FFD166Lưu ý:'
-    - '&7&l◦&7 Mất Lõi Core = Generators trong Cube bị cướp được'
-    - '&7&l◦&7 Hãy bọc Lõi Core bằng block thủ'
+    - '&7&l◦&7 Mất Lõi Cube = Generators trong Cube bị cướp được'
+    - '&7&l◦&7 Hãy bọc Lõi Cube bằng block thủ'
 
 beacon-personal:
   name: '&#6F8BFFĐiểm hồi sinh &f[Cá nhân]'

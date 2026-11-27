@@ -5,4 +5,4 @@ beacons:
 drops.interval-seconds: 5
 drops.boost-stack: 'multiply'
 drops.pile-name-height: 0.6
-core.hologram: '&fLõi Cube &8- %clan%'
+core.hologram~2: '&fLõi Core &8- %clan%'

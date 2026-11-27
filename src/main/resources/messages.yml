@@ -22,7 +22,7 @@ spawn-protected: '&#FF6B6B✘ Không xây / phá được ở spawn'
 # khu cấm xây trong config.yml no-build-areas (KOTH...). %name%
 area-protected: '&#FF6B6B✘ Không xây / phá được ở &f%name%'
 only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map căn cứ'
-need-clan: '&#FF6B6B✘ Cần có bang mới đặt được Lõi Core &7(/clan create)'
+need-clan: '&#FF6B6B✘ Cần có bang mới đặt được Lõi Cube &7(/clan create)'
 # %x% %y% %z% (góc thấp nhất của cube)
 cube-claimed: '&#7CFC9A✔ Bang đã chiếm Cube tại &f%x% %y% %z%'
 cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
@@ -36,27 +36,27 @@ block-no-place: '&#FF6B6B✘ Không thể đặt block này'
 block-no-break: '&#FF6B6B✘ Không thể phá block này'
 cube-near-area: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 # %fee% %balance%
-core-fee: '&#FF6B6B✘ Lõi Core thứ này tốn thêm &a%fee% &#FF6B6Bkhi đặt, bạn có &a%balance%'
+core-fee: '&#FF6B6B✘ Lõi Cube thứ này tốn thêm &a%fee% &#FF6B6Bkhi đặt, bạn có &a%balance%'
 # đặt / phá lõi của bang (quyền PLACE_CORE / BREAK_CORE của GenClans), báo cho cả bang. %player% %x% %y% %z%
-core-placed-clan: '&#7CFC9A(!) &f%player% &#7CFC9Ađã đặt Lõi Core, bang chiếm Cube tại &f%x% %y% %z%'
-cube-unclaimed-clan: '&#FFD166(!) &f%player% &#FFD166đã phá Lõi Core, bang bỏ chiếm Cube tại &f%x% %y% %z%'
-core-no-place-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền đặt Lõi Core'
-core-no-break-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền phá Lõi Core'
-core-place-gone: '&#FF6B6B✘ Không đặt được Lõi Core ở chỗ đó nữa, hãy đặt lại'
+core-placed-clan: '&#7CFC9A(!) &f%player% &#7CFC9Ađã đặt Lõi Cube, bang chiếm Cube tại &f%x% %y% %z%'
+cube-unclaimed-clan: '&#FFD166(!) &f%player% &#FFD166đã phá Lõi Cube, bang bỏ chiếm Cube tại &f%x% %y% %z%'
+core-no-place-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền đặt Lõi Cube'
+core-no-break-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền phá Lõi Cube'
+core-place-gone: '&#FF6B6B✘ Không đặt được Lõi Cube ở chỗ đó nữa, hãy đặt lại'
 # %max%
 core-max: '&#FF6B6B✘ Bang hội đã chiếm tối đa &f%max% &#FF6B6Bcube'
 # đặt lõi xong (Pika). %count% %price% / %max%
-core-next-price: '&#BFC7D5Bang đang có &f%count% &#BFC7D5Lõi Core, Lõi Core tiếp theo tốn &a%price%'
-core-next-max: '&#BFC7D5Bang đang có &f%count%&7/&f%max% &#BFC7D5Lõi Core, đã đạt tối đa'
+core-next-price: '&#BFC7D5Bang đang có &f%count% &#BFC7D5Lõi Cube, Lõi Cube tiếp theo tốn &a%price%'
+core-next-max: '&#BFC7D5Bang đang có &f%count%&7/&f%max% &#BFC7D5Lõi Cube, đã đạt tối đa'
 core-own: '&#FFD166(!) Muốn bỏ Cube thì chuột phải vào lõi &7(Bỏ chiếm Cube)'
 # %clan%
-core-of: '&#BFC7D5Lõi Core của clan %clan%'
+core-of: '&#BFC7D5Lõi Cube của clan %clan%'
 # %clan%
-core-broken: '&#7CFC9A✔ Đã phá Lõi Core của %clan%&#7CFC9A!'
+core-broken: '&#7CFC9A✔ Đã phá Lõi Cube của %clan%&#7CFC9A!'
 # %x% %y% %z% %player%
-core-lost: '&#FF6B6B(!) Lõi Core tại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bphá'
+core-lost: '&#FF6B6B(!) Lõi Cube tại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bphá'
 core-lost-title:
-  title: '&#FF6B6BMất Lõi Core'
+  title: '&#FF6B6BMất Lõi Cube'
   subtitle: '&7Bị phá bởi &f%player%'
 unclaim-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để bỏ chiếm Cube'
 # %x% %y% %z%
@@ -68,7 +68,7 @@ cube-not-yours-break: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, không
 
 # /cube. %x% %y% %z% %gens% %clan% %max% %core%
 cube-info-world: '&#FF6B6B✘ Bạn không ở map căn cứ'
-cube-info-free: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5chưa có chủ &7(đặt Lõi Core để chiếm)'
+cube-info-free: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5chưa có chủ &7(đặt Lõi Cube để chiếm)'
 cube-info-spawn: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5sát spawn, không chiếm được'
 cube-info-border: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5nằm ngoài vùng chiếm được, không chiếm được'
 cube-info-unbreakable: '&#BFC7D5Cube &f%x% %y% %z% &#BFC7D5có block không phá được của map (bedrock...), không chiếm được'
@@ -77,20 +77,20 @@ cube-info-claimed:
   - '&#FFD166Cube &f%x% %y% %z%'
   - '&7&l◦&7 Chủ: %clan%'
   - '&7&l◦&7 Generators: &f%gens%&7/&f%max%'
-  - '&7&l◦&7 Lõi Core: &f%core%'
+  - '&7&l◦&7 Lõi Cube: &f%core%'
 
 # ---------------------------------------------------------------- máy
 gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt Generators trong Cube của bang mình'
 # %max%
 gen-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6BGenerators'
-gen-next-to-core: '&#FF6B6B✘ Không đặt Generators sát Lõi Core'
+gen-next-to-core: '&#FF6B6B✘ Không đặt Generators sát Lõi Cube'
 # %limit%
 gen-limit: '&#FF6B6B✘ Bạn đã đạt giới hạn đặt Generators (%count%/%limit%). Hãy nâng cấp rank để tăng giới hạn &8(&e/shopxu&8)'
 # %name% %count% %limit%
 # đặt máy chỉ còn 1 độ bền (Pika). %name%
 gen-need-pickaxe: '&#FF6B6B✘ Chỉ có thể phá Generators bằng cúp'
 # máy, block thủ, turret đặt sát lõi (config.yml core.place-gap). %blocks%
-near-core: '&#FF6B6B✘ Phải đặt cách Lõi Core ít nhất &e%blocks% &#FF6B6Bblock'
+near-core: '&#FF6B6B✘ Phải đặt cách Lõi Cube ít nhất &e%blocks% &#FF6B6Bblock'
 gen-place-last: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn'
 gen-placed: '&#7CFC9A✔ Đã đặt %name% &7(%count%/%limit%)'
 # %name% %durability% %max_durability%
@@ -98,7 +98,7 @@ gen-picked-up: '&#7CFC9A✔ Đã nhấc %name% &7(độ bền %durability%/%max_
 # %name% %seconds%
 gen-final-break: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn. Đập lại trong %seconds% giây để xác nhận'
 gen-destroyed: '&#FF6B6B(!) %name% &#FF6B6Bđã hết độ bền và biến mất'
-gen-break-core-first: '&#FF6B6B✘ Phải phá Lõi Core trước mới cướp được Generators'
+gen-break-core-first: '&#FF6B6B✘ Phải phá Lõi Cube trước mới cướp được Generators'
 gen-pickaxe-too-weak: '&#FF6B6B✘ Cần nâng cấp cúp để phá %name%'
 # %name% %durability%
 gen-stolen: '&#7CFC9A✔ Đã cướp %name% &7(độ bền %durability%)'
@@ -108,7 +108,7 @@ gen-shattered: '&#FFD166(!) %name% &#FFD166hết độ bền, vỡ mất'
 offline-raid-header: '&#FFA800Trong lúc bạn offline:'
 offline-raid-gen-stolen: '&7▪ &#FFD166%player% &#FF6B6Bđã cướp %name% &#FF6B6Bcủa bạn tại &#FFD166%x%, %y%, %z%&#FF6B6B!'
 offline-raid-gen-shattered: '&7▪ &#FFD166%player% &#FF6B6Bđã phá hỏng %name% &#FF6B6Bcủa bạn tại &#FFD166%x%, %y%, %z%&#FF6B6B!'
-offline-raid-core-lost: '&7▪ &#FFD166%player% &#FF6B6Bđã phá Lõi Core của bang tại &#FFD166%x%, %y%, %z%&#FF6B6B!'
+offline-raid-core-lost: '&7▪ &#FFD166%player% &#FF6B6Bđã phá Lõi Cube của bang tại &#FFD166%x%, %y%, %z%&#FF6B6B!'
 offline-raid-more: '&7▪ &7và &f%count% &7lần khác'
 gen-stolen-notify: '&#FF6B6B(!) %name% &#FF6B6Btại &f%x% %y% %z% &#FF6B6Bđã bị &f%player% &#FF6B6Bcướp'
 # %name%
@@ -149,7 +149,7 @@ raid-shield: '&#FF6B6B✘ Bang này đang bật shield. Thử lại sau &f%time%
 # %week% %time%
 phase-peace: '&#7FDBFF(!) Tuần &f%week% &#7FDBFFbắt đầu: hoà bình trong &f%time%&#7FDBFF, hãy xây căn cứ'
 phase-pvp: '&#FF8A8A(!) Hết hoà bình: PvP và raid đã mở'
-phase-eotw: '&#E056FD(!) Ngày Thanh Trừng: Lõi Core, block thủ, shield, turret mất tác dụng trong &f%time%'
+phase-eotw: '&#E056FD(!) Ngày Thanh Trừng: Lõi Cube, block thủ, shield, turret mất tác dụng trong &f%time%'
 phase-ended: '&#FFD166(!) Mùa đã kết thúc, cảm ơn mọi người đã chơi'
 phase-peace-title:
   title: '&#7FDBFFTuần %week%'
@@ -293,7 +293,7 @@ sell-nothing: '&7Không có vật phẩm nào để bán'
 sell-wand-removed: '&#FFD166Sell Wand đã bị bỏ khỏi server. Bán vật phẩm bằng /sell all hoặc /sell auto (theo rank)'
 core-near-protection: '&#FF6B6B✘ Phải đặt cách mọi block thủ ít nhất &e%blocks% block'
 core-near-generator: '&#FF6B6B✘ Phải đặt cách mọi Generators ít nhất &e%blocks% &#FF6B6Bblock'
-protection-near-core: '&#FF6B6B✘ Phải đặt cách Lõi Core ít nhất &e%blocks% &#FF6B6Bblock'
+protection-near-core: '&#FF6B6B✘ Phải đặt cách Lõi Cube ít nhất &e%blocks% &#FF6B6Bblock'
 totem-place-block: '&#FF6B6B✘ Chuột phải vào 1 block để đặt buff'
 totem-no-space: '&#FF6B6B✘ Không còn chỗ trống để đặt buff'
 totem-not-here: '&#FF6B6B✘ Chỉ đặt buff trong Cube của bang mình hoặc chỗ chưa ai chiếm'
@@ -315,7 +315,7 @@ combat-blocked: '&#FF6B6B✘ Không dùng được khi đang combat. Thử lại
 
 # ---------------------------------------------------------------- chống base không raid được / nhốt người
 place-anywhere-peace: '&#FF6B6B✘ Cube của clan khác chưa raid được (Peace / shield), không đặt được block ở đây'
-core-walled-in: '&#FF6B6B✘ Lõi Core không được đặt sát Generators, turret hoặc block không phá được'
+core-walled-in: '&#FF6B6B✘ Lõi Cube không được đặt sát Generators, turret hoặc block không phá được'
 cube-unbreakable: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 # %max% %name%
 protection-cube-limit: '&#FF6B6B✘ Mỗi Cube tối đa &f%max% %name%'

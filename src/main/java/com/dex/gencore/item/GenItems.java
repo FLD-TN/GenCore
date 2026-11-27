@@ -257,7 +257,7 @@ public final class GenItems {
     }
 
     public String coreName() {
-        return cfg.str("core.name", "&#E02A2ALõi Core");
+        return cfg.str("core.name", "&#E02A2ALõi Cube");
     }
 
     public String personalBeaconName() {
@@ -265,7 +265,7 @@ public final class GenItems {
     }
 
     public ItemStack core() {
-        return build(settings.coreMaterial(), 1, Kind.CORE, null, cfg.str("core.name", "&#E02A2ALõi Core"),
+        return build(settings.coreMaterial(), 1, Kind.CORE, null, cfg.str("core.name", "&#E02A2ALõi Cube"),
                 lore("core.lore", java.util.Map.of("{info}", coreInfo())));
     }
 

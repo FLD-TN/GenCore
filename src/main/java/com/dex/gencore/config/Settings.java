@@ -30,7 +30,7 @@ public record Settings(
                 c.bool("cube.outsider-place", false),
                 Types.material(c.str("core.material", "SEA_LANTERN"), Material.SEA_LANTERN, log, "config.yml core"),
                 Math.max(0, c.num("core.price", 100)), Math.max(1, c.num("core.price-multiplier", 2)),
-                c.str("core.hologram", "&fLõi Core &8- %clan%"), c.num("core.hologram-height", 1.4),
+                c.str("core.hologram", "&fLõi Cube &8- %clan%"), c.num("core.hologram-height", 1.4),
                 Math.max(1, c.integer("generators.per-cube", 8)), Math.max(0, c.integer("generators.default-limit", 10)),
                 c.bool("generators.block-next-to-core", true), Math.max(1, c.integer("generators.final-break-seconds", 5)),
                 Math.max(0, c.num("generators.repair-percent", 55)) / 100.0,

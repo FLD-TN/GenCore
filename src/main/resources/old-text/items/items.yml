@@ -308,14 +308,6 @@ enchant-book.lore~2:
   - '&8[&#7CFC9AChuột phải để dùng&8]'
 offline-upgrade.name: '&#55FFFF&lOffline Generator &fUpgrade'
 core.name: '&#E02A2ACube Core'
-core.lore~7:
-  - '&7Vật phẩm'
-  - ''
-  - '{info}'
-  - ''
-  - '&#FFD166Lưu ý:'
-  - '&7&l◦&7 Mất Lõi Cube = Generators trong Cube bị cướp được'
-  - '&7&l◦&7 Hãy bọc Lõi Cube bằng block thủ'
 beacon-personal.name: '&#6F8BFFPersonal &fRespawn Beacon'
 beacon-personal.info:
   - '&fĐặt điểm hồi sinh'
@@ -331,3 +323,12 @@ beacon-personal.lore~4:
   - '&#FFD166Lưu ý:'
   - '&7&l◦&7 Đặt trong Cube của bang'
   - '&7&l◦&7 Mỗi người 1 beacon'
+core.name~2: '&#E02A2ALõi Core'
+core.lore~8:
+  - '&7Vật phẩm'
+  - ''
+  - '{info}'
+  - ''
+  - '&#FFD166Lưu ý:'
+  - '&7&l◦&7 Mất Lõi Core = Generators trong Cube bị cướp được'
+  - '&7&l◦&7 Hãy bọc Lõi Core bằng block thủ'
