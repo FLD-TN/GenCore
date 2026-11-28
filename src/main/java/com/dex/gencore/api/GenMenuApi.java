@@ -572,6 +572,12 @@ public final class GenMenuApi {
         return new com.dex.gencore.hook.MainThreadCache(owner, compute);
     }
 
+    /** Same, computed again every {@code periodTicks} (live scoreboard values: KOTH holder...). */
+    public static com.dex.gencore.hook.MainThreadCache placeholderCache(org.bukkit.plugin.Plugin owner,
+            java.util.function.BiFunction<org.bukkit.OfflinePlayer, String, String> compute, long periodTicks) {
+        return new com.dex.gencore.hook.MainThreadCache(owner, compute, periodTicks);
+    }
+
     /**
      * A GenCore item (GenVoucher rewards...): kind gen, pickaxe, core, beacon, block, drop, turret, bomb, totem, tactical,
      * offlinetoken, offlineupgrade + id. {@code amount} for stackable kinds; gen / turret / pickaxe / core / beacon are

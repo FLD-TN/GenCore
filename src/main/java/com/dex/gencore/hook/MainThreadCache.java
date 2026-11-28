@@ -24,8 +24,14 @@ public final class MainThreadCache {
     private final BukkitTask task;
 
     public MainThreadCache(Plugin plugin, BiFunction<OfflinePlayer, String, String> compute) {
+        this(plugin, compute, 20L);
+    }
+
+    /** {@code periodTicks}: how often the asked values are computed again (live scoreboards: a few ticks). */
+    public MainThreadCache(Plugin plugin, BiFunction<OfflinePlayer, String, String> compute, long periodTicks) {
         this.compute = compute;
-        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::refresh, 20L, 20L);
+        long period = Math.max(1L, periodTicks);
+        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::refresh, period, period);
     }
 
     private static String key(OfflinePlayer p, String params) {
