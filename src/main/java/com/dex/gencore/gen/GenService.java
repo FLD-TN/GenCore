@@ -96,7 +96,9 @@ public final class GenService {
         String stack = plugin.cfg().str("drops.boost-stack", "add").toLowerCase(java.util.Locale.ROOT);
         Map<UUID, Double> clanBonus = new HashMap<>();
         for (Generators.Placed g : plugin.gens().all()) {
-            // a generator keeps running when its cube is lost (core broken): it can be stolen then
+            // owner 28/11/2026: a cube without its core (broken) stops its generators (why they must sit in a
+            // claimed cube); they can be stolen, and the pile left there is anyone's to pick up and sell
+            if (!plugin.rules().active(g.pos(), g.clan())) continue;
             // the pile is only a number: it fills while the chunk is unloaded too (the clan may be at an event)
             if (loadedOnly && !g.pos().chunkLoaded()) continue;
             if (s.dropOnlyWhenOnline()
