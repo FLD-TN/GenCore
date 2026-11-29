@@ -624,3 +624,9 @@ tab-icons.shop-utility-turrets.lore~5:
   - '&#FFD24C&l◦&#FFD24C &fLõi Core & Điểm hồi sinh'
   - ''
   - '&8[&eChuột trái để mở&8]'
+groups.cosmetics.order:
+  - 'tags'
+  - 'colors'
+  - 'kill-messages'
+  - 'glow'
+  - 'join-messages'

@@ -51,11 +51,11 @@ groups:
   loadout:
     name: 'Trang Bị'
     tabs: [kits, classes, vaults]
-  # GenCosmetic: tags, kill-messages, glow, join-messages; GenColor: colors (Rank Color đã bỏ)
+  # GenCosmetic: tags, kill-messages, glow, join-messages; GenColor: colors (Màu tên), chat-colors (Màu chat)
   cosmetics:
     name: 'Trang Trí'
     tabs: []
-    order: [tags, colors, kill-messages, glow, join-messages]
+    order: [tags, colors, chat-colors, kill-messages, glow, join-messages]
   # Item Library (/items, GenCore tự thêm tab)
   library:
     name: 'Thư Viện Vật Phẩm'
