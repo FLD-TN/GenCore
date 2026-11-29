@@ -41,6 +41,13 @@ world:
   # (cổng trang trí ở spawn vẫn giữ nguyên hình)
   block-portals: true
 
+# Luật theo world (tên world đúng chữ hoa / thường như trong thư mục server)
+worlds:
+  # Chết ở các world này thì hồi sinh ngay tại world đó (chỗ /setworldspawn), không về /spawn
+  respawn-same-world: [Outpost2]
+  # Không bị đói ở các world này (world khác vẫn đói bình thường)
+  no-hunger: [Main, Outpost2, Treasure]
+
 spawn:
   # Hộp spawn: không xây / phá, an toàn (luật PvP ở spawn: GenCombat). Map Main: 3 x 3 cube giữa map.
   # Vòng 16 cube sàn xanh bao quanh là no-build-areas.spawn-ring (PvP vẫn có, như đường).

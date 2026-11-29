@@ -17,6 +17,7 @@ import com.dex.gencore.item.GenItems;
 import com.dex.gencore.listener.BuildListener;
 import com.dex.gencore.listener.DropListener;
 import com.dex.gencore.listener.PlayerListener;
+import com.dex.gencore.listener.WorldRulesListener;
 import com.dex.gencore.menu.ClanTab;
 import com.dex.gencore.menu.MenuRegistry;
 import com.dex.gencore.menu.MyGensTab;
@@ -240,6 +241,7 @@ public final class GenCorePlugin extends JavaPlugin {
         pm.registerEvents(new BuildListener(this), this);
         pm.registerEvents(new DropListener(this), this);
         pm.registerEvents(playerListener, this);
+        pm.registerEvents(new WorldRulesListener(this), this);
         pm.registerEvents(new com.dex.gencore.listener.BombListener(this), this);
         pm.registerEvents(new com.dex.gencore.listener.TurretListener(this), this);
         pm.registerEvents(combatItems, this);
