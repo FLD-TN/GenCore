@@ -66,19 +66,21 @@ public final class GenMenu extends Gui {
                     click -> {
                         if (click == ClickType.LEFT) upgrade(next);
                     });
-            Types.Generator max = gs.maxReachable(viewer, type);
-            set(l.slot('M'), Icons.of(gui(), "gen-menu.upgrade-max", Material.ENCHANTED_BOOK,
-                    "next", max == null ? "-" : max.name(),
-                    "cost", max == null ? "-" : Numbers.money(gs.upgradeCost(type, max))),
-                    click -> {
-                        if (click == ClickType.LEFT && max != null) upgrade(max);
-                    });
+        }
+        // owner 29/11/2026: "Nâng tối đa" gone; the clan takes the generator back into the bag, no pickaxe needed
+        java.util.UUID mine = plugin.clans().clanOf(viewer.getUniqueId());
+        if (mine != null && mine.equals(gen.clan()) && plugin.rules().active(gen.pos(), gen.clan())) {
+            set(l.slot('P'), Icons.of(gui(), "gen-menu.pickup", Material.HOPPER, "durability", gen.durability(),
+                    "max_durability", type.durability(), "left", Math.max(0, gen.durability() - 1)), click -> {
+                if (click == ClickType.LEFT) pickUp(type);
+            });
         }
         int missing = type.durability() - gen.durability();
-        set(l.slot('R'), Icons.of(gui(), missing > 0 ? "gen-menu.repair" : "gen-menu.repair-full", Material.ANVIL,
+        // full durability: no button (the info item shows it)
+        if (missing > 0) set(l.slot('R'), Icons.of(gui(), "gen-menu.repair", Material.ANVIL,
                 "cost", Numbers.money(gs.repairCost(type, 1)), "durability", gen.durability(),
                 "max_durability", type.durability()), click -> {
-            if (click != ClickType.LEFT || missing <= 0) return;
+            if (click != ClickType.LEFT) return;
             double cost = gs.repairCost(type, 1);
             if (!plugin.money().take(viewer, cost)) {
                 plugin.messages().send(viewer, "not-enough-money", "price", Numbers.money(cost),
@@ -91,6 +93,34 @@ public final class GenMenu extends Gui {
             plugin.sounds().success(viewer);
             refresh();
         });
+    }
+
+    /** Into the bag (owner 29/11/2026): one durability less, like a pickaxe; the last one breaks (asks first). */
+    private void pickUp(Types.Generator type) {
+        if (plugin.gens().at(gen.pos()) != gen) {
+            viewer.closeInventory();
+            return;
+        }
+        int left = gen.durability() - 1;
+        Runnable take = () -> {
+            if (plugin.gens().at(gen.pos()) != gen) return;
+            plugin.gens().remove(gen.pos());
+            org.bukkit.block.Block b = gen.pos().block();
+            if (b != null) b.setType(Material.AIR);
+            if (left <= 0) {
+                plugin.messages().send(viewer, "gen-destroyed", "name", type.name());
+                return;
+            }
+            for (var rest : viewer.getInventory().addItem(plugin.items().generator(type, left, gen.offline())).values()) {
+                viewer.getWorld().dropItemNaturally(viewer.getLocation(), rest);
+            }
+            plugin.messages().send(viewer, "gen-picked-up", "name", type.name(), "durability", left,
+                    "max_durability", type.durability());
+            plugin.sounds().success(viewer);
+        };
+        viewer.closeInventory();
+        if (left <= 0) ConfirmMenu.ask(plugin, viewer, "gen-break-last", type.name(), "", take, null, null);
+        else take.run();
     }
 
     private String name(Generators.Placed g) {

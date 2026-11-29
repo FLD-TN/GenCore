@@ -229,10 +229,10 @@ clan:
       - '&7&l◦&7 Chat liên minh: &f/ac <tin nhắn>'
 
 gen-menu:
-  # I thông tin, U nâng cấp, M nâng tối đa, R sửa
+  # I thông tin, U nâng cấp, P thu lại về túi đồ (chủ bang, không cần cúp), R sửa (chỉ hiện khi thiếu độ bền)
   layout:
     - '.........'
-    - '..I.UMR..'
+    - '..I.UPR..'
     - '.........'
   title: '%name%'
   # %income% %durability% %max_durability% %owner%
@@ -285,11 +285,17 @@ gen-menu:
       - '&7&l◦&7 Giá: &a%cost%'
       - ''
       - '&8[&#7CFC9AChuột trái để sửa&8]'
-  repair-full:
-    material: LIME_DYE
-    name: '&#7CFC9AĐủ độ bền'
+  # %durability% %max_durability% %left% (độ bền còn lại sau khi thu)
+  pickup:
+    material: HOPPER
+    name: '&#FFD166Thu lại về túi đồ'
     lore:
-      - '&7&l◦&7 Độ bền: &e%durability%&7/&e%max_durability%'
+      - '&7Thu Generators này vào túi đồ,'
+      - '&7không cần cúp.'
+      - ''
+      - '&7&l◦&7 Độ bền sau khi thu: &e%left%&7/&e%max_durability%'
+      - ''
+      - '&8[&#7CFC9AChuột trái để thu lại&8]'
 
 cube-menu:
   # Vị trí (9 chữ / hàng, số hàng = số hàng menu): S shield, G máy, P block thủ, T turret, U bỏ cube, . trống

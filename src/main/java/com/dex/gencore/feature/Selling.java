@@ -97,8 +97,22 @@ public final class Selling implements TabExecutor, Listener {
             sender.sendMessage("Players only");
             return true;
         }
-        String sub = args.length == 0 ? "all" : args[0].toLowerCase(Locale.ROOT);
+        String sub = args.length == 0 ? "hand" : args[0].toLowerCase(Locale.ROOT);
         switch (sub) {
+            // owner 29/11/2026: /sell = the item in hand only (/sell all = the whole bag)
+            case "hand" -> {
+                if (plugin.inCombat(p)) {
+                    plugin.messages().send(p, "sell-in-combat");
+                    plugin.sounds().error(p);
+                    return true;
+                }
+                GenService.Sale sale = plugin.genService().sell(p, false);
+                if (sale.items() <= 0) {
+                    plugin.messages().send(p, "sell-nothing-hand");
+                    return true;
+                }
+                announce(p, sale);
+            }
             case "auto" -> {
                 if (!p.hasPermission(PERM_AUTO)) {
                     plugin.messages().send(p, "sell-auto-no-perm");
