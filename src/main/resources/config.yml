@@ -43,8 +43,6 @@ world:
 
 # Luật theo world (tên world đúng chữ hoa / thường như trong thư mục server)
 worlds:
-  # Chết ở các world này thì hồi sinh ngay tại world đó (chỗ /setworldspawn), không về /spawn
-  respawn-same-world: [Outpost2]
   # Không bị đói ở các world này (world khác vẫn đói bình thường)
   no-hunger: [Main, Outpost2, Treasure]
 

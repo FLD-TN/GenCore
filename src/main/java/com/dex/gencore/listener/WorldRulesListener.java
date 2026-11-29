@@ -1,7 +1,6 @@
 package com.dex.gencore.listener;
 
 import com.dex.gencore.GenCorePlugin;
-import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -14,10 +13,7 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 
 import java.util.List;
 
-/**
- * Per-world rules (owner 29/11/2026): dying in a {@code worlds.respawn-same-world} world respawns at that world's
- * spawn (/setworldspawn) instead of /spawn (runs after EssentialsSpawn), and no hunger in {@code worlds.no-hunger}.
- */
+/** Per-world rules (owner 29/11/2026): no hunger in the {@code worlds.no-hunger} worlds. */
 public final class WorldRulesListener implements Listener {
 
     private final GenCorePlugin plugin;
@@ -34,22 +30,8 @@ public final class WorldRulesListener implements Listener {
         return false;
     }
 
-    private boolean sameWorld(World w) {
-        return listed("worlds.respawn-same-world", List.of("Outpost2"), w);
-    }
-
     private boolean noHunger(World w) {
         return listed("worlds.no-hunger", List.of("Main", "Outpost2", "Treasure"), w);
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onRespawn(PlayerRespawnEvent event) {
-        Location died = event.getPlayer().getLastDeathLocation();
-        if (died == null || !sameWorld(died.getWorld())) return;
-        Location at = died.getWorld().getSpawnLocation().clone();
-        at.setX(at.getBlockX() + 0.5);
-        at.setZ(at.getBlockZ() + 0.5);
-        event.setRespawnLocation(at);
     }
 
     @EventHandler(ignoreCancelled = true)
