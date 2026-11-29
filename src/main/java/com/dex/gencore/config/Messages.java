@@ -50,6 +50,11 @@ public final class Messages {
         boolean prefixed = !noPrefix.contains(key);
         for (String line : lines) {
             String filled = Text.fill(line, placeholders);
+            // an empty line spaces the message out (no prefix on it)
+            if (filled.isEmpty()) {
+                to.sendMessage(net.kyori.adventure.text.Component.empty());
+                continue;
+            }
             to.sendMessage(Text.color(prefixed ? prefix + filled : filled));
         }
     }
