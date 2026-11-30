@@ -217,7 +217,7 @@ rewards:
       - '&fx4 &#C3A6FFMốc Quay Về'
       - '&fx2 &#FFB3C1&lHộp Bùa Ngẫu Nhiên'
       - '&fx2 &#B57BFFRune &fPhù Phép'
-      - '&fx2 &dWild Armor Trim'
+      - '&fx1 &#FF6E8APhiếu Hoạ Tiết &fWild'
     commands:
       - 'genadmin give %player% gen diamond_block 2'
       - 'genadmin give %player% block purple_concrete 32'
@@ -225,4 +225,4 @@ rewards:
       - 'genadmin give %player% tactical recall-beacon 4'
       - 'genbua box %player% random 2'
       - 'genadmin give %player% tactical instant-enchantment-rune 2'
-      - 'minecraft:give %player% wild_armor_trim_smithing_template[custom_name={text:"Wild Armor Trim",color:"light_purple",italic:false}] 2'
+      - 'gv give %player% phieu-hoa-tiet-wild 1'
