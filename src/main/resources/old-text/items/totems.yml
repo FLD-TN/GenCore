@@ -147,3 +147,38 @@ totems.weakness.lore~4:
   - '&#9AB8E0&l◦&#9AB8E0 &fPhạm vi: 32x32 block'
   - '&#9AB8E0&l◦&#9AB8E0 &fThời gian: 30 phút'
   - '&#9AB8E0&l◦&#9AB8E0 &fÁp dụng: Bùa cá nhân'
+totems.money.duration-minutes: 30
+totems.money.lore~7:
+  - ''
+  - '&a&l◦&a &fHiệu ứng: x3 Generators Drop'
+  - '&a&l◦&a &fPhạm vi: 1 Cube'
+  - '&a&l◦&a &fThời gian: 30 phút'
+  - '&a&l◦&a &fÁp dụng: Buff cá nhân'
+totems.mining.duration-minutes: 30
+totems.mining.lore~5:
+  - ''
+  - '&6&l◦&6 &fHiệu ứng: Đào nhanh III'
+  - '&6&l◦&6 &fPhạm vi: 16x16 block'
+  - '&6&l◦&6 &fThời gian: 30 phút'
+  - '&6&l◦&6 &fÁp dụng: Buff cá nhân'
+totems.strength.duration-minutes: 30
+totems.strength.lore~5:
+  - ''
+  - '&c&l◦&c &fHiệu ứng: Sức mạnh I'
+  - '&c&l◦&c &fPhạm vi: 32x32 block'
+  - '&c&l◦&c &fThời gian: 30 phút'
+  - '&c&l◦&c &fÁp dụng: Buff cá nhân'
+totems.regen.duration-minutes: 30
+totems.regen.lore~5:
+  - ''
+  - '&d&l◦&d &fHiệu ứng: Hồi máu I'
+  - '&d&l◦&d &fPhạm vi: 32x32 block'
+  - '&d&l◦&d &fThời gian: 30 phút'
+  - '&d&l◦&d &fÁp dụng: Buff cá nhân'
+totems.weakness.duration-minutes: 30
+totems.weakness.lore~5:
+  - ''
+  - '&#9AB8E0&l◦&#9AB8E0 &fHiệu ứng: Suy yếu I'
+  - '&#9AB8E0&l◦&#9AB8E0 &fPhạm vi: 32x32 block'
+  - '&#9AB8E0&l◦&#9AB8E0 &fThời gian: 30 phút'
+  - '&#9AB8E0&l◦&#9AB8E0 &fÁp dụng: Buff cá nhân'

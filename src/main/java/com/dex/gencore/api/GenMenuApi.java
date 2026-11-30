@@ -615,8 +615,18 @@ public final class GenMenuApi {
                 yield b == null ? null : pl.items().bomb(b, n);
             }
             case "totem" -> {
-                var t = pl.items().extras().totem(id);
-                yield t == null ? null : pl.items().totem(t, n);
+                // "money 30" = a Money Buff lasting 30 minutes (crate Buff)
+                String[] p = id == null ? new String[]{""} : id.trim().split("\\s+");
+                var t = pl.items().extras().totem(p[0]);
+                int minutes = 0;
+                if (p.length > 1) {
+                    try {
+                        minutes = Integer.parseInt(p[1]);
+                    } catch (NumberFormatException ignored) {
+                        // default minutes
+                    }
+                }
+                yield t == null ? null : pl.items().totem(t, n, minutes);
             }
             case "tactical" -> {
                 var t = pl.items().extras().tactical(id);

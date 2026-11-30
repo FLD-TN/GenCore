@@ -439,7 +439,8 @@ public final class CombatItems implements Listener {
             Extras.Totem t = plugin.items().extras().totem(plugin.items().id(item));
             // Pika: totems are placed (floating head + timer); right click in the air does nothing
             if (t != null && plugin.placedTotems() != null
-                    && plugin.placedTotems().place(event.getPlayer(), t, event.getClickedBlock(), event.getBlockFace())) {
+                    && plugin.placedTotems().place(event.getPlayer(), t, event.getClickedBlock(), event.getBlockFace(),
+                    plugin.items().totemSeconds(item, t))) {
                 consume(event.getPlayer());
             }
         } else if (kind == GenItems.Kind.TACTICAL) {

@@ -30,6 +30,7 @@ public final class GenItems {
     private final NamespacedKey kindKey;
     private final NamespacedKey idKey;
     private final NamespacedKey durabilityKey;
+    private final NamespacedKey totemMinutesKey;
     private volatile Cfg cfg;
     private volatile Types types;
     private volatile Settings settings;
@@ -39,6 +40,7 @@ public final class GenItems {
         this.kindKey = new NamespacedKey(plugin, "kind");
         this.idKey = new NamespacedKey(plugin, "id");
         this.durabilityKey = new NamespacedKey(plugin, "durability");
+        this.totemMinutesKey = new NamespacedKey(plugin, "totem-minutes");
     }
 
     public void configure(Cfg itemsYml, Types types, Settings settings, com.dex.gencore.config.Extras extras) {
@@ -342,13 +344,36 @@ public final class GenItems {
     }
 
     public ItemStack totem(com.dex.gencore.config.Extras.Totem t, int amount) {
-        List<String> lore = new ArrayList<>(t.lore());
+        return totem(t, amount, 0);
+    }
+
+    /**
+     * A Buff lasting {@code minutes} instead of its totems.yml duration-minutes (owner 30/11/2026: Buff 10 minutes,
+     * the crate ones 30 minutes); 0 = the default. The minutes are kept on the item, %minutes% in the lore.
+     */
+    public ItemStack totem(com.dex.gencore.config.Extras.Totem t, int amount, int minutes) {
+        int shown = minutes > 0 ? minutes : Math.max(1, Math.round(t.durationSeconds() / 60f));
+        List<String> lore = new ArrayList<>(Text.fill(t.lore(), "minutes", shown));
         lore.addAll(Text.fill(cfg.list("totem.lore-bottom"), "cooldown", t.cooldownSeconds()));
         // Pika: a player head (texture in totems.yml), else the material
         ItemStack head = com.dex.gencore.util.Heads.head(t.texture(), t.material());
         ItemStack item = build(head.getType(), amount, Kind.TOTEM, t.id(), t.name(), lore);
         com.dex.gencore.util.Heads.copyTexture(head, item);
+        if (minutes > 0) {
+            ItemMeta meta = item.getItemMeta();
+            meta.getPersistentDataContainer().set(totemMinutesKey, PersistentDataType.INTEGER, minutes);
+            item.setItemMeta(meta);
+        }
         return item;
+    }
+
+    /** Seconds a Buff item lasts once placed: its own minutes, else the totems.yml duration. */
+    public int totemSeconds(ItemStack item, com.dex.gencore.config.Extras.Totem t) {
+        if (item != null && item.hasItemMeta()) {
+            Integer m = item.getItemMeta().getPersistentDataContainer().get(totemMinutesKey, PersistentDataType.INTEGER);
+            if (m != null && m > 0) return m * 60;
+        }
+        return t.durationSeconds();
     }
 
     public ItemStack tactical(com.dex.gencore.config.Extras.Tactical t, int amount) {

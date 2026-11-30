@@ -103,6 +103,11 @@ public final class PlacedTotems {
 
     /** Right click on a block with a totem: places it on that face. Returns true when the item was used. */
     public boolean place(Player p, Extras.Totem t, Block clicked, BlockFace face) {
+        return place(p, t, clicked, face, t.durationSeconds());
+    }
+
+    /** {@code seconds}: how long this Buff lasts (an item may carry its own minutes). */
+    public boolean place(Player p, Extras.Totem t, Block clicked, BlockFace face, int seconds) {
         if (clicked == null) {
             plugin.messages().send(p, "totem-place-block");
             return false;
@@ -147,14 +152,14 @@ public final class PlacedTotems {
             plugin.messages().send(p, "totem-crowded");
             return false;
         }
-        long until = System.currentTimeMillis() + t.durationSeconds() * 1000L;
+        long until = System.currentTimeMillis() + seconds * 1000L;
         Active a = new Active(p.getUniqueId(), t.id(), loc, until);
         draw(a, t);
         active.add(a);
         save();
         loc.getWorld().playSound(loc, Sound.ITEM_TOTEM_USE, 0.6f, 1.4f);
         loc.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, loc.clone().add(0, 1, 0), 40, 0.4, 0.6, 0.4, 0.2);
-        plugin.messages().send(p, "totem-placed", "name", t.name(), "time", WeekClock.duration(t.durationSeconds() * 1000L));
+        plugin.messages().send(p, "totem-placed", "name", t.name(), "time", WeekClock.duration(seconds * 1000L));
         return true;
     }
 
