@@ -64,7 +64,7 @@ groups:
     name: 'Shop Xu'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
     # Pika: 18 Passes, 27 Classes; ô 0 / 9 / 36 đoán là Ranks / Cosmetics / Items
-    tabs: [xushop:ranks, cosmetic-shop, xushop:passes, xushop:classes, xushop:items]
+    tabs: [xushop:ranks, xushop:keys, cosmetic-shop, xushop:passes, xushop:classes, xushop:items]
 
 # Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
 # base->shop, other->loadout
@@ -309,6 +309,15 @@ tab-icons:
       - '&fcó thể không giữ qua lần reset.'
       - ''
       - '&8[&#7CFC9AChuột trái để xem các Pass&8]'
+  xushop-keys:
+    title: 'Shop Xu - Chìa khoá'
+    material: TRIPWIRE_HOOK
+    name: '&#F2945EChìa khoá'
+    lore:
+      - '&fChìa khoá Rương Warlord,'
+      - '&fmua nhiều được giá rẻ hơn.'
+      - ''
+      - '&8[&eChuột trái để mở&8]'
   xushop-items:
     title: 'Shop Xu - Vật phẩm'
     material: CHEST

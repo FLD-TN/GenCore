@@ -630,3 +630,9 @@ groups.cosmetics.order:
   - 'kill-messages'
   - 'glow'
   - 'join-messages'
+groups.goldshop.tabs:
+  - 'xushop:ranks'
+  - 'cosmetic-shop'
+  - 'xushop:passes'
+  - 'xushop:classes'
+  - 'xushop:items'
