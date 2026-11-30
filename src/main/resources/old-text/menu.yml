@@ -636,3 +636,11 @@ groups.goldshop.tabs:
   - 'xushop:passes'
   - 'xushop:classes'
   - 'xushop:items'
+groups.goldshop.tabs~2:
+  - 'xushop:ranks'
+  - 'xushop:keys'
+  - 'cosmetic-shop'
+  - 'xushop:passes'
+  - 'xushop:classes'
+  - 'xushop:items'
+commands.shopxu: 'xushop:items'

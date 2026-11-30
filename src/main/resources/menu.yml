@@ -64,7 +64,7 @@ groups:
     name: 'Shop Xu'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
     # Pika: 18 Passes, 27 Classes; ô 0 / 9 / 36 đoán là Ranks / Cosmetics / Items
-    tabs: [xushop:ranks, xushop:keys, cosmetic-shop, xushop:passes, xushop:classes, xushop:items]
+    tabs: [xushop:ranks, xushop:keys, cosmetic-shop, xushop:passes, xushop:classes]
 
 # Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
 # base->shop, other->loadout
@@ -106,7 +106,7 @@ commands:
   killmessages: kill-messages
   glow: glow
   joinmessages: join-messages
-  shopxu: 'xushop:items'
+  shopxu: 'group:goldshop'
   xushop: 'group:goldshop'
   ranks: 'xushop:ranks'
   rank: 'xushop:ranks'
