@@ -180,3 +180,4 @@ phase-eotw~3: '&#E056FD(!) Ngày Thanh Trừng: Lõi Core, block thủ, shield, 
 protection-near-core~4: '&#FF6B6B✘ Phải đặt cách Lõi Core ít nhất &e%blocks% &#FF6B6Bblock'
 core-walled-in~4: '&#FF6B6B✘ Lõi Core không được đặt sát Generators, turret hoặc block không phá được'
 beacon-personal-set~2: '&#7CFC9A✔ Bạn sẽ hồi sinh tại Điểm hồi sinh này'
+shield-started~2: '&#7CFC9A✔ &f%player% &#7CFC9Ađã bật shield &f%hours% giờ &#7CFC9Acho bang'

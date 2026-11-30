@@ -414,7 +414,7 @@ shield-menu:
   hours: 'giờ'
   # tên món trong hộp xác nhận (%hours%)
   confirm-item: '&aKhiên chống raid &f(%hours% giờ)'
-  # ô 13. %remaining% %status% %amount% %price%
+  # ô 13. %remaining% %status% %amount% %price% %buys% %max% (số lần đã mua trong lượt khiên này)
   purchase:
     material: PAPER
     name: '&aMua khiên'
@@ -422,6 +422,7 @@ shield-menu:
       - ''
       - ' &7▪ &fKhiên còn: &a%remaining%'
       - ' &7▪ &fTrạng thái: %status%'
+      - ' &7▪ &fĐã mua: &a%buys%/%max% lần'
       - ''
       - '&aMua thêm:'
       - ' &7▪ &fThời gian: &a%amount%'
@@ -436,6 +437,7 @@ shield-menu:
       - ''
       - ' &7▪ &fKhiên còn: &a%remaining%'
       - ' &7▪ &fTrạng thái: %status%'
+      - ' &7▪ &fĐã mua: &a%buys%/%max% lần'
       - ''
       - '&cMua thêm:'
       - ' &7▪ &fThời gian: &e%amount%'

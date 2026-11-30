@@ -72,6 +72,14 @@ public final class Season {
         return WeekClock.WEEK_MS - into;
     }
 
+    /** Milliseconds until this week's End of the Week begins, -1 when there is none ahead this week. */
+    public long untilEotw() {
+        if (eotwMs <= 0 || !clock.started() || phase() == Phase.ENDED) return -1;
+        long into = intoWeek();
+        long eotwStart = WeekClock.WEEK_MS - eotwMs;
+        return into < eotwStart ? eotwStart - into : -1;
+    }
+
     /** PvP in the base world. */
     public boolean pvp() {
         Phase p = phase();

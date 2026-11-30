@@ -341,6 +341,9 @@ public final class GenCorePlugin extends JavaPlugin {
         tasks.add(getServer().getScheduler().runTaskTimer(this, turretService::tick, 5L, 5L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, turretService::syncHolograms, 30L, 100L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, resetService::watch, 20L, 20L));
+        // raid shield: warning before it ends, ended, switched off at End of the Week (clan only)
+        com.dex.gencore.defense.ShieldWatch shieldWatch = new com.dex.gencore.defense.ShieldWatch(this);
+        tasks.add(getServer().getScheduler().runTaskTimer(this, shieldWatch::tick, 40L, 20L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, playtime::tick, 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, vaults::saveAll, 6000L, 6000L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, this::validateBlocks, 1200L, 20L));

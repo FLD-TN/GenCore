@@ -27,6 +27,11 @@ public final class Shields {
         for (Database.ShieldRow r : rows) byClan.put(r.clan(), new long[]{r.activeUntil(), r.cooldownUntil()});
     }
 
+    /** Every clan with a shield or a cooldown on record (a copy). */
+    public java.util.Set<UUID> clans() {
+        return new java.util.HashSet<>(byClan.keySet());
+    }
+
     public boolean active(UUID clan) {
         long[] s = clan == null ? null : byClan.get(clan);
         return s != null && s[0] > clock.getAsLong();

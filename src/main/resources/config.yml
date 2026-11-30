@@ -248,12 +248,17 @@ turrets:
 shield:
   # Pika: mỗi lần mua thêm amount-hours giờ, mua lúc shield đang bật thì cộng dồn thời gian.
   # Giá lần đầu = price; mỗi lần mua thêm cho cùng 1 shield nhân price-multiplier (Pika: $10.000 rồi $100.000).
-  # Shield áp dụng cho mọi cube của clan, không chặn PvP, hết tác dụng vào End of the Week.
+  # Shield áp dụng cho mọi cube của clan, không chặn PvP. Ngày Thanh Trừng (End of the Week) tắt hẳn khiên.
+  # Chỉ Chủ Bang / Phó Bang mua được (30/11/2026).
   amount-hours: 2
   price: 10000
   price-multiplier: 10
+  # Tối đa bấy nhiêu lần mua trong 1 lượt khiên (5 x 2 giờ = 10 giờ); hết lượt phải chờ cooldown-hours
+  max-buys: 5
+  # Báo cả bang trước khi khiên hết bấy nhiêu phút (0 = không báo)
+  warn-minutes: 10
   # (cũ, không dùng nữa) options: các gói giờ / giá
-  # Hết shield phải chờ bấy nhiêu giờ mới mua được shield mới
+  # Khiên hết (hết giờ hoặc mất do đi raid) phải chờ bấy nhiêu giờ mới mua được lượt mới
   cooldown-hours: 12
   # Mới vào clan phải chờ bấy nhiêu giờ mới mua được shield
   clan-join-hours: 24
