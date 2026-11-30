@@ -81,6 +81,7 @@ public final class GenMenu extends Gui {
                 "cost", Numbers.money(gs.repairCost(type, 1)), "durability", gen.durability(),
                 "max_durability", type.durability()), click -> {
             if (click != ClickType.LEFT) return;
+            if (gone()) return;
             double cost = gs.repairCost(type, 1);
             if (!plugin.money().take(viewer, cost)) {
                 plugin.messages().send(viewer, "not-enough-money", "price", Numbers.money(cost),
@@ -97,13 +98,10 @@ public final class GenMenu extends Gui {
 
     /** Into the bag (owner 29/11/2026): one durability less, like a pickaxe; the last one breaks (asks first). */
     private void pickUp(Types.Generator type) {
-        if (plugin.gens().at(gen.pos()) != gen) {
-            viewer.closeInventory();
-            return;
-        }
+        if (gone()) return;
         int left = gen.durability() - 1;
         Runnable take = () -> {
-            if (plugin.gens().at(gen.pos()) != gen) return;
+            if (gone()) return;
             plugin.gens().remove(gen.pos());
             org.bukkit.block.Block b = gen.pos().block();
             if (b != null) b.setType(Material.AIR);
@@ -128,7 +126,21 @@ public final class GenMenu extends Gui {
         return n == null ? "?" : n;
     }
 
+    /**
+     * Owner 01/12/2026 (dupe fix): the generator was picked up / stolen meanwhile, or the viewer is no longer in its
+     * clan (kicked, left): the menu closes and nothing happens (no money taken, nothing written back).
+     */
+    private boolean gone() {
+        java.util.UUID mine = plugin.clans().clanOf(viewer.getUniqueId());
+        if (plugin.gens().at(gen.pos()) == gen && mine != null && mine.equals(gen.clan())) return false;
+        viewer.closeInventory();
+        plugin.messages().send(viewer, "gen-gone");
+        plugin.sounds().error(viewer);
+        return true;
+    }
+
     private void upgrade(Types.Generator to) {
+        if (gone()) return;
         Types.Generator from0 = plugin.types().generator(gen.type());
         double cost0 = from0 == null ? 0 : plugin.genService().upgradeCost(from0, to);
         GenService.UpgradeResult r = plugin.genService().upgrade(viewer, gen, to);

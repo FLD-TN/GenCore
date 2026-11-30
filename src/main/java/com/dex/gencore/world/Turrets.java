@@ -155,6 +155,8 @@ public final class Turrets {
 
     /** Upgrade: another type and health, saved. */
     public void change(Turret t, String type, int health) {
+        // owner 01/12/2026 (dupe fix): a turret picked up / destroyed meanwhile is never written back
+        if (byPos.get(t.pos) != t) return;
         t.type = type;
         t.health = health;
         if (db != null) db.saveTurret(new Database.TurretRow(t.pos, t.type, t.health, t.clan, t.owner));

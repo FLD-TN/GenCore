@@ -227,6 +227,9 @@ raid:
   bombs-break-wild-blocks: false
 
 turrets:
+  # true = turret chỉ đặt trong Cube đã có bang chiếm (không đặt ngoài đường / cube trống). Spawn, vùng cấm xây
+  # (KOTH...) và vùng sự kiện luôn cấm (01/12/2026)
+  only-claimed-cubes: true
   # Turret miễn phí mỗi cube; đặt thêm phải trả Xu (Pika "Place Extra Turret") tới tối đa max-per-cube (chủ server 19/11/2026)
   per-cube: 2
   max-per-cube: 6
@@ -365,3 +368,8 @@ vanilla:
   anvil: false
   smithing: false
   grindstone: false
+
+# Không rời / đuổi / giải tán bang (máy của thành viên đó về túi) khi đang giao tranh, hoặc trong bấy nhiêu phút
+# sau lần cuối bang bị raid (block thủ, lõi, máy, turret, bom): chống kéo máy về túi giữa trận raid (01/12/2026)
+clan-lock:
+  raid-minutes: 10

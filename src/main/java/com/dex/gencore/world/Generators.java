@@ -179,6 +179,8 @@ public final class Generators {
 
     /** Upgrade: new type, durability capped by the caller. */
     public void change(Placed p, String type, int durability) {
+        // owner 01/12/2026 (dupe fix): a generator picked up / stolen meanwhile is never written back
+        if (byPos.get(p.pos()) != p) return;
         p.type = type;
         p.durability = durability;
         if (db != null) db.saveGenerator(p.row());

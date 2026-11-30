@@ -59,6 +59,7 @@ public final class RaidGate {
             UUID mine = plugin.clans().clanOf(p.getUniqueId());
             CombatProvider cp = com.dex.gencore.api.GenMenuApi.combatProvider();
             if (targetClan != null && !targetClan.equals(mine) && cp != null && cp.newbieRaid(p)) return false;
+            if (targetClan != null && !targetClan.equals(mine)) lastRaided.put(targetClan, System.currentTimeMillis());
             loseShieldRaiding(p, targetClan);
             return true;
         }
@@ -85,6 +86,19 @@ public final class RaidGate {
             Player o = org.bukkit.Bukkit.getPlayer(m);
             if (o != null) plugin.messages().send(o, "shield-lost-raiding", "player", p.getName());
         }
+    }
+
+    /** When each clan was last hit by a raid action (protection block, core, generator, turret, bomb). */
+    private final java.util.Map<UUID, Long> lastRaided = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Milliseconds the clan stays "being raided" (no leave / kick / disband), 0 = not raided lately. */
+    public long raidedLeft(UUID clan) {
+        Long at = clan == null ? null : lastRaided.get(clan);
+        if (at == null) return 0;
+        long lock = (long) (plugin.cfg().num("clan-lock.raid-minutes", 10) * 60_000L);
+        long left = at + lock - System.currentTimeMillis();
+        if (left <= 0) lastRaided.remove(clan);
+        return Math.max(0, left);
     }
 
     /** Protection blocks and cores only stop raiders while defenses work (not End of the Week). */

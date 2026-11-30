@@ -38,9 +38,15 @@ public final class TurretListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW)
     public void onPlace(PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         ItemStack hand = event.getItem();
         if (!plugin.items().is(hand, GenItems.Kind.TURRET)) return;
+        // owner 01/12/2026: a turret in the off hand is never placed as a plain head (the item was lost)
+        if (event.getHand() != EquipmentSlot.HAND) {
+            event.setCancelled(true);
+            if (event.getAction() == Action.RIGHT_CLICK_BLOCK) plugin.messages().send(event.getPlayer(), "turret-main-hand");
+            return;
+        }
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         event.setCancelled(true);
         Player p = event.getPlayer();
         Block clicked = event.getClickedBlock();
@@ -92,6 +98,17 @@ public final class TurretListener implements Listener {
         }
         // a turret goes anywhere on the base map (own cube, another clan's cube, a free cube): only the limits count,
         // but not into the cube of a clan that cannot be raided now (peace, shield)
+        // owner 01/12/2026: never in spawn, a no-build area (KOTH...), an event zone, or (turrets.only-claimed-cubes)
+        // outside a claimed cube (roads, free cubes): turrets held KOTH and roads, alts lifted the per-player limit
+        if (!p.hasPermission("gencore.admin")) {
+            if (plugin.rules().inSpawn(pos) || plugin.rules().areaAt(pos) != null
+                    || com.dex.gencore.api.GenMenuApi.eventZone(at.getLocation()) != null) {
+                return deny(p, "no-place-here");
+            }
+            if (plugin.cfg().bool("turrets.only-claimed-cubes", true) && plugin.cubes().owner(pos) == null) {
+                return deny(p, "turret-not-in-cube");
+            }
+        }
         java.util.UUID owner = plugin.cubes().owner(pos);
         java.util.UUID myClan = plugin.clans().clanOf(p.getUniqueId());
         if (owner != null && !owner.equals(myClan) && plugin.raidGate().blocked(owner) != null) {
@@ -242,5 +259,11 @@ public final class TurretListener implements Listener {
                 && event.getHitBlock() != null) {
             Bukkit.getScheduler().runTaskLater(plugin, arrow::remove, 1L);
         }
+    }
+
+    /** Last line of defence: a turret item never becomes a vanilla head block, whatever the hand. */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onTurretBlock(org.bukkit.event.block.BlockPlaceEvent event) {
+        if (plugin.items().is(event.getItemInHand(), GenItems.Kind.TURRET)) event.setCancelled(true);
     }
 }

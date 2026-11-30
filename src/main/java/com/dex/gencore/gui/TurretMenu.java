@@ -74,7 +74,7 @@ public final class TurretMenu extends Gui {
     }
 
     private void pickUp(Extras.Turret type) {
-        if (plugin.turrets().at(turret.pos()) != turret) return;
+        if (gone()) return;
         viewer.closeInventory();
         plugin.turretService().destroy(turret);
         viewer.getInventory().addItem(plugin.items().turret(type, turret.health())).values()
@@ -83,7 +83,18 @@ public final class TurretMenu extends Gui {
         plugin.sounds().success(viewer);
     }
 
+    /** Owner 01/12/2026 (dupe fix): picked up / destroyed meanwhile, or the viewer left its clan: nothing happens. */
+    private boolean gone() {
+        java.util.UUID mine = plugin.clans().clanOf(viewer.getUniqueId());
+        if (plugin.turrets().at(turret.pos()) == turret && mine != null && mine.equals(turret.clan())) return false;
+        viewer.closeInventory();
+        plugin.messages().send(viewer, "turret-gone");
+        plugin.sounds().error(viewer);
+        return true;
+    }
+
     private void upgrade(Extras.Turret type, Extras.Turret next, double cost) {
+        if (gone()) return;
         if (!plugin.money().take(viewer, cost)) {
             plugin.messages().send(viewer, "not-enough-money", "price", Numbers.money(cost),
                     "balance", Numbers.money(plugin.money().balance(viewer)));

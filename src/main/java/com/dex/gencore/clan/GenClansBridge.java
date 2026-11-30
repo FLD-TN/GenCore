@@ -51,6 +51,31 @@ public final class GenClansBridge implements ClanBridge, Listener {
 
     private static java.util.function.BiConsumer<UUID, UUID> onLeave;
 
+    /** GenCorePlugin#clanActionBlock: why leaving / kicking / disbanding is not allowed now (message sent), or null. */
+    private static java.util.function.BiFunction<org.bukkit.entity.Player, UUID[], Boolean> actionGuard;
+
+    public static void actionGuard(java.util.function.BiFunction<org.bukkit.entity.Player, UUID[], Boolean> guard) {
+        actionGuard = guard;
+    }
+
+    /**
+     * Owner 01/12/2026: leaving, kicking or disbanding takes the member's generators off the map into the bag, so it
+     * was a way to save them mid-raid (and without the durability a pickup costs). Not in combat, not while the clan
+     * is being raided (GenCore decides and tells the player).
+     */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onAction(com.dex.genclans.api.event.ClanActionEvent event) {
+        var a = event.action();
+        if (a != com.dex.genclans.api.event.ClanActionEvent.Action.LEAVE
+                && a != com.dex.genclans.api.event.ClanActionEvent.Action.KICK
+                && a != com.dex.genclans.api.event.ClanActionEvent.Action.DISBAND) return;
+        var guard = actionGuard;
+        if (guard == null || event.clan() == null || event.player() == null) return;
+        if (Boolean.TRUE.equals(guard.apply(event.player(), new UUID[]{event.clan().uuid(), event.target()}))) {
+            event.setCancelled(true);
+        }
+    }
+
     public static void onLeave(java.util.function.BiConsumer<UUID, UUID> handler) {
         onLeave = handler;
     }

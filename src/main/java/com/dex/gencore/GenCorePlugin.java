@@ -308,6 +308,7 @@ public final class GenCorePlugin extends JavaPlugin {
                     player -> playerData.set(player, com.dex.gencore.world.PlayerData.CLAN_JOINED,
                             System.currentTimeMillis()));
             com.dex.gencore.clan.GenClansBridge.onLeave(this::memberLeft);
+            com.dex.gencore.clan.GenClansBridge.actionGuard((p, ids) -> clanActionBlocked(p, ids[0], ids[1]));
             if (bridge == null) getLogger().warning("GenClans has no ClanService: every player is a clan of one");
             else {
                 clans = bridge;
@@ -594,6 +595,28 @@ public final class GenCorePlugin extends JavaPlugin {
         Player p = Bukkit.getPlayer(player);
         if (p != null && stored > 0) messages.send(p, toStorage ? "gens-to-storage-left" : "gens-to-inventory-left",
                 "count", stored);
+    }
+
+    /**
+     * Leaving / kicking / disbanding while it would save generators from a raid (owner 01/12/2026): the player (or the
+     * kicked member) in combat, or the clan raided within {@code clan-lock.raid-minutes}. True = blocked (told why).
+     */
+    public boolean clanActionBlocked(Player p, UUID clan, UUID target) {
+        if (inCombat(p)) {
+            messages.send(p, "clan-action-combat");
+            return true;
+        }
+        Player t = target == null ? null : Bukkit.getPlayer(target);
+        if (t != null && inCombat(t)) {
+            messages.send(p, "clan-action-target-combat", "player", t.getName());
+            return true;
+        }
+        long left = raidGate.raidedLeft(clan);
+        if (left > 0) {
+            messages.send(p, "clan-action-raided", "time", com.dex.gencore.season.WeekClock.duration(left));
+            return true;
+        }
+        return false;
     }
 
     /** "Not while in combat" with the seconds left; true when the player is in combat. */

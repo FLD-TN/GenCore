@@ -260,15 +260,27 @@ public final class BombService {
         return true;
     }
 
-    private void consume(Player p, Extras.Bomb b) {
+    /**
+     * Takes one of this bomb (owner 01/12/2026: never from the wrong hand): the main hand when it holds it, else the
+     * off hand. False when neither does: nothing happens then (no free bomb).
+     */
+    private boolean consume(Player p, Extras.Bomb b) {
+        org.bukkit.inventory.PlayerInventory inv = p.getInventory();
+        ItemStack hand = inv.getItemInMainHand();
+        if (!same(bombOf(hand), b)) hand = inv.getItemInOffHand();
+        if (!same(bombOf(hand), b) || hand.getAmount() <= 0) return false;
         cooldowns.put(p.getUniqueId() + ":" + b.id(), System.currentTimeMillis() + b.cooldownSeconds() * 1000L);
-        ItemStack hand = p.getInventory().getItemInMainHand();
         // the cooldown shows on the item like an ender pearl
         if (b.cooldownSeconds() > 0) p.setCooldown(hand.getType(), b.cooldownSeconds() * 20);
         hand.setAmount(hand.getAmount() - 1);
         // Profile > Usable Items
         plugin.stats().add(p.getUniqueId(), "bombs-thrown", 1);
         plugin.stats().add(p.getUniqueId(), "bombs-thrown." + b.kind().name().toLowerCase(java.util.Locale.ROOT), 1);
+        return true;
+    }
+
+    private static boolean same(Extras.Bomb a, Extras.Bomb b) {
+        return a != null && b != null && a.id().equals(b.id());
     }
 
     private boolean friendly(UUID bomber, UUID clan) {
@@ -341,7 +353,7 @@ public final class BombService {
 
     /** TNT / NUKE: a charge that flashes faster and faster with its countdown over it. */
     public void prime(Player p, Extras.Bomb b, Block at) {
-        consume(p, b);
+        if (!consume(p, b)) return;
         boolean nuke = b.kind() == Extras.BombKind.NUKE;
         Location base = at.getLocation().add(0.5, 0, 0.5);
         Location centre = base.clone().add(0, 0.5, 0);
@@ -441,7 +453,7 @@ public final class BombService {
     /** C4: a charge stuck on the clicked face, beeping faster until it blows. */
     public void c4(Player p, Extras.Bomb b, Block target, BlockFace face) {
         if (face == null || !face.isCartesian()) face = BlockFace.UP;
-        consume(p, b);
+        if (!consume(p, b)) return;
         UUID id = p.getUniqueId();
         String name = p.getName();
         Location corner = target.getLocation();
@@ -497,7 +509,7 @@ public final class BombService {
 
     /** RPG: a rocket flying where the player looks; it hurts the turret it hits. */
     public void rpg(Player p, Extras.Bomb b) {
-        consume(p, b);
+        if (!consume(p, b)) return;
         Location eye = p.getEyeLocation();
         Vector dir = eye.getDirection().normalize();
         Location start = eye.clone().add(dir.clone().multiply(0.9)).add(0, -0.25, 0);
@@ -554,7 +566,7 @@ public final class BombService {
 
     /** Grenade: thrown in an arc, bounces twice, clicks twice, then explodes. */
     public void grenade(Player p, Extras.Bomb b) {
-        consume(p, b);
+        if (!consume(p, b)) return;
         Location eye = p.getEyeLocation();
         Vector dir = eye.getDirection().normalize();
         Location start = eye.clone().add(dir.clone().multiply(0.7));
@@ -617,7 +629,7 @@ public final class BombService {
             return;
         }
         if (friendly(p.getUniqueId(), pb.clan()) || !plugin.raidGate().allow(p, pb.clan())) return;
-        consume(p, b);
+        if (!consume(p, b)) return;
         BlockData data = target.getBlockData();
         Location c = target.getLocation().add(0.5, 0.5, 0.5);
         fx.bolt(c.clone().add(0, 6, 0), c);
@@ -640,7 +652,7 @@ public final class BombService {
             return;
         }
         if (!plugin.raidGate().allow(p, owner)) return;
-        consume(p, b);
+        if (!consume(p, b)) return;
         plugin.messages().send(p, "mortar-fired", "seconds", b.fuseTicks() / 20);
         World w = target.getWorld();
         Location mark = new Location(w, cube.minX() + 8, cube.minY() + 16.1, cube.minZ() + 8);
@@ -693,7 +705,7 @@ public final class BombService {
 
     /** Drill (Pika): thrown, the bit flies tip first; where it lands it spins and burrows down. */
     public void throwDrill(Player p, Extras.Bomb b) {
-        consume(p, b);
+        if (!consume(p, b)) return;
         Location eye = p.getEyeLocation();
         Vector dir = eye.getDirection().normalize();
         Location start = eye.clone().add(dir.clone().multiply(0.8));

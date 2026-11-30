@@ -460,7 +460,16 @@ public final class CombatItems implements Listener {
     }
 
 
-    /** Enchant +1 Level book on the cursor, clicked onto an item of the player's own inventory (no menu open). */
+    /** Players with a book use waiting for the next tick: one at a time (several clicks in one tick = one use). */
+    private final java.util.Set<UUID> bookPending = new java.util.HashSet<>();
+
+    /**
+     * Enchant +1 Level book on the cursor, clicked onto an item of the player's own inventory (no menu open).
+     * Owner 01/12/2026 (dupe fix): the change is written on the next tick (a cancelled click resends the old slot and
+     * cursor to the client) only when nothing moved meanwhile: the same inventory view still open, the very same book
+     * stack on the cursor and the very same item in the slot. Anything else (inventory closed, item shift-clicked away,
+     * cursor changed) cancels it: no book spent, nothing written, so nothing can be doubled.
+     */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBookDrop(org.bukkit.event.inventory.InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof org.bukkit.entity.Player p)) return;
@@ -471,16 +480,27 @@ public final class CombatItems implements Listener {
         if (current == null || current.getType().isAir()) return;
         // the book stays on the cursor; the click never swaps it with the item
         event.setCancelled(true);
+        if (!bookPending.add(p.getUniqueId())) return;
+        ItemStack before = current.clone();
         ItemStack target = current.clone();
         ItemStack book = cursor.clone();
         int slot = event.getSlot();
-        if (!plugin.consumables().applyBook(p, plugin.items().id(book), target)) return;
-        // written on the next tick: a cancelled click resends the old slot and cursor to the client
+        var view = event.getView();
+        if (!plugin.consumables().applyBook(p, plugin.items().id(book), target)) {
+            bookPending.remove(p.getUniqueId());
+            return;
+        }
         org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!p.isOnline()) return;
+            bookPending.remove(p.getUniqueId());
+            if (!p.isOnline() || p.getOpenInventory() != view) return;
+            ItemStack nowCursor = p.getItemOnCursor();
+            ItemStack nowItem = p.getInventory().getItem(slot);
+            if (nowCursor == null || nowCursor.getAmount() != book.getAmount() || !nowCursor.isSimilar(book)) return;
+            if (nowItem == null || nowItem.getAmount() != before.getAmount() || !nowItem.isSimilar(before)) return;
             p.getInventory().setItem(slot, target);
-            book.setAmount(book.getAmount() - 1);
-            p.setItemOnCursor(book.getAmount() <= 0 ? null : book);
+            ItemStack left = book.clone();
+            left.setAmount(book.getAmount() - 1);
+            p.setItemOnCursor(left.getAmount() <= 0 ? null : left);
             p.updateInventory();
         });
     }

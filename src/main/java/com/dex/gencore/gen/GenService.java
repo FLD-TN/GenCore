@@ -433,6 +433,8 @@ public final class GenService {
 
     /** Upgrades a placed generator to {@code to} (one or more tiers higher). */
     public UpgradeResult upgrade(Player p, Generators.Placed g, Types.Generator to) {
+        // gone meanwhile (picked up, stolen): nothing paid, nothing written
+        if (plugin.gens().at(g.pos()) != g) return UpgradeResult.MAX_TIER;
         Types.Generator from = plugin.types().generator(g.type());
         if (from == null || to == null || to.tier() <= from.tier()) return UpgradeResult.MAX_TIER;
         if (to.unlockWeek() > plugin.week().week()) return UpgradeResult.LOCKED;

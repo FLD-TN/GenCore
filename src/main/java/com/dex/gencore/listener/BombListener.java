@@ -33,6 +33,12 @@ public final class BombListener implements Listener {
     public void onPlace(BlockPlaceEvent event) {
         Extras.Bomb b = bombs().bombOf(event.getItemInHand());
         if (b == null) return;
+        // owner 01/12/2026: bombs only from the main hand (the off hand placed them without spending one)
+        if (event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) {
+            event.setCancelled(true);
+            plugin.messages().send(event.getPlayer(), "bomb-main-hand");
+            return;
+        }
         if (b.kind() == Extras.BombKind.LANDMINE) {
             if (!bombs().ready(event.getPlayer(), b, event.getBlockPlaced().getLocation())) event.setCancelled(true);
             return;
