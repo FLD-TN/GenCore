@@ -1037,6 +1037,7 @@ public final class BuildListener implements Listener {
         switch (plugin.genService().upgrade(p, g, next)) {
             case OK -> {
                 plugin.messages().send(p, "gen-upgraded", "name", next.name(), "cost", Numbers.money(cost));
+                com.dex.gencore.api.GenMenuApi.tutorialEvent(p, "gen-upgrade");
                 plugin.sounds().success(p);
             }
             case LOCKED -> deny(p, "shop-locked", "week", next.unlockWeek());

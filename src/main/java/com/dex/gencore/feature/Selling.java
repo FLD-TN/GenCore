@@ -25,7 +25,8 @@ import java.util.Locale;
 /**
  * Faster selling of generator drops:
  * <ul>
- *   <li>{@code /sell} or {@code /sell all} ({@code gencore.sell.all}): every drop of the inventory, nothing in hand needed</li>
+ *   <li>{@code /sell}: the drop stack in hand; {@code /sell all} ({@code gencore.sell.all}): every drop of the
+ *   inventory, nothing in hand needed</li>
  *   <li>{@code /sell auto} ({@code gencore.sell.auto}): toggles auto-sell, the drops in the inventory are sold
  *   every few seconds ({@code sell.auto-every-seconds}) and drops picked up at once (owner 22/11/2026)</li>
  * </ul>
@@ -97,10 +98,23 @@ public final class Selling implements TabExecutor, Listener {
             sender.sendMessage("Players only");
             return true;
         }
-        // owner 30/11/2026: /sellall removed, the command always sells the whole bag (no drop in hand needed):
-        // /sell = /sell all
-        String sub = args.length == 0 ? "all" : args[0].toLowerCase(Locale.ROOT);
+        // owner 30/11/2026: /sellall removed; /sell = the item in hand only, /sell all = the whole bag (nothing in
+        // hand needed)
+        String sub = args.length == 0 ? "hand" : args[0].toLowerCase(Locale.ROOT);
         switch (sub) {
+            case "hand" -> {
+                if (plugin.inCombat(p)) {
+                    plugin.messages().send(p, "sell-in-combat");
+                    plugin.sounds().error(p);
+                    return true;
+                }
+                GenService.Sale sale = plugin.genService().sell(p, false);
+                if (sale.items() <= 0) {
+                    plugin.messages().send(p, "sell-nothing-hand");
+                    return true;
+                }
+                announce(p, sale);
+            }
             case "auto" -> {
                 if (!p.hasPermission(PERM_AUTO)) {
                     plugin.messages().send(p, "sell-auto-no-perm");

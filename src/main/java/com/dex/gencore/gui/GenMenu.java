@@ -135,6 +135,7 @@ public final class GenMenu extends Gui {
         switch (r) {
             case OK -> {
                 plugin.messages().send(viewer, "gen-upgraded", "name", to.name(), "cost", Numbers.money(cost0));
+                com.dex.gencore.api.GenMenuApi.tutorialEvent(viewer, "gen-upgrade");
                 plugin.sounds().success(viewer);
                 refresh();
             }
