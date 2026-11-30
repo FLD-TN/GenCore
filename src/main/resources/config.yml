@@ -194,8 +194,8 @@ container-reach:
   base-world-only: true
 
 protection:
-  # Thành viên nhấc block thủ đã bị đập mòn có lấy lại được không
-  return-damaged: false
+  # Block thủ bị đập mòn (TNT, bom, người ngoài đào): thành viên nhấc lên vẫn vào túi, giữ độ bền còn lại
+  # (vd 30/50), đặt lại không hồi đầy. return-damaged cũ không còn dùng.
   # Pika 07/2026: tối đa bấy nhiêu block thủ mỗi loại trong 1 cube (theo đuôi tên vật liệu). -1 = không giới hạn
   per-cube-limits:
     FENCE_GATE: 10

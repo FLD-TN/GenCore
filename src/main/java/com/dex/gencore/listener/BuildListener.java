@@ -291,7 +291,8 @@ public final class BuildListener implements Listener {
             case GENERATOR -> placeGenerator(p, pos, hand);
             case PROTECTION -> {
                 Types.Protection type = plugin.types().protection(plugin.items().id(hand));
-                if (type != null) plugin.protections().add(pos, type.id(), type.hits(), clanOf(p));
+                // a worn block lifted earlier keeps its hits left
+                if (type != null) plugin.protections().add(pos, type.id(), plugin.items().protectionHits(hand, type), clanOf(p));
             }
             case BEACON_PERSONAL -> placeBeacon(p, pos, kind);
             default -> {
@@ -879,9 +880,9 @@ public final class BuildListener implements Listener {
         if (rel == Rules.Relation.OWNER) {
             plugin.protections().remove(pb.pos());
             event.setDropItems(false);
-            if (pb.hits() >= type.hits() || s().returnDamagedProtection()) {
-                give(p, plugin.items().protection(type, 1), event.getBlock().getLocation().add(0.5, 0.5, 0.5));
-            }
+            // owner 30/11/2026: a worn block (TNT, bombs, raiders) still goes back to the bag, with the hits it has
+            // left (no repair by lifting it); protection.return-damaged is no longer used
+            give(p, plugin.items().protection(type, 1, pb.hits()), event.getBlock().getLocation().add(0.5, 0.5, 0.5));
             return;
         }
         event.setCancelled(true);

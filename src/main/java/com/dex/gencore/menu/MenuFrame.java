@@ -80,6 +80,13 @@ public final class MenuFrame extends Gui {
         this.tab = Math.max(0, tab);
     }
 
+    /** Whether a slot is one of the tab buttons (column of tabs) or the group switch button: navigation, not content. */
+    public static boolean navigationSlot(int slot) {
+        if (slot == SWITCH) return true;
+        for (int s : TAB_SLOTS) if (s == slot) return true;
+        return false;
+    }
+
     /** Slot of content index 0-34 (frame.layout of menu.yml), -1 outside. */
     public static int contentSlot(int index) {
         return index < 0 || index >= CONTENT_SLOTS.length ? -1 : CONTENT_SLOTS[index];

@@ -26,6 +26,33 @@ public final class GenMenuApi {
         return p;
     }
 
+    private static final java.util.List<java.util.function.Predicate<java.util.UUID>> CHAT_PROMPTS =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * A plugin that waits for the player to type something in chat (clan name...) tells it here; GenTutorial keeps
+     * its "open the menu" hint off meanwhile. Remove with {@link #removeChatPrompt} on disable.
+     */
+    public static void addChatPrompt(java.util.function.Predicate<java.util.UUID> waiting) {
+        if (waiting != null) CHAT_PROMPTS.add(waiting);
+    }
+
+    public static void removeChatPrompt(java.util.function.Predicate<java.util.UUID> waiting) {
+        CHAT_PROMPTS.remove(waiting);
+    }
+
+    /** Whether some plugin waits for this player's next chat line. */
+    public static boolean awaitingChat(java.util.UUID player) {
+        for (var w : CHAT_PROMPTS) {
+            try {
+                if (w.test(player)) return true;
+            } catch (RuntimeException ignored) {
+                // a broken check never blocks
+            }
+        }
+        return false;
+    }
+
     public static void registerTab(String group, MenuTab tab) {
         plugin().menus().register(group, tab);
     }

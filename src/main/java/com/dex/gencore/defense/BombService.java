@@ -355,9 +355,17 @@ public final class BombService {
             model.add(fx.blockPart(base, Material.TNT.createBlockData(), -0.5f, 0, -0.5f, 1, 1, 1));
         }
         TextDisplay label = fx.label(base.clone().add(0, nuke ? 2.0 : 1.4, 0));
+        // owner 30/11/2026: notices of a used item go to the user's own clan only (no server broadcast)
+        Set<UUID> team = new HashSet<>();
+        team.add(p.getUniqueId());
+        UUID clan = plugin.clans().clanOf(p.getUniqueId());
+        if (clan != null) team.addAll(plugin.clans().members(clan));
         if (nuke) {
-            plugin.messages().broadcast("nuke-warning", "player", p.getName(), "x", at.getX(), "y", at.getY(),
-                    "z", at.getZ(), "seconds", b.fuseTicks() / 20);
+            for (UUID u : team) {
+                Player m = Bukkit.getPlayer(u);
+                if (m != null) plugin.messages().send(m, "nuke-warning", "player", p.getName(), "x", at.getX(),
+                        "y", at.getY(), "z", at.getZ(), "seconds", b.fuseTicks() / 20);
+            }
         }
         fx.sound(centre, b, "use", "entity.tnt.primed", 1f, nuke ? 0.6f : 1f);
         UUID id = p.getUniqueId();
@@ -403,7 +411,7 @@ public final class BombService {
                 bar.progress(Math.max(0f, Math.min(1f, left[0] / (float) total)));
                 double range = Math.max(30, b.radius() * 8);
                 for (Player v : centre.getWorld().getPlayers()) {
-                    boolean near = v.getLocation().distanceSquared(centre) <= range * range;
+                    boolean near = team.contains(v.getUniqueId()) && v.getLocation().distanceSquared(centre) <= range * range;
                     if (near && viewers.add(v)) v.showBossBar(bar);
                     else if (!near && viewers.remove(v)) v.hideBossBar(bar);
                 }

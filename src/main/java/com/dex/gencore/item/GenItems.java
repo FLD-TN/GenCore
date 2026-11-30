@@ -131,8 +131,18 @@ public final class GenItems {
 
     /** The stat lines of a protection block (none for buttons / pressure plates). */
     public List<String> protectionStats(Types.Protection p) {
-        return Text.fill(cfg.list(p.showHits() ? "protection.stats" : "protection.stats-no-durability"),
-                "hits", p.hits());
+        return protectionStats(p, p.hits());
+    }
+
+    /** The stat lines with {@code left} hits of a worn block ("30/50" instead of "50/50"). */
+    public List<String> protectionStats(Types.Protection p, int left) {
+        List<String> raw = cfg.list(p.showHits() ? "protection.stats" : "protection.stats-no-durability");
+        if (left < p.hits()) {
+            List<String> worn = new ArrayList<>();
+            for (String l : raw) worn.add(l.replace("%hits%/%hits%", left + "/%hits%"));
+            raw = worn;
+        }
+        return Text.fill(raw, "hits", p.hits());
     }
 
     /** "Only you and your team can open it" of a door / gate / trapdoor / button / pressure plate. */
@@ -278,10 +288,32 @@ public final class GenItems {
     }
 
     public ItemStack protection(Types.Protection p, int amount) {
-        return build(p.material(), amount, Kind.PROTECTION, p.id(),
+        return protection(p, amount, p.hits());
+    }
+
+    /**
+     * A protection block item; {@code hits} below the max (owner 30/11/2026: a worn block lifted by its owner goes
+     * back to the bag) is kept on the item and shown as 30/50, so lifting and placing again never repairs it.
+     */
+    public ItemStack protection(Types.Protection p, int amount, int hits) {
+        int left = Math.max(1, Math.min(hits, p.hits()));
+        ItemStack item = build(p.material(), amount, Kind.PROTECTION, p.id(),
                 Text.fill(cfg.str("protection.name", "%name%"), "name", p.name()),
-                lore("protection.lore", java.util.Map.of("{stats}", protectionStats(p), "{access}", protectionAccess(p)),
+                lore("protection.lore", java.util.Map.of("{stats}", protectionStats(p, left), "{access}", protectionAccess(p)),
                         "hits", p.hits()));
+        if (left < p.hits()) {
+            ItemMeta meta = item.getItemMeta();
+            meta.getPersistentDataContainer().set(durabilityKey, PersistentDataType.INTEGER, left);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    /** Hits left of a protection block item: what a worn one carries, else the full hits of its type. */
+    public int protectionHits(ItemStack item, Types.Protection p) {
+        if (item == null || !item.hasItemMeta()) return p.hits();
+        Integer v = item.getItemMeta().getPersistentDataContainer().get(durabilityKey, PersistentDataType.INTEGER);
+        return v == null ? p.hits() : Math.max(1, Math.min(v, p.hits()));
     }
 
     public ItemStack menuItem() {
