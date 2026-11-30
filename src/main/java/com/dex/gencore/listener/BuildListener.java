@@ -780,8 +780,7 @@ public final class BuildListener implements Listener {
         if (ownClan && (cubeOwner == null || cubeOwner.equals(g.clan()))) {
             // only a generator pickaxe of the shop takes a generator out (it drops on the ground)
             ItemStack tool = p.getInventory().getItemInMainHand();
-            Types.Pickaxe pick = plugin.items().is(tool, GenItems.Kind.PICKAXE)
-                    ? plugin.types().pickaxe(plugin.items().id(tool)) : null;
+            Types.Pickaxe pick = plugin.items().generatorPickaxe(tool);
             if (pick == null) {
                 deny(p, "gen-need-pickaxe");
                 return;
@@ -803,8 +802,7 @@ public final class BuildListener implements Listener {
         }
         if (!plugin.raidGate().allow(p, g.clan())) return;
         ItemStack tool = p.getInventory().getItemInMainHand();
-        Types.Pickaxe pick = plugin.items().is(tool, GenItems.Kind.PICKAXE)
-                ? plugin.types().pickaxe(plugin.items().id(tool)) : null;
+        Types.Pickaxe pick = plugin.items().generatorPickaxe(tool);
         if (pick == null || pick.maxTier() < type.tier()) {
             deny(p, "gen-pickaxe-too-weak", "name", type.name());
             return;

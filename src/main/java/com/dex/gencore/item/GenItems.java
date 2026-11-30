@@ -73,6 +73,24 @@ public final class GenItems {
     }
 
     /** Durability stored on a generator item (its full durability when missing). */
+    /**
+     * The generator pickaxe a tool counts as: a shop pickaxe by its id, else (owner 30/11/2026) any other pickaxe -
+     * kits, vouchers, crates, vanilla - by its material in pickaxes.yml (stone pickaxe = stone). Another GenCore item
+     * (a generator, a bomb...) is never a pickaxe. {@code null} = breaks no generator.
+     */
+    public Types.Pickaxe generatorPickaxe(ItemStack tool) {
+        if (tool == null || tool.getType().isAir()) return null;
+        Kind k = kind(tool);
+        if (k == Kind.PICKAXE) {
+            Types.Pickaxe p = types.pickaxe(id(tool));
+            if (p != null) return p;
+        } else if (k != null) {
+            return null;
+        }
+        for (Types.Pickaxe p : types.pickaxes()) if (p.material() == tool.getType()) return p;
+        return null;
+    }
+
     public int durability(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return 0;
         Integer d = item.getItemMeta().getPersistentDataContainer().get(durabilityKey, PersistentDataType.INTEGER);
