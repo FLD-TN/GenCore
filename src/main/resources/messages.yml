@@ -149,6 +149,8 @@ cooldown: '&#FF6B6B✘ Đang hồi chiêu. Thử lại sau &f%seconds% giây'
 raid-peace: '&#FF6B6B✘ Đang hoà bình, chưa raid được. Thử lại sau &f%time%'
 raid-ended: '&#FF6B6B✘ Mùa đã kết thúc, không raid được'
 raid-shield: '&#FF6B6B✘ Bang này đang bật shield. Thử lại sau &f%time%'
+# Bang toàn người mới còn bảo vệ người mới (GenCombat): chưa raid được. %time%
+raid-newbie: '&#FF6B6B✘ Bang này là bang người mới, đang được bảo vệ. Thử lại sau &f%time%'
 
 # %week% %time%
 phase-peace: '&#7FDBFF(!) Tuần &f%week% &#7FDBFFbắt đầu: hoà bình trong &f%time%&#7FDBFF, hãy xây căn cứ'

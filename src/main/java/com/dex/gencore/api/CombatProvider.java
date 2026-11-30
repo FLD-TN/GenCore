@@ -21,6 +21,19 @@ public interface CombatProvider {
     /** A hit that did no damage event (pet abilities): tags both. */
     void hit(Player attacker, Player victim);
 
+    /** New player protection left (ms) of a player, online or offline; 0 = none. */
+    default long newbieLeft(java.util.UUID player) {
+        return 0;
+    }
+
+    /**
+     * A protected new player starts raiding another clan: true = stop him (first time: a warning), false = go on
+     * (not protected, or warned before: the protection ends now).
+     */
+    default boolean newbieRaid(Player p) {
+        return false;
+    }
+
     /** PvP between these two players allowed by the combat plugin's rules (spawn, peace, new players...). */
     default boolean pvpAllowed(Player attacker, Player victim) {
         return true;

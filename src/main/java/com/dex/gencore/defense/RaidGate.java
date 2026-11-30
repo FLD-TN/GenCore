@@ -1,6 +1,7 @@
 package com.dex.gencore.defense;
 
 import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.api.CombatProvider;
 import com.dex.gencore.season.Season;
 import com.dex.gencore.season.WeekClock;
 import org.bukkit.entity.Player;
@@ -25,18 +26,48 @@ public final class RaidGate {
         if (phase == Season.Phase.PEACE) return "raid-peace";
         if (phase == Season.Phase.ENDED) return "raid-ended";
         if (targetClan != null && plugin.season().defenses() && plugin.shields().active(targetClan)) return "raid-shield";
+        if (targetClan != null && plugin.season().defenses() && newbieLeft(targetClan) > 0) return "raid-newbie";
         return null;
+    }
+
+    /**
+     * Owner 30/11/2026: a clan of new players cannot be raided while EVERY member still has new player protection
+     * (GenCombat) and at least one of them is online with it (logging off does not keep a base safe; an old clan
+     * cannot hide behind one new member). The time left of the first one to run out, 0 = not protected.
+     */
+    public long newbieLeft(UUID clan) {
+        CombatProvider cp = com.dex.gencore.api.GenMenuApi.combatProvider();
+        if (cp == null || clan == null) return 0;
+        java.util.Collection<UUID> members = plugin.clans().members(clan);
+        if (members.isEmpty()) return 0;
+        long min = Long.MAX_VALUE;
+        boolean online = false;
+        for (UUID m : members) {
+            long left = cp.newbieLeft(m);
+            if (left <= 0) return 0;
+            min = Math.min(min, left);
+            if (org.bukkit.Bukkit.getPlayer(m) != null) online = true;
+        }
+        return online ? min : 0;
     }
 
     /** Checks and tells the player why not; true when the raid may go on. */
     public boolean allow(Player p, UUID targetClan) {
         String why = blocked(targetClan);
         if (why == null) {
+            // a protected new player raiding someone: warned the first time, then he loses the protection
+            UUID mine = plugin.clans().clanOf(p.getUniqueId());
+            CombatProvider cp = com.dex.gencore.api.GenMenuApi.combatProvider();
+            if (targetClan != null && !targetClan.equals(mine) && cp != null && cp.newbieRaid(p)) return false;
             loseShieldRaiding(p, targetClan);
             return true;
         }
-        plugin.messages().send(p, why, "time", WeekClock.duration(why.equals("raid-shield")
-                ? plugin.shields().activeLeft(targetClan) : plugin.season().untilNextPhase()));
+        long time = switch (why) {
+            case "raid-shield" -> plugin.shields().activeLeft(targetClan);
+            case "raid-newbie" -> newbieLeft(targetClan);
+            default -> plugin.season().untilNextPhase();
+        };
+        plugin.messages().send(p, why, "time", WeekClock.duration(time));
         plugin.sounds().error(p);
         return false;
     }
