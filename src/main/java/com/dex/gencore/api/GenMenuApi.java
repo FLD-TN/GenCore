@@ -26,6 +26,27 @@ public final class GenMenuApi {
         return p;
     }
 
+    private static volatile java.util.function.Function<org.bukkit.Location, String> eventZones;
+
+    /**
+     * GenEvents: the event zone (KOTH, Bang Hội Chiến, Cứ Điểm, Phòng Kho Báu; not the warzone itself) at a place,
+     * as its display name, else null. {@code null} removes.
+     */
+    public static void setEventZones(java.util.function.Function<org.bukkit.Location, String> lookup) {
+        eventZones = lookup;
+    }
+
+    /** Name of the event zone at a place, null when none (or GenEvents is missing). */
+    public static String eventZone(org.bukkit.Location at) {
+        var f = eventZones;
+        if (f == null || at == null) return null;
+        try {
+            return f.apply(at);
+        } catch (RuntimeException ex) {
+            return null;
+        }
+    }
+
     private static final java.util.List<java.util.function.Predicate<java.util.UUID>> CHAT_PROMPTS =
             new java.util.concurrent.CopyOnWriteArrayList<>();
 
