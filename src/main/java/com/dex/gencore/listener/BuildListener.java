@@ -470,6 +470,12 @@ public final class BuildListener implements Listener {
             event.setCancelled(true);
             return;
         }
+        // owner 30/11/2026: a Generators of a later week (crate, gift) waits for its week
+        if (type.unlockWeek() > plugin.week().week()) {
+            event.setCancelled(true);
+            deny(p, "place-locked-week", "week", type.unlockWeek(), "now", plugin.week().week());
+            return;
+        }
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
             denyNotOwn(p, pos, "gen-need-own-cube");
@@ -554,6 +560,11 @@ public final class BuildListener implements Listener {
         com.dex.gencore.config.Extras.Turret type = plugin.items().extras().turret(plugin.items().id(hand));
         if (type == null) {
             event.setCancelled(true);
+            return;
+        }
+        if (type.unlockWeek() > plugin.week().week()) {
+            event.setCancelled(true);
+            deny(p, "place-locked-week", "week", type.unlockWeek(), "now", plugin.week().week());
             return;
         }
         if (rel != Rules.Relation.OWNER) {

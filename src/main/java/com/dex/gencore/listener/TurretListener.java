@@ -48,6 +48,11 @@ public final class TurretListener implements Listener {
         Block at = clicked.getRelative(event.getBlockFace());
         Extras.Turret type = plugin.items().extras().turret(plugin.items().id(hand));
         if (type == null) return;
+        // owner 30/11/2026: a turret of a later week (crate, gift) waits for its week
+        if (type.unlockWeek() > plugin.week().week()) {
+            plugin.messages().send(p, "place-locked-week", "week", type.unlockWeek(), "now", plugin.week().week());
+            return;
+        }
         BlockPos pos = BlockPos.of(at);
         if (!canPlace(p, at, pos)) return;
         int inCube = plugin.turrets().in(pos.cube()).size();

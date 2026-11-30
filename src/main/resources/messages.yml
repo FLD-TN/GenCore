@@ -11,6 +11,8 @@ not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, b�
 
 # %week%
 shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
+# Generators / turret của tuần sau (từ crate, quà) chưa đặt được. %week% tuần mở, %now% tuần hiện tại
+place-locked-week: '&#FF6B6B✘ Món này đặt được từ &dtuần %week%&#FF6B6B, hiện đang là tuần %now%'
 
 # ---------------------------------------------------------------- cube, lõi
 # spawn, KOTH, đường chính (không nói tên khu để người chơi không dò được ranh giới)
