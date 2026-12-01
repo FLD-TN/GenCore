@@ -33,6 +33,8 @@ final class NewDefaults {
                     "commands.gens", "commands.generators", "commands.turret", "commands.utility",
                     "commands.protections", "commands.daily", "commands.levels", "commands.duels",
                     "commands.library", "commands.enchants"),
+            // GenCosmetic join message Cựu Binh (01/12/2026, vouchers only)
+            "cosmetics.yml", List.of("join-messages.veteran"),
             // map Main roads, the north road continued behind KOTH to the edge (17/11/2026)
             "config.yml", List.of("no-build-areas.spawn-ring", "no-build-areas.road-north", "no-build-areas.road-south",
                     "no-build-areas.road-west", "no-build-areas.road-east", "no-build-areas.road-north-far"));
