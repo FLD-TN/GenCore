@@ -121,8 +121,9 @@ public final class MailMenu extends Gui {
             page++;
             refresh();
         });
-        set(l.slot('I'), Icons.of(plugin.gui(), "mail.info", Material.OAK_SIGN, "count", mails.size()), null);
+        // owner 01/12/2026: an empty mailbox shows only its empty icon (no info sign)
         if (!mails.isEmpty()) {
+            set(l.slot('I'), Icons.of(plugin.gui(), "mail.info", Material.OAK_SIGN, "count", mails.size()), null);
             set(l.slot('A'), Icons.of(plugin.gui(), "mail.take-all", Material.HOPPER, "count", mails.size()), click -> {
                 if (click != ClickType.LEFT && click != ClickType.SHIFT_LEFT) return;
                 if (plugin.deliveries().takeAll(viewer) > 0) refresh();
