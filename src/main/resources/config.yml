@@ -299,7 +299,9 @@ weekly-reset:
   # BẬT khi đã chuẩn bị bản mẫu: plugins/GenCore/<template>/<world.base> (copy cả folder world mẫu vào đây)
   # Sang tuần mới: máy về kho máy, xoá base / block thủ / turret / lõi, kick người chơi, chạy restart-command,
   # khởi động lại thì world base được thay bằng bản mẫu. Không có bản mẫu = chỉ xoá dữ liệu, world giữ nguyên.
-  enabled: false
+  # Chủ server 01/12/2026: bật sẵn. Map mới chưa sẵn sàng (chưa /genmap learn) thì tới giờ chốt không xoá gì,
+  # chỉ báo staff
+  enabled: true
   # auto: có GenMap (đã /genmap learn) thì sinh lại map tại chỗ, không kick, không restart; không có thì thay world
   # bằng bản mẫu + restart như dưới. genmap: chỉ dùng GenMap. template: luôn thay world + restart.
   mode: auto
@@ -343,6 +345,11 @@ weekly-reset:
   spawn-after-restore: true
   # Lệnh console đưa về spawn khi có Essentials (không có Essentials thì về điểm spawn của world)
   spawn-command: 'spawn %player%'
+
+# Lệnh người chơi của GenCore tự thêm vào CommandWhitelist (nhóm group) nếu chưa có, lúc khởi động
+command-whitelist:
+  group: default
+  add: [mail]
 
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []

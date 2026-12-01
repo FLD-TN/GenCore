@@ -6,3 +6,5 @@ drops.interval-seconds: 5
 drops.boost-stack: 'multiply'
 drops.pile-name-height: 0.6
 core.hologram~2: '&fLõi Core &8- %clan%'
+# 01/12/2026: làm mới map bật sẵn (không sẵn sàng thì không xoá gì)
+weekly-reset.enabled: false

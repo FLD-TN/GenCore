@@ -273,6 +273,8 @@ public final class GenCorePlugin extends JavaPlugin {
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
         // owner 01/12/2026: /mail back for now (packages the server keeps: Cứ Điểm apples, generators of a map reset)
         command("mail", com.dex.gencore.feature.MailMenu.command(this));
+        // owner 01/12/2026: jar only, no hand edits: GenCore's player commands added to CommandWhitelist once
+        getServer().getScheduler().runTaskLater(this, this::allowCommands, 40L);
         command("playervault", vaults);
         command("pvadmin", vaults.adminCommand());
         placedTotems = new com.dex.gencore.feature.PlacedTotems(this);
@@ -745,6 +747,28 @@ public final class GenCorePlugin extends JavaPlugin {
             db.wipeSeason();
         } else {
             db.wipeMap();
+        }
+    }
+
+    /**
+     * {@code command-whitelist.add}: player commands GenCore added later (/mail) put into the CommandWhitelist group
+     * {@code command-whitelist.group} when missing there, through its own {@code /cw add} (its config keeps the rest).
+     */
+    private void allowCommands() {
+        var cw = getServer().getPluginManager().getPlugin("CommandWhitelist");
+        if (cw == null || !cw.isEnabled()) return;
+        String group = cfg().str("command-whitelist.group", "default");
+        org.bukkit.configuration.file.YamlConfiguration y = org.bukkit.configuration.file.YamlConfiguration
+                .loadConfiguration(new java.io.File(cw.getDataFolder(), "config.yml"));
+        if (!y.isConfigurationSection("groups." + group)) return;
+        java.util.List<String> has = new java.util.ArrayList<>();
+        for (String c : y.getStringList("groups." + group + ".commands")) has.add(c.toLowerCase(java.util.Locale.ROOT));
+        for (String c : cfg().list("command-whitelist.add")) {
+            String cmd = c.trim().toLowerCase(java.util.Locale.ROOT);
+            if (cmd.startsWith("/")) cmd = cmd.substring(1);
+            if (cmd.isEmpty() || has.contains(cmd)) continue;
+            getServer().dispatchCommand(getServer().getConsoleSender(), "commandwhitelist add " + group + " " + cmd);
+            getLogger().info("CommandWhitelist: /" + cmd + " allowed for group " + group);
         }
     }
 
