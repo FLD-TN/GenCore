@@ -352,7 +352,8 @@ weekly-reset:
 command-whitelist:
   group: default
   # mail = /mail của GenCore; interactivechat, ic = bấm [item] / [inv] / [ender] trong chat (InteractiveChat)
-  add: [mail, interactivechat, ic]
+  # ah, choden = chợ đen (AxAuctions)
+  add: [mail, interactivechat, ic, ah, choden]
 
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []

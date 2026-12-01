@@ -10,3 +10,4 @@ core.hologram~2: '&fLõi Core &8- %clan%'
 weekly-reset.enabled: false
 # 01/12/2026: thêm lệnh InteractiveChat vào CommandWhitelist
 command-whitelist.add: [mail]
+command-whitelist.add~2: [mail, interactivechat, ic]
