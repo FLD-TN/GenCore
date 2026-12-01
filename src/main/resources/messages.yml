@@ -176,10 +176,10 @@ reset-warning-title:
   subtitle: '&fChốt top bang hội và làm mới map'
 # Ngày làm mới map (chủ server 01/12/2026): từ 00:00 tới giờ chốt, mỗi weekly-reset.notice.every-minutes phút. %time% %left%
 reset-day:
-  - '&#FFD166(!) Hôm nay &f%time% &#FFD166chốt top bang hội và làm mới map &7(còn %left%)'
-  - '&#FFD166(!) Hãy nhặt Generators và dọn đồ trong rương ở Cube để tránh mất đồ'
+  - '&c(!) Hôm nay &f%time% &cchốt top bang hội và làm mới map &7(còn %left%)'
+  - '&c(!) Hãy nhặt Generators và dọn đồ trong rương ở Cube để tránh mất đồ'
 # Bossbar cả ngày làm mới map. %time% %left%
-reset-bossbar: '&#FFD166Làm mới map + trao thưởng top bang lúc &f%time% &7- &fcòn %left%'
+reset-bossbar: '&cLàm mới map + trao thưởng top bang lúc &f%time% &7- &ccòn &f%left%'
 # 1 phút trước giờ chốt: về spawn, kick, bật whitelist
 reset-final: '&#FF6B6B(!) Bắt đầu chốt top bang hội và làm mới map: mọi người về spawn, server đóng vài phút'
 reset-final-title:

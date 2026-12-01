@@ -187,7 +187,7 @@ public final class ResetService {
             if (plugin.cfg().bool("weekly-reset.notice.bossbar", true)) {
                 if (dayBar == null) {
                     dayBar = net.kyori.adventure.bossbar.BossBar.bossBar(net.kyori.adventure.text.Component.empty(), 1f,
-                            net.kyori.adventure.bossbar.BossBar.Color.YELLOW, net.kyori.adventure.bossbar.BossBar.Overlay.PROGRESS);
+                            net.kyori.adventure.bossbar.BossBar.Color.RED, net.kyori.adventure.bossbar.BossBar.Overlay.PROGRESS);
                 }
                 dayBar.name(plugin.messages().component("reset-bossbar", "time", time, "left", WeekClock.duration(left)));
                 long span = Math.max(1, now + left - dayStart);

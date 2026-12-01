@@ -185,3 +185,8 @@ sell-all-no-perm~2: '&#FF6B6B✘ /sell all cần rank &fMaster &#FF6B6Btrở lê
 sell-auto-no-perm~2: '&#FF6B6B✘ /sell auto cần rank &fUltimate &#FF6B6Btrở lên &7(/shopxu)'
 # 01/12/2026: Generators đang đặt về /mail
 reset-warning~3: '&#FFD166(!) Map căn cứ sẽ làm mới sau &f%minutes% phút&#FFD166: căn cứ, block thủ, turret và Generators đang đặt sẽ mất'
+# 01/12/2026: thông báo ngày làm mới map đổi sang đỏ
+reset-day:
+  - '&#FFD166(!) Hôm nay &f%time% &#FFD166chốt top bang hội và làm mới map &7(còn %left%)'
+  - '&#FFD166(!) Hãy nhặt Generators và dọn đồ trong rương ở Cube để tránh mất đồ'
+reset-bossbar: '&#FFD166Làm mới map + trao thưởng top bang lúc &f%time% &7- &fcòn %left%'
