@@ -87,6 +87,9 @@ public final class TurretMenu extends Gui {
     private boolean gone() {
         java.util.UUID mine = plugin.clans().clanOf(viewer.getUniqueId());
         if (plugin.turrets().at(turret.pos()) == turret && mine != null && mine.equals(turret.clan())) return false;
+        // placed without a clan before 01/12/2026: the one who placed it can still take it back
+        if (plugin.turrets().at(turret.pos()) == turret && turret.clan() == null
+                && viewer.getUniqueId().equals(turret.owner())) return false;
         viewer.closeInventory();
         plugin.messages().send(viewer, "turret-gone");
         plugin.sounds().error(viewer);

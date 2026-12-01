@@ -194,6 +194,7 @@ reset-not-ready: '&#FF6B6B(!) [Staff] Làm mới map lúc chốt top CHƯA sẵn
 reset-not-ready-skip: '&#FF6B6B(!) [Staff] Map mới chưa sẵn sàng (%reason%): lần này KHÔNG làm mới map, không đóng server. Top bang vẫn được trao'
 
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong Cube của bang mình hoặc Cube chưa có chủ'
+turret-need-clan: '&#FF6B6B✘ Cần có bang hội mới đặt được turret &7(/clan)'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống'
 turret-pickup-hint: '&#BFC7D5Chuột phải để nâng cấp hoặc nhấc turret'
 # %clan%

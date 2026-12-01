@@ -92,6 +92,8 @@ public final class TurretListener implements Listener {
             plugin.messages().send(p, "only-base-world");
             return false;
         }
+        // owner 01/12/2026: a turret belongs to a clan (picked up / upgraded by it): no clan, no turret
+        if (plugin.clans().clanOf(p.getUniqueId()) == null) return deny(p, "turret-need-clan");
         if (!at.getType().isAir() || !at.getRelative(0, 1, 0).getType().isAir()
                 || plugin.turrets().at(pos) != null || plugin.turrets().at(pos.offset(0, -1, 0)) != null) {
             return deny(p, "turret-no-space");
