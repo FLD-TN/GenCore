@@ -102,7 +102,8 @@ public final class TurretListener implements Listener {
         // but not into the cube of a clan that cannot be raided now (peace, shield)
         // owner 01/12/2026: never in spawn, a no-build area (KOTH...), an event zone, or (turrets.only-claimed-cubes)
         // outside a claimed cube (roads, free cubes): turrets held KOTH and roads, alts lifted the per-player limit
-        if (!p.hasPermission("gencore.admin")) {
+        // owner 01/12/2026: an admin skips these only in creative (like building), in survival he plays by the rules
+        if (!(p.hasPermission("gencore.admin") && p.getGameMode() == org.bukkit.GameMode.CREATIVE)) {
             if (plugin.rules().inSpawn(pos) || plugin.rules().areaAt(pos) != null
                     || com.dex.gencore.api.GenMenuApi.eventZone(at.getLocation()) != null) {
                 return deny(p, "no-place-here");
