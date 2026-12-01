@@ -417,9 +417,12 @@ public final class ResetService {
                             + (locked() ? ": the server stays closed (whitelist on). Fix it, /genmap generate, then /whitelist off" : ""));
                     return;
                 }
-                plugin.getLogger().info("Weekly reset: the map of week " + week + " is ready");
-                // owner 01/12/2026: the server opens again once the new map is there
-                unlock();
+                // owner 01/12/2026: the server opens again weekly-reset.open-delay-seconds (60) after the last chunk
+                int delay = Math.max(0, plugin.cfg().integer("weekly-reset.open-delay-seconds", 60));
+                plugin.getLogger().info("Weekly reset: the map of week " + week + " is ready, server opens in " + delay + "s");
+                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    if (!resetting) unlock();
+                }, delay * 20L + 1);
             });
         } catch (RuntimeException ex) {
             // the map data is already wiped: the server stays closed (whitelist) until staff look at it

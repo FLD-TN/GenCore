@@ -315,6 +315,8 @@ weekly-reset:
   # Bấy nhiêu giây trước giờ chốt: báo lần cuối, đưa mọi người về spawn, kick (trừ gencore.admin), bật whitelist.
   # Làm mới map xong thì tự tắt whitelist (nếu trước đó whitelist đang tắt). 0 = không đóng server
   lock-seconds: 60
+  # Map mới ghi xong chunk cuối cùng thì chờ thêm bấy nhiêu giây rồi mới tắt whitelist, mở server
+  open-delay-seconds: 60
   # Generators còn đặt trên map lúc làm mới: true = gửi vào /mail của người đặt (giữ độ bền, Offline Upgrade).
   # false = mất luôn. (keep-generators: true thì về Kho máy như cũ)
   mail-generators: true
