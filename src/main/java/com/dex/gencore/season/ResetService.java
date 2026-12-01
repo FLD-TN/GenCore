@@ -313,12 +313,13 @@ public final class ResetService {
      * so the spawn teleport is done) everybody kicked except staff ({@code gencore.admin}) and the whitelist on.
      */
     private void lock(boolean delayed) {
-        if (!locked()) {
+        boolean wasLocked = locked();
+        if (!wasLocked) {
             plugin.kv(LOCK_WL, Bukkit.hasWhitelist() ? "1" : "0");
             plugin.kv(LOCK, String.valueOf(System.currentTimeMillis()));
         }
         Bukkit.setWhitelist(true);
-        plugin.getLogger().info("Map reset: server closed (whitelist on), players sent to spawn and kicked");
+        if (delayed || !wasLocked) plugin.getLogger().info("Map reset: server closed (whitelist on), players sent to spawn and kicked");
         if (delayed) plugin.messages().broadcast("reset-final");
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (delayed) plugin.messages().title(p, "reset-final-title");
@@ -499,7 +500,15 @@ public final class ResetService {
             if (plugin.cfg().bool("weekly-reset.clear-shields", true)) plugin.clearShields();
             if (plugin.cfg().bool("weekly-reset.clear-ground-items", true)) {
                 org.bukkit.World w = Bukkit.getWorld(plugin.settings().baseWorld());
-                if (w != null) for (org.bukkit.entity.Item i : w.getEntitiesByClass(org.bukkit.entity.Item.class)) i.remove();
+                if (w != null) {
+                    for (org.bukkit.entity.Item i : w.getEntitiesByClass(org.bukkit.entity.Item.class)) {
+                        // a floating name riding the item goes with it
+                        for (org.bukkit.entity.Entity rider : List.copyOf(i.getPassengers())) {
+                            if (rider instanceof org.bukkit.entity.Display) rider.remove();
+                        }
+                        i.remove();
+                    }
+                }
             }
         }
         Bukkit.getPluginManager().callEvent(new com.dex.gencore.api.event.MapResetEvent(season, plugin.settings().baseWorld()));

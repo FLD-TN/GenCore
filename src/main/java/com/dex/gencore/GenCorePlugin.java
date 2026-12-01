@@ -724,8 +724,13 @@ public final class GenCorePlugin extends JavaPlugin {
     public void clearMap(boolean wholeSeason) {
         for (Piles.Pile pile : piles.all()) {
             Entity e = pile.entity() == null ? null : Bukkit.getEntity(pile.entity());
-            if (e != null) e.remove();
+            if (e != null) {
+                // owner 01/12/2026: the floating name riding the pile went on living in the air until a restart
+                for (Entity rider : java.util.List.copyOf(e.getPassengers())) rider.remove();
+                e.remove();
+            }
         }
+        removeLoosePileEntities();
         cubeService.removeAllHolograms();
         turretService.removeAllHolograms();
         combatItems.clearTemporary();
@@ -770,6 +775,27 @@ public final class GenCorePlugin extends JavaPlugin {
             getServer().dispatchCommand(getServer().getConsoleSender(), "commandwhitelist add " + group + " " + cmd);
             getLogger().info("CommandWhitelist: /" + cmd + " allowed for group " + group);
         }
+    }
+
+    /**
+     * Every drop pile item and pile name still in a loaded chunk of the base world (one whose pile was lost, a name
+     * left without its item): removed with the map.
+     */
+    private void removeLoosePileEntities() {
+        org.bukkit.World w = Bukkit.getWorld(settings.baseWorld());
+        if (w == null) return;
+        org.bukkit.NamespacedKey pileItem = new org.bukkit.NamespacedKey("gencore", "pile");
+        org.bukkit.NamespacedKey pileName = new org.bukkit.NamespacedKey("gencore", "pile-name");
+        int n = 0;
+        for (Entity e : w.getEntities()) {
+            var pdc = e.getPersistentDataContainer();
+            if (pdc.has(pileName) || (e instanceof org.bukkit.entity.Item && pdc.has(pileItem))) {
+                for (Entity rider : java.util.List.copyOf(e.getPassengers())) rider.remove();
+                e.remove();
+                n++;
+            }
+        }
+        if (n > 0) getLogger().info("Map reset: removed " + n + " loose drop pile item(s) / name(s)");
     }
 
     /** Map reset (owner 01/12/2026): every running shield and shield cooldown is removed. */
