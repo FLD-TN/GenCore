@@ -204,6 +204,9 @@ public final class GenService {
             });
             plugin.piles().entity(p, item.getUniqueId());
         }
+        // owner 01/12/2026: invulnerable = item cleaners (LagFixer WorldCleaner) leave the pile alone (else its
+        // floating name stayed in the air); also old piles of an earlier jar
+        if (!item.isInvulnerable()) item.setInvulnerable(true);
         // never moved to another generator: it stays (and falls) where it is
         p.lastLocation = item.getLocation();
         ItemStack shown = item.getItemStack();
