@@ -90,6 +90,12 @@ public final class Selling implements TabExecutor, Listener {
         }, Math.max(20L, plugin.cfg().integer("sell.auto-summary-seconds", 5) * 20L));
     }
 
+    /** The rank's name as the /ranks menu shows it (GenShop), else the id. */
+    private static String rankName(String id) {
+        String n = com.dex.gencore.api.GenMenuApi.rankName(id);
+        return n != null ? n : id;
+    }
+
     // ------------------------------------------------------------------ /sell
 
     @Override
@@ -117,7 +123,7 @@ public final class Selling implements TabExecutor, Listener {
             }
             case "auto" -> {
                 if (!p.hasPermission(PERM_AUTO)) {
-                    plugin.messages().send(p, "sell-auto-no-perm");
+                    plugin.messages().send(p, "sell-auto-no-perm", "rank", rankName(plugin.cfg().str("sell.auto-rank", "ultimate")));
                     plugin.sounds().error(p);
                     return true;
                 }
@@ -129,7 +135,7 @@ public final class Selling implements TabExecutor, Listener {
             }
             case "all" -> {
                 if (!p.hasPermission(PERM_ALL)) {
-                    plugin.messages().send(p, "sell-all-no-perm");
+                    plugin.messages().send(p, "sell-all-no-perm", "rank", rankName(plugin.cfg().str("sell.all-rank", "hero")));
                     plugin.sounds().error(p);
                     return true;
                 }

@@ -26,6 +26,27 @@ public final class GenMenuApi {
         return p;
     }
 
+    private static volatile java.util.function.Function<String, String> rankNames;
+
+    /**
+     * GenShop (owner of the /ranks menu): the display name of a rank id (hero, master...) exactly as the rank menu
+     * shows it (LuckPerms prefix, small caps, gradient). {@code null} removes.
+     */
+    public static void setRankNames(java.util.function.Function<String, String> lookup) {
+        rankNames = lookup;
+    }
+
+    /** Display name of a rank as in the /ranks menu, {@code null} when GenShop does not know it. */
+    public static String rankName(String id) {
+        var f = rankNames;
+        if (f == null || id == null) return null;
+        try {
+            return f.apply(id.toLowerCase(java.util.Locale.ROOT));
+        } catch (RuntimeException ex) {
+            return null;
+        }
+    }
+
     private static volatile java.util.function.Function<org.bukkit.Location, String> eventZones;
 
     /**
