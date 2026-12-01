@@ -64,6 +64,7 @@ public final class AdminCommand implements TabExecutor {
                     say(sender, "&#7CFC9A✔ Đã reset map");
                 }
             }
+            case "resetday" -> resetDay(sender, args);
             case "season" -> {
                 if (args.length < 3 || !args[1].equalsIgnoreCase("end") || !args[2].equalsIgnoreCase("confirm")) {
                     say(sender, "&#FFD166(!) Kết thúc mùa: xoá toàn bộ dữ liệu GenCore (cả kho Generators), chạy "
@@ -102,6 +103,7 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " give <người> turret|bomb|buff|tactical|enchantbook <id> [số] &7| &eofflinetoken [số] &7| &eofflineupgrade [số]");
         say(s, "&e/" + label + " shield <người trong clan> <giờ|off> &7- bật / tắt shield của clan");
         say(s, "&e/" + label + " reset confirm &7- reset map ngay");
+        say(s, "&e/" + label + " resetday &7| &eresetday test <phút> &7| &eresetday stop &7- lịch / thử ngày làm mới map");
         say(s, "&e/" + label + " season end confirm &7- kết thúc mùa");
         say(s, "&e/" + label + " phase <peace|pvp|eotw|ended|auto> &7- ép pha của tuần (test)");
         say(s, "&e/" + label + " stat <người> [key] [set|give|take] [số] &7- thống kê (kills, deaths...)");
@@ -109,6 +111,53 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " playtime <người> [set|give|take] [phút] &7- giờ chơi mùa này (Playtime Rewards)");
         say(s, "&e/" + label + " clickblock set <lệnh> &7| &eremove &7| &elist &7- block đang nhìn mở lệnh khi chuột phải");
         say(s, "&e/" + label + " reload");
+    }
+
+    /** /ga resetday [test <minutes> | stop]: the next map reset, map readiness, a test of the reset day. */
+    private void resetDay(CommandSender s, String[] a) {
+        var rs = plugin.resetService();
+        String op = a.length > 1 ? a[1].toLowerCase(Locale.ROOT) : "";
+        if (op.equals("test")) {
+            int minutes;
+            try {
+                minutes = a.length > 2 ? Integer.parseInt(a[2]) : 15;
+            } catch (NumberFormatException ex) {
+                minutes = 15;
+            }
+            if (a.length < 4 || !a[3].equalsIgnoreCase("confirm")) {
+                say(s, "&#FFD166(!) Thử ngày làm mới map trong &f" + Math.max(2, minutes) + " phút&#FFD166: bossbar, thông báo,"
+                        + " 1 phút cuối về spawn + kick + whitelist, rồi chốt top THỬ (không trao gì) và làm mới map THẬT"
+                        + " (Generators về /mail). Gõ &e/genadmin resetday test " + minutes + " confirm");
+                return;
+            }
+            String err = rs.startTest(minutes);
+            say(s, err == null ? "&#7CFC9A✔ Bắt đầu thử: làm mới map sau &f" + Math.max(2, minutes) + " phút &7(/genadmin resetday stop để huỷ)"
+                    : "&#FF6B6B✘ " + err);
+            return;
+        }
+        if (op.equals("stop")) {
+            rs.stopTest();
+            say(s, "&#7CFC9A✔ Đã dừng thử, server mở lại nếu đang đóng");
+            return;
+        }
+        var season = plugin.season();
+        var clock = season.clock();
+        int week = clock.week();
+        int every = Math.max(1, plugin.cfg().integer("weekly-reset.every-weeks", 2));
+        int next = week + 1;
+        while ((next - 1) % every != 0) next++;
+        long at = clock.startMs() + (long) (next - 1) * WeekClock.WEEK_MS;
+        java.time.format.DateTimeFormatter f = java.time.format.DateTimeFormatter.ofPattern("EEEE dd/MM/yyyy HH:mm",
+                new Locale("vi", "VN"));
+        say(s, "&#FFD166Làm mới map");
+        say(s, "&7&l◦&7 Bật: " + (plugin.more().resetEnabled() ? "&acó" : "&ckhông &7(weekly-reset.enabled)")
+                + " &7- mỗi &f" + every + " &7tuần");
+        say(s, "&7&l◦&7 Tuần hiện tại: &f" + week + " &7(" + season.phase() + ")");
+        say(s, "&7&l◦&7 Lần tới: &fsang tuần " + next + " &7- &f" + java.time.Instant.ofEpochMilli(at).atZone(clock.zone()).format(f));
+        String why = rs.mapNotReady();
+        say(s, "&7&l◦&7 Map mới: " + (why == null ? "&asẵn sàng" : "&c" + why));
+        say(s, "&7&l◦&7 Server: " + (rs.locked() ? "&cđang đóng (whitelist)" : "&amở"));
+        if (rs.testRunning()) say(s, "&7&l◦&7 Đang thử: còn &f" + WeekClock.duration(rs.testLeft()));
     }
 
     /** /ga clickblock set <command> | remove | list: the block looked at runs a command for the player who clicks it. */

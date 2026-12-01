@@ -14,4 +14,9 @@ public interface MapRegenerator {
      * finished, also when it failed (the map then stays as it was).
      */
     void regenerate(int week, Runnable done);
+
+    /** Whether the last {@link #regenerate} made the new map (false: it failed, the map stayed as it was). */
+    default boolean lastOk() {
+        return true;
+    }
 }

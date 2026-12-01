@@ -152,18 +152,26 @@ public final class ResetService {
      * new map is not ready; {@code lock-seconds} before it everybody goes to spawn, is kicked and the whitelist goes on.
      */
     private void resetDay(Season season, int week, Season.Phase phase) {
-        if (!resetAhead(season, week, phase)) {
+        if (testAt > 0 && season.clock().now() >= testAt) {
+            finishTest();
+            return;
+        }
+        if (testAt <= 0 && !resetAhead(season, week, phase)) {
             hideDayBar();
             return;
         }
-        long left = season.clock().untilNextWeek();
         long now = season.clock().now();
+        boolean test = testAt > 0;
+        long left = test ? testAt - now : season.clock().untilNextWeek();
         java.time.ZoneId zone = season.clock().zone();
         java.time.ZonedDateTime at = java.time.Instant.ofEpochMilli(now + left).atZone(zone);
-        long dayStart = at.toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli();
+        // a reset at 00:00 belongs to the day before (Sunday 24:00): its notices run that whole day
+        long dayStart = java.time.Instant.ofEpochMilli(now + left - 1).atZone(zone).toLocalDate().atStartOfDay(zone)
+                .toInstant().toEpochMilli();
+        if (test) dayStart = testStart;
         long lockMs = Math.max(0, plugin.cfg().integer("weekly-reset.lock-seconds", 60)) * 1000L;
         String time = at.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
-        String key = String.valueOf(week);
+        String key = test ? "test" + testStart : String.valueOf(week);
         // staff: 60, 30 and 10 minutes before, when the new map would not be made
         for (int m : new int[]{60, 30, 10}) {
             if (left <= m * 60_000L && warned.add(key + ":ready" + m)) {
@@ -217,6 +225,57 @@ public final class ResetService {
             }
             lock(true);
         }
+    }
+
+    // ------------------------------------------------------------------ test (/genadmin resetday test <minutes>)
+
+    /** A test reset day running: the pretended reset time (epoch ms), 0 = none. */
+    private long testAt;
+    private long testStart;
+
+    /**
+     * Owner 01/12/2026: the reset day played now in {@code minutes} minutes (bossbar, notices, warnings, lock, then
+     * a payout TEST that gives nothing, then a REAL map reset). The week and the real payouts are not touched.
+     */
+    public String startTest(int minutes) {
+        if (resetting) return "Đang reset map, đợi xong đã";
+        String why = mapNotReady();
+        if (why != null) return "Map mới chưa sẵn sàng: " + why;
+        hideDayBar();
+        testStart = System.currentTimeMillis();
+        testAt = testStart + Math.max(2, minutes) * 60_000L;
+        plugin.getLogger().warning("Reset day TEST started: map reset in " + Math.max(2, minutes) + " minute(s)");
+        return null;
+    }
+
+    public boolean testRunning() {
+        return testAt > 0;
+    }
+
+    public long testLeft() {
+        return testAt <= 0 ? 0 : Math.max(0, testAt - System.currentTimeMillis());
+    }
+
+    /** Stops a test before its end: the bar goes, the server opens again if the test closed it. */
+    public void stopTest() {
+        testAt = 0;
+        hideDayBar();
+        if (!resetting) unlock();
+    }
+
+    private void finishTest() {
+        testAt = 0;
+        hideDayBar();
+        String cmd = plugin.cfg().str("weekly-reset.test-payout-command", "ge payout test").trim();
+        if (!cmd.isEmpty()) {
+            try {
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.startsWith("/") ? cmd.substring(1) : cmd);
+            } catch (RuntimeException ex) {
+                plugin.getLogger().warning("Test payout command failed: " + ex.getMessage());
+            }
+        }
+        plugin.getLogger().warning("Reset day TEST: the map is reset now");
+        reset(false);
     }
 
     private void hideDayBar() {
@@ -351,6 +410,12 @@ public final class ResetService {
         try {
             regenerator.regenerate(week, () -> {
                 resetting = false;
+                if (!regenerator.lastOk()) {
+                    // the map data is wiped but the world was not made new: closed until staff look at it
+                    plugin.getLogger().severe("GenMap could not make the new map"
+                            + (locked() ? ": the server stays closed (whitelist on). Fix it, /genmap generate, then /whitelist off" : ""));
+                    return;
+                }
                 plugin.getLogger().info("Weekly reset: the map of week " + week + " is ready");
                 // owner 01/12/2026: the server opens again once the new map is there
                 unlock();

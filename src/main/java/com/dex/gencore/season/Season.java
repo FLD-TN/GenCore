@@ -15,6 +15,8 @@ public final class Season {
     private final int weeks;
     private final long peaceMs;
     private final long eotwMs;
+    /** season.yml first-peace-until (owner 01/12/2026: opened on a Tuesday, peace from the opening), 0 = none. */
+    private long firstPeaceUntil;
 
     public Season(WeekClock clock, int weeks, double peaceHours, double eotwHours) {
         this.clock = clock;
@@ -24,7 +26,18 @@ public final class Season {
     }
 
     public static Season from(Cfg cfg, WeekClock clock) {
-        return new Season(clock, cfg.integer("weeks", 6), cfg.num("peace-hours", 24), cfg.num("eotw-hours", 24));
+        Season s = new Season(clock, cfg.integer("weeks", 6), cfg.num("peace-hours", 24), cfg.num("eotw-hours", 24));
+        String until = cfg.str("first-peace-until", "").trim();
+        if (!until.isEmpty()) {
+            try {
+                s.firstPeaceUntil = java.time.LocalDateTime.parse(until,
+                        java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")).atZone(clock.zone()).toInstant().toEpochMilli();
+            } catch (java.time.DateTimeException ex) {
+                java.util.logging.Logger.getLogger("GenCore").warning("[season.yml] bad first-peace-until '" + until
+                        + "' (format yyyy-MM-dd HH:mm): ignored");
+            }
+        }
+        return s;
     }
 
     public WeekClock clock() {
@@ -56,6 +69,7 @@ public final class Season {
         if (f != null) return f;
         if (clock.week() > weeks) return Phase.ENDED;
         if (!clock.started()) return Phase.PEACE;
+        if (clock.now() < firstPeaceUntil) return Phase.PEACE;
         long into = intoWeek();
         if (into < peaceMs) return Phase.PEACE;
         if (into >= WeekClock.WEEK_MS - eotwMs) return Phase.EOTW;
@@ -65,6 +79,8 @@ public final class Season {
     /** Milliseconds until the phase changes. */
     public long untilNextPhase() {
         if (!clock.started()) return clock.untilNextWeek() + peaceMs;
+        long now = clock.now();
+        if (now < firstPeaceUntil) return firstPeaceUntil - now;
         long into = intoWeek();
         if (into < peaceMs) return peaceMs - into;
         long eotwStart = WeekClock.WEEK_MS - eotwMs;
