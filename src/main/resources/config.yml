@@ -294,6 +294,8 @@ offline:
   # chỉ dùng khi không có PlayerPoints
 
 weekly-reset:
+  # Làm mới map mỗi bấy nhiêu tuần (chủ server 01/12/2026: 2 = cùng đợt chốt top bang, sang tuần 3, 5, 7...). 1 = mỗi tuần
+  every-weeks: 2
   # BẬT khi đã chuẩn bị bản mẫu: plugins/GenCore/<template>/<world.base> (copy cả folder world mẫu vào đây)
   # Sang tuần mới: máy về kho máy, xoá base / block thủ / turret / lõi, kick người chơi, chạy restart-command,
   # khởi động lại thì world base được thay bằng bản mẫu. Không có bản mẫu = chỉ xoá dữ liệu, world giữ nguyên.

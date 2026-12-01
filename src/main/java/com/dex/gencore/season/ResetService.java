@@ -56,7 +56,7 @@ public final class ResetService {
             catchUp(week, phase);
             return;
         }
-        if (plugin.more().resetEnabled() && phase != Season.Phase.ENDED) {
+        if (plugin.more().resetEnabled() && phase != Season.Phase.ENDED && resetDue(week + 1)) {
             long left = season.clock().untilNextWeek();
             for (int m : plugin.more().resetWarnMinutes()) {
                 String key = week + ":" + m;
@@ -79,8 +79,9 @@ public final class ResetService {
                     "time", WeekClock.duration(season.untilNextPhase()));
             for (Player p : Bukkit.getOnlinePlayers()) plugin.messages().title(p, key + "-title", "week", week);
         }
-        if (week > oldWeek && oldWeek >= 1 && plugin.more().resetEnabled() && week <= season.weeks() + 1) {
-            plugin.getLogger().info("Week " + oldWeek + " -> " + week + ": weekly map reset");
+        if (week > oldWeek && oldWeek >= 1 && plugin.more().resetEnabled() && week <= season.weeks() + 1
+                && dueBetween(oldWeek, week)) {
+            plugin.getLogger().info("Week " + oldWeek + " -> " + week + ": map reset (every " + everyWeeks() + " week(s))");
             reset(false);
         }
     }
@@ -105,10 +106,29 @@ public final class ResetService {
         plugin.getLogger().warning("The week rolled over while the server was off (week " + old + " -> " + week
                 + "): catching up");
         Bukkit.getPluginManager().callEvent(new SeasonPhaseEvent(old, week, phase, phase));
-        if (old >= 1 && plugin.more().resetEnabled() && week <= plugin.season().weeks() + 1) {
+        if (old >= 1 && plugin.more().resetEnabled() && week <= plugin.season().weeks() + 1 && dueBetween(old, week)) {
             plugin.getLogger().info("Week " + old + " -> " + week + ": weekly map reset (late)");
             reset(false);
         }
+    }
+
+    /**
+     * {@code weekly-reset.every-weeks} (owner 01/12/2026: every 2 weeks, with the clan top payouts): the map is reset
+     * when week 1 + n x every-weeks begins (2: weeks 3, 5, 7...).
+     */
+    private int everyWeeks() {
+        return Math.max(1, plugin.cfg().integer("weekly-reset.every-weeks", 2));
+    }
+
+    /** Whether the map is reset when this week begins. */
+    private boolean resetDue(int week) {
+        return week > 1 && (week - 1) % everyWeeks() == 0;
+    }
+
+    /** A reset week among old+1 .. week (several weeks may have passed while the server was off). */
+    private boolean dueBetween(int old, int week) {
+        for (int w = old + 1; w <= week; w++) if (resetDue(w)) return true;
+        return false;
     }
 
     public boolean resetting() {
