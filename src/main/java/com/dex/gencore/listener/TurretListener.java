@@ -98,24 +98,17 @@ public final class TurretListener implements Listener {
                 || plugin.turrets().at(pos) != null || plugin.turrets().at(pos.offset(0, -1, 0)) != null) {
             return deny(p, "turret-no-space");
         }
-        // a turret goes anywhere on the base map (own cube, another clan's cube, a free cube): only the limits count,
-        // but not into the cube of a clan that cannot be raided now (peace, shield)
-        // owner 01/12/2026: never in spawn, a no-build area (KOTH...), an event zone, or (turrets.only-claimed-cubes)
-        // outside a claimed cube (roads, free cubes): turrets held KOTH and roads, alts lifted the per-player limit
-        // owner 01/12/2026: an admin skips these only in creative (like building), in survival he plays by the rules
+        // owner 01/12/2026 (final): a turret is a utility: anywhere on the base map (own cube, a cube nobody owns,
+        // roads) except spawn, a no-build area (KOTH...), an event zone and the cube of another clan (allies too).
+        // An admin skips these only in creative (like building), in survival he plays by the rules
+        java.util.UUID owner = plugin.cubes().owner(pos);
+        java.util.UUID myClan = plugin.clans().clanOf(p.getUniqueId());
         if (!(p.hasPermission("gencore.admin") && p.getGameMode() == org.bukkit.GameMode.CREATIVE)) {
             if (plugin.rules().inSpawn(pos) || plugin.rules().areaAt(pos) != null
                     || com.dex.gencore.api.GenMenuApi.eventZone(at.getLocation()) != null) {
                 return deny(p, "no-place-here");
             }
-            if (plugin.cfg().bool("turrets.only-claimed-cubes", true) && plugin.cubes().owner(pos) == null) {
-                return deny(p, "turret-not-in-cube");
-            }
-        }
-        java.util.UUID owner = plugin.cubes().owner(pos);
-        java.util.UUID myClan = plugin.clans().clanOf(p.getUniqueId());
-        if (owner != null && !owner.equals(myClan) && plugin.raidGate().blocked(owner) != null) {
-            return deny(p, "turret-protected-cube");
+            if (owner != null && !owner.equals(myClan)) return deny(p, "turret-need-own-cube");
         }
         int coreGap = Math.max(0, plugin.cfg().integer("core.place-gap", plugin.cfg().integer("core.protection-gap", 2)));
         if (coreGap > 0 && coreNear(pos, coreGap)) return deny(p, "near-core", "blocks", coreGap);
