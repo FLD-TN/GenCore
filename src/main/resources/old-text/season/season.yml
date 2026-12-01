@@ -1,0 +1,5 @@
+# Mốc mùa cũ của các bản trước / mốc đã bàn. Server còn đúng giá trị này thì dùng lịch mới của jar (01/12/2026).
+season-start: '2026-12-06 22:00'
+season-start~2: '2026-12-01 18:00'
+season-start~3: '2026-11-30 00:00'
+first-peace-until: ''
