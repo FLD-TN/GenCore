@@ -25,6 +25,9 @@ commands:
   settings:
     description: Your settings (confirmation prompts, menu item)
     usage: /settings
+  mail:
+    description: Hộp thư (đồ server giữ cho bạn)
+    usage: /mail
   playervault:
     description: Player vaults
     usage: /pv [number]

@@ -54,17 +54,11 @@ public final class ResetService {
             lastWeek = week;
             lastPhase = phase;
             catchUp(week, phase);
+            // closed for a reset before a restart: open again when it finished (not while one runs now)
+            if (!resetting && !restartPending) afterStart();
             return;
         }
-        if (plugin.more().resetEnabled() && phase != Season.Phase.ENDED && resetDue(week + 1)) {
-            long left = season.clock().untilNextWeek();
-            for (int m : plugin.more().resetWarnMinutes()) {
-                String key = week + ":" + m;
-                if (left <= m * 60_000L && left > (m * 60_000L - 2000) && warned.add(key)) {
-                    plugin.messages().broadcast("reset-warning", "minutes", m);
-                }
-            }
-        }
+        resetDay(season, week, phase);
         if (week == lastWeek && phase == lastPhase) return;
         int oldWeek = lastWeek;
         Season.Phase oldPhase = lastPhase;
@@ -135,6 +129,184 @@ public final class ResetService {
         return resetting;
     }
 
+    // ------------------------------------------------------------------ reset day (owner 01/12/2026)
+
+    /** kv: time the server was closed for the reset (whitelist on), empty when open. */
+    private static final String LOCK = "reset-lock";
+    /** kv: "template" when the reset restarts the server (the world is restored at start-up). */
+    private static final String LOCK_MODE = "reset-lock-mode";
+    /** kv: "1" when the whitelist was already on before the lock (then it stays on afterwards). */
+    private static final String LOCK_WL = "reset-lock-whitelist";
+    private net.kyori.adventure.bossbar.BossBar dayBar;
+    private long lastSlot = Long.MIN_VALUE;
+
+    /** A week whose end is a map reset (the reset runs when the next week begins). */
+    private boolean resetAhead(Season season, int week, Season.Phase phase) {
+        return plugin.more().resetEnabled() && phase != Season.Phase.ENDED && week + 1 <= season.weeks() + 1
+                && resetDue(week + 1) && season.clock().started();
+    }
+
+    /**
+     * The day of a map reset, from 00:00 (season.yml timezone): a countdown bossbar and a chat notice every
+     * {@code weekly-reset.notice.every-minutes}; {@code warn-minutes} before it chat + title; staff are told when the
+     * new map is not ready; {@code lock-seconds} before it everybody goes to spawn, is kicked and the whitelist goes on.
+     */
+    private void resetDay(Season season, int week, Season.Phase phase) {
+        if (!resetAhead(season, week, phase)) {
+            hideDayBar();
+            return;
+        }
+        long left = season.clock().untilNextWeek();
+        long now = season.clock().now();
+        java.time.ZoneId zone = season.clock().zone();
+        java.time.ZonedDateTime at = java.time.Instant.ofEpochMilli(now + left).atZone(zone);
+        long dayStart = at.toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli();
+        long lockMs = Math.max(0, plugin.cfg().integer("weekly-reset.lock-seconds", 60)) * 1000L;
+        String time = at.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
+        String key = String.valueOf(week);
+        // staff: 60, 30 and 10 minutes before, when the new map would not be made
+        for (int m : new int[]{60, 30, 10}) {
+            if (left <= m * 60_000L && warned.add(key + ":ready" + m)) {
+                String why = mapNotReady();
+                if (why != null) staff("reset-not-ready", why);
+            }
+        }
+        if (now < dayStart) {
+            hideDayBar();
+            return;
+        }
+        if (left > lockMs) {
+            if (plugin.cfg().bool("weekly-reset.notice.bossbar", true)) {
+                if (dayBar == null) {
+                    dayBar = net.kyori.adventure.bossbar.BossBar.bossBar(net.kyori.adventure.text.Component.empty(), 1f,
+                            net.kyori.adventure.bossbar.BossBar.Color.YELLOW, net.kyori.adventure.bossbar.BossBar.Overlay.PROGRESS);
+                }
+                dayBar.name(plugin.messages().component("reset-bossbar", "time", time, "left", WeekClock.duration(left)));
+                long span = Math.max(1, now + left - dayStart);
+                dayBar.progress((float) Math.max(0, Math.min(1, (double) left / span)));
+                for (Player p : Bukkit.getOnlinePlayers()) p.showBossBar(dayBar);
+            }
+            // chat every N minutes (also right away on the first second of the day / after a restart), until the
+            // minute warnings take over
+            int firstWarn = 0;
+            for (int m : plugin.more().resetWarnMinutes()) if (m * 60_000L > lockMs) firstWarn = Math.max(firstWarn, m);
+            long every = Math.max(1, plugin.cfg().integer("weekly-reset.notice.every-minutes", 30)) * 60_000L;
+            long slot = left / every;
+            if (slot != lastSlot && left > firstWarn * 60_000L + 30_000L) {
+                plugin.messages().broadcast("reset-day", "time", time, "left", WeekClock.duration(left));
+            }
+            lastSlot = slot;
+        } else {
+            hideDayBar();
+        }
+        for (int m : plugin.more().resetWarnMinutes()) {
+            // the last minute is the lock itself
+            if (m * 60_000L <= lockMs) continue;
+            if (left <= m * 60_000L && left > (m * 60_000L - 2000) && warned.add(key + ":" + m)) {
+                plugin.messages().broadcast("reset-warning", "minutes", m);
+                for (Player p : Bukkit.getOnlinePlayers()) plugin.messages().title(p, "reset-warning-title", "minutes", m);
+            }
+        }
+        if (lockMs > 0 && left <= lockMs && warned.add(key + ":lock")) {
+            String why = mapNotReady();
+            if (why != null) {
+                plugin.getLogger().severe("Map reset of week " + (week + 1) + " is not ready (" + why
+                        + "): the map is NOT reset this time, the server stays open");
+                staff("reset-not-ready-skip", why);
+                return;
+            }
+            lock(true);
+        }
+    }
+
+    private void hideDayBar() {
+        if (dayBar == null) return;
+        for (Player p : Bukkit.getOnlinePlayers()) p.hideBossBar(dayBar);
+        dayBar = null;
+        lastSlot = Long.MIN_VALUE;
+    }
+
+    private void staff(String key, String why) {
+        plugin.getLogger().severe("Map reset: " + why);
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (p.hasPermission("gencore.admin")) plugin.messages().send(p, key, "reason", why);
+        }
+    }
+
+    /** Why the map could not be made new now (null = ready): GenMap ready, else the template world folder. */
+    public String mapNotReady() {
+        if (liveRegenerator() != null) return null;
+        String mode = plugin.cfg().str("weekly-reset.mode", "auto").trim().toLowerCase(Locale.ROOT);
+        if (mode.equals("genmap")) return "GenMap chưa sẵn sàng (/genmap learn)";
+        File template = new File(plugin.getDataFolder(), plugin.more().resetTemplate() + File.separator
+                + plugin.settings().baseWorld());
+        if (!template.isDirectory()) return "GenMap chưa sẵn sàng và không có bản mẫu " + template.getPath();
+        return null;
+    }
+
+    public boolean locked() {
+        String v = plugin.kv(LOCK);
+        return v != null && !v.isBlank();
+    }
+
+    /**
+     * Closes the server for the reset: last notice, everybody to spawn, then (after 2 seconds when {@code delayed},
+     * so the spawn teleport is done) everybody kicked except staff ({@code gencore.admin}) and the whitelist on.
+     */
+    private void lock(boolean delayed) {
+        if (!locked()) {
+            plugin.kv(LOCK_WL, Bukkit.hasWhitelist() ? "1" : "0");
+            plugin.kv(LOCK, String.valueOf(System.currentTimeMillis()));
+        }
+        Bukkit.setWhitelist(true);
+        plugin.getLogger().info("Map reset: server closed (whitelist on), players sent to spawn and kicked");
+        if (delayed) plugin.messages().broadcast("reset-final");
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (delayed) plugin.messages().title(p, "reset-final-title");
+            if (!p.hasPermission("gencore.admin")) plugin.restoreSpawn().toSpawn(p);
+        }
+        Runnable kick = () -> {
+            net.kyori.adventure.text.Component msg = plugin.messages().component("reset-kick");
+            for (Player p : List.copyOf(Bukkit.getOnlinePlayers())) {
+                if (!p.hasPermission("gencore.admin")) p.kick(msg);
+            }
+        };
+        if (delayed) Bukkit.getScheduler().runTaskLater(plugin, kick, 40L);
+        else kick.run();
+    }
+
+    /** Opens the server again after the reset: the whitelist goes off unless it was on before the lock. */
+    public void unlock() {
+        if (!locked()) return;
+        boolean wasOn = "1".equals(plugin.kv(LOCK_WL));
+        plugin.kv(LOCK, "");
+        plugin.kv(LOCK_WL, "");
+        plugin.kv(LOCK_MODE, "");
+        if (!wasOn) Bukkit.setWhitelist(false);
+        plugin.getLogger().info("Map reset done: server open again" + (wasOn ? " (the whitelist was on before, kept on)" : ""));
+    }
+
+    /**
+     * Start-up: the server was closed for a reset that restarts it (template world). The world was restored after the
+     * lock: open again; else the whitelist stays on (told in the console).
+     */
+    public void afterStart() {
+        if (!locked()) return;
+        long lockAt;
+        try {
+            lockAt = Long.parseLong(plugin.kv(LOCK).trim());
+        } catch (NumberFormatException ex) {
+            lockAt = 0;
+        }
+        // only the template path is finished by a restart; a GenMap reset cut by a crash stays closed
+        if ("template".equals(plugin.kv(LOCK_MODE)) && lastRestore(plugin.getDataFolder()) >= lockAt) {
+            unlock();
+        } else {
+            plugin.getLogger().severe("The server was closed for a map reset that did not finish: the whitelist stays on."
+                    + " Check the map, then /whitelist off");
+        }
+    }
+
     public boolean restartPending() {
         return restartPending;
     }
@@ -180,9 +352,13 @@ public final class ResetService {
             regenerator.regenerate(week, () -> {
                 resetting = false;
                 plugin.getLogger().info("Weekly reset: the map of week " + week + " is ready");
+                // owner 01/12/2026: the server opens again once the new map is there
+                unlock();
             });
         } catch (RuntimeException ex) {
-            plugin.getLogger().log(java.util.logging.Level.SEVERE, "GenMap failed, the map stays as it is", ex);
+            // the map data is already wiped: the server stays closed (whitelist) until staff look at it
+            plugin.getLogger().log(java.util.logging.Level.SEVERE, "GenMap failed, the map stays as it is"
+                    + (locked() ? "; the server stays closed (whitelist on) until it is fixed" : ""), ex);
             resetting = false;
         }
     }
@@ -214,21 +390,56 @@ public final class ResetService {
      * (off by default): placed generators go back to their owners' storage instead.
      */
     public void reset(boolean season) {
+        if (!season) {
+            // owner 01/12/2026: nothing is wiped when the new map cannot be made (GenMap not ready, no template)
+            String why = mapNotReady();
+            if (why != null) {
+                plugin.getLogger().severe("Map reset skipped, nothing was wiped: " + why);
+                staff("reset-not-ready-skip", why);
+                unlock();
+                return;
+            }
+            // the lock of the last minute did not run (server started in the last minute, late catch-up): now
+            if (plugin.cfg().integer("weekly-reset.lock-seconds", 60) > 0) lock(false);
+        }
         resetting = true;
         if (!season && plugin.cfg().bool("weekly-reset.sell-piles", false)) sellPiles();
         boolean keepGens = !season && plugin.cfg().bool("weekly-reset.keep-generators", false);
+        boolean mailGens = !season && !keepGens && plugin.cfg().bool("weekly-reset.mail-generators", true);
         int stored = 0;
+        java.util.Map<java.util.UUID, java.util.List<org.bukkit.inventory.ItemStack>> mail = new java.util.HashMap<>();
         for (Generators.Placed g : java.util.List.copyOf(plugin.gens().all())) {
             if (keepGens) {
                 plugin.genStorage().add(g.owner(), g.type(), g.durability(), 1);
                 // the upgrade is not lost with the map: it comes back as its item, to put on a generator again
                 if (g.offline()) plugin.deliveries().give(g.owner(), java.util.List.of(plugin.items().offlineUpgrade(1)));
+            } else if (mailGens && g.owner() != null) {
+                // owner 01/12/2026: generators nobody picked up in time go to the /mail of who placed them
+                com.dex.gencore.config.Types.Generator type = plugin.types().generator(g.type());
+                if (type != null) {
+                    mail.computeIfAbsent(g.owner(), k -> new java.util.ArrayList<>())
+                            .add(plugin.items().generator(type, g.durability(), g.offline()));
+                }
             }
             stored++;
         }
+        String from = plugin.gui().str("mail.from-reset", "&#FFD166Làm mới map");
+        for (var e : mail.entrySet()) {
+            for (java.util.List<org.bukkit.inventory.ItemStack> pack : packages(e.getValue())) {
+                plugin.deliveries().mail(e.getKey(), from, pack);
+            }
+        }
         plugin.clearMap(season);
+        if (!season) {
+            if (plugin.cfg().bool("weekly-reset.clear-shields", true)) plugin.clearShields();
+            if (plugin.cfg().bool("weekly-reset.clear-ground-items", true)) {
+                org.bukkit.World w = Bukkit.getWorld(plugin.settings().baseWorld());
+                if (w != null) for (org.bukkit.entity.Item i : w.getEntitiesByClass(org.bukkit.entity.Item.class)) i.remove();
+            }
+        }
+        Bukkit.getPluginManager().callEvent(new com.dex.gencore.api.event.MapResetEvent(season, plugin.settings().baseWorld()));
         plugin.getLogger().info((season ? "Season" : "Weekly") + " reset: " + stored + " generator(s) "
-                + (keepGens ? "moved to storage" : "removed"));
+                + (keepGens ? "moved to storage" : mailGens ? "sent to their owners' /mail" : "removed"));
         if (season) {
             com.dex.gencore.api.GenMenuApi.seasonEnded();
             for (String c : plugin.more().seasonEndCommands()) {
@@ -255,10 +466,39 @@ public final class ResetService {
             return;
         }
         restartPending = true;
+        if (locked()) plugin.kv(LOCK_MODE, "template");
         String kick = Text.legacy(plugin.more().resetKickMessage());
         for (Player p : Bukkit.getOnlinePlayers()) p.kickPlayer(kick);
         Bukkit.getScheduler().runTaskLater(plugin, () -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
                 plugin.more().resetRestartCommand()), 40L);
+    }
+
+    /**
+     * Same items stacked, then packages of at most 27 stacks: a package is only taken from /mail when it all fits in
+     * the inventory, so it must never be bigger than an inventory.
+     */
+    static java.util.List<java.util.List<org.bukkit.inventory.ItemStack>> packages(java.util.List<org.bukkit.inventory.ItemStack> items) {
+        java.util.List<org.bukkit.inventory.ItemStack> stacks = new java.util.ArrayList<>();
+        for (org.bukkit.inventory.ItemStack it : items) {
+            int left = it.getAmount();
+            for (org.bukkit.inventory.ItemStack s : stacks) {
+                if (left <= 0) break;
+                if (!s.isSimilar(it) || s.getAmount() >= s.getMaxStackSize()) continue;
+                int add = Math.min(left, s.getMaxStackSize() - s.getAmount());
+                s.setAmount(s.getAmount() + add);
+                left -= add;
+            }
+            while (left > 0) {
+                org.bukkit.inventory.ItemStack c = it.clone();
+                int n = Math.min(left, Math.max(1, c.getMaxStackSize()));
+                c.setAmount(n);
+                stacks.add(c);
+                left -= n;
+            }
+        }
+        java.util.List<java.util.List<org.bukkit.inventory.ItemStack>> out = new java.util.ArrayList<>();
+        for (int i = 0; i < stacks.size(); i += 27) out.add(new java.util.ArrayList<>(stacks.subList(i, Math.min(stacks.size(), i + 27))));
+        return out;
     }
 
     /**

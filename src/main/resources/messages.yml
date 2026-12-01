@@ -169,8 +169,29 @@ phase-eotw-title:
 phase-ended-title:
   title: '&#FFD166Kết thúc mùa'
   subtitle: ''
-# %minutes%
-reset-warning: '&#FFD166(!) Map căn cứ sẽ làm mới sau &f%minutes% phút&#FFD166: căn cứ, block thủ, turret và Generators đang đặt sẽ mất'
+# %minutes% (10 và 5 phút trước giờ chốt, weekly-reset.warn-minutes)
+reset-warning: '&#FFD166(!) Còn &f%minutes% phút &#FFD166nữa chốt top bang hội và làm mới map. Generators đang đặt sẽ về &f/mail &#FFD166của người đặt, căn cứ và block thủ sẽ mất'
+reset-warning-title:
+  title: '&#FFD166Còn %minutes% phút'
+  subtitle: '&fChốt top bang hội và làm mới map'
+# Ngày làm mới map (chủ server 01/12/2026): từ 00:00 tới giờ chốt, mỗi weekly-reset.notice.every-minutes phút. %time% %left%
+reset-day:
+  - '&#FFD166(!) Hôm nay &f%time% &#FFD166chốt top bang hội và làm mới map &7(còn %left%)'
+  - '&#FFD166(!) Hãy nhặt Generators và dọn đồ trong rương ở Cube để tránh mất đồ'
+# Bossbar cả ngày làm mới map. %time% %left%
+reset-bossbar: '&#FFD166Làm mới map + trao thưởng top bang lúc &f%time% &7- &fcòn %left%'
+# 1 phút trước giờ chốt: về spawn, kick, bật whitelist
+reset-final: '&#FF6B6B(!) Bắt đầu chốt top bang hội và làm mới map: mọi người về spawn, server đóng vài phút'
+reset-final-title:
+  title: '&#FF6B6BChốt top + làm mới map'
+  subtitle: '&fServer mở lại sau vài phút'
+# Lời kick (mỗi dòng 1 dòng trên màn hình)
+reset-kick:
+  - '&#FFD166Server đang chốt top bang hội và làm mới map'
+  - '&fVào lại sau vài phút'
+# Báo staff (gencore.admin) khi map mới chưa sẵn sàng. %reason%
+reset-not-ready: '&#FF6B6B(!) [Staff] Làm mới map lúc chốt top CHƯA sẵn sàng: &f%reason%'
+reset-not-ready-skip: '&#FF6B6B(!) [Staff] Map mới chưa sẵn sàng (%reason%): lần này KHÔNG làm mới map, không đóng server. Top bang vẫn được trao'
 
 turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong Cube của bang mình hoặc Cube chưa có chủ'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống'
@@ -263,6 +284,13 @@ xushop-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để mua %item% &#
 # Đồ server giữ cho người offline (máy trả về khi rời bang...), giao khi vào game. %count%
 delivery-received: '&#7CFC9A✔ Bạn nhận lại &f%count% &#7CFC9Avật phẩm được giữ khi bạn offline'
 delivery-dropped: '&#FFD166(!) Túi đồ đầy, phần còn lại đã rơi ra đất'
+# /mail (chủ server 01/12/2026). %from%
+mail-received: '&#7CFC9A✔ Hộp thư có gói đồ mới từ %from%&#7CFC9A: gõ &f/mail &#7CFC9Ađể nhận'
+mail-taken: '&#7CFC9A✔ Đã nhận gói đồ từ %from%'
+# %count%
+mail-taken-all: '&#7CFC9A✔ Đã nhận &f%count% &#7CFC9Agói đồ'
+mail-full: '&#FF6B6B✘ Túi đồ không đủ chỗ: dọn túi rồi nhận lại trong &f/mail'
+mail-waiting: '&#FFD166(!) Bạn có &f%count% &#FFD166gói đồ trong hộp thư: gõ &f/mail &#FFD166để nhận'
 # %player%
 player-not-found: '&#FF6B6B✘ Không tìm thấy người chơi %player%'
 # %amount% %souls%

@@ -183,3 +183,5 @@ beacon-personal-set~2: '&#7CFC9A✔ Bạn sẽ hồi sinh tại Điểm hồi si
 shield-started~2: '&#7CFC9A✔ &f%player% &#7CFC9Ađã bật shield &f%hours% giờ &#7CFC9Acho bang'
 sell-all-no-perm~2: '&#FF6B6B✘ /sell all cần rank &fMaster &#FF6B6Btrở lên &7(/shopxu)'
 sell-auto-no-perm~2: '&#FF6B6B✘ /sell auto cần rank &fUltimate &#FF6B6Btrở lên &7(/shopxu)'
+# 01/12/2026: Generators đang đặt về /mail
+reset-warning~3: '&#FFD166(!) Map căn cứ sẽ làm mới sau &f%minutes% phút&#FFD166: căn cứ, block thủ, turret và Generators đang đặt sẽ mất'

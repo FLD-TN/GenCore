@@ -21,6 +21,8 @@ public final class WeekClock {
     private final long startMs;
     private final LongSupplier clock;
     private volatile int override;
+    /** season.yml timezone (the reset day notice starts at 00:00 of this zone). */
+    private ZoneId zone = ZoneId.of("Asia/Ho_Chi_Minh");
 
     public WeekClock(long startMs, LongSupplier clock) {
         this.startMs = startMs;
@@ -39,7 +41,13 @@ public final class WeekClock {
                     + "' (format yyyy-MM-dd HH:mm): week 1 starts now");
             ms = clock.getAsLong();
         }
-        return new WeekClock(ms, clock);
+        WeekClock w = new WeekClock(ms, clock);
+        try {
+            w.zone = ZoneId.of(zone);
+        } catch (java.time.DateTimeException ignored) {
+            // default zone
+        }
+        return w;
     }
 
     /** 1 before and during the first week; never below 1. */
@@ -68,6 +76,14 @@ public final class WeekClock {
 
     public int override() {
         return override;
+    }
+
+    public ZoneId zone() {
+        return zone;
+    }
+
+    public long now() {
+        return clock.getAsLong();
     }
 
     public long startMs() {

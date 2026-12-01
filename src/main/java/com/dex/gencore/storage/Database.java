@@ -449,6 +449,15 @@ public final class Database {
         });
     }
 
+    /** Map reset: every shield and shield cooldown. */
+    public void clearShields() {
+        write("clear shields", c -> {
+            try (Statement st = c.createStatement()) {
+                st.executeUpdate("DELETE FROM shields");
+            }
+        });
+    }
+
     /** End of the season: the map tables plus storages, shields and player data. */
     public void wipeSeason() {
         wipeMap();

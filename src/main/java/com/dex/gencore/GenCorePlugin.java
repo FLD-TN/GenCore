@@ -271,6 +271,8 @@ public final class GenCorePlugin extends JavaPlugin {
         for (String c : List.of("menu", "genshop", "offline", "items")) command(c, player);
         command("genadmin", new AdminCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
+        // owner 01/12/2026: /mail back for now (packages the server keeps: Cứ Điểm apples, generators of a map reset)
+        command("mail", com.dex.gencore.feature.MailMenu.command(this));
         command("playervault", vaults);
         command("pvadmin", vaults.adminCommand());
         placedTotems = new com.dex.gencore.feature.PlacedTotems(this);
@@ -746,6 +748,12 @@ public final class GenCorePlugin extends JavaPlugin {
         }
     }
 
+    /** Map reset (owner 01/12/2026): every running shield and shield cooldown is removed. */
+    public void clearShields() {
+        shields.clear();
+        db.clearShields();
+    }
+
     public com.dex.gencore.season.RestoreSpawn restoreSpawn() {
         return restoreSpawn;
     }
@@ -838,7 +846,7 @@ public final class GenCorePlugin extends JavaPlugin {
         return playtime;
     }
 
-    /** Items owed to a player: now when online, else on the next join (the old /mail is gone). */
+    /** Items owed to a player (now when online, else on the next join) and the /mail packages. */
     public com.dex.gencore.feature.Deliveries deliveries() {
         return deliveries;
     }

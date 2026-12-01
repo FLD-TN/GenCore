@@ -304,7 +304,24 @@ weekly-reset:
   # bằng bản mẫu + restart như dưới. genmap: chỉ dùng GenMap. template: luôn thay world + restart.
   mode: auto
   template: template
+  # Báo trước giờ chốt (phút) bằng chat + title. 1 phút cuối là lúc đóng server (lock-seconds)
   warn-minutes: [10, 5, 1]
+  # Ngày làm mới map (chủ server 01/12/2026): từ 00:00 hôm đó bossbar đếm ngược + chat mỗi every-minutes phút
+  notice:
+    every-minutes: 30
+    bossbar: true
+  # Bấy nhiêu giây trước giờ chốt: báo lần cuối, đưa mọi người về spawn, kick (trừ gencore.admin), bật whitelist.
+  # Làm mới map xong thì tự tắt whitelist (nếu trước đó whitelist đang tắt). 0 = không đóng server
+  lock-seconds: 60
+  # Generators còn đặt trên map lúc làm mới: true = gửi vào /mail của người đặt (giữ độ bền, Offline Upgrade).
+  # false = mất luôn. (keep-generators: true thì về Kho máy như cũ)
+  mail-generators: true
+  # Xoá khiên đang bật và thời gian hồi khiên của mọi bang
+  clear-shields: true
+  # Xoá vật phẩm rơi trên đất ở world base
+  clear-ground-items: true
+  # Sau khi làm mới, lần vào đầu tiên của mọi người (kể cả đang ở world khác) đều về spawn
+  spawn-every-world: true
   # Lệnh khởi động lại (server phải có script tự bật lại: spigot.yml restart-script hoặc panel host)
   restart-command: restart
   kick-message: '&#FFD166Map base đang được làm mới, vào lại sau ít phút'

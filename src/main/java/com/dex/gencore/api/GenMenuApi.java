@@ -738,10 +738,12 @@ public final class GenMenuApi {
         plugin().deliveries().give(receiver, items);
     }
 
-    /** Older plugins: the /mail of before, now the same as {@link #deliver}. */
-    @Deprecated
-    public static void mail(java.util.UUID receiver, String senderName, java.util.List<org.bukkit.inventory.ItemStack> items) {
-        deliver(receiver, items);
+    /**
+     * Puts a package in the player's mailbox ({@code /mail}, owner 01/12/2026): it waits until the player takes it
+     * there (only when it all fits). {@code from}: where it comes from, legacy colours ("Cứ Điểm &amp;aLifespring").
+     */
+    public static void mail(java.util.UUID receiver, String from, java.util.List<org.bukkit.inventory.ItemStack> items) {
+        plugin().deliveries().mail(receiver, from, items);
     }
 
     // ------------------------------------------------------------------ tutorial (GenTutorial, 27/11/2026)

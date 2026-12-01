@@ -612,6 +612,61 @@ playtime:
     second: 'giây'
     seconds: 'giây'
 
+# /mail (chủ server 01/12/2026, mở lại tạm thời): gói đồ server giữ cho người chơi (táo Cứ Điểm khi kho bang đóng,
+# Generators còn đặt trên map lúc làm mới map). Người chơi không gửi được gì cho nhau.
+mail:
+  # O = gói đồ, < > trang, I thông tin, A nhận tất cả
+  layout:
+    - 'OOOOOOOOO'
+    - 'OOOOOOOOO'
+    - 'OOOOOOOOO'
+    - '<..I.A..>'
+  title: 'Hộp thư'
+  time-format: 'dd/MM HH:mm'
+  entry-material: CHEST_MINECART
+  # Tên gói Generators trả về lúc làm mới map
+  from-reset: '&#FFD166Làm mới map'
+  # %from%
+  entry-name: '&#FF9F43%from%'
+  # %from% %time%
+  entry-lore:
+    - '&7Gửi lúc: &f%time%'
+    - ''
+    - '&#FFD1A3Vật phẩm:'
+  # %amount% %item%
+  item-line: ' &7▪ &fx%amount% %item%'
+  more: '&7... và %more% món khác'
+  entry-click:
+    - ''
+    - '&8[&#7CFC9AChuột trái để nhận&8]'
+  empty:
+    material: MINECART
+    name: '&7Hộp thư trống'
+    lore:
+      - '&7Không có gói đồ nào đang chờ.'
+  # %count%
+  info:
+    material: OAK_SIGN
+    name: '&#A0E7E5Hộp thư'
+    lore:
+      - '&fĐồ server giữ cho bạn: táo'
+      - '&fCứ Điểm, Generators còn đặt'
+      - '&ftrên map lúc làm mới map.'
+      - ''
+      - ' &7▪ &fĐang chờ: &#A0E7E5%count% gói'
+      - ''
+      - '&7Chỉ nhận được khi túi đủ chỗ.'
+  # %count%
+  take-all:
+    material: HOPPER
+    name: '&#B5EAD7Nhận tất cả'
+    lore:
+      - '&fNhận mọi gói vừa túi đồ.'
+      - ''
+      - ' &7▪ &fĐang chờ: &#B5EAD7%count% gói'
+      - ''
+      - '&8[&#7CFC9AChuột trái để nhận tất cả&8]'
+
 vaults:
   # Tab: V = mỗi ô một túi (theo thứ tự)
   layout:

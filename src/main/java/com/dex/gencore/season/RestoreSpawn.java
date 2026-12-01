@@ -55,17 +55,24 @@ public final class RestoreSpawn implements Listener {
         return w != null && w.getName().equalsIgnoreCase(plugin.settings().baseWorld());
     }
 
+    /** {@code weekly-reset.spawn-every-world}: players in other worlds (warzone...) go to spawn too. */
+    private boolean everyWorld() {
+        return plugin.cfg().bool("weekly-reset.spawn-every-world", true);
+    }
+
     /** Async, before the player is in the world: last seen before the reset and in the base world = world spawn. */
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onSpawnLocation(AsyncPlayerSpawnLocationEvent event) {
         if (!enabled() || event.isNewPlayer()) return;
         Location at = event.getSpawnLocation();
-        if (at == null || !base(at.getWorld())) return;
+        if (at == null || (!base(at.getWorld()) && !everyWorld())) return;
         UUID id = event.getConnection().getProfile().getId();
         if (id == null) return;
         OfflinePlayer op = Bukkit.getOfflinePlayer(id);
         if (op.getLastSeen() >= restoredAt) return;
-        event.setSpawnLocation(at.getWorld().getSpawnLocation().add(0.5, 0, 0.5));
+        World w = base(at.getWorld()) ? at.getWorld() : Bukkit.getWorld(plugin.settings().baseWorld());
+        if (w == null) return;
+        event.setSpawnLocation(w.getSpawnLocation().add(0.5, 0, 0.5));
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -76,7 +83,7 @@ public final class RestoreSpawn implements Listener {
         if (plugin.profiles().getLong(u, SEEN, 0) >= restoredAt) return;
         plugin.profiles().set(u, SEEN, restoredAt);
         clearHomes(p);
-        if (!base(p.getWorld())) return;
+        if (!base(p.getWorld()) && !everyWorld()) return;
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (p.isOnline()) toSpawn(p);
         }, 2L);
