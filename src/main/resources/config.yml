@@ -351,7 +351,8 @@ weekly-reset:
 # Lệnh người chơi của GenCore tự thêm vào CommandWhitelist (nhóm group) nếu chưa có, lúc khởi động
 command-whitelist:
   group: default
-  add: [mail]
+  # mail = /mail của GenCore; interactivechat, ic = bấm [item] / [inv] / [ender] trong chat (InteractiveChat)
+  add: [mail, interactivechat, ic]
 
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []
