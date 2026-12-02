@@ -48,6 +48,11 @@ public final class Souls implements Listener {
         return plugin.soulsCfg();
     }
 
+    /** Owner 02/12/2026: souls switched off for now (souls.yml enabled): nothing is earned, GenShop hides its shop. */
+    public boolean enabled() {
+        return cfg().bool("enabled", false);
+    }
+
     public long souls(UUID p) {
         return plugin.playerData().getLong(p, SOULS, 0);
     }
@@ -62,7 +67,7 @@ public final class Souls implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onKill(EntityDeathEvent event) {
         LivingEntity dead = event.getEntity();
-        if (dead instanceof Player) return;
+        if (dead instanceof Player || !enabled()) return;
         Player killer = dead.getKiller();
         if (killer == null) return;
         List<String> worlds = cfg().list("earn.worlds");

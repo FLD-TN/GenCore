@@ -61,6 +61,11 @@ public final class PlayerVaults implements Listener, TabExecutor {
         return plugin.loadoutCfg();
     }
 
+    /** Owner 02/12/2026: /pv moved to AxVaults for now (loadout.yml player-vaults.enabled). /pvadmin still works. */
+    public boolean enabled() {
+        return cfg().bool("player-vaults.enabled", false);
+    }
+
     public int max() {
         return Math.max(1, Math.min(54, cfg().integer("player-vaults.max", 9)));
     }

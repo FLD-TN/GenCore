@@ -232,7 +232,8 @@ public final class GenCorePlugin extends JavaPlugin {
         vaults = new com.dex.gencore.feature.PlayerVaults(this);
         itemStyle = new com.dex.gencore.feature.ItemStyle(this);
         menus.builtin("playtime", p -> playtime.tab());
-        menus.builtin("vaults", p -> vaults.tab());
+        // owner 02/12/2026: player vaults off = no Kho đồ tab and /pv left to AxVaults
+        if (vaults.enabled()) menus.builtin("vaults", p -> vaults.tab());
         menus.rebuild();
 
         playerListener = new PlayerListener(this);
@@ -275,7 +276,17 @@ public final class GenCorePlugin extends JavaPlugin {
         command("mail", com.dex.gencore.feature.MailMenu.command(this));
         // owner 01/12/2026: jar only, no hand edits: GenCore's player commands added to CommandWhitelist once
         getServer().getScheduler().runTaskLater(this, this::allowCommands, 40L);
-        command("playervault", vaults);
+        if (vaults.enabled()) {
+            command("playervault", vaults);
+        } else {
+            releaseCommand("playervault");
+            pm.registerEvents(new org.bukkit.event.Listener() {
+                @org.bukkit.event.EventHandler
+                public void onLoad(org.bukkit.event.server.ServerLoadEvent e) {
+                    giveAliasAway("pv");
+                }
+            }, this);
+        }
         command("pvadmin", vaults.adminCommand());
         placedTotems = new com.dex.gencore.feature.PlacedTotems(this);
         placedTotems.start();
@@ -354,6 +365,38 @@ public final class GenCorePlugin extends JavaPlugin {
         tasks.add(getServer().getScheduler().runTaskTimer(this, this::validateBlocks, 1200L, 20L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, () -> db.warnBacklog(), 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, stats::flush, 100L, 100L));
+    }
+
+    /** Takes one of GenCore's commands (and its aliases) out of the command map, so another plugin can have them. */
+    private void releaseCommand(String name) {
+        PluginCommand c = getCommand(name);
+        if (c == null) return;
+        var map = getServer().getCommandMap();
+        map.getKnownCommands().values().removeIf(v -> v == c);
+        c.unregister(map);
+    }
+
+    /**
+     * After every plugin is enabled: a label GenCore gave up ({@code pv}) goes to the other plugin that also asked
+     * for it (AxVaults: its command was only reachable as {@code axvaults:pv} while GenCore held it).
+     */
+    private void giveAliasAway(String label) {
+        var known = getServer().getCommandMap().getKnownCommands();
+        if (known.get(label) instanceof PluginCommand pc && pc.getPlugin() != this) return;
+        if (known.get(label) != null && !(known.get(label) instanceof PluginCommand)) return;
+        for (var e : known.entrySet()) {
+            if (e.getValue() instanceof PluginCommand pc && pc.getPlugin() != this
+                    && (pc.getName().equalsIgnoreCase(label) || pc.getAliases().stream().anyMatch(label::equalsIgnoreCase))) {
+                known.put(label, pc);
+                getLogger().info("/" + label + " -> " + pc.getPlugin().getName() + " (player-vaults.enabled: false)");
+                try {
+                    getServer().getClass().getMethod("syncCommands").invoke(getServer());
+                } catch (ReflectiveOperationException | RuntimeException ignored) {
+                    // players get the new list when they join
+                }
+                return;
+            }
+        }
     }
 
     private void command(String name, TabExecutor executor) {

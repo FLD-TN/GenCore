@@ -591,6 +591,11 @@ public final class GenMenuApi {
         return plugin().profiles().withKey(key);
     }
 
+    /** Souls are in use (GenCore souls.yml enabled): the Soul Shop of GenShop shows only then. */
+    public static boolean soulsEnabled() {
+        return plugin().souls().enabled();
+    }
+
     public static long souls(java.util.UUID player) {
         return plugin().souls().souls(player);
     }

@@ -1,6 +1,9 @@
 # GenCore - player/loadout.yml: Player Vaults và hồi chiêu thuốc.
 
 player-vaults:
+  # false = tắt kho đồ cá nhân của GenCore (chủ server 02/12/2026: dùng AxVaults). Lệnh /pv nhường cho plugin khác,
+  # tab Kho đồ ẩn đi. Đồ cũ vẫn còn trong gencore.db: admin xem / lấy ra bằng /pvadmin <tên> [số]. Đổi cần restart
+  enabled: false
   # Số kho mặc định; quyền genpvp.vaults.<n> cho thêm (lấy số lớn nhất)
   default: 1
   # Số kho tối đa hiện trong menu (Pika: ô 12-16, 21-25, 30-34, tối đa 15). Rank cao nhất (overlord) có 6.

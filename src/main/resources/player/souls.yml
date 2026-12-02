@@ -1,5 +1,8 @@
 # GenCore - player/souls.yml: soul (tiền của Soul Shop trong GenShop) kiếm được khi giết mob. Soul tính theo mùa.
 
+# false = tắt Soul (chủ server 02/12/2026): giết mob không được soul, Shop Soul của GenShop ẩn đi. Soul đang có giữ nguyên
+enabled: false
+
 earn:
   # Giết mob ở các world này mới có soul (trống = mọi world)
   worlds: [genpvp_events]
