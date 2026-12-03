@@ -39,6 +39,9 @@ commands:
   sell:
     description: Bán vật phẩm trong túi / bật tự bán
     usage: /sell [all|auto]
+  gen:
+    description: Bán Generator đang cầm trên tay
+    usage: /gen sell
   genadmin:
     description: Quản trị GenCore
     usage: /genadmin help

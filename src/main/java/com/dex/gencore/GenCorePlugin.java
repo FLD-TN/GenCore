@@ -271,6 +271,8 @@ public final class GenCorePlugin extends JavaPlugin {
         PlayerCommands player = new PlayerCommands(this);
         for (String c : List.of("menu", "genshop", "offline", "items")) command(c, player);
         command("genadmin", new AdminCommand(this));
+        // owner 03/12/2026: /gen sell = the generator in hand back for 20 % of its shop price
+        command("gen", new com.dex.gencore.command.GenCommand(this));
         command("settings", com.dex.gencore.gui.SettingsMenu.command(this));
         // owner 01/12/2026: /mail back for now (packages the server keeps: Cứ Điểm apples, generators of a map reset)
         command("mail", com.dex.gencore.feature.MailMenu.command(this));

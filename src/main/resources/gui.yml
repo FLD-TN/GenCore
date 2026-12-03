@@ -1025,6 +1025,23 @@ confirm:
       lore:
         - '&7Bạn chắc chắn muốn'
         - '&7gỡ món này?'
+  # /gen sell: %item% = số lượng + tên Generator, %cost% = tiền nhận
+  sell-gen:
+    'yes':
+      material: LIME_CONCRETE
+      name: '&a✔ Xác nhận'
+      lore:
+        - ''
+        - '&7▪ &fBán: %item%'
+        - '&7▪ &fNhận: &a%cost%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để bán&8]'
+    info:
+      material: YELLOW_CONCRETE
+      name: '&eBạn chắc chứ?'
+      lore:
+        - '&7Bạn chắc chắn muốn'
+        - '&7bán Generator này?'
   # Đặt lõi cube: %item% = toạ độ cube, %cost% = phí đặt lõi này (core.placement-fees)
   place-core:
     'yes':

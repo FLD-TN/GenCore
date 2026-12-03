@@ -11,3 +11,5 @@ weekly-reset.enabled: false
 # 01/12/2026: thêm lệnh InteractiveChat vào CommandWhitelist
 command-whitelist.add: [mail]
 command-whitelist.add~2: [mail, interactivechat, ic]
+# 03/12/2026: thêm /gen (bán Generator trên tay)
+command-whitelist.add~3: [mail, interactivechat, ic, ah, choden]

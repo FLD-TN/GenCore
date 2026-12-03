@@ -172,6 +172,10 @@ drops:
   # max = chỉ lấy cái lớn hơn (x5). Cứ Điểm Goldrush (GenEvents) không cộng ở đây: +15% tiền lúc bán drop.
   boost-stack: add
 
+# /gen sell: bán Generator đang cầm trên tay, nhận percent % giá gốc trong shop (không tính giảm giá tuần)
+gen-sell:
+  percent: 20
+
 sell:
   # Shift + chuột phải = bán hết vật phẩm trong túi (tạm tắt: dùng /sell all, /sell auto theo rank)
   sneak-sells-all: false
@@ -349,8 +353,8 @@ weekly-reset:
 command-whitelist:
   group: default
   # mail = /mail của GenCore; interactivechat, ic = bấm [item] / [inv] / [ender] trong chat (InteractiveChat)
-  # ah, choden = chợ đen (AxAuctions)
-  add: [mail, interactivechat, ic, ah, choden]
+  # ah, choden = chợ đen (AxAuctions); gen = /gen sell
+  add: [mail, interactivechat, ic, ah, choden, gen]
 
 # Chạy bằng console khi /genadmin season end confirm (reset tiền, rank mùa...)
 season-end-commands: []
