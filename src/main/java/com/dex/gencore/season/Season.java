@@ -3,9 +3,13 @@ package com.dex.gencore.season;
 import com.dex.gencore.config.Cfg;
 
 /**
- * Phases of a week ({@code season.yml}): the first {@code peace-hours} after the weekly rollover are peace (no PvP
- * in the base world, no raids), the last {@code eotw-hours} are End of the Week (cores, protection blocks, shields
- * and turrets stop protecting), PvP and raids in between. After {@code weeks} weeks the season has ENDED.
+ * Phases of a week ({@code season.yml}): the first {@code peace-hours} after the weekly rollover are peace (no raids;
+ * PvP only with {@code peace-pvp}), the last {@code eotw-hours} are End of the Week (raids; defenses stop protecting
+ * only with {@code eotw-defenses-off}), PvP and raids in between. After {@code weeks} weeks the season has ENDED.
+ * <p>
+ * Owner 06/12/2026: peace from Sunday 22:00 to Saturday 22:00 (peace-hours 144) with PvP and item loss but no raids,
+ * End of the Week Saturday 22:00 to Sunday 22:00 is the only raid window and shields, protection blocks and turrets
+ * keep working in it.
  */
 public final class Season {
 
@@ -17,6 +21,10 @@ public final class Season {
     private final long eotwMs;
     /** season.yml first-peace-until (owner 01/12/2026: opened on a Tuesday, peace from the opening), 0 = none. */
     private long firstPeaceUntil;
+    /** season.yml peace-pvp: players may fight (and lose items) during peace; raids stay closed. */
+    private boolean peacePvp;
+    /** season.yml eotw-defenses-off: End of the Week switches off cores, protection blocks, shields and turrets. */
+    private boolean eotwDefensesOff;
 
     public Season(WeekClock clock, int weeks, double peaceHours, double eotwHours) {
         this.clock = clock;
@@ -26,7 +34,9 @@ public final class Season {
     }
 
     public static Season from(Cfg cfg, WeekClock clock) {
-        Season s = new Season(clock, cfg.integer("weeks", 6), cfg.num("peace-hours", 24), cfg.num("eotw-hours", 24));
+        Season s = new Season(clock, cfg.integer("weeks", 6), cfg.num("peace-hours", 144), cfg.num("eotw-hours", 24));
+        s.peacePvp = cfg.bool("peace-pvp", true);
+        s.eotwDefensesOff = cfg.bool("eotw-defenses-off", false);
         String until = cfg.str("first-peace-until", "").trim();
         if (!until.isEmpty()) {
             try {
@@ -96,19 +106,25 @@ public final class Season {
         return into < eotwStart ? eotwStart - into : -1;
     }
 
-    /** PvP in the base world. */
+    /** PvP in the base world (peace too with peace-pvp). */
     public boolean pvp() {
         Phase p = phase();
-        return p == Phase.PVP || p == Phase.EOTW;
+        return p == Phase.PVP || p == Phase.EOTW || (p == Phase.PEACE && peacePvp);
     }
 
     /** Breaking cores, hitting protection blocks, stealing generators, bombs. */
     public boolean raids() {
-        return pvp();
+        Phase p = phase();
+        return p == Phase.PVP || p == Phase.EOTW;
     }
 
-    /** Cores, protection blocks, shields and turrets protect (false during End of the Week). */
+    /** season.yml eotw-defenses-off: End of the Week switches every shield off (old schedule). */
+    public boolean eotwDefensesOff() {
+        return eotwDefensesOff;
+    }
+
+    /** Cores, protection blocks, shields and turrets protect (false during End of the Week with eotw-defenses-off). */
     public boolean defenses() {
-        return phase() != Phase.EOTW;
+        return !eotwDefensesOff || phase() != Phase.EOTW;
     }
 }

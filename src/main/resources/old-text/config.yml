@@ -13,3 +13,7 @@ command-whitelist.add: [mail]
 command-whitelist.add~2: [mail, interactivechat, ic]
 # 03/12/2026: thêm /gen (bán Generator trên tay)
 command-whitelist.add~3: [mail, interactivechat, ic, ah, choden]
+# 06/12/2026: khiên không còn hồi, tối đa max-buys lần mỗi tuần
+shield.cooldown-hours: 12
+# 06/12/2026: thêm /pvp (GenCombat bật / tắt PvP)
+command-whitelist.add~4: [mail, interactivechat, ic, ah, choden, gen]

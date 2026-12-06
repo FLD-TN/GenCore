@@ -37,6 +37,11 @@ public final class GenCommand implements TabExecutor {
             sender.sendMessage("Players only");
             return true;
         }
+        // owner 03/12/2026: the button of the "remove your shield to raid" prompt (RaidGate)
+        if (args.length > 0 && args[0].equalsIgnoreCase("xoakhien")) {
+            plugin.raidGate().removeShieldToRaid(p);
+            return true;
+        }
         if (args.length == 0 || !args[0].equalsIgnoreCase("sell")) {
             plugin.messages().send(p, "gen-sell-usage", "percent", Numbers.grouped((long) percent()));
             return true;
@@ -92,7 +97,8 @@ public final class GenCommand implements TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (args.length == 1 && "sell".startsWith(args[0].toLowerCase(Locale.ROOT))) return List.of("sell");
-        return List.of();
+        if (args.length != 1) return List.of();
+        String a = args[0].toLowerCase(Locale.ROOT);
+        return List.of("sell", "xoakhien").stream().filter(s -> s.startsWith(a)).toList();
     }
 }

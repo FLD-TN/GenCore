@@ -299,7 +299,9 @@ public final class PlacedTotems {
                 case SELF -> p.getUniqueId().equals(a.owner());
                 case CLAN -> friend;
                 // debuffs only when PvP is on, never in spawn
-                case ENEMIES -> !friend && plugin.season().pvp() && !plugin.rules().inSpawn(BlockPos.of(l));
+                // owner 06/12/2026: never on players with /pvp off or new player protection
+                case ENEMIES -> !friend && plugin.season().pvp() && !plugin.rules().inSpawn(BlockPos.of(l))
+                        && !shielded(p);
             };
             if (!target) continue;
             for (Extras.Effect e : t.effects()) {
@@ -391,5 +393,11 @@ public final class PlacedTotems {
         for (Active a : active) remove(a);
         active.clear();
         save();
+    }
+
+    /** /pvp off or new player protection (GenCombat): enemy totem debuffs skip this player. */
+    private static boolean shielded(Player p) {
+        com.dex.gencore.api.CombatProvider cp = com.dex.gencore.api.GenMenuApi.combatProvider();
+        return cp != null && (cp.pvpOff(p) || cp.newbieLeft(p.getUniqueId()) > 0);
     }
 }

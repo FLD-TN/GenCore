@@ -56,8 +56,9 @@ public final class TurretService {
     }
 
     private boolean working(Turrets.Turret t) {
-        // wherever it stands and whether its cube still has a core (owner 19/11/2026)
-        return plugin.season().pvp() && plugin.season().defenses();
+        // wherever it stands and whether its cube still has a core (owner 19/11/2026); owner 06/12/2026: peace
+        // allows PvP now, turrets still only fire while raids are open (End of the Week)
+        return plugin.season().raids() && plugin.season().defenses();
     }
 
     // ------------------------------------------------------------------ model

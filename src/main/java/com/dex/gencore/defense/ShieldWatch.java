@@ -34,7 +34,8 @@ public final class ShieldWatch {
 
     public void tick() {
         long now = System.currentTimeMillis();
-        boolean eotw = plugin.season().phase() == Season.Phase.EOTW;
+        // owner 06/12/2026: End of the Week is the raid window, shields keep working (only eotw-defenses-off cuts them)
+        boolean eotw = plugin.season().eotwDefensesOff() && plugin.season().phase() == Season.Phase.EOTW;
         long warnMs = (long) (Math.max(0, plugin.cfg().num("shield.warn-minutes", 10)) * 60_000L);
         for (UUID clan : plugin.shields().clans()) {
             long left = plugin.shields().activeLeft(clan);
@@ -61,7 +62,9 @@ public final class ShieldWatch {
             until.remove(clan);
             warned.remove(clan);
             if (known <= now + NATURAL_END_SLACK) {
-                tell(clan, "shield-ended", "time", WeekClock.duration(plugin.shields().cooldownLeft(clan)));
+                long cd = plugin.shields().cooldownLeft(clan);
+                if (cd > 0) tell(clan, "shield-ended", "time", WeekClock.duration(cd));
+                else tell(clan, "shield-ended-rebuy");
             }
         }
     }

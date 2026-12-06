@@ -38,4 +38,9 @@ public interface CombatProvider {
     default boolean pvpAllowed(Player attacker, Player victim) {
         return true;
     }
+
+    /** The player turned PvP off (GenCombat /pvp off): no fights, no raids, no enemy debuffs, no enemy drops. */
+    default boolean pvpOff(Player p) {
+        return false;
+    }
 }

@@ -197,7 +197,13 @@ public final class GenMenuApi {
         return cp == null || cp.pvpAllowed(attacker, victim);
     }
 
-    /** The season lets players fight in this world now (base world: only in the PvP phase). */
+    /** The player turned PvP off (GenCombat /pvp off). */
+    public static boolean pvpOff(Player p) {
+        CombatProvider cp = combatProvider;
+        return cp != null && p != null && cp.pvpOff(p);
+    }
+
+    /** The season lets players fight in this world now (base world: peace too with season.yml peace-pvp). */
     public static boolean seasonAllowsPvp(String world) {
         GenCorePlugin c = plugin();
         return !c.rules().isBaseWorld(world) || c.season().pvp();

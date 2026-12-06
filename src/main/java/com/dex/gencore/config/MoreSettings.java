@@ -45,7 +45,7 @@ public record MoreSettings(
         return new MoreSettings(
                 c.bool("raid.bombs-break-wild-blocks", false),
                 Math.max(0, c.integer("turrets.per-cube", 4)), Math.max(1, c.integer("turrets.hit-damage", 10)),
-                shields, Math.max(0, c.num("shield.cooldown-hours", 12)), Math.max(0, c.num("shield.clan-join-hours", 24)),
+                shields, Math.max(0, c.num("shield.cooldown-hours", 0)), Math.max(0, c.num("shield.clan-join-hours", 24)),
                 c.bool("offline.enabled", true), Math.max(0, c.num("offline.max-hours", 24)),
                 Math.max(0, Math.min(100, c.num("offline.free-percent", 15))), Math.max(0, c.num("offline.gold-per-hour", 5)),
                 c.str("offline.gold-placeholder", "%playerpoints_points%"),

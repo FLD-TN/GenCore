@@ -43,6 +43,8 @@ public final class DropListener implements Listener {
         java.util.UUID mine = plugin.clans().clanOf(p.getUniqueId());
         if (claim.clan().equals(mine)) return true;
         if (mine != null && plugin.clans().friendly(mine, claim.clan())) return false;
+        // /pvp off cannot raid, so no enemy drops either (owner 06/12/2026)
+        if (com.dex.gencore.api.GenMenuApi.pvpOff(p)) return false;
         return plugin.raidGate().blocked(claim.clan()) == null;
     }
 

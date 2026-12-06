@@ -35,8 +35,12 @@ public final class Messages {
 
     /** The raw text of a key ({@code &} codes, placeholders not filled); a list is joined by new lines. */
     public String raw(String key) {
-        List<String> lines = cfg.list(key);
-        return String.join("\n", lines);
+        return String.join("\n", linesOf(key));
+    }
+
+    /** Lines of a key: the server's file, else the jar's messages.yml (keys a newer jar added). */
+    private List<String> linesOf(String key) {
+        return cfg.list(key);
     }
 
     public String text(String key, Object... placeholders) {
@@ -45,7 +49,7 @@ public final class Messages {
 
     public void send(CommandSender to, String key, Object... placeholders) {
         if (to == null) return;
-        List<String> lines = cfg.list(key);
+        List<String> lines = linesOf(key);
         if (lines.isEmpty() || (lines.size() == 1 && lines.get(0).isEmpty())) return;
         boolean prefixed = !noPrefix.contains(key);
         for (String line : lines) {

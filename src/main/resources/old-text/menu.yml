@@ -643,4 +643,11 @@ groups.goldshop.tabs~2:
   - 'xushop:passes'
   - 'xushop:classes'
   - 'xushop:items'
+# 03/12/2026: thêm tab xushop:money (mua money bằng Xu)
+groups.goldshop.tabs~3:
+  - 'xushop:ranks'
+  - 'xushop:keys'
+  - 'cosmetic-shop'
+  - 'xushop:passes'
+  - 'xushop:classes'
 commands.shopxu: 'xushop:items'

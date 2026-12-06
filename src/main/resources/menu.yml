@@ -64,7 +64,8 @@ groups:
     name: 'Shop Xu'
     # cosmetic-shop = Goldshop > Cosmetics (tag, màu chat / tên, glow, kill / join message)
     # Pika: 18 Passes, 27 Classes; ô 0 / 9 / 36 đoán là Ranks / Cosmetics / Items
-    tabs: [xushop:ranks, xushop:keys, cosmetic-shop, xushop:passes, xushop:classes]
+    # xushop:money = mua money bằng Xu (03/12/2026)
+    tabs: [xushop:ranks, xushop:keys, cosmetic-shop, xushop:passes, xushop:classes, xushop:money]
 
 # Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
 # base->shop, other->loadout
@@ -316,6 +317,15 @@ tab-icons:
     lore:
       - '&fChìa khoá Rương Warlord,'
       - '&fmua nhiều được giá rẻ hơn.'
+      - ''
+      - '&8[&eChuột trái để mở&8]'
+  xushop-money:
+    title: 'Shop Xu - Money'
+    material: EMERALD
+    name: '&aMoney'
+    lore:
+      - '&fDùng Xu đổi lấy money,'
+      - '&fmua gói lớn được thêm tiền.'
       - ''
       - '&8[&eChuột trái để mở&8]'
   xushop-items:

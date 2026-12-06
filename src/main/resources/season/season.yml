@@ -1,8 +1,7 @@
 # GenCore - season/season.yml
-# Tuần 1 bắt đầu lúc season-start, mỗi tuần 7 ngày. Lịch GenPvP (chủ server 01/12/2026), mốc Chủ nhật 22:00:
-#   Chủ nhật 22:00 -> thứ 2 22:00   Hoà bình
-#   Thứ 2 22:00    -> thứ 7 22:00   PvP và raid
-#   Thứ 7 22:00    -> Chủ nhật 22:00 End of the Week (tắt mọi phòng thủ)
+# Tuần 1 bắt đầu lúc season-start, mỗi tuần 7 ngày. Lịch GenPvP (chủ server 06/12/2026), mốc Chủ nhật 22:00:
+#   Chủ nhật 22:00 -> thứ 7 22:00    Hoà bình: vẫn PvP mất đồ, KHÔNG raid được
+#   Thứ 7 22:00    -> Chủ nhật 22:00 End of the Week: mở raid (khiên, block thủ, turret vẫn có tác dụng)
 #   Mỗi 2 tuần, Chủ nhật 22:00: chốt top bang + làm mới map (13/12, 27/12, 10/01 = cuối mùa)
 # Tuần quyết định máy nào đã mở và mức giảm giá của shop.
 # Test: /genadmin week set <số> (đặt tay), /genadmin week auto (tính lại theo giờ). Xem lịch: /genadmin resetday
@@ -13,7 +12,11 @@ first-peace-until: '2026-12-02 18:00'
 
 # Số tuần chơi của mùa; sau tuần cuối là Kết thúc mùa (không PvP, không raid)
 weeks: 6
-# Mỗi tuần: peace-hours giờ đầu là Hoà bình (không PvP ở map base, không raid),
-# eotw-hours giờ cuối là End of the Week (lõi, block thủ, shield, turret mất tác dụng)
-peace-hours: 24
+# Mỗi tuần: peace-hours giờ đầu là Hoà bình (không raid), eotw-hours giờ cuối là End of the Week (raid).
+# Giữa 2 pha (nếu còn giờ) là pha PvP + raid. 144 + 24 = cả tuần, không còn pha PvP riêng.
+peace-hours: 144
 eotw-hours: 24
+# Hoà bình vẫn đánh nhau được (chết rơi đồ), chỉ không raid
+peace-pvp: true
+# true = End of the Week tắt lõi, block thủ, khiên, turret (lịch cũ). false = vẫn bảo vệ như thường
+eotw-defenses-off: false

@@ -13,12 +13,17 @@ import java.util.UUID;
 /**
  * Pika "Raid Shield": one item (slot 13) shows the clan's shield (remaining, ACTIVE / INACTIVE) and buys
  * {@code shield.amount-hours} more. Buying while it runs adds the time; every purchase of the same running shield
- * costs {@code shield.price-multiplier} times more (Pika: $10,000 then $100,000). After it ends a cooldown runs.
+ * costs {@code shield.price-multiplier} times more (Pika: $10,000 then $100,000).
+ * <p>
+ * Owner 06/12/2026: any member buys, at most {@code shield.max-buys} purchases per clan per week (Sunday 22:00), no
+ * cooldown when a shield ends (buy again right away while the week's purchases last), buyable in End of the Week.
  */
 public final class ShieldMenu extends Gui {
 
     /** Purchases of the running shield (clan profile), reset when a new shield starts. */
     private static final String STACK = "shield.stack";
+    /** Purchases this week (clan profile), "week:count". */
+    private static final String WEEK = "shield.week-buys";
 
     private final GenCorePlugin plugin;
 
@@ -65,9 +70,22 @@ public final class ShieldMenu extends Gui {
         }
     }
 
-    /** Owner 30/11/2026: at most this many purchases (x amount-hours) in one shield, then it runs out and cools down. */
+    /** Owner 06/12/2026: at most this many purchases (x amount-hours) per clan per week. */
     private int maxBuys() {
         return Math.max(1, cfg().integer("shield.max-buys", 5));
+    }
+
+    /** Purchases the clan made this week. */
+    private int weekBuys(UUID clan) {
+        String v = plugin.profiles().get(clan, WEEK);
+        if (v == null) return 0;
+        String[] parts = v.trim().split(":", 2);
+        try {
+            if (parts.length < 2 || Integer.parseInt(parts[0]) != plugin.season().clock().week()) return 0;
+            return Integer.parseInt(parts[1]);
+        } catch (NumberFormatException ignored) {
+            return 0;
+        }
     }
 
     /**
@@ -75,8 +93,8 @@ public final class ShieldMenu extends Gui {
      * confirm box and again when confirmed.
      */
     private boolean denied(UUID clan) {
-        // owner 30/11/2026: only the Minh Chủ and Phó Bang buy (a member cannot waste the clan's shield time)
-        if (!plugin.clans().manages(viewer.getUniqueId())) {
+        // owner 30/11/2026: only the Minh Chủ and Phó Bang bought; owner 06/12/2026: every member (shield.managers-only)
+        if (cfg().bool("shield.managers-only", false) && !plugin.clans().manages(viewer.getUniqueId())) {
             plugin.messages().send(viewer, "shield-not-manager");
             plugin.sounds().error(viewer);
             return true;
@@ -95,9 +113,9 @@ public final class ShieldMenu extends Gui {
             plugin.sounds().error(viewer);
             return true;
         }
-        if (running && stack(clan) >= maxBuys()) {
-            plugin.messages().send(viewer, "shield-max", "max", maxBuys(), "hours", maxBuys() * hours(),
-                    "time", WeekClock.duration(plugin.shields().activeLeft(clan)));
+        if (weekBuys(clan) >= maxBuys()) {
+            plugin.messages().send(viewer, "shield-week-max", "max", maxBuys(),
+                    "time", WeekClock.duration(plugin.season().clock().untilNextWeek()));
             plugin.sounds().error(viewer);
             return true;
         }
@@ -138,7 +156,7 @@ public final class ShieldMenu extends Gui {
                 "remaining", active > 0 ? hms(active) : gui().str("shield-menu.none", "None"),
                 "status", gui().str(active > 0 ? "shield-menu.active" : "shield-menu.inactive", active > 0 ? "&aĐang bật" : "&cĐang tắt"),
                 "amount", h + " " + gui().str(h == 1 ? "shield-menu.hour" : "shield-menu.hours", "giờ"),
-                "price", Numbers.money(price), "buys", stack(clan), "max", maxBuys()), click -> {
+                "price", Numbers.money(price), "buys", weekBuys(clan), "max", maxBuys()), click -> {
             if (denied(clan)) return;
             if (afford) {
                 ask(clan, h, price);
@@ -177,16 +195,19 @@ public final class ShieldMenu extends Gui {
             }
         }
         plugin.profiles().set(clan, STACK, stack + 1);
+        int week = weekBuys(clan) + 1;
+        plugin.profiles().set(clan, WEEK, plugin.season().clock().week() + ":" + week);
         plugin.shields().extend(clan, hours * 3_600_000L, (long) (plugin.more().shieldCooldownHours() * 3_600_000L));
-        // clan only: who bought, how much, which purchase of the shield, what is left; End of the Week cuts it
+        // clan only: who bought, how much, which purchase of the week, what is left; End of the Week cuts it only
+        // with season.yml eotw-defenses-off
         long left = plugin.shields().activeLeft(clan);
         long toEotw = plugin.season().untilEotw();
-        boolean cut = toEotw >= 0 && left > toEotw;
+        boolean cut = plugin.season().eotwDefensesOff() && toEotw >= 0 && left > toEotw;
         for (UUID m : plugin.clans().members(clan)) {
             Player p = org.bukkit.Bukkit.getPlayer(m);
             if (p == null) continue;
             plugin.messages().send(p, "shield-started", "player", viewer.getName(), "hours", hours,
-                    "buys", stack + 1, "max", maxBuys(), "time", WeekClock.duration(left));
+                    "buys", week, "max", maxBuys(), "time", WeekClock.duration(left));
             if (cut) plugin.messages().send(p, "shield-eotw-note", "time", WeekClock.duration(toEotw));
         }
         plugin.sounds().success(viewer);

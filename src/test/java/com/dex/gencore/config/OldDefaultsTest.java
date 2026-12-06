@@ -29,16 +29,17 @@ class OldDefaultsTest {
     @Test
     void oldTurretDamageReadsTheOwnersDamage() throws Exception {
         // turrets.yml of the first jar (wooden, netherite, flamethrower), of the Pika-damage jar (stone, iron);
-        // diamond was changed by hand
+        // diamond was changed by hand; golden holds the owner's 19/11 damage (doubled 06/12/2026)
         var server = yaml("turrets:\n  wooden: {damage: 2}\n  netherite: {damage: 3}\n  flamethrower: {damage: 5}\n"
-                + "  stone: {damage: 2.5}\n  iron: {damage: 2.85}\n  diamond: {damage: 6}\n");
+                + "  stone: {damage: 2.5}\n  iron: {damage: 2.85}\n  diamond: {damage: 6}\n  golden: {damage: 3.25}\n");
         Cfg c = new Cfg(server, bundled("defense/turrets.yml"));
         c.dropOldDefaults(OldDefaults.of("turrets.yml"));
-        assertEquals(1.75, c.num("turrets.wooden.damage", -1));
-        assertEquals(2.25, c.num("turrets.stone.damage", -1));
-        assertEquals(2.75, c.num("turrets.iron.damage", -1));
-        assertEquals(5.0, c.num("turrets.netherite.damage", -1));
-        assertEquals(1.0, c.num("turrets.flamethrower.damage", -1));
+        assertEquals(3.5, c.num("turrets.wooden.damage", -1));
+        assertEquals(4.5, c.num("turrets.stone.damage", -1));
+        assertEquals(5.5, c.num("turrets.iron.damage", -1));
+        assertEquals(6.5, c.num("turrets.golden.damage", -1));
+        assertEquals(10.0, c.num("turrets.netherite.damage", -1));
+        assertEquals(2.0, c.num("turrets.flamethrower.damage", -1));
         assertEquals(6.0, c.num("turrets.diamond.damage", -1));
         assertEquals(false, c.bool("turrets.flamethrower.for-sale", true));
     }

@@ -190,3 +190,9 @@ reset-day:
   - '&#FFD166(!) Hôm nay &f%time% &#FFD166chốt top bang hội và làm mới map &7(còn %left%)'
   - '&#FFD166(!) Hãy nhặt Generators và dọn đồ trong rương ở Cube để tránh mất đồ'
 reset-bossbar: '&#FFD166Làm mới map + trao thưởng top bang lúc &f%time% &7- &fcòn %left%'
+# 06/12/2026: hoà bình vẫn PvP, raid chỉ trong End of the Week (phòng thủ vẫn có tác dụng)
+phase-peace: '&#7FDBFF(!) Tuần &f%week% &#7FDBFFbắt đầu: hoà bình trong &f%time%&#7FDBFF, hãy xây căn cứ'
+phase-eotw~2: '&#E056FD(!) Ngày Thanh Trừng: Lõi Cube, block thủ, shield, turret mất tác dụng trong &f%time%'
+phase-peace-title.subtitle: '&7Hoà bình - xây căn cứ'
+phase-eotw-title.title~3: '&#E056FDNgày Thanh Trừng'
+phase-eotw-title.subtitle: '&7Mọi phòng thủ mất tác dụng'
