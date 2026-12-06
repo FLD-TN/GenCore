@@ -56,9 +56,9 @@ public final class TurretService {
     }
 
     private boolean working(Turrets.Turret t) {
-        // wherever it stands and whether its cube still has a core (owner 19/11/2026); owner 06/12/2026: peace
-        // allows PvP now, turrets still only fire while raids are open (End of the Week)
-        return plugin.season().raids() && plugin.season().defenses();
+        // wherever it stands and whether its cube still has a core (owner 19/11/2026); owner 06/12/2026: turrets fire
+        // whenever PvP is on (peace too, to guard the cube owner), not after the season ended
+        return plugin.season().pvp() && plugin.season().defenses();
     }
 
     // ------------------------------------------------------------------ model
@@ -190,6 +190,9 @@ public final class TurretService {
             for (Player p : x.getPlayers()) {
                 if (p.isDead() || p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) continue;
                 if (plugin.rules().inSpawn(com.dex.gencore.util.BlockPos.of(p.getLocation()))) continue;
+                // players nobody may hit (/pvp off, new player protection) are not shot either
+                com.dex.gencore.api.CombatProvider cp = com.dex.gencore.api.GenMenuApi.combatProvider();
+                if (cp != null && (cp.pvpOff(p) || cp.newbieLeft(p.getUniqueId()) > 0)) continue;
                 out.add(p);
             }
             return out;

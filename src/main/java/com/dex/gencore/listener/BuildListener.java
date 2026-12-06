@@ -666,7 +666,7 @@ public final class BuildListener implements Listener {
         com.dex.gencore.defense.BombService.Mine mine = plugin.bombs().mineAt(pos);
         if (mine != null) {
             if (!bypass(p) && !p.getUniqueId().equals(mine.owner()) && !friendlyTo(p, mine.clan())
-                    && !plugin.raidGate().allow(p, mine.clan())) {
+                    && !plugin.raidGate().allow(p, mine.clan(), mine.pos(), plugin.raidGate().what("mine"))) {
                 event.setCancelled(true);
                 return;
             }
@@ -691,7 +691,8 @@ public final class BuildListener implements Listener {
         } else if (rel == Rules.Relation.OUTSIDER && !s().outsiderBreakNormal()) {
             event.setCancelled(true);
             deny(p, "cube-not-yours-break", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
-        } else if (rel == Rules.Relation.OUTSIDER && !plugin.raidGate().allow(p, plugin.cubes().owner(pos))) {
+        } else if (rel == Rules.Relation.OUTSIDER && !plugin.raidGate().allow(p, plugin.cubes().owner(pos), pos,
+                plugin.raidGate().what("block"))) {
             // peace / shield: other teams' cubes cannot be touched at all
             event.setCancelled(true);
         }
@@ -727,7 +728,7 @@ public final class BuildListener implements Listener {
             deny(p, "ally-cube", "clan", plugin.clans().name(t.clan()));
             return;
         }
-        if (!plugin.raidGate().allow(p, t.clan())) return;
+        if (!plugin.raidGate().allow(p, t.clan(), t.pos(), type.name())) return;
         int dmg = plugin.turretService().hitDamage(p);
         if (dmg <= 0) return;
         p.damageItemStack(EquipmentSlot.HAND, 1);
@@ -758,7 +759,7 @@ public final class BuildListener implements Listener {
             deny(p, "ally-cube", "clan", plugin.clans().name(claim.clan()));
             return;
         }
-        if (!plugin.raidGate().allow(p, claim.clan())) {
+        if (!plugin.raidGate().allow(p, claim.clan(), claim.core(), plugin.raidGate().what("core"))) {
             event.setCancelled(true);
             return;
         }
@@ -800,7 +801,7 @@ public final class BuildListener implements Listener {
             deny(p, "ally-cube", "clan", plugin.clans().name(g.clan()));
             return;
         }
-        if (!plugin.raidGate().allow(p, g.clan())) return;
+        if (!plugin.raidGate().allow(p, g.clan(), BlockPos.of(event.getBlock()), type.name())) return;
         ItemStack tool = p.getInventory().getItemInMainHand();
         Types.Pickaxe pick = plugin.items().generatorPickaxe(tool);
         if (pick == null || pick.maxTier() < type.tier()) {
@@ -888,7 +889,7 @@ public final class BuildListener implements Listener {
             deny(p, "ally-cube", "clan", plugin.clans().name(pb.clan()));
             return;
         }
-        if (!plugin.raidGate().allow(p, pb.clan())) return;
+        if (!plugin.raidGate().allow(p, pb.clan(), pb.pos(), type.name())) return;
         // Strength (pickaxe enchant, Pika): 1 more hit per level
         int left = plugin.protections().hit(pb, 1 + com.dex.gencore.item.CustomEnchants.strength(
                 p.getInventory().getItemInMainHand()));
@@ -909,7 +910,8 @@ public final class BuildListener implements Listener {
             deny(p, "beacon-not-yours");
             return;
         }
-        if (!own && !bypass(p) && beaconClan != null && !plugin.raidGate().allow(p, beaconClan)) {
+        if (!own && !bypass(p) && beaconClan != null && !plugin.raidGate().allow(p, beaconClan, b.pos(),
+                plugin.raidGate().what("beacon"))) {
             event.setCancelled(true);
             return;
         }

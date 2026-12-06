@@ -53,6 +53,14 @@ public final class RaidGate {
 
     /** Checks and tells the player why not; true when the raid may go on. */
     public boolean allow(Player p, UUID targetClan) {
+        return allow(p, targetClan, null, null);
+    }
+
+    /**
+     * Same, and when allowed the raided clan is told what was hit ({@code what}, colours allowed) and where ({@code at},
+     * the block itself; {@code null} = where the raider stands).
+     */
+    public boolean allow(Player p, UUID targetClan, com.dex.gencore.util.BlockPos at, String what) {
         String why = blocked(targetClan);
         if (why == null) {
             // owner 03/12/2026: a clan with its own shield on raids only after a Chủ / Phó Bang removes it in chat
@@ -63,7 +71,7 @@ public final class RaidGate {
             if (targetClan != null && !targetClan.equals(mine) && cp != null && cp.newbieRaid(p)) return false;
             if (targetClan != null && !targetClan.equals(mine)) {
                 lastRaided.put(targetClan, System.currentTimeMillis());
-                alert(p, mine, targetClan);
+                alert(p, mine, targetClan, at, what);
             }
             return true;
         }
@@ -82,27 +90,36 @@ public final class RaidGate {
 
     /**
      * Owner 06/12/2026: a clan whose protection blocks, generators, cores, turrets... another clan hits is told in
-     * chat (clan only), at most once per {@code raid-alert.cooldown-seconds} (30) for each raider.
+     * chat (clan only) on EVERY hit, with what was hit and its coordinates ({@code raid-alert.cooldown-seconds} 0;
+     * above 0 = at most once per raider per that many seconds).
      */
-    private void alert(Player p, UUID attackerClan, UUID targetClan) {
+    private void alert(Player p, UUID attackerClan, UUID targetClan, com.dex.gencore.util.BlockPos at, String what) {
         if (!plugin.cfg().bool("raid-alert.enabled", true)) return;
         long now = System.currentTimeMillis();
-        long cd = (long) (Math.max(0, plugin.cfg().num("raid-alert.cooldown-seconds", 30)) * 1000L);
-        String key = targetClan + "|" + p.getUniqueId();
-        Long last = alerted.get(key);
-        if (last != null && now - last < cd) return;
-        alerted.put(key, now);
-        if (alerted.size() > 512) alerted.values().removeIf(t -> now - t > Math.max(cd, 60_000L));
-        org.bukkit.Location l = p.getLocation();
+        long cd = (long) (Math.max(0, plugin.cfg().num("raid-alert.cooldown-seconds", 0)) * 1000L);
+        if (cd > 0) {
+            String key = targetClan + "|" + p.getUniqueId();
+            Long last = alerted.get(key);
+            if (last != null && now - last < cd) return;
+            alerted.put(key, now);
+            if (alerted.size() > 512) alerted.values().removeIf(t -> now - t > cd);
+        }
+        if (at == null) at = com.dex.gencore.util.BlockPos.of(p.getLocation());
+        if (what == null || what.isBlank()) what = plugin.messages().raw("raid-what-base");
         String msg = attackerClan == null ? "raid-alert-solo" : "raid-alert";
         for (UUID m : plugin.clans().members(targetClan)) {
             Player o = org.bukkit.Bukkit.getPlayer(m);
             if (o == null) continue;
             plugin.messages().send(o, msg, "player", p.getName(),
-                    "clan", attackerClan == null ? "" : plugin.clans().name(attackerClan),
-                    "x", l.getBlockX(), "y", l.getBlockY(), "z", l.getBlockZ());
+                    "clan", attackerClan == null ? "" : plugin.clans().name(attackerClan), "what", what,
+                    "x", at.x(), "y", at.y(), "z", at.z());
             o.playSound(o.getLocation(), org.bukkit.Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 0.6f);
         }
+    }
+
+    /** A fixed label of messages.yml (raid-what-core, raid-what-block...). */
+    public String what(String key) {
+        return plugin.messages().raw("raid-what-" + key);
     }
 
     /** player -> when the shield prompt was last shown (breaking blocks fires every hit: one prompt per few seconds) */

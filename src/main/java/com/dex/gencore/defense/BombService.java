@@ -555,7 +555,7 @@ public final class BombService {
                 }
             }
         }
-        if (best != null && plugin.raidGate().allow(thrower, best.clan())) {
+        if (best != null && plugin.raidGate().allow(thrower, best.clan(), best.pos(), b.name())) {
             Location c = best.pos().center();
             plugin.turretService().damage(best, b.damage(), thrower);
             if (c != null) fx.floatText(c.add(0, 1.6, 0), fx.text("bomb-turret-label", "damage", b.damage()));
@@ -628,7 +628,7 @@ public final class BombService {
             plugin.messages().send(p, "bomb-need-protection");
             return;
         }
-        if (friendly(p.getUniqueId(), pb.clan()) || !plugin.raidGate().allow(p, pb.clan())) return;
+        if (friendly(p.getUniqueId(), pb.clan()) || !plugin.raidGate().allow(p, pb.clan(), pb.pos(), b.name())) return;
         if (!consume(p, b)) return;
         BlockData data = target.getBlockData();
         Location c = target.getLocation().add(0.5, 0.5, 0.5);
@@ -651,7 +651,7 @@ public final class BombService {
             plugin.messages().send(p, "bomb-need-enemy-cube");
             return;
         }
-        if (!plugin.raidGate().allow(p, owner)) return;
+        if (!plugin.raidGate().allow(p, owner, BlockPos.of(target), b.name())) return;
         if (!consume(p, b)) return;
         plugin.messages().send(p, "mortar-fired", "seconds", b.fuseTicks() / 20);
         World w = target.getWorld();

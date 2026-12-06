@@ -36,8 +36,13 @@ public final class DropListener implements Listener {
         this.plugin = plugin;
     }
 
-    /** Drops of another team's cube: only while that team can be raided (not in peace, not shielded); allies never. */
+    /**
+     * Owner 06/12/2026: anyone picks up any generator's drops, own clan or not, in every phase (config.yml
+     * drops.anyone-pickup, default true). false = old rule: another team's drops only while that team can be raided
+     * (not in peace, not shielded), allies never, /pvp off never.
+     */
     private boolean mayTake(Player p, Piles.Pile pile) {
+        if (plugin.cfg().bool("drops.anyone-pickup", true)) return true;
         var claim = plugin.cubes().claim(pile.key().cube());
         if (claim == null) return true;
         java.util.UUID mine = plugin.clans().clanOf(p.getUniqueId());

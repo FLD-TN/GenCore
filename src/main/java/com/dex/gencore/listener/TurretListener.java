@@ -171,7 +171,7 @@ public final class TurretListener implements Listener {
             plugin.messages().send(p, "ally-cube", "clan", plugin.clans().name(t.clan()));
             return;
         }
-        if (!plugin.raidGate().allow(p, t.clan())) return;
+        if (!plugin.raidGate().allow(p, t.clan(), t.pos(), type == null ? "Turret" : type.name())) return;
         int dmg = plugin.turretService().hitDamage(p);
         if (dmg <= 0) return;
         plugin.turretService().damage(t, dmg, p);

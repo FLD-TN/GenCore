@@ -20,7 +20,7 @@
 # head-texture / head-scale / fence: chỉ dùng cho style CLASSIC và icon vật phẩm.
 # Đặt: chuột phải vào mặt trên 1 block (cần 2 ô trống). Clan chuột phải vào turret: Nâng cấp / Nhấc lên (giữ máu).
 # Tự bắn MŨI TÊN vào người không cùng clan / đồng minh trong tầm (phải nhìn thấy), Flamethrower phun lửa.
-# Chỉ bắn khi đang mở raid (End of the Week).
+# Bắn mọi pha có PvP (hoà bình và End of the Week), không bắn người tắt PvP / còn bảo vệ người mới.
 # head-texture: chuỗi base64 "Value" của đầu (minecraft-heads.com > Other > Value). Trống = hiện material thay đầu.
 # head-scale: cỡ đầu (1 = cỡ đầu người chơi), fence: loại hàng rào, arrow-speed: tốc độ mũi tên
 # health = máu (người ngoài đánh 1 lần trừ turrets.hit-damage, RPG trừ theo bombs.yml)

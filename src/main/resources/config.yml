@@ -153,6 +153,9 @@ generators:
   repair-percent: 55
 
 drops:
+  # Ai cũng nhặt được drops của mọi Generator (cùng bang hay không, mọi pha) (06/12/2026).
+  # false = luật cũ: drops bang khác chỉ nhặt được khi bang đó đang raid được
+  anyone-pickup: true
   # Cứ mỗi interval-seconds giây, mỗi máy rơi amount món. Giá 1 món = income x interval / amount
   # (Pika: 8 giây x4 món, máy $10/giây thì mỗi món $20)
   interval-seconds: 8
@@ -410,8 +413,8 @@ vanilla:
 clan-lock:
   raid-minutes: 10
 
-# Báo lên chat cho cả bang bị raid khi bang khác phá block thủ, lõi, Generators, turret, dùng bom... (06/12/2026).
-# Mỗi người raid chỉ báo 1 lần trong cooldown-seconds giây để không spam chat.
+# Báo lên chat cho cả bang bị raid khi bang khác phá block thủ, lõi, Generators, turret, dùng bom... kèm toạ độ thứ bị
+# phá (06/12/2026). cooldown-seconds: 0 = báo MỖI lần bị phá; > 0 = mỗi người raid báo tối đa 1 lần trong bấy nhiêu giây.
 raid-alert:
   enabled: true
-  cooldown-seconds: 30
+  cooldown-seconds: 0

@@ -156,10 +156,15 @@ raid-ended: '&#FF6B6B✘ Mùa đã kết thúc, không raid được'
 raid-shield: '&#FF6B6B✘ Bang này đang bật shield. Thử lại sau &f%time%'
 # Bang toàn người mới còn bảo vệ người mới (GenCombat): chưa raid được. %time%
 raid-newbie: '&#FF6B6B✘ Bang này là bang người mới, đang được bảo vệ. Thử lại sau &f%time%'
-# Báo cả bang bị raid (phá block thủ, lõi, Generators, turret, bom...), mỗi người raid tối đa 1 lần / raid-alert.cooldown-seconds.
-# %player% %clan% (bang đi raid) %x% %y% %z% (chỗ người raid đứng)
-raid-alert: '&#FF6B6B(!) Căn cứ đang bị raid! &f%player% &7(bang %clan%&7) &#FF6B6Bđang phá căn cứ tại &f%x% %y% %z%'
-raid-alert-solo: '&#FF6B6B(!) Căn cứ đang bị raid! &f%player% &#FF6B6Bđang phá căn cứ tại &f%x% %y% %z%'
+# Báo cả bang bị raid mỗi lần bị phá (block thủ, lõi, Generators, turret, bom...). %player% %clan% (bang đi raid)
+# %what% (thứ bị phá: tên block thủ / Generator / turret / bom, hoặc raid-what-*) %x% %y% %z% (toạ độ thứ bị phá)
+raid-alert: '&#FF6B6B(!) Bị raid! &f%player% &7(bang %clan%&7) &#FF6B6Bđang phá %what% &#FF6B6Btại &f%x% %y% %z%'
+raid-alert-solo: '&#FF6B6B(!) Bị raid! &f%player% &#FF6B6Bđang phá %what% &#FF6B6Btại &f%x% %y% %z%'
+raid-what-core: '&#FFD166Lõi Cube'
+raid-what-block: '&fblock'
+raid-what-beacon: '&fBeacon'
+raid-what-mine: '&fLandmine'
+raid-what-base: '&fcăn cứ'
 
 # %week% %time%
 phase-peace: '&#7FDBFF(!) Tuần &f%week% &#7FDBFFbắt đầu: hoà bình trong &f%time%&#7FDBFF. Vẫn PvP mất đồ, chưa raid được'
