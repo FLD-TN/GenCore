@@ -72,6 +72,9 @@ public final class PapiHook extends PlaceholderExpansion {
         if (player == null) return "";
         return switch (params.toLowerCase()) {
             case "gens" -> String.valueOf(plugin.gens().countOwnedBy(player.getUniqueId()));
+            // money per second of the player's working generators: formatted / plain number (CustomFishing market price)
+            case "income" -> Numbers.money(plugin.genService().income(player.getUniqueId()));
+            case "income_raw" -> String.valueOf(plugin.genService().income(player.getUniqueId()));
             case "gens_limit" -> player instanceof Player p ? String.valueOf(plugin.genLimit(p)) : "";
             case "cubes" -> {
                 var clan = plugin.clans().clanOf(player.getUniqueId());

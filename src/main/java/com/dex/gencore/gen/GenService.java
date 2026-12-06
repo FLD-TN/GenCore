@@ -64,6 +64,16 @@ public final class GenService {
     /** Parts of a drop not given yet (x1.15 of 4 = 4.6: 4 now, 0.6 carried to the next round). */
     private final Map<Piles.Key, Double> carry = new HashMap<>();
 
+    /** Base money per second of the working generators a player placed (no boosts). Menu + %gencore_income%. */
+    public double income(UUID owner) {
+        double sum = 0;
+        for (Generators.Placed g : plugin.gens().ownedBy(owner)) {
+            Types.Generator t = plugin.types().generator(g.type());
+            if (t != null && plugin.rules().active(g.pos(), g.clan())) sum += t.income();
+        }
+        return sum;
+    }
+
     public double multiplier(Player p) {
         double m = 1;
         for (ToDoubleFunction<Player> b : boosts) m *= Math.max(0, b.applyAsDouble(p));

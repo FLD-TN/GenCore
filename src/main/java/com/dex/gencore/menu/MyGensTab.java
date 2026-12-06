@@ -99,15 +99,6 @@ public final class MyGensTab implements MenuTab {
         }
         pane.footer(1, Icons.of(gui(), "my-gens.summary", Material.PAPER,
                 "count", mine.size(), "limit", plugin.genLimit(viewer),
-                "income", Numbers.money(income(mine))), null);
-    }
-
-    private double income(List<Generators.Placed> gens) {
-        double sum = 0;
-        for (Generators.Placed g : gens) {
-            Types.Generator t = plugin.types().generator(g.type());
-            if (t != null && plugin.rules().active(g.pos(), g.clan())) sum += t.income();
-        }
-        return sum;
+                "income", Numbers.money(plugin.genService().income(viewer.getUniqueId()))), null);
     }
 }
