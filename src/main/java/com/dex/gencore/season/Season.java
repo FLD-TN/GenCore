@@ -118,6 +118,11 @@ public final class Season {
         return p == Phase.PVP || p == Phase.EOTW;
     }
 
+    /** Length of End of the Week (ms). */
+    public long eotwMs() {
+        return eotwMs;
+    }
+
     /** season.yml eotw-defenses-off: End of the Week switches every shield off (old schedule). */
     public boolean eotwDefensesOff() {
         return eotwDefensesOff;

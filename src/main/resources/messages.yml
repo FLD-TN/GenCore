@@ -180,6 +180,10 @@ phase-pvp-title:
 phase-eotw-title:
   title: '&#E056FDRaid đã mở'
   subtitle: '&7End of the Week tới Chủ nhật 22:00'
+# Bossbar hiện cho mọi người suốt End of the Week (config.yml eotw-bossbar). %left% = còn bao lâu
+eotw-bossbar: '&#E056FDEnd of the Week &8- &fRaid đang mở &8- &fcòn %left%'
+# Khi admin ép pha bằng /genadmin phase eotw
+eotw-bossbar-forced: '&#E056FDEnd of the Week &8- &fRaid đang mở'
 phase-ended-title:
   title: '&#FFD166Kết thúc mùa'
   subtitle: ''

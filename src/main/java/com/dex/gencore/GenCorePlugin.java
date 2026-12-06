@@ -362,6 +362,8 @@ public final class GenCorePlugin extends JavaPlugin {
         // raid shield: warning before it ends, ended, switched off at End of the Week (clan only)
         com.dex.gencore.defense.ShieldWatch shieldWatch = new com.dex.gencore.defense.ShieldWatch(this);
         tasks.add(getServer().getScheduler().runTaskTimer(this, shieldWatch::tick, 40L, 20L));
+        eotwBar = new com.dex.gencore.season.EotwBar(this);
+        tasks.add(getServer().getScheduler().runTaskTimer(this, eotwBar::tick, 40L, 20L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, playtime::tick, 1200L, 1200L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, vaults::saveAll, 6000L, 6000L));
         tasks.add(getServer().getScheduler().runTaskTimer(this, this::validateBlocks, 1200L, 20L));
@@ -411,8 +413,12 @@ public final class GenCorePlugin extends JavaPlugin {
         c.setTabCompleter(executor);
     }
 
+    /** End of the Week boss bar (owner 06/12/2026). */
+    private com.dex.gencore.season.EotwBar eotwBar;
+
     @Override
     public void onDisable() {
+        if (eotwBar != null) eotwBar.hide();
         if (placedTotems != null) placedTotems.stop();
         for (BukkitTask t : tasks) t.cancel();
         tasks.clear();

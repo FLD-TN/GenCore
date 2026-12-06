@@ -413,6 +413,12 @@ vanilla:
 clan-lock:
   raid-minutes: 10
 
+# Bossbar cho mọi người suốt End of the Week (raid đang mở), chữ ở messages.yml eotw-bossbar (06/12/2026).
+# color: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+eotw-bossbar:
+  enabled: true
+  color: PURPLE
+
 # Báo lên chat cho cả bang bị raid khi bang khác phá block thủ, lõi, Generators, turret, dùng bom... kèm toạ độ thứ bị
 # phá (06/12/2026). cooldown-seconds: 0 = báo MỖI lần bị phá; > 0 = mỗi người raid báo tối đa 1 lần trong bấy nhiêu giây.
 raid-alert:
