@@ -157,13 +157,23 @@ public final class BuildListener implements Listener {
         return plugin.cfg().list("cube.place-anywhere").contains(n);
     }
 
-    /** In a cube of another clan: "this cube belongs to X"; elsewhere (no owner) the given rule. */
-    private void denyNotOwn(Player p, BlockPos pos, String key) {
+    /**
+     * Not the player's own cube, one message per cause (owner 07/12/2026: players asked for clear errors with the
+     * command that fixes them): {@code <item>-need-clan} without a clan, {@code <item>-no-cube} when the clan owns no
+     * cube yet, {@code <item>-need-own-cube} on a cube nobody owns, {@code ally-cube} / {@code cube-not-yours} on a
+     * cube of another clan.
+     */
+    private void denyNotOwn(Player p, BlockPos pos, String item) {
+        UUID mine = clanOf(p);
         UUID owner = plugin.cubes().owner(pos);
-        if (owner != null && !owner.equals(clanOf(p))) {
-            deny(p, "cube-not-yours", "clan", plugin.clans().name(owner));
+        if (mine == null) {
+            deny(p, item + "-need-clan");
+        } else if (owner == null) {
+            deny(p, plugin.cubes().count(mine) == 0 ? item + "-no-cube" : item + "-need-own-cube");
+        } else if (!owner.equals(mine)) {
+            deny(p, plugin.clans().isAlly(mine, owner) ? "ally-cube" : "cube-not-yours", "clan", plugin.clans().name(owner));
         } else {
-            deny(p, key);
+            deny(p, "no-place-here");
         }
     }
 
@@ -256,7 +266,7 @@ public final class BuildListener implements Listener {
             case BEACON_PERSONAL -> {
                 event.setCancelled(true);
                 if (rel != Rules.Relation.OWNER) {
-                    denyNotOwn(p, pos, "beacon-need-own-cube");
+                    denyNotOwn(p, pos, "beacon");
                     return;
                 }
                 // owner 27/11/2026: used like a consumable: no block, the spot is saved, the item is used up
@@ -479,7 +489,7 @@ public final class BuildListener implements Listener {
         }
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
-            denyNotOwn(p, pos, "gen-need-own-cube");
+            denyNotOwn(p, pos, "gen");
             return;
         }
         CubePos cube = pos.cube();
@@ -524,7 +534,7 @@ public final class BuildListener implements Listener {
         }
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
-            denyNotOwn(p, pos, "protection-need-own-cube");
+            denyNotOwn(p, pos, "protection");
             return;
         }
         if (nearCore(pos)) {
@@ -570,7 +580,7 @@ public final class BuildListener implements Listener {
         }
         if (rel != Rules.Relation.OWNER) {
             event.setCancelled(true);
-            denyNotOwn(p, pos, "turret-need-own-cube");
+            denyNotOwn(p, pos, "turret");
             return;
         }
         int max = plugin.more().turretsPerCube();

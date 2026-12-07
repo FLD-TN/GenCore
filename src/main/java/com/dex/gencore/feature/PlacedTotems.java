@@ -126,7 +126,7 @@ public final class PlacedTotems {
         }
         var rel = plugin.rules().relation(p.getUniqueId(), pos);
         if (rel == com.dex.gencore.world.Rules.Relation.ALLY || rel == com.dex.gencore.world.Rules.Relation.OUTSIDER) {
-            plugin.messages().send(p, "totem-not-here");
+            plugin.messages().send(p, "totem-not-here", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
             return false;
         }
         for (Active a : active) {

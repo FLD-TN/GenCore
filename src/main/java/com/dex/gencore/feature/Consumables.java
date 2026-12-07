@@ -54,7 +54,7 @@ public final class Consumables {
         UUID clan = plugin.clans().clanOf(p.getUniqueId());
         UUID owner = plugin.cubes().owner(at);
         if (clan == null || !clan.equals(owner)) {
-            plugin.messages().send(p, "block-strength-own-cube");
+            plugin.messages().send(p, clan == null ? "block-strength-need-clan" : "block-strength-own-cube");
             plugin.sounds().error(p);
             return false;
         }

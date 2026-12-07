@@ -7,7 +7,7 @@ player-only: '&#FF6B6BLệnh này chỉ dùng trong game'
 no-permission: '&#FF6B6B✘ Bạn không có quyền làm việc này'
 inventory-full: '&#FF6B6B✘ Túi đồ đã đầy'
 # %price% %balance%
-not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
+not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%&#FF6B6B. Bán đồ Generators để kiếm tiền &8(&e/sell&8)'
 
 # %week%
 shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
@@ -23,8 +23,8 @@ item-not-here: '&#FF6B6B✘ Không thể sử dụng vật phẩm này tại đ�
 spawn-protected: '&#FF6B6B✘ Không xây / phá được ở spawn'
 # khu cấm xây trong config.yml no-build-areas (KOTH...). %name%
 area-protected: '&#FF6B6B✘ Không xây / phá được ở &f%name%'
-only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map căn cứ'
-need-clan: '&#FF6B6B✘ Cần có bang mới đặt được Lõi Cube &7(/clan create)'
+only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map căn cứ &8(&e/spawn&8)'
+need-clan: '&#FF6B6B✘ Bạn chưa có bang hội, cần vào bang mới đặt được Lõi Cube &8(&e/banghoi&8)'
 # %x% %y% %z% (góc thấp nhất của cube)
 cube-claimed: '&#7CFC9A✔ Bang đã chiếm Cube tại &f%x% %y% %z%'
 cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
@@ -42,8 +42,8 @@ core-fee: '&#FF6B6B✘ Lõi Cube thứ này tốn thêm &a%fee% &#FF6B6Bkhi đ�
 # đặt / phá lõi của bang (quyền PLACE_CORE / BREAK_CORE của GenClans), báo cho cả bang. %player% %x% %y% %z%
 core-placed-clan: '&#7CFC9A(!) &f%player% &#7CFC9Ađã đặt Lõi Cube, bang chiếm Cube tại &f%x% %y% %z%'
 cube-unclaimed-clan: '&#FFD166(!) &f%player% &#FFD166đã phá Lõi Cube, bang bỏ chiếm Cube tại &f%x% %y% %z%'
-core-no-place-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền đặt Lõi Cube'
-core-no-break-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền phá Lõi Cube'
+core-no-place-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền đặt Lõi Cube, nhờ Minh Chủ cấp quyền &8(&e/banghoi quyen&8)'
+core-no-break-permission: '&#FF6B6B✘ Bạn chưa được bang hội cho quyền phá Lõi Cube, nhờ Minh Chủ cấp quyền &8(&e/banghoi quyen&8)'
 core-place-gone: '&#FF6B6B✘ Không đặt được Lõi Cube ở chỗ đó nữa, hãy đặt lại'
 # %max%
 core-max: '&#FF6B6B✘ Bang hội đã chiếm tối đa &f%max% &#FF6B6Bcube'
@@ -64,8 +64,8 @@ unclaim-confirm: '&#FFD166(!) Bấm lần nữa trong 5 giây để bỏ chiếm
 # %x% %y% %z%
 cube-unclaimed: '&#7CFC9A✔ Đã bỏ chiếm Cube tại &f%x% %y% %z%&#7CFC9A, lõi đã về túi đồ'
 # %clan%
-ally-cube: '&#FF6B6B✘ Cube của đồng minh %clan%&#FF6B6B, không xây / phá được'
-cube-not-yours: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, không thể đặt tại đây!'
+ally-cube: '&#FF6B6B✘ Cube của đồng minh %clan%&#FF6B6B, không xây / phá được. Về căn cứ bang mình &8(&e/banghoi home&8)'
+cube-not-yours: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, chỉ đặt được trong Cube của bang mình &8(&e/banghoi home&8)'
 cube-not-yours-break: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B, không thể phá tại đây!'
 
 # /cube. %x% %y% %z% %gens% %clan% %max% %core%
@@ -82,7 +82,10 @@ cube-info-claimed:
   - '&7&l◦&7 Lõi Cube: &f%core%'
 
 # ---------------------------------------------------------------- máy
-gen-need-own-cube: '&#FF6B6B✘ Chỉ đặt Generators trong Cube của bang mình'
+gen-need-own-cube: '&#FF6B6B✘ Cube này chưa có chủ. Đặt Lõi Cube để chiếm Cube trước rồi mới đặt Generators &8(&e/utility&8)'
+# Đặt ngoài Cube của bang: chưa có bang / bang chưa có Cube nào / Cube chưa có chủ (gen-need-own-cube)
+gen-need-clan: '&#FF6B6B✘ Bạn chưa có bang hội, cần vào bang mới đặt được Generators &8(&e/banghoi&8)'
+gen-no-cube: '&#FF6B6B✘ Bang chưa chiếm Cube nào. Mua Lõi Cube, đặt xuống để chiếm 1 Cube rồi mới đặt Generators &8(&e/utility&8)'
 # %max%
 gen-cube-full: '&#FF6B6B✘ Cube đã đủ &f%max% &#FF6B6BGenerators'
 gen-next-to-core: '&#FF6B6B✘ Không đặt Generators sát Lõi Cube'
@@ -90,7 +93,7 @@ gen-next-to-core: '&#FF6B6B✘ Không đặt Generators sát Lõi Cube'
 gen-limit: '&#FF6B6B✘ Bạn đã đạt giới hạn đặt Generators (%count%/%limit%). Hãy nâng cấp rank để tăng giới hạn &8(&e/shopxu&8)'
 # %name% %count% %limit%
 # đặt máy chỉ còn 1 độ bền (Pika). %name%
-gen-need-pickaxe: '&#FF6B6B✘ Chỉ có thể phá Generators bằng cúp'
+gen-need-pickaxe: '&#FF6B6B✘ Chỉ có thể phá Generators bằng cúp &8(&e/tools&8)'
 # máy, block thủ, turret đặt sát lõi (config.yml core.place-gap). %blocks%
 near-core: '&#FF6B6B✘ Phải đặt cách Lõi Cube ít nhất &e%blocks% &#FF6B6Bblock'
 gen-place-last: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn'
@@ -101,7 +104,7 @@ gen-picked-up: '&#7CFC9A✔ Đã nhấc %name% &7(độ bền %durability%/%max_
 gen-final-break: '&#FFD166(!) %name% &#FFD166chỉ còn 1 độ bền, nhấc lên là mất hẳn. Đập lại trong %seconds% giây để xác nhận'
 gen-destroyed: '&#FF6B6B(!) %name% &#FF6B6Bđã hết độ bền và biến mất'
 gen-break-core-first: '&#FF6B6B✘ Phải phá Lõi Cube trước mới cướp được Generators'
-gen-pickaxe-too-weak: '&#FF6B6B✘ Cần nâng cấp cúp để phá %name%'
+gen-pickaxe-too-weak: '&#FF6B6B✘ Cần nâng cấp cúp để phá %name% &8(&e/tools&8)'
 # %name% %durability%
 gen-stolen: '&#7CFC9A✔ Đã cướp %name% &7(độ bền %durability%)'
 gen-shattered: '&#FFD166(!) %name% &#FFD166hết độ bền, vỡ mất'
@@ -139,8 +142,12 @@ sold:
   subtitle: ''
 
 # ---------------------------------------------------------------- block thủ, beacon
-protection-need-own-cube: '&#FF6B6B✘ Block thủ chỉ đặt được trong Cube của bang mình'
-beacon-need-own-cube: '&#FF6B6B✘ Điểm hồi sinh chỉ đặt được trong Cube của bang mình'
+protection-need-own-cube: '&#FF6B6B✘ Cube này chưa có chủ. Đặt Lõi Cube để chiếm Cube trước rồi mới đặt block thủ &8(&e/utility&8)'
+beacon-need-own-cube: '&#FF6B6B✘ Cube này chưa có chủ. Đặt Lõi Cube để chiếm Cube trước rồi mới đặt Điểm hồi sinh &8(&e/utility&8)'
+protection-need-clan: '&#FF6B6B✘ Bạn chưa có bang hội, cần vào bang mới đặt được block thủ &8(&e/banghoi&8)'
+protection-no-cube: '&#FF6B6B✘ Bang chưa chiếm Cube nào. Mua Lõi Cube, đặt xuống để chiếm 1 Cube rồi mới đặt block thủ &8(&e/utility&8)'
+beacon-need-clan: '&#FF6B6B✘ Bạn chưa có bang hội, cần vào bang mới đặt được Điểm hồi sinh &8(&e/banghoi&8)'
+beacon-no-cube: '&#FF6B6B✘ Bang chưa chiếm Cube nào. Mua Lõi Cube, đặt xuống để chiếm 1 Cube rồi mới đặt Điểm hồi sinh &8(&e/utility&8)'
 beacon-personal-set: '&#7CFC9A✔ Đã lưu Điểm hồi sinh tại đây, chết xong bạn hồi sinh ở chỗ này'
 beacon-replaced: '&#FFD166(!) Điểm hồi sinh cũ đã được thay bằng chỗ này'
 beacon-clan-removed: '&#FF6B6B✘ Team Respawn Beacon đã bỏ, bang dùng &e/clan sethome &#FF6B6Bvà &e/clan home'
@@ -211,8 +218,8 @@ reset-kick:
 reset-not-ready: '&#FF6B6B(!) [Staff] Làm mới map lúc chốt top CHƯA sẵn sàng: &f%reason%'
 reset-not-ready-skip: '&#FF6B6B(!) [Staff] Map mới chưa sẵn sàng (%reason%): lần này KHÔNG làm mới map, không đóng server. Top bang vẫn được trao'
 
-turret-need-own-cube: '&#FF6B6B✘ Chỉ đặt turret trong Cube của bang mình hoặc Cube chưa có chủ'
-turret-need-clan: '&#FF6B6B✘ Cần có bang hội mới đặt được turret &7(/clan)'
+turret-need-own-cube: '&#FF6B6B✘ Cube này thuộc bang khác. Chỉ đặt turret trong Cube của bang mình hoặc Cube chưa có chủ &8(&e/banghoi home&8)'
+turret-need-clan: '&#FF6B6B✘ Cần có bang hội mới đặt được turret &8(&e/banghoi&8)'
 turret-no-space: '&#FF6B6B✘ Turret cần 2 ô trống'
 turret-pickup-hint: '&#BFC7D5Chuột phải để nâng cấp hoặc nhấc turret'
 # %clan%
@@ -286,7 +293,7 @@ shield-week-max: '&#FF6B6B✘ Bang đã mua khiên tối đa &f%max% lần &#FF6
 shield-eotw-off: '&#E056FD(!) Ngày Thanh Trừng bắt đầu: khiên chống raid của bang đã tắt'
 # Mua đủ shield.max-buys lần trong 1 lượt khiên. %max% %hours% %time%
 shield-max: '&#FF6B6B✘ Khiên đã mua tối đa &f%max% lần &7(%hours% giờ)&#FF6B6B. Khiên còn &f%time%'
-shield-not-manager: '&#FF6B6B✘ Chỉ Chủ Bang và Phó Bang được mua khiên'
+shield-not-manager: '&#FF6B6B✘ Chỉ Minh Chủ và Phó Bang được mua khiên, hãy nhờ họ mua &8(&e/banghoi&8)'
 # Đang bật khiên mà đi raid (RaidGate): %time% (khiên còn), %cooldown% (thời gian hồi), %player%
 shield-raid-member: '&#FF6B6B✘ Bang đang bật khiên &7(còn &f%time%&7)&#FF6B6B, không thể đi raid. Chỉ Chủ Bang hoặc Phó Bang mới tắt được khiên'
 shield-raid-confirm: '&#FFD166(!) Bang đang bật khiên &7(còn &f%time%&7)&#FFD166. Xác nhận xoá khiên để đi raid &7(hồi lại sau &f%cooldown%&7)&#FFD166:'
@@ -353,7 +360,8 @@ repair-all-hint: '&#FFD166Shift + chuột phải để sửa mọi món đồ tr
 repair-all-nothing: '&#FF6B6B✘ Không có món đồ nào cần sửa'
 # %count%
 repair-all-used: '&#7CFC9A✔ Đã sửa &f%count% &#7CFC9Amón đồ'
-block-strength-own-cube: '&#FF6B6B✘ Phải đứng trong Cube của bang mình'
+block-strength-own-cube: '&#FF6B6B✘ Phải đứng trong Cube của bang mình mới dùng được &8(&e/banghoi home&8)'
+block-strength-need-clan: '&#FF6B6B✘ Bạn chưa có bang hội, cần vào bang mới dùng được &8(&e/banghoi&8)'
 block-strength-none: '&#FF6B6B✘ Cube này không có block thủ nào lên bậc được'
 # %count%
 block-strength-used: '&#7CFC9A✔ &f%count% &#7CFC9Ablock thủ đã lên 1 bậc'
@@ -381,7 +389,7 @@ core-near-generator: '&#FF6B6B✘ Phải đặt cách mọi Generators ít nhấ
 protection-near-core: '&#FF6B6B✘ Phải đặt cách Lõi Cube ít nhất &e%blocks% &#FF6B6Bblock'
 totem-place-block: '&#FF6B6B✘ Chuột phải vào 1 block để đặt buff'
 totem-no-space: '&#FF6B6B✘ Không còn chỗ trống để đặt buff'
-totem-not-here: '&#FF6B6B✘ Chỉ đặt buff trong Cube của bang mình hoặc chỗ chưa ai chiếm'
+totem-not-here: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B. Chỉ đặt buff trong Cube của bang mình hoặc chỗ chưa ai chiếm &8(&e/banghoi home&8)'
 totem-already: '&#FF6B6B✘ %name% &#FF6B6Bcủa bạn vẫn đang hoạt động, còn &f%time%'
 totem-placed: '&#7CFC9A✔ Đã đặt %name% &7(%time%)'
 totem-expired: '&#FFD166%name% &#FFD166của bạn đã hết hạn'
