@@ -412,7 +412,10 @@ public final class BuildListener implements Listener {
             }
             case WRONG_WORLD -> deny(p, "only-base-world");
             case NO_CLAN -> deny(p, "need-clan");
-            case TAKEN -> deny(p, "cube-taken");
+            case TAKEN -> {
+                UUID owner = plugin.cubes().owner(BlockPos.of(block));
+                deny(p, "cube-taken", "clan", owner == null ? "?" : plugin.clans().name(owner));
+            }
             case NEAR_SPAWN -> deny(p, "cube-near-spawn");
             case OUTSIDE_MAP -> {
                 String why = plugin.rules().outsideReason(BlockPos.of(block).cube());

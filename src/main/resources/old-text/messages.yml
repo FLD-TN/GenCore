@@ -213,3 +213,7 @@ turret-need-clan: '&#FF6B6B✘ Cần có bang hội mới đặt được turret
 block-strength-own-cube~3: '&#FF6B6B✘ Phải đứng trong Cube của bang mình'
 totem-not-here~5: '&#FF6B6B✘ Chỉ đặt buff trong Cube của bang mình hoặc chỗ chưa ai chiếm'
 shield-not-manager: '&#FF6B6B✘ Chỉ Chủ Bang và Phó Bang được mua khiên'
+sell-in-combat: '&#FF6B6B✘ Không bán được khi đang combat'
+cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
+vault-locked~2: '&#FF6B6B✘ Bạn chỉ có %owned% túi'
+playtime-locked: '&#FF6B6B✘ Chưa đủ thời gian chơi (cần %need%)'

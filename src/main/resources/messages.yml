@@ -27,7 +27,7 @@ only-base-world: '&#FF6B6B✘ Chỉ dùng được ở map căn cứ &8(&e/spawn
 need-clan: '&#FF6B6B✘ Bạn chưa có bang hội, cần vào bang mới đặt được Lõi Cube &8(&e/banghoi&8)'
 # %x% %y% %z% (góc thấp nhất của cube)
 cube-claimed: '&#7CFC9A✔ Bang đã chiếm Cube tại &f%x% %y% %z%'
-cube-taken: '&#FF6B6B✘ Cube này đã có chủ'
+cube-taken: '&#FF6B6B✘ Cube này đã thuộc về %clan%&#FF6B6B, hãy chọn Cube trống khác'
 cube-near-spawn: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 cube-outside-map: '&#FF6B6B✘ Không thể đặt Cube ở khu vực này!'
 # %y%: tầng thấp nhất / cao nhất chiếm được (config.yml world.area)
@@ -126,7 +126,7 @@ repair-all-confirm: '&#FFD166(!) Sửa tất cả tốn &a%cost%&#FFD166. Bấm 
 
 # ---------------------------------------------------------------- bán vật phẩm
 sell-nothing-hand: '&#FF6B6B✘ Hãy cầm Generator drop trên tay để bán &7(/sell all = bán cả túi)'
-sell-in-combat: '&#FF6B6B✘ Không bán được khi đang combat'
+sell-in-combat: '&#FF6B6B✘ Không bán được khi đang combat. Thử lại sau &f%seconds% giây'
 # /gen sell: bán Generator trên tay. %percent% %amount% %name% %money%
 gen-sell-usage: '&#FFD166/gen sell &7- bán Generator đang cầm trên tay, nhận &f%percent%% &7giá shop'
 gen-sell-hold: '&#FF6B6B✘ Hãy cầm Generator muốn bán trên tay'
@@ -336,7 +336,7 @@ player-not-found: '&#FF6B6B✘ Không tìm thấy người chơi %player%'
 souls-gained: '&#C3A6FF+%amount% Soul &7(%souls%)'
 playtime-claimed-already: '&#FF6B6B✘ Bạn đã nhận mốc này rồi'
 # %need%
-playtime-locked: '&#FF6B6B✘ Chưa đủ thời gian chơi (cần %need%)'
+playtime-locked: '&#FF6B6B✘ Chưa đủ thời gian chơi (cần %need%) &8(&e/playtime&8)'
 playtime-previous: '&#FF6B6B✘ Nhận mốc trước đó trước đã'
 # %name%
 playtime-claimed: '&#7CFC9A✔ Đã nhận thưởng %name%'
@@ -346,7 +346,7 @@ playtime-claimed: '&#7CFC9A✔ Đã nhận thưởng %name%'
 vault-usage: '&#FFD166/pv <số>'
 vault-error: '&#FF6B6B✘ Không đọc được túi, báo admin'
 # %n% %owned%
-vault-locked: '&#FF6B6B✘ Bạn chỉ có %owned% túi'
+vault-locked: '&#FF6B6B✘ Bạn chỉ có %owned% rương riêng, nâng rank để mở thêm &8(&e/ranks&8)'
 protection-team-only: '&#FF6B6BChỉ người trong bang sở hữu mới dùng được'
 # %name%
 offline-upgrade-applied: '&#7CFC9A✔ %name% &#7CFC9Ađã có thu nhập offline'

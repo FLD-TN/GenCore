@@ -47,7 +47,7 @@ public final class GenCommand implements TabExecutor {
             return true;
         }
         if (plugin.inCombat(p)) {
-            plugin.messages().send(p, "sell-in-combat");
+            plugin.messages().send(p, "sell-in-combat", "seconds", com.dex.gencore.api.GenMenuApi.combatSecondsLeft(p));
             plugin.sounds().error(p);
             return true;
         }
@@ -76,7 +76,7 @@ public final class GenCommand implements TabExecutor {
     private void sell(Player p, int slot, ItemStack snapshot, Types.Generator g, double money) {
         if (!p.isOnline()) return;
         if (plugin.inCombat(p)) {
-            plugin.messages().send(p, "sell-in-combat");
+            plugin.messages().send(p, "sell-in-combat", "seconds", com.dex.gencore.api.GenMenuApi.combatSecondsLeft(p));
             plugin.sounds().error(p);
             return;
         }

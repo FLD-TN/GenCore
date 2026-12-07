@@ -138,7 +138,7 @@ public final class DropListener implements Listener {
         if (!plugin.items().is(hand, GenItems.Kind.DROP)) return;
         event.setCancelled(true);
         if (plugin.inCombat(p)) {
-            plugin.messages().send(p, "sell-in-combat");
+            plugin.messages().send(p, "sell-in-combat", "seconds", com.dex.gencore.api.GenMenuApi.combatSecondsLeft(p));
             plugin.sounds().error(p);
             return;
         }

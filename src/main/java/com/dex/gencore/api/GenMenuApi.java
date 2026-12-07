@@ -465,6 +465,17 @@ public final class GenMenuApi {
         return plugin().season().phase();
     }
 
+    /** Time left until the next season phase as text ("2 giờ 5 phút"), e.g. how long the peace still lasts. */
+    public static String nextPhaseIn() {
+        return com.dex.gencore.season.WeekClock.duration(plugin().season().untilNextPhase());
+    }
+
+    /** Combat seconds left (GenCombat), 0 when not in combat or no combat plugin. */
+    public static long combatSecondsLeft(Player p) {
+        CombatProvider cp = combatProvider;
+        return cp == null || p == null || !cp.inCombat(p) ? 0 : Math.max(1, cp.secondsLeft(p));
+    }
+
     /** Generator drop items (sold with a right click) of a generator id, {@code null} when unknown. */
     public static org.bukkit.inventory.ItemStack dropItem(String generatorId, int amount) {
         var g = plugin().types().generator(generatorId);

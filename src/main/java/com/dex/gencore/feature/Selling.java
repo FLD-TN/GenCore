@@ -110,7 +110,7 @@ public final class Selling implements TabExecutor, Listener {
         switch (sub) {
             case "hand" -> {
                 if (plugin.inCombat(p)) {
-                    plugin.messages().send(p, "sell-in-combat");
+                    plugin.messages().send(p, "sell-in-combat", "seconds", com.dex.gencore.api.GenMenuApi.combatSecondsLeft(p));
                     plugin.sounds().error(p);
                     return true;
                 }
@@ -140,7 +140,7 @@ public final class Selling implements TabExecutor, Listener {
                     return true;
                 }
                 if (plugin.inCombat(p)) {
-                    plugin.messages().send(p, "sell-in-combat");
+                    plugin.messages().send(p, "sell-in-combat", "seconds", com.dex.gencore.api.GenMenuApi.combatSecondsLeft(p));
                     plugin.sounds().error(p);
                     return true;
                 }
