@@ -348,7 +348,10 @@ public final class BuildListener implements Listener {
         CubePos c = BlockPos.of(block).cube();
         ConfirmMenu.ask(plugin, p, "place-core", c.minX() + " " + c.minY() + " " + c.minZ(),
                 Numbers.money(clan == null ? 0 : plugin.cubeService().extraFee(clan)),
-                () -> placeConfirmed(p, at, hand, data), null, null);
+                // next tick: with the prompt off in /settings the action runs inside this BlockPlaceEvent, while the
+                // core block still stands in the world (the cancel reverts it only afterwards), so every check failed
+                () -> plugin.getServer().getScheduler().runTask(plugin, () -> placeConfirmed(p, at, hand, data)),
+                null, null);
     }
 
     /** "Bạn chắc chứ?" said yes: every check again (things may have changed), then the core is placed. */
