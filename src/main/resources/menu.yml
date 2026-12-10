@@ -56,6 +56,11 @@ groups:
     name: 'Trang Trí'
     tabs: []
     order: [tags, colors, chat-colors, kill-messages, glow, join-messages]
+  # GenEffects (10/12/2026): emote + hiệu ứng hạ gục (Exylia), /hieuung
+  effects:
+    name: 'Hiệu Ứng Độc Quyền'
+    tabs: []
+    order: [emotes, kill-effects, fx-favourites, fx-settings]
   # Item Library (/items, GenCore tự thêm tab)
   library:
     name: 'Thư Viện Vật Phẩm'
@@ -66,6 +71,11 @@ groups:
     # Pika: 18 Passes, 27 Classes; ô 0 / 9 / 36 đoán là Ranks / Cosmetics / Items
     # xushop:money = mua money bằng Xu (03/12/2026)
     tabs: [xushop:ranks, xushop:keys, cosmetic-shop, xushop:passes, xushop:classes, xushop:money]
+
+# Nhóm do plugin khác thêm mà menu.yml của server chưa có: đặt ngay sau nhóm nào (không ghi = cuối cùng).
+# effects (GenEffects) nằm dưới Trang Trí, trên Thư Viện Vật Phẩm
+group-after:
+  effects: cosmetics
 
 # Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
 # base->shop, other->loadout

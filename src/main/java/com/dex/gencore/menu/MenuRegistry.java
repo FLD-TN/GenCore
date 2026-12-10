@@ -183,6 +183,7 @@ public final class MenuRegistry {
             out.add(new Group(e.getKey(), cfg.str("groups." + e.getKey() + ".name", e.getKey()),
                     List.copyOf(e.getValue())));
         }
+        placeAfter(cfg, out);
         // keep-generators (old reset): My Generators + Generator Storage in their own group of the switcher
         // (no command opens a hidden group any more: the old /gens group only comes back with keep-generators)
         List<MenuTab> loose = new ArrayList<>();
@@ -198,6 +199,24 @@ public final class MenuRegistry {
             out.add(new Group("generators", cfg.str("generators-group-name", "Generators Của Tôi"), List.copyOf(loose), false));
         }
         groups = List.copyOf(out);
+    }
+
+    /**
+     * {@code group-after} of menu.yml ({@code <group>: <group it follows>}): a group a server file does not list
+     * (added by another plugin, e.g. GenEffects "effects" after "cosmetics", 10/12/2026) goes right after the named
+     * one instead of the end of the switcher. Nothing moves when either group is missing.
+     */
+    private static void placeAfter(Cfg cfg, List<Group> out) {
+        for (String gid : cfg.keys("group-after")) {
+            String after = cfg.str("group-after." + gid, "");
+            int from = -1;
+            for (int i = 0; i < out.size(); i++) if (out.get(i).id().equals(gid)) from = i;
+            if (from < 0 || after.isBlank()) continue;
+            Group g = out.remove(from);
+            int to = -1;
+            for (int i = 0; i < out.size(); i++) if (out.get(i).id().equals(after)) to = i;
+            out.add(to < 0 ? Math.min(from, out.size()) : to + 1, g);
+        }
     }
 
     /** Groups shown in the menu (switch button). */
