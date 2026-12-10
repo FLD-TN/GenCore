@@ -589,7 +589,7 @@ public final class BuildListener implements Listener {
             denyNotOwn(p, pos, "turret");
             return;
         }
-        int max = plugin.more().turretsPerCube();
+        int max = plugin.turretService().maxPerCube();
         if (plugin.turrets().in(pos.cube()).size() >= max) {
             event.setCancelled(true);
             deny(p, "turret-cube-full", "max", max);

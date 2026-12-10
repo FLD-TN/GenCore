@@ -83,7 +83,7 @@ public final class CubeMenu extends Gui {
                 "hits", Numbers.grouped(t.hits()), "max_hits", Numbers.grouped(t.maxHits())), null);
         var turrets = plugin.turrets().in(claim.cube());
         set(l.slot('T'), Icons.of(gui(), "cube-menu.turrets", Material.DISPENSER, "count", turrets.size(),
-                "max", plugin.more().turretsPerCube()), null);
+                "max", plugin.turretService().maxPerCube()), null);
         if (plugin.clans().can(viewer.getUniqueId(), "BREAK_CORE")) {
             set(l.slot('U'), Icons.of(gui(), "cube-menu.unclaim", Material.BARRIER), click -> {
                 if (click != ClickType.SHIFT_LEFT) return;

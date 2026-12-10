@@ -239,7 +239,8 @@ raid:
 turrets:
   # Turret miễn phí mỗi cube; đặt thêm phải trả Xu (Pika "Place Extra Turret") tới tối đa max-per-cube (chủ server 19/11/2026)
   per-cube: 2
-  max-per-cube: 6
+  # 1 cube chứa tối đa bấy nhiêu turret, bất kể ai đặt (chủ server 10/12/2026)
+  max-per-cube: 4
   # Giá Xu turret thứ 3, 4...; vượt danh sách = giá cuối
   extra-prices: [35, 50]
   # Mỗi người đặt tối đa bấy nhiêu turret trên map (0 = không giới hạn)

@@ -62,7 +62,7 @@ public final class TurretListener implements Listener {
         BlockPos pos = BlockPos.of(at);
         if (!canPlace(p, at, pos)) return;
         int inCube = plugin.turrets().in(pos.cube()).size();
-        int free = plugin.more().turretsPerCube();
+        int free = Math.min(plugin.more().turretsPerCube(), plugin.turretService().maxPerCube());
         if (inCube < free) {
             place(p, pos, type);
             return;
@@ -119,7 +119,7 @@ public final class TurretListener implements Listener {
             long mine = plugin.turrets().all().stream().filter(t -> p.getUniqueId().equals(t.owner())).count();
             if (mine >= perPlayer) return deny(p, "turret-limit", "count", mine, "limit", perPlayer);
         }
-        int max = Math.max(plugin.more().turretsPerCube(), plugin.cfg().integer("turrets.max-per-cube", 6));
+        int max = plugin.turretService().maxPerCube();
         if (plugin.turrets().in(pos.cube()).size() >= max) return deny(p, "turret-cube-full", "max", max);
         return true;
     }

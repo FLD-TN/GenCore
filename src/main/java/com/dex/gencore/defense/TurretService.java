@@ -322,6 +322,11 @@ public final class TurretService {
         return Math.max(0, plugin.cfg().integer("turrets.hit-damage-sword", 10));
     }
 
+    /** Most turrets one cube holds, whoever places them (owner 10/12/2026: 4). */
+    public int maxPerCube() {
+        return Math.max(1, plugin.cfg().integer("turrets.max-per-cube", 4));
+    }
+
     /** last "take a sword" hint per player */
     private final java.util.Map<java.util.UUID, Long> weaponHint = new java.util.concurrent.ConcurrentHashMap<>();
 

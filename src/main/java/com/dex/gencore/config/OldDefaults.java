@@ -142,6 +142,8 @@ final class OldDefaults {
                     Map.entry("no-build-areas.koth.buffer", 16),
                     // 2 turrets per cube (owner, 19/11/2026)
                     Map.entry("turrets.per-cube", 4),
+                    // at most 4 turrets per cube, whoever places them (owner, 10/12/2026)
+                    Map.entry("turrets.max-per-cube", 6),
                     // personal respawn beacon is a BEACON block (owner, 18/11/2026)
                     Map.entry("beacons.personal.material", "LODESTONE")),
             // weekly reset removes placed generators (Pika, 16/11/2026)
