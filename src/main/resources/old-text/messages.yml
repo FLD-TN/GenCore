@@ -223,3 +223,4 @@ turret-extra-no-xu: '&#FF6B6B✘ Bạn không đủ &e%price% Xu &#FF6B6Bđể �
 offline-not-enough-gold: '&#FF6B6B✘ Không đủ Xu: cần &e%cost% Xu&#FF6B6B, bạn có &e%gold% Xu'
 sell-all-no-perm~3: '&#FF6B6B✘ /sell all cần rank %rank% &#FF6B6Btrở lên &7(/shopxu)'
 sell-auto-no-perm~3: '&#FF6B6B✘ /sell auto cần rank %rank% &#FF6B6Btrở lên &7(/shopxu)'
+totem-not-here~6: '&#FF6B6B✘ Cube này thuộc về %clan%&#FF6B6B. Chỉ đặt buff trong Cube của bang mình hoặc chỗ chưa ai chiếm &8(&e/banghoi home&8)'

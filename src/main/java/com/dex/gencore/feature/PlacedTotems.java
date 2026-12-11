@@ -124,8 +124,11 @@ public final class PlacedTotems {
             plugin.messages().send(p, "item-not-here");
             return false;
         }
+        // owner 11/12/2026: buffs go in any cube (other teams' too); only the Money Buff stays in the own team's
+        // cubes or unclaimed ones (it multiplies the drops of the gens in that cube, and one per cube)
         var rel = plugin.rules().relation(p.getUniqueId(), pos);
-        if (rel == com.dex.gencore.world.Rules.Relation.ALLY || rel == com.dex.gencore.world.Rules.Relation.OUTSIDER) {
+        if (t.moneyMultiplier() > 0 && (rel == com.dex.gencore.world.Rules.Relation.ALLY
+                || rel == com.dex.gencore.world.Rules.Relation.OUTSIDER)) {
             plugin.messages().send(p, "totem-not-here", "clan", plugin.clans().name(plugin.cubes().owner(pos)));
             return false;
         }
