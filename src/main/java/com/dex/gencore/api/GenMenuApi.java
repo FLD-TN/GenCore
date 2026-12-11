@@ -317,6 +317,28 @@ public final class GenMenuApi {
     }
 
     /**
+     * Weapon skins (GenEnchant, owner 11/12/2026): GenItems asks it while drawing a gear item, so the skin's name and
+     * lore lines stay on every redraw (enchanting, repairing...).
+     */
+    public interface SkinLook {
+        /** The name of the skin on the item (colour codes), null when it has none. */
+        String name(org.bukkit.inventory.ItemStack item);
+
+        /** Lore lines of the skin on the item (colour codes), empty when it has none. */
+        java.util.List<String> lore(org.bukkit.inventory.ItemStack item);
+    }
+
+    private static volatile SkinLook skinLook;
+
+    public static void setSkinLook(SkinLook look) {
+        skinLook = look;
+    }
+
+    public static SkinLook skinLook() {
+        return skinLook;
+    }
+
+    /**
      * The gear item as GenItems hands it out (style + tracking, {@code source} like "shop" or "kit:hero"); the item
      * itself when GenItems is missing or it is not gear.
      */
