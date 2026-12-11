@@ -50,6 +50,10 @@ public final class CombatItems implements Listener {
     /** player -> recall mark (location, until ms). */
     private final Map<UUID, Object[]> recall = new HashMap<>();
     private final Set<BlockPos> temporary = new HashSet<>();
+    /** Temporary blocks nobody can break (cages: GenPets Bùa Lồng Sắt). */
+    private final Set<BlockPos> lockedTemporary = new HashSet<>();
+    /** What a temporary block replaced (grass, flowers, water...): put back when it goes. */
+    private final Map<BlockPos, org.bukkit.block.data.BlockData> replaced = new HashMap<>();
 
     public CombatItems(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -280,21 +284,46 @@ public final class CombatItems implements Listener {
 
     /** Temporary blocks (air only, not in spawn / unraidable cubes), removed after {@code seconds}. */
     public void placeTemporary(Player owner, List<Block> blocks, Material material, int seconds) {
+        placeTemporary(owner, blocks, material, seconds * 20L, false, false);
+    }
+
+    /** A temporary block may go here for this player (not spawn / no-build areas / unraidable cubes). */
+    public boolean temporaryAllowed(Player owner, Block b) {
+        BlockPos pos = BlockPos.of(b);
+        // no walls / bunkers trapping people inside other teams' cubes while they cannot be raided
+        return !plugin.rules().noBuild(pos) && !protectedFrom(owner, pos);
+    }
+
+    /**
+     * Temporary blocks for {@code ticks}. {@code locked}: nobody can break them. {@code replace}: replaceable
+     * blocks (grass, flowers, snow layers, water...) are swapped too and put back afterwards. Returns the placed ones.
+     */
+    public List<Block> placeTemporary(Player owner, List<Block> blocks, Material material, long ticks,
+                                      boolean locked, boolean replace) {
         List<Block> placed = new ArrayList<>();
         for (Block b : blocks) {
-            if (!b.getType().isAir()) continue;
-            if (plugin.rules().noBuild(BlockPos.of(b))) continue;
-            // no walls / bunkers trapping people inside other teams' cubes while they cannot be raided
-            if (protectedFrom(owner, BlockPos.of(b))) continue;
+            BlockPos pos = BlockPos.of(b);
+            boolean air = b.getType().isAir();
+            if (!air && !(replace && b.isReplaceable() && !temporary.contains(pos))) continue;
+            if (!temporaryAllowed(owner, b)) continue;
+            if (!air) replaced.put(pos, b.getBlockData());
             b.setType(material, false);
-            temporary.add(BlockPos.of(b));
+            temporary.add(pos);
+            if (locked) lockedTemporary.add(pos);
             placed.add(b);
         }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             for (Block b : placed) {
-                if (temporary.remove(BlockPos.of(b)) && b.getType() == material) b.setType(Material.AIR, false);
+                BlockPos pos = BlockPos.of(b);
+                lockedTemporary.remove(pos);
+                org.bukkit.block.data.BlockData old = replaced.remove(pos);
+                if (temporary.remove(pos) && b.getType() == material) {
+                    if (old != null) b.setBlockData(old, false);
+                    else b.setType(Material.AIR, false);
+                }
             }
-        }, Math.max(1, seconds) * 20L);
+        }, Math.max(1L, ticks));
+        return placed;
     }
 
     private void escapeTower(Player p, Extras.Tactical t, int height) {
@@ -418,9 +447,15 @@ public final class CombatItems implements Listener {
     public void clearTemporary() {
         for (BlockPos pos : temporary) {
             Block b = pos.block();
-            if (b != null) b.setType(Material.AIR, false);
+            org.bukkit.block.data.BlockData old = replaced.get(pos);
+            if (b != null) {
+                if (old != null) b.setBlockData(old, false);
+                else b.setType(Material.AIR, false);
+            }
         }
         temporary.clear();
+        lockedTemporary.clear();
+        replaced.clear();
     }
 
     // ------------------------------------------------------------------ listeners
@@ -507,7 +542,33 @@ public final class CombatItems implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
-        if (temporary.remove(BlockPos.of(event.getBlock()))) event.setDropItems(false);
+        BlockPos pos = BlockPos.of(event.getBlock());
+        if (lockedTemporary.contains(pos)) {
+            // cages cannot be broken out of (they vanish by themselves)
+            event.setCancelled(true);
+            return;
+        }
+        if (temporary.remove(pos)) {
+            event.setDropItems(false);
+            // a broken one leaves what it replaced, not air
+            org.bukkit.block.data.BlockData old = replaced.remove(pos);
+            if (old != null) {
+                Block b = event.getBlock();
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (b.getType().isAir()) b.setBlockData(old, false);
+                });
+            }
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onEntityExplode(org.bukkit.event.entity.EntityExplodeEvent event) {
+        event.blockList().removeIf(b -> lockedTemporary.contains(BlockPos.of(b)));
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onBlockExplode(org.bukkit.event.block.BlockExplodeEvent event) {
+        event.blockList().removeIf(b -> lockedTemporary.contains(BlockPos.of(b)));
     }
 
     @EventHandler

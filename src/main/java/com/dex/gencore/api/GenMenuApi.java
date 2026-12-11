@@ -387,6 +387,21 @@ public final class GenMenuApi {
         plugin().combatItems().placeTemporary(owner, blocks, material, seconds);
     }
 
+    /**
+     * Temporary blocks for {@code ticks}: {@code locked} = nobody can break them, {@code replace} = grass, flowers,
+     * snow layers, water... are swapped too and put back afterwards. Returns the blocks placed.
+     */
+    public static java.util.List<org.bukkit.block.Block> placeTemporary(Player owner,
+            java.util.List<org.bukkit.block.Block> blocks, org.bukkit.Material material, long ticks,
+            boolean locked, boolean replace) {
+        return plugin().combatItems().placeTemporary(owner, blocks, material, ticks, locked, replace);
+    }
+
+    /** A temporary block may go here for this player (not spawn / no-build areas / unraidable cubes). */
+    public static boolean temporaryAllowed(Player owner, org.bukkit.block.Block block) {
+        return plugin().combatItems().temporaryAllowed(owner, block);
+    }
+
     /** Items shown in a category of the Item Library (/items): pets, bosses...; null removes. */
     public static void libraryItems(String category,
                                     java.util.function.Function<Player, java.util.List<org.bukkit.inventory.ItemStack>> items) {
