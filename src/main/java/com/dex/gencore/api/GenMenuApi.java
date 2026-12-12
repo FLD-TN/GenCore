@@ -430,6 +430,15 @@ public final class GenMenuApi {
         com.dex.gencore.menu.LibraryTab.extra(category, items);
     }
 
+    /**
+     * Like {@link #libraryItems(String, java.util.function.Function)} but per source (plugin id): several plugins add
+     * to one category without replacing each other; null removes only this source.
+     */
+    public static void libraryItems(String category, String source,
+                                    java.util.function.Function<Player, java.util.List<org.bukkit.inventory.ItemStack>> items) {
+        com.dex.gencore.menu.LibraryTab.extra(category, source, items);
+    }
+
     // ------------------------------------------------------------------ play time (GenPlayTime)
 
     /** Play time of a plugin that counts it (GenPlayTime): seconds online this season (AFK too) / played (no AFK). */

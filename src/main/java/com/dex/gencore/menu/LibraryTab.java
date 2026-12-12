@@ -38,7 +38,8 @@ public final class LibraryTab implements MenuTab {
     private final Map<UUID, Integer> category = new HashMap<>();
     private final Map<UUID, Integer> page = new HashMap<>();
     /** Other plugins add items to a category (pets of a pet plugin...). */
-    private static final Map<String, Function<Player, List<ItemStack>>> EXTRA = new HashMap<>();
+    /** category -> source (plugin) -> items; several plugins can fill one category (GenShop potions + GenEnchant books). */
+    private static final Map<String, Map<String, Function<Player, List<ItemStack>>>> EXTRA = new HashMap<>();
 
     public LibraryTab(GenCorePlugin plugin) {
         this.plugin = plugin;
@@ -46,8 +47,14 @@ public final class LibraryTab implements MenuTab {
 
     /** Items another plugin shows in a category ({@code pets}...). */
     public static void extra(String categoryId, Function<Player, List<ItemStack>> items) {
-        if (items == null) EXTRA.remove(categoryId);
-        else EXTRA.put(categoryId, items);
+        extra(categoryId, "", items);
+    }
+
+    /** Items of one source in a category; {@code null} removes only that source. */
+    public static void extra(String categoryId, String source, Function<Player, List<ItemStack>> items) {
+        Map<String, Function<Player, List<ItemStack>>> m = EXTRA.computeIfAbsent(categoryId, k -> new java.util.LinkedHashMap<>());
+        if (items == null) m.remove(source);
+        else m.put(source, items);
     }
 
     private Cfg gui() {
@@ -193,8 +200,13 @@ public final class LibraryTab implements MenuTab {
             default -> {
             }
         }
-        Function<Player, List<ItemStack>> extra = EXTRA.get(CATEGORIES[c]);
-        if (extra != null) out.addAll(extra.apply(viewer));
+        for (Function<Player, List<ItemStack>> extra : EXTRA.getOrDefault(CATEGORIES[c], Map.of()).values()) {
+            try {
+                out.addAll(extra.apply(viewer));
+            } catch (RuntimeException ex) {
+                plugin.getLogger().warning("Item Library " + CATEGORIES[c] + ": " + ex);
+            }
+        }
         return out;
     }
 }
