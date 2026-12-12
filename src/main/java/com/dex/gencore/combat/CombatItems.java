@@ -197,6 +197,18 @@ public final class CombatItems implements Listener {
                 }
                 return;
             }
+            case DASH -> {
+                if (p.isInsideVehicle() || p.isGliding() || p.isFlying()) {
+                    plugin.messages().send(p, "dash-not-now");
+                    plugin.sounds().error(p);
+                    return;
+                }
+                if (onCooldown(p, "tactical:" + t.id(), t.cooldownSeconds())) return;
+                consume(p);
+                tacticalUsed(p, t);
+                dash(p, t);
+                return;
+            }
             case CONSUMABLE -> {
                 if (onCooldown(p, "tactical:" + t.id(), t.cooldownSeconds())) return;
                 consume(p);
@@ -411,6 +423,57 @@ public final class CombatItems implements Listener {
                 }
             }
         }, 0L, 10L);
+    }
+
+    /**
+     * Xe Trượt Tuyết: a low hop forward about size blocks along the look direction (flat), no fall damage. The path
+     * stays snowy for the item's seconds: enemies (not own clan / allies) walking on it get Slowness I.
+     */
+    private void dash(Player p, Extras.Tactical t) {
+        Vector dir = p.getLocation().getDirection().setY(0);
+        if (dir.lengthSquared() < 1.0E-4) dir = new Vector(0, 0, 1);
+        dir.normalize().multiply(Math.max(1, t.size()) / 6.0).setY(0.35);
+        p.setVelocity(dir);
+        p.setFallDistance(0);
+        World w = p.getWorld();
+        w.playSound(p.getLocation(), "minecraft:block.note_block.chime", 1f, 1.6f);
+        w.playSound(p.getLocation(), "minecraft:block.powder_snow.break", 1f, 1f);
+        UUID id = p.getUniqueId();
+        UUID clan = plugin.clans().clanOf(id);
+        List<Location> trail = new ArrayList<>();
+        int[] ticks = {0};
+        int life = Math.max(1, t.seconds()) * 20 + 12;
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            int now = ticks[0]++;
+            Player q = Bukkit.getPlayer(id);
+            // the ride: 12 ticks of snow behind the player
+            if (now < 12 && q != null && q.getWorld().equals(w)) {
+                q.setFallDistance(0);
+                Location at = q.getLocation();
+                trail.add(at.clone());
+                w.spawnParticle(Particle.SNOWFLAKE, at.clone().add(0, 0.2, 0), 6, 0.25, 0.05, 0.25, 0.01);
+                w.spawnParticle(Particle.BLOCK, at.clone().add(0, 0.1, 0), 4, 0.3, 0.05, 0.3, 0,
+                        Material.SNOW_BLOCK.createBlockData());
+            }
+            if (now >= life) {
+                task.cancel();
+                return;
+            }
+            if (now % 5 != 0 || trail.isEmpty()) return;
+            for (Location l : trail) w.spawnParticle(Particle.SNOWFLAKE, l.clone().add(0, 0.15, 0), 1, 0.3, 0, 0.3, 0);
+            for (Player o : w.getPlayers()) {
+                if (o.getUniqueId().equals(id)) continue;
+                UUID oc = plugin.clans().clanOf(o.getUniqueId());
+                if (clan != null && oc != null && plugin.clans().friendly(clan, oc)) continue;
+                Location ol = o.getLocation();
+                for (Location l : trail) {
+                    if (Math.abs(ol.getY() - l.getY()) <= 1.5 && ol.distanceSquared(l) <= 2.25) {
+                        o.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 30, 0, false, true, true));
+                        break;
+                    }
+                }
+            }
+        }, 1L, 1L);
     }
 
     private void recallBeacon(Player p, Extras.Tactical t) {

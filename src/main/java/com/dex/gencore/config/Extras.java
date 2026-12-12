@@ -66,7 +66,9 @@ public final class Extras {
      * ENCHANT_RUNE (+1 level to an enchantment), REPAIR_ALL (repairs every item of the inventory).
      */
     public enum TacticalKind { ESCAPE_TOWER, DEFENCE_WALL, CORNER_BUNKER, SMOKE_BOMB, RECALL_BEACON, CONSUMABLE,
-        BLOCK_STRENGTH, GENERATOR_UPGRADE, ENCHANT_RUNE, REPAIR_ALL }
+        BLOCK_STRENGTH, GENERATOR_UPGRADE, ENCHANT_RUNE, REPAIR_ALL,
+        /** Xe Trượt Tuyết (12/12/2026): dash size blocks ahead, trail of snow slowing enemies for seconds */
+        DASH }
 
     public record Tactical(String id, String name, Material material, TacticalKind kind, int seconds,
                            int cooldownSeconds, Material blockMaterial, int size, List<String> lore,

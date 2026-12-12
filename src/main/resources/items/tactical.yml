@@ -182,3 +182,25 @@ items:
       - ''
       - '&#BFC7D5Dùng lần 1 để đánh dấu,'
       - '&#BFC7D5dùng lại trong 45 giây để quay về'
+  # Giáng Sinh 12/12/2026 (Hòm Bắc Cực), dùng được mọi lúc. size = quãng lướt (block), seconds = vệt tuyết tồn tại
+  xe-truot-tuyet:
+    name: '&#9FD8FFXe Trượt Tuyết'
+    material: BLUE_ICE
+    type: DASH
+    size: 10
+    seconds: 3
+    cooldown: 60
+    full-lore: true
+    lore:
+      - '&7Vật phẩm sử dụng'
+      - ''
+      - '&fLướt nhanh &#9FD8FF%size% block &ftheo'
+      - '&fhướng bạn đang nhìn.'
+      - ''
+      - '&fVệt tuyết để lại làm kẻ địch'
+      - '&fđi qua bị &#9FD8FFChậm I&f, tồn tại'
+      - '&f&#9FD8FF%seconds% giây&f.'
+      - ''
+      - '&fHồi chiêu: &c%cooldown% giây'
+      - ''
+      - '&8[&#7CFC9AChuột phải để dùng&8]'

@@ -419,6 +419,8 @@ container-not-visible: '&#FF6B6B✘ Có vật cản giữa bạn và cái này'
 door-raid-blocked: '&#FF6B6BClan này chưa raid được, không mở được cửa'
 tactical-no-room: '&#FF6B6B✘ Không đủ chỗ trống phía trên để dựng tháp'
 tactical-enemy-cube: '&#FF6B6B✘ Không dựng tháp vào Cube của bang chưa raid được'
+# Xe Trượt Tuyết: đang cưỡi / bay / lượn cánh
+dash-not-now: '&#FF6B6B✘ Không lướt được khi đang cưỡi, bay hoặc lượn cánh'
 recall-other-world: '&#FF6B6B✘ Điểm đánh dấu ở world khác, không quay về được'
 # %player%
 shield-lost-raiding: '&#FF6B6B(!) %player% &#FF6B6Bđã đi raid bang khác: shield của bang đã tắt'

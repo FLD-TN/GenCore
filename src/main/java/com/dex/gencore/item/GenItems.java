@@ -428,7 +428,8 @@ public final class GenItems {
 
     public ItemStack tactical(com.dex.gencore.config.Extras.Tactical t, int amount) {
         // full-lore (Pika lore): the item lore already says how long / cooldown / how to use
-        List<String> lore = new ArrayList<>(Text.fill(t.lore(), "seconds", t.seconds(), "cooldown", t.cooldownSeconds()));
+        List<String> lore = new ArrayList<>(Text.fill(t.lore(), "seconds", t.seconds(), "cooldown", t.cooldownSeconds(),
+                "size", t.size()));
         if (!t.fullLore()) {
             lore.addAll(Text.fill(cfg.list("tactical.lore-bottom"), "seconds", t.seconds(), "cooldown",
                     t.cooldownSeconds()));

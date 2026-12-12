@@ -18,7 +18,11 @@ final class NewDefaults {
     static final Map<String, List<String>> ALL = Map.of(
             // 5 Pika consumables (14/11/2026)
             "tactical.yml", List.of("items.christmas-cookie", "items.block-strength-bomb",
-                    "items.generator-upgrade-token", "items.instant-enchantment-rune", "items.repair-all"),
+                    "items.generator-upgrade-token", "items.instant-enchantment-rune", "items.repair-all",
+                    // Xe Trượt Tuyết (12/12/2026)
+                    "items.xe-truot-tuyet"),
+            // GenItems set Frostbound (12/12/2026)
+            "sets.yml", List.of("sets.frostbound"),
             // Random Pet Box of GenPets in the Xu shop (14/11/2026)
             "xushop.yml", List.of("categories.items.entries.pet-box",
                     // Rương Warlord keys tab (30/11/2026)
