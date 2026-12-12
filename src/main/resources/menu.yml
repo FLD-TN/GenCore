@@ -64,6 +64,8 @@ groups:
   # GenNoel (12/12/2026): sự kiện Giáng Sinh, /noel. Không cài GenNoel thì nhóm không hiện
   noel:
     name: 'Giáng Sinh'
+    # true = ẩn khỏi /menu (nút đổi nhóm), chỉ mở bằng /noel. Mở sự kiện thì đổi thành false
+    hidden: true
     tabs: []
     order: [noel-overview, noel-pass, noel-missions, noel-quests, noel-calendar, noel-shop]
   # Item Library (/items, GenCore tự thêm tab)
