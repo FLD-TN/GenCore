@@ -34,7 +34,7 @@ final class NewDefaults {
                     "permissions.list.PLACE_CORE", "permissions.list.BREAK_CORE", "permissions.list.OPEN_MANAGEMENT",
                     "permissions.list.MANAGE_TURRETS", "permissions.list.MANAGE_ALLIES"),
             // pets tab out of Loadout into a hidden group (/pets only) (19/11/2026)
-            "menu.yml", List.of("groups.pets", "tabs.xushop-keys", "tab-icons.xushop-money","commands.shopxu", "commands.rank", "commands.shopcosmetic",
+            "menu.yml", List.of("groups.pets", "groups.noel", "group-after.noel", "tabs.xushop-keys", "tab-icons.xushop-money","commands.shopxu", "commands.rank", "commands.shopcosmetic",
                     "commands.shopclass", "commands.cosmetic", "commands.event", "commands.shopsoul",
                     "commands.gens", "commands.generators", "commands.turret", "commands.utility",
                     "commands.protections", "commands.daily", "commands.levels", "commands.duels",

@@ -61,6 +61,11 @@ groups:
     name: 'Hiệu Ứng Độc Quyền'
     tabs: []
     order: [emotes, kill-effects, fx-favourites, fx-settings]
+  # GenNoel (12/12/2026): sự kiện Giáng Sinh, /noel. Không cài GenNoel thì nhóm không hiện
+  noel:
+    name: 'Giáng Sinh'
+    tabs: []
+    order: [noel-overview, noel-pass, noel-missions, noel-quests, noel-calendar, noel-shop]
   # Item Library (/items, GenCore tự thêm tab)
   library:
     name: 'Thư Viện Vật Phẩm'
@@ -76,6 +81,7 @@ groups:
 # effects (GenEffects) nằm dưới Trang Trí, trên Thư Viện Vật Phẩm
 group-after:
   effects: cosmetics
+  noel: progression
 
 # Id nhóm cũ (0.2.0) của plugin khác -> nhóm mới. Mặc định: progress->progression, clan->team, xushop->goldshop,
 # base->shop, other->loadout
