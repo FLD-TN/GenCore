@@ -38,7 +38,9 @@ final class NewDefaults {
             // GenCosmetic join message Cựu Binh (01/12/2026, vouchers only)
             "cosmetics.yml", List.of("join-messages.veteran",
                     // sự kiện Giáng Sinh 2026 (09/12/2026, chỉ trao bằng lệnh từ GenNoel)
-                    "tags.dem-dong", "tags.christmas", "glow.bang", "kill-messages.noel"),
+                    "tags.dem-dong", "tags.christmas", "glow.bang", "kill-messages.noel",
+                    // join message Noel = quà tìm đủ Hộp Quà Rơi (12/12/2026)
+                    "join-messages.noel"),
             // map Main roads, the north road continued behind KOTH to the edge (17/11/2026)
             "config.yml", List.of("no-build-areas.spawn-ring", "no-build-areas.road-north", "no-build-areas.road-south",
                     "no-build-areas.road-west", "no-build-areas.road-east", "no-build-areas.road-north-far"));
