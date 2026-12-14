@@ -22,7 +22,9 @@ final class NewDefaults {
                     // Xe Trượt Tuyết (12/12/2026)
                     "items.xe-truot-tuyet"),
             // GenItems set Frostbound (12/12/2026)
-            "sets.yml", List.of("sets.frostbound"),
+            "sets.yml", List.of("sets.frostbound",
+                    // GenItems set Rimeguard, Cửa Hàng Noel (14/12/2026)
+                    "sets.rimeguard"),
             // Random Pet Box of GenPets in the Xu shop (14/11/2026)
             "xushop.yml", List.of("categories.items.entries.pet-box",
                     // Rương Warlord keys tab (30/11/2026)
