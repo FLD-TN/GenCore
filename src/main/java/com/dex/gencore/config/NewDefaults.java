@@ -30,7 +30,9 @@ final class NewDefaults {
                     // Rương Warlord keys tab (30/11/2026)
                     "categories.keys",
                     // money bought with Xu (03/12/2026)
-                    "categories.money"),
+                    "categories.money",
+                    // rank CUSTOM 700 Xu (20/12/2026)
+                    "categories.ranks.entries.custom"),
             // GenClans Team Permissions: home and cube core permissions (19/11/2026)
             "team-menu.yml", List.of("permissions.list.USE_HOME", "permissions.list.SET_HOME",
                     "permissions.list.PLACE_CORE", "permissions.list.BREAK_CORE", "permissions.list.OPEN_MANAGEMENT",

@@ -189,6 +189,8 @@ final class OldDefaults {
                     // /shopxu opens the item shop, /shopitem removed (owner, 20/11/2026)
                     "commands.shopxu", "group:goldshop"),
             "xushop.yml", Map.of(
+                    // overlord one slot left, CUSTOM rank at 33 (20/12/2026)
+                    "categories.ranks.entries.overlord.slot", 32,
                     // /sell all moved from master to hero (14/11/2026)
                     "categories.ranks.entries.hero.lore", List.of(
                             "&fYou will get every perk from",
