@@ -8,6 +8,7 @@ import com.dex.gencore.util.CubePos;
 import com.dex.gencore.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -20,6 +21,7 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
@@ -29,8 +31,10 @@ import org.joml.Vector3f;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -47,6 +51,8 @@ public final class PlacedTotems {
      * is loaded (the totem itself and its buff never stopped).
      */
     private static final class Active {
+        /** Id of this placement, written on its head and label (the tag finds them even when the UUID lookup fails). */
+        final String id;
         final UUID owner;
         final String type;
         final Location at;
@@ -54,7 +60,8 @@ public final class PlacedTotems {
         UUID head;
         UUID label;
 
-        Active(UUID owner, String type, Location at, long until) {
+        Active(String id, UUID owner, String type, Location at, long until) {
+            this.id = id;
             this.owner = owner;
             this.type = type;
             this.at = at;
@@ -87,12 +94,15 @@ public final class PlacedTotems {
     }
 
     private final GenCorePlugin plugin;
+    /** On every head / label: the placement id ({@link Active#id}). */
+    private final NamespacedKey tagKey;
     private final List<Active> active = new ArrayList<>();
     private BukkitTask task;
     private int tick;
 
     public PlacedTotems(GenCorePlugin plugin) {
         this.plugin = plugin;
+        this.tagKey = new NamespacedKey(plugin, "placed-totem");
     }
 
     private File file() {
@@ -156,7 +166,7 @@ public final class PlacedTotems {
             return false;
         }
         long until = System.currentTimeMillis() + seconds * 1000L;
-        Active a = new Active(p.getUniqueId(), t.id(), loc, until);
+        Active a = new Active(UUID.randomUUID().toString(), p.getUniqueId(), t.id(), loc, until);
         draw(a, t);
         active.add(a);
         save();
@@ -177,12 +187,14 @@ public final class PlacedTotems {
         ItemDisplay d = w.spawn(loc.clone().add(0, 1.0, 0), ItemDisplay.class, e -> {
             e.setItemStack(head);
             e.setPersistent(false);
+            e.getPersistentDataContainer().set(tagKey, PersistentDataType.STRING, a.id);
             e.setBillboard(Display.Billboard.FIXED);
             e.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(0.9f, 0.9f, 0.9f),
                     new AxisAngle4f()));
         });
         TextDisplay label = w.spawn(loc.clone().add(0, 1.8, 0), TextDisplay.class, e -> {
             e.setPersistent(false);
+            e.getPersistentDataContainer().set(tagKey, PersistentDataType.STRING, a.id);
             e.setBillboard(Display.Billboard.CENTER);
             e.setBackgroundColor(org.bukkit.Color.fromARGB(0, 0, 0, 0));
             e.setShadowed(true);
@@ -253,6 +265,7 @@ public final class PlacedTotems {
         save();
         for (Active a : active) remove(a);
         active.clear();
+        sweep(null, 0);
     }
 
     private void tick() {
@@ -271,19 +284,88 @@ public final class PlacedTotems {
                 if (o != null && t != null) plugin.messages().send(o, "totem-expired", "name", t.name());
                 continue;
             }
-            // chunk back after an unload (or after a restart): the head / label went with it, draw them again
-            if (chunkLoaded(a.at()) && (a.head() == null || Bukkit.getEntity(a.head()) == null
-                    || a.label() == null || Bukkit.getEntity(a.label()) == null)) {
-                draw(a, t);
+            // the head / label are found by their tag next to the totem, never only by UUID: a lookup that misses
+            // them once no longer spawns a second pair beside the first (the old one stayed as a frozen ghost)
+            if (chunkLoaded(a.at())) {
+                ItemDisplay head = null;
+                TextDisplay label = null;
+                boolean broken = false;
+                for (Entity e : tagged(a)) {
+                    if (e instanceof ItemDisplay d && head == null) head = d;
+                    else if (e instanceof TextDisplay d && label == null) label = d;
+                    else broken = true;
+                }
+                if (broken || head == null || label == null) {
+                    draw(a, t);
+                } else {
+                    a.head = head.getUniqueId();
+                    a.label = label.getUniqueId();
+                    head.setRotation((tick * 9) % 360, 0);
+                    label.text(Text.color(labelText(a.owner(), t, a.until())));
+                }
             }
-            Entity head = a.head() == null ? null : Bukkit.getEntity(a.head());
-            if (head != null) {
-                head.setRotation((tick * 9) % 360, 0);
-            }
-            if (a.label() != null && Bukkit.getEntity(a.label()) instanceof TextDisplay td) td.text(Text.color(labelText(a.owner(), t, a.until())));
             if (tick % 2 == 0) apply(a, t);
         }
         if (changed) save();
+        // safety net: any tagged head / label that is not the current pair of a running totem goes
+        if (tick % 30 == 0) sweep(null, 0);
+    }
+
+    /** The tagged head / label entities of a totem, around its spot (empty when the chunk is not loaded). */
+    private List<Entity> tagged(Active a) {
+        List<Entity> out = new ArrayList<>();
+        Location c = a.at();
+        if (!chunkLoaded(c)) return out;
+        for (Entity e : c.getWorld().getNearbyEntities(c.clone().add(0, 1.4, 0), 1.5, 2.5, 1.5)) {
+            if (e instanceof Display && a.id.equals(tagOf(e))) out.add(e);
+        }
+        return out;
+    }
+
+    private String tagOf(Entity e) {
+        return e.getPersistentDataContainer().get(tagKey, PersistentDataType.STRING);
+    }
+
+    /**
+     * Removes the totem heads / labels that belong to no running totem: tagged ones that are not the current pair,
+     * and untagged heads holding a Buff item (made by an older jar) with the label just above them. {@code center}
+     * null = every loaded world; else only within {@code radius} blocks of it, where untagged labels showing
+     * "Còn lại" are removed too. Returns how many entities went.
+     */
+    public int sweep(Location center, double radius) {
+        Set<String> ids = new HashSet<>();
+        Set<UUID> keep = new HashSet<>();
+        for (Active a : active) {
+            ids.add(a.id);
+            if (a.head != null) keep.add(a.head);
+            if (a.label != null) keep.add(a.label);
+        }
+        List<Entity> gone = new ArrayList<>();
+        List<World> worlds = center == null ? Bukkit.getWorlds() : List.of(center.getWorld());
+        for (World w : worlds) {
+            for (Display e : w.getEntitiesByClass(Display.class)) {
+                if (center != null && e.getLocation().distanceSquared(center) > radius * radius) continue;
+                String tag = tagOf(e);
+                if (tag != null) {
+                    if (!ids.contains(tag) || !keep.contains(e.getUniqueId())) gone.add(e);
+                } else if (e instanceof ItemDisplay d && !d.isPersistent()
+                        && plugin.items().is(d.getItemStack(), com.dex.gencore.item.GenItems.Kind.TOTEM)) {
+                    gone.add(d);
+                    for (Entity n : w.getNearbyEntities(d.getLocation().add(0, 0.8, 0), 0.6, 0.6, 0.6)) {
+                        if (n instanceof TextDisplay td && tagOf(td) == null && !td.isPersistent()) gone.add(td);
+                    }
+                } else if (center != null && e instanceof TextDisplay td && !td.isPersistent()
+                        && net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()
+                        .serialize(td.text()).contains("Còn lại")) {
+                    gone.add(td);
+                }
+            }
+        }
+        Set<UUID> done = new HashSet<>();
+        for (Entity e : gone) {
+            if (done.add(e.getUniqueId())) e.remove();
+        }
+        return done.size();
     }
 
     private void apply(Active a, Extras.Totem t) {
@@ -340,11 +422,13 @@ public final class PlacedTotems {
         return m;
     }
 
-    private static void remove(Active a) {
+    /** Removes the head / label of a totem: by UUID and, so none is ever left behind, by tag around its spot. */
+    private void remove(Active a) {
         Entity h = a.head() == null ? null : Bukkit.getEntity(a.head());
         if (h != null) h.remove();
         Entity l = a.label() == null ? null : Bukkit.getEntity(a.label());
         if (l != null) l.remove();
+        for (Entity e : tagged(a)) e.remove();
         a.head = null;
         a.label = null;
     }
@@ -356,6 +440,7 @@ public final class PlacedTotems {
         int i = 0;
         for (Active a : active) {
             String k = "t" + i++;
+            y.set(k + ".id", a.id);
             y.set(k + ".owner", a.owner().toString());
             y.set(k + ".type", a.type());
             y.set(k + ".world", a.at().getWorld().getName());
@@ -384,7 +469,9 @@ public final class PlacedTotems {
                 if (w == null || t == null || until <= now) continue;
                 Location loc = new Location(w, y.getDouble(k + ".x"), y.getDouble(k + ".y"), y.getDouble(k + ".z"));
                 // drawn by the tick once its chunk is loaded
-                active.add(new Active(UUID.fromString(y.getString(k + ".owner", "")), t.id(), loc, until));
+                String id = y.getString(k + ".id");
+                active.add(new Active(id == null || id.isBlank() ? UUID.randomUUID().toString() : id,
+                        UUID.fromString(y.getString(k + ".owner", "")), t.id(), loc, until));
             } catch (RuntimeException ignored) {
                 // skip a broken entry
             }
@@ -395,6 +482,7 @@ public final class PlacedTotems {
     public void clear() {
         for (Active a : active) remove(a);
         active.clear();
+        sweep(null, 0);
         save();
     }
 

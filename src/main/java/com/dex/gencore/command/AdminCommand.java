@@ -24,7 +24,7 @@ import java.util.Locale;
 public final class AdminCommand implements TabExecutor {
 
     private static final List<String> SUBS = List.of("give", "cube", "week", "reload", "menuitem", "shield", "reset", "season", "help",
-            "phase", "stat", "souls", "playtime", "clickblock");
+            "phase", "stat", "souls", "playtime", "clickblock", "buffclean");
     private static final List<String> GIVE = List.of("gen", "pickaxe", "core", "beacon", "block", "drop", "turret", "bomb", "buff",
             "tactical", "offlinetoken", "offlineupgrade", "enchantbook");
 
@@ -55,6 +55,7 @@ public final class AdminCommand implements TabExecutor {
             case "souls" -> souls(sender, args);
             case "playtime" -> playtime(sender, args);
             case "clickblock" -> clickBlock(sender, args);
+            case "buffclean" -> buffClean(sender, args);
             case "reset" -> {
                 if (args.length < 2 || !args[1].equalsIgnoreCase("confirm")) {
                     say(sender, "&#FFD166(!) Reset map ngay: xoá base, lõi, Generators đang đặt; có GenMap thì sinh lại map tại chỗ, "
@@ -108,6 +109,7 @@ public final class AdminCommand implements TabExecutor {
         say(s, "&e/" + label + " phase <peace|pvp|eotw|ended|auto> &7- ép pha của tuần (test)");
         say(s, "&e/" + label + " stat <người> [key] [set|give|take] [số] &7- thống kê (kills, deaths...)");
         say(s, "&e/" + label + " souls <người> [set|give|take] [số]");
+        say(s, "&e/" + label + " buffclean [bán kính] &7- xoá hình Buff ảo quanh bạn (không ghi = cả server)");
         say(s, "&e/" + label + " playtime <người> [set|give|take] [phút] &7- giờ chơi mùa này (Playtime Rewards)");
         say(s, "&e/" + label + " clickblock set <lệnh> &7| &eremove &7| &elist &7- block đang nhìn mở lệnh khi chuột phải");
         say(s, "&e/" + label + " reload");
@@ -497,6 +499,19 @@ public final class AdminCommand implements TabExecutor {
         }
         say(s, "&#FFD166Tuần hiện tại: &f" + w.week() + (w.override() > 0 ? " &7(đặt tay)" : ""));
         say(s, "&7&l◦&7 Sang tuần mới sau: &f" + WeekClock.duration(w.untilNextWeek()));
+    }
+
+    /** Removes ghost Buff heads / labels: around the player (radius, default 32) or in every world. */
+    private void buffClean(CommandSender s, String[] args) {
+        if (plugin.placedTotems() == null) return;
+        if (s instanceof Player p && args.length > 1) {
+            int r = Math.max(1, Math.min(256, parse(args[1], 32)));
+            int n = plugin.placedTotems().sweep(p.getLocation(), r);
+            say(s, "&#7CFC9A✔ Đã xoá &f" + n + " &#7CFC9Ahình Buff ảo trong bán kính &f" + r + " &#7CFC9Ablock");
+        } else {
+            int n = plugin.placedTotems().sweep(null, 0);
+            say(s, "&#7CFC9A✔ Đã xoá &f" + n + " &#7CFC9Ahình Buff ảo trên toàn server");
+        }
     }
 
     private static int parse(String s, int fallback) {
