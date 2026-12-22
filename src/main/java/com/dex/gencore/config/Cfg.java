@@ -99,7 +99,11 @@ public final class Cfg {
             } else {
                 same = sameValue(now, e.getValue());
             }
-            if (same) file.set(e.getKey(), null);
+            if (!same) continue;
+            // 22/12/2026: the jar's new value takes the line's place instead of deleting it, so the key stays in the
+            // server section's keys() (enchant.items.crossbow.quick_charge 6 -> 2 left the menu without it)
+            Object fresh = bundled == null ? null : bundled.get(e.getKey());
+            file.set(e.getKey(), fresh instanceof ConfigurationSection ? null : fresh);
         }
     }
 
