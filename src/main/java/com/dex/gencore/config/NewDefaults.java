@@ -48,7 +48,9 @@ final class NewDefaults {
                     // sự kiện Giáng Sinh 2026 (09/12/2026, chỉ trao bằng lệnh từ GenNoel)
                     "tags.dem-dong", "tags.christmas", "glow.bang", "kill-messages.noel",
                     // join message Noel = quà tìm đủ Hộp Quà Rơi (12/12/2026)
-                    "join-messages.noel"),
+                    "join-messages.noel",
+                    // đồ riêng rank CUSTOM THE DESTROYER (24/12/2026)
+                    "tags.god_slayer", "kill-messages.the_destroyer", "join-messages.the_destroyer"),
             // map Main roads, the north road continued behind KOTH to the edge (17/11/2026)
             "config.yml", List.of("no-build-areas.spawn-ring", "no-build-areas.road-north", "no-build-areas.road-south",
                     "no-build-areas.road-west", "no-build-areas.road-east", "no-build-areas.road-north-far"));
